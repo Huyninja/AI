@@ -1,0 +1,37 @@
+Episode | ahri-pair-vs-taric3-4-5-to-4-6 | variant base | seed 19, episode 0 | timing profile live
+Fixture : episodes/ahri_pair_vs_taric3_4-5_to_4-6.json (sha256 a15bd70035f8)
+Status  : done at 4-7
+
+--- 4-5 planning: 30 gold, level 8 (10/68 XP), 40 HP, streak loss 2
+    board DA_19_Ahri 1*, DA_Taric19 1* | bench DA_19_Ahri 1* (1 free) | shop ['DA_Elise19', 'DA_Camille19', 'DA_Amumu19', 'DA_Braum19', 'DA_Garen19']
+    copies: Ahri mine 2, opponents 0, my shop 0, pool 8; Taric mine 1, opponents 9, my shop 0, pool 20; Karthus mine 0, opponents 3, my shop 0, pool 22; Neeko mine 0, opponents 0, my shop 0, pool 30
+    [  0] settlement combat_result      +0 ->  30 gold  result=loss counted_as=loss hp_change=-10 hp_after=30 damage_parts=[{'stage_damage': 7}, {'unit': 'red:Taric3*', 'damage': 3}]
+    [  1] settlement interest           +3 ->  33 gold  basis_gold=30
+    [  2] settlement passive_income     +5 ->  38 gold  
+    [  3] settlement streak_gold        +1 ->  39 gold  streak={'type': 'loss', 'length': 3}
+    [  4] settlement auto_xp            +0 ->  39 gold  level=[8, 8] xp=[10, 12]
+    [  5] settlement free_shop          +0 ->  39 gold  shop=['DA_Graves19', 'DA_Braum19', 'DA_RenataGlasc19', 'DA_Yorick19', 'DA_Xayah19']
+    combat: DA_19_Ahri 1* @r1c3, DA_Taric19 1* @r1c4 vs DA_Taric19 3* @r1c4 -> loss (elimination, 21.77 s; replay: fight --seed 19 --trial 0 --timing-profile live)
+    settlement: HP 40 -> 30 (-10); streak loss 2 -> loss 3; gold 30 -> 39; level/XP [8, 10] -> [8, 12]; shop: free refresh
+    rules used: auto_xp_per_round (assumption), eliminated_at_hp (assumption), interest_basis (assumption), interest_cap (assumption), interest_per_gold (assumption), passive_income (assumption), shop_lock (assumption), stage_damage (assumption), streak_gold (assumption), transition_order (assumption), unit_damage_by_star (assumption)
+
+--- 4-6 planning: 39 gold, level 8 (12/68 XP), 30 HP, streak loss 3
+    board DA_19_Ahri 1*, DA_Taric19 1* | bench DA_19_Ahri 1* (1 free) | shop ['DA_Graves19', 'DA_Braum19', 'DA_RenataGlasc19', 'DA_Yorick19', 'DA_Xayah19']
+    copies: Ahri mine 2, opponents 0, my shop 0, pool 8; Taric mine 1, opponents 9, my shop 0, pool 20; Karthus mine 0, opponents 3, my shop 0, pool 22; Neeko mine 0, opponents 0, my shop 0, pool 30
+    [  6] settlement combat_result      +0 ->  39 gold  result=win counted_as=win hp_change=0 hp_after=30
+    [  7] settlement pvp_win_gold       +1 ->  40 gold  
+    [  8] settlement interest           +4 ->  44 gold  basis_gold=40
+    [  9] settlement passive_income     +5 ->  49 gold  
+    [ 10] settlement streak_gold        +0 ->  49 gold  streak={'type': 'win', 'length': 1}
+    [ 11] settlement auto_xp            +0 ->  49 gold  level=[8, 8] xp=[12, 14]
+    [ 12] settlement free_shop          +0 ->  49 gold  shop=['DA_Gnar19', 'DA_Senna19', 'DA_Kennen19', 'DA_Olaf19', 'DA_Bard19']
+    combat: DA_19_Ahri 1* @r1c3, DA_Taric19 1* @r1c4 vs DA_Karthus19 2* @r1c4 -> win (elimination, 15.50 s; replay: fight --seed 19 --trial 1 --timing-profile live)
+    settlement: HP 30 -> 30 (+0); streak loss 3 -> win 1; gold 39 -> 49; level/XP [8, 12] -> [8, 14]; shop: free refresh
+    rules used: auto_xp_per_round (assumption), eliminated_at_hp (assumption), interest_basis (assumption), interest_cap (assumption), interest_per_gold (assumption), passive_income (assumption), pvp_win_gold (assumption), shop_lock (assumption), streak_gold (assumption), transition_order (assumption)
+
+Round ledgers (opening gold + entries = closing gold):
+  4-5: 30 +3 interest +5 passive_income +1 streak_gold = 39 (balanced)
+  4-6: 39 +1 pvp_win_gold +4 interest +5 passive_income = 49 (balanced)
+Final state at 4-7 (done): 49 gold, level 8 (14/68 XP), 30 HP, streak win 1; board DA_19_Ahri 1*, DA_Taric19 1*; bench DA_19_Ahri 1* (1 free); shop ['DA_Gnar19', 'DA_Senna19', 'DA_Kennen19', 'DA_Olaf19', 'DA_Bard19']
+Settlement values are assumptions (rulesets/episode_rules_19_1.json); fixture overrides: none.
+JSON written to examples/episodes/taric3_base_ep0_hold_handchecked.json

@@ -1,0 +1,893 @@
+{
+ "fixture": "ahri-pair-vs-taric3-4-5-to-4-6",
+ "fixture_file": "episodes/ahri_pair_vs_taric3_4-5_to_4-6.json",
+ "fixture_sha256": "a15bd70035f8f80fb439f2ab6aaab5e80d9656a7c10d21f76f8a4af9a3d959e3",
+ "variant": "base",
+ "seed": 19,
+ "episode": 1,
+ "phase": "done",
+ "stopped_at": "4-7",
+ "actions": [
+  {
+   "stage": "4-5",
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "type": "hold"
+  }
+ ],
+ "settlements": {
+  "4-5": {
+   "stage": "4-5",
+   "result": "loss",
+   "counted_as": "loss",
+   "hp_before": 40,
+   "hp_change": -10,
+   "hp_after": 30,
+   "damage_parts": [
+    {
+     "stage_damage": 7
+    },
+    {
+     "unit": "red:Taric3*",
+     "damage": 3
+    }
+   ],
+   "streak_before": {
+    "type": "loss",
+    "length": 2
+   },
+   "streak_after": {
+    "type": "loss",
+    "length": 3
+   },
+   "gold_before": 30,
+   "gold_after": 39,
+   "gold_entries": [
+    {
+     "kind": "interest",
+     "gold_delta": 3
+    },
+    {
+     "kind": "passive_income",
+     "gold_delta": 5
+    },
+    {
+     "kind": "streak_gold",
+     "gold_delta": 1
+    }
+   ],
+   "level_xp_before": [
+    8,
+    10
+   ],
+   "level_xp_after": [
+    8,
+    12
+   ],
+   "shop_transition": {
+    "behavior": "free refresh",
+    "released": [
+     "DA_Elise19",
+     "DA_Camille19",
+     "DA_Amumu19",
+     "DA_Braum19",
+     "DA_Garen19"
+    ],
+    "shop_after": [
+     "DA_Annie19",
+     "DA_Lillia19",
+     "DA_Katarina19",
+     "DA_Draven19",
+     "DA_Malzahar19"
+    ]
+   },
+   "combat": {
+    "opponent": "DA_Taric19 3* @r1c4",
+    "opponent_file": "../boards/red_taric3.json",
+    "board": "DA_19_Ahri 1* @r1c3, DA_Taric19 1* @r1c4",
+    "board_units": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "row": 1,
+      "col": 3,
+      "slot": "DA_19_Ahri#1"
+     },
+     {
+      "champion": "DA_Taric19",
+      "star": 1,
+      "row": 1,
+      "col": 4,
+      "slot": "DA_Taric19#1"
+     }
+    ],
+    "winner": "red",
+    "end_reason": "elimination",
+    "duration": 23.3077,
+    "survivors": [
+     {
+      "unit": "red:Taric3*",
+      "hp": 855.86,
+      "max_hp": 2268.0,
+      "shield": 0
+     }
+    ],
+    "combat_seed": 19,
+    "combat_trial": 10,
+    "timing_profile": "live"
+   },
+   "ledger_seq": [
+    0,
+    6
+   ],
+   "rules_used": {
+    "auto_xp_per_round": "assumption",
+    "eliminated_at_hp": "assumption",
+    "interest_basis": "assumption",
+    "interest_cap": "assumption",
+    "interest_per_gold": "assumption",
+    "passive_income": "assumption",
+    "shop_lock": "assumption",
+    "stage_damage": "assumption",
+    "streak_gold": "assumption",
+    "transition_order": "assumption",
+    "unit_damage_by_star": "assumption"
+   },
+   "fixture_overrides": {},
+   "eliminated": false,
+   "state_after": {
+    "stage": "4-6",
+    "phase": "planning",
+    "gold": 39,
+    "level": 8,
+    "xp": 12,
+    "xp_to_next": 68,
+    "hp": 30,
+    "streak": {
+     "type": "loss",
+     "length": 3
+    },
+    "shop": [
+     "DA_Annie19",
+     "DA_Lillia19",
+     "DA_Katarina19",
+     "DA_Draven19",
+     "DA_Malzahar19"
+    ],
+    "shop_locked": false,
+    "board": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     },
+     {
+      "champion": "DA_Taric19",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     }
+    ],
+    "bench": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "bench",
+      "items": 0
+     }
+    ],
+    "bench_free": 1,
+    "item_bench": [],
+    "copies": {
+     "DA_19_Ahri": {
+      "bag": 10,
+      "mine": 2,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 8
+     },
+     "DA_Taric19": {
+      "bag": 30,
+      "mine": 1,
+      "held_by_opponents": 9,
+      "reserved_in_my_shop": 0,
+      "in_pool": 20
+     },
+     "DA_Karthus19": {
+      "bag": 25,
+      "mine": 0,
+      "held_by_opponents": 3,
+      "reserved_in_my_shop": 0,
+      "in_pool": 22
+     },
+     "DA_Neeko19": {
+      "bag": 30,
+      "mine": 0,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 30
+     }
+    },
+    "target_sightings": 0,
+    "unbuyable_target_sightings": 0,
+    "paid_refreshes": 0,
+    "free_shops": 1
+   },
+   "planning_opening": {
+    "stage": "4-5",
+    "phase": "planning",
+    "gold": 30,
+    "level": 8,
+    "xp": 10,
+    "xp_to_next": 68,
+    "hp": 40,
+    "streak": {
+     "type": "loss",
+     "length": 2
+    },
+    "shop": [
+     "DA_Elise19",
+     "DA_Camille19",
+     "DA_Amumu19",
+     "DA_Braum19",
+     "DA_Garen19"
+    ],
+    "shop_locked": false,
+    "board": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     },
+     {
+      "champion": "DA_Taric19",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     }
+    ],
+    "bench": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "bench",
+      "items": 0
+     }
+    ],
+    "bench_free": 1,
+    "item_bench": [],
+    "copies": {
+     "DA_19_Ahri": {
+      "bag": 10,
+      "mine": 2,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 8
+     },
+     "DA_Taric19": {
+      "bag": 30,
+      "mine": 1,
+      "held_by_opponents": 9,
+      "reserved_in_my_shop": 0,
+      "in_pool": 20
+     },
+     "DA_Karthus19": {
+      "bag": 25,
+      "mine": 0,
+      "held_by_opponents": 3,
+      "reserved_in_my_shop": 0,
+      "in_pool": 22
+     },
+     "DA_Neeko19": {
+      "bag": 30,
+      "mine": 0,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 30
+     }
+    },
+    "target_sightings": 0,
+    "unbuyable_target_sightings": 0,
+    "paid_refreshes": 0,
+    "free_shops": 0
+   }
+  },
+  "4-6": {
+   "stage": "4-6",
+   "result": "win",
+   "counted_as": "win",
+   "hp_before": 30,
+   "hp_change": 0,
+   "hp_after": 30,
+   "damage_parts": [],
+   "streak_before": {
+    "type": "loss",
+    "length": 3
+   },
+   "streak_after": {
+    "type": "win",
+    "length": 1
+   },
+   "gold_before": 39,
+   "gold_after": 49,
+   "gold_entries": [
+    {
+     "kind": "pvp_win_gold",
+     "gold_delta": 1
+    },
+    {
+     "kind": "interest",
+     "gold_delta": 4
+    },
+    {
+     "kind": "passive_income",
+     "gold_delta": 5
+    }
+   ],
+   "level_xp_before": [
+    8,
+    12
+   ],
+   "level_xp_after": [
+    8,
+    14
+   ],
+   "shop_transition": {
+    "behavior": "free refresh",
+    "released": [
+     "DA_Annie19",
+     "DA_Lillia19",
+     "DA_Katarina19",
+     "DA_Draven19",
+     "DA_Malzahar19"
+    ],
+    "shop_after": [
+     "DA_Xayah19",
+     "DA_Kaisa19",
+     "DA_Kaisa19",
+     "DA_Viego19",
+     "DA_Varus19"
+    ]
+   },
+   "combat": {
+    "opponent": "DA_Karthus19 2* @r1c4",
+    "opponent_file": "../boards/red_karthus2.json",
+    "board": "DA_19_Ahri 1* @r1c3, DA_Taric19 1* @r1c4",
+    "board_units": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "row": 1,
+      "col": 3,
+      "slot": "DA_19_Ahri#1"
+     },
+     {
+      "champion": "DA_Taric19",
+      "star": 1,
+      "row": 1,
+      "col": 4,
+      "slot": "DA_Taric19#1"
+     }
+    ],
+    "winner": "blue",
+    "end_reason": "elimination",
+    "duration": 15.5,
+    "survivors": [
+     {
+      "unit": "blue:Ahri1*",
+      "hp": 708.57,
+      "max_hp": 850.0,
+      "shield": 0
+     }
+    ],
+    "combat_seed": 19,
+    "combat_trial": 11,
+    "timing_profile": "live"
+   },
+   "ledger_seq": [
+    6,
+    13
+   ],
+   "rules_used": {
+    "auto_xp_per_round": "assumption",
+    "eliminated_at_hp": "assumption",
+    "interest_basis": "assumption",
+    "interest_cap": "assumption",
+    "interest_per_gold": "assumption",
+    "passive_income": "assumption",
+    "pvp_win_gold": "assumption",
+    "shop_lock": "assumption",
+    "streak_gold": "assumption",
+    "transition_order": "assumption"
+   },
+   "fixture_overrides": {},
+   "eliminated": false,
+   "state_after": {
+    "stage": "4-7",
+    "phase": "done",
+    "gold": 49,
+    "level": 8,
+    "xp": 14,
+    "xp_to_next": 68,
+    "hp": 30,
+    "streak": {
+     "type": "win",
+     "length": 1
+    },
+    "shop": [
+     "DA_Xayah19",
+     "DA_Kaisa19",
+     "DA_Kaisa19",
+     "DA_Viego19",
+     "DA_Varus19"
+    ],
+    "shop_locked": false,
+    "board": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     },
+     {
+      "champion": "DA_Taric19",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     }
+    ],
+    "bench": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "bench",
+      "items": 0
+     }
+    ],
+    "bench_free": 1,
+    "item_bench": [],
+    "copies": {
+     "DA_19_Ahri": {
+      "bag": 10,
+      "mine": 2,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 8
+     },
+     "DA_Taric19": {
+      "bag": 30,
+      "mine": 1,
+      "held_by_opponents": 9,
+      "reserved_in_my_shop": 0,
+      "in_pool": 20
+     },
+     "DA_Karthus19": {
+      "bag": 25,
+      "mine": 0,
+      "held_by_opponents": 3,
+      "reserved_in_my_shop": 0,
+      "in_pool": 22
+     },
+     "DA_Neeko19": {
+      "bag": 30,
+      "mine": 0,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 30
+     }
+    },
+    "target_sightings": 0,
+    "unbuyable_target_sightings": 0,
+    "paid_refreshes": 0,
+    "free_shops": 2
+   },
+   "planning_opening": {
+    "stage": "4-6",
+    "phase": "planning",
+    "gold": 39,
+    "level": 8,
+    "xp": 12,
+    "xp_to_next": 68,
+    "hp": 30,
+    "streak": {
+     "type": "loss",
+     "length": 3
+    },
+    "shop": [
+     "DA_Annie19",
+     "DA_Lillia19",
+     "DA_Katarina19",
+     "DA_Draven19",
+     "DA_Malzahar19"
+    ],
+    "shop_locked": false,
+    "board": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     },
+     {
+      "champion": "DA_Taric19",
+      "star": 1,
+      "location": "board",
+      "items": 0
+     }
+    ],
+    "bench": [
+     {
+      "champion": "DA_19_Ahri",
+      "star": 1,
+      "location": "bench",
+      "items": 0
+     }
+    ],
+    "bench_free": 1,
+    "item_bench": [],
+    "copies": {
+     "DA_19_Ahri": {
+      "bag": 10,
+      "mine": 2,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 8
+     },
+     "DA_Taric19": {
+      "bag": 30,
+      "mine": 1,
+      "held_by_opponents": 9,
+      "reserved_in_my_shop": 0,
+      "in_pool": 20
+     },
+     "DA_Karthus19": {
+      "bag": 25,
+      "mine": 0,
+      "held_by_opponents": 3,
+      "reserved_in_my_shop": 0,
+      "in_pool": 22
+     },
+     "DA_Neeko19": {
+      "bag": 30,
+      "mine": 0,
+      "held_by_opponents": 0,
+      "reserved_in_my_shop": 0,
+      "in_pool": 30
+     }
+    },
+    "target_sightings": 0,
+    "unbuyable_target_sightings": 0,
+    "paid_refreshes": 0,
+    "free_shops": 1
+   }
+  }
+ },
+ "round_ledgers": [
+  {
+   "stage": "4-5",
+   "opening_gold": 30,
+   "closing_gold": 39,
+   "entries": [
+    [
+     "interest",
+     3
+    ],
+    [
+     "passive_income",
+     5
+    ],
+    [
+     "streak_gold",
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "stage": "4-6",
+   "opening_gold": 39,
+   "closing_gold": 49,
+   "entries": [
+    [
+     "pvp_win_gold",
+     1
+    ],
+    [
+     "interest",
+     4
+    ],
+    [
+     "passive_income",
+     5
+    ]
+   ],
+   "balanced": true
+  }
+ ],
+ "ledger": [
+  {
+   "seq": 0,
+   "stage": "4-5",
+   "when": "settlement",
+   "kind": "combat_result",
+   "gold_delta": 0,
+   "gold_after": 30,
+   "result": "loss",
+   "counted_as": "loss",
+   "hp_change": -10,
+   "hp_after": 30,
+   "damage_parts": [
+    {
+     "stage_damage": 7
+    },
+    {
+     "unit": "red:Taric3*",
+     "damage": 3
+    }
+   ]
+  },
+  {
+   "seq": 1,
+   "stage": "4-5",
+   "when": "settlement",
+   "kind": "interest",
+   "gold_delta": 3,
+   "gold_after": 33,
+   "basis_gold": 30
+  },
+  {
+   "seq": 2,
+   "stage": "4-5",
+   "when": "settlement",
+   "kind": "passive_income",
+   "gold_delta": 5,
+   "gold_after": 38
+  },
+  {
+   "seq": 3,
+   "stage": "4-5",
+   "when": "settlement",
+   "kind": "streak_gold",
+   "gold_delta": 1,
+   "gold_after": 39,
+   "streak": {
+    "type": "loss",
+    "length": 3
+   }
+  },
+  {
+   "seq": 4,
+   "stage": "4-5",
+   "when": "settlement",
+   "kind": "auto_xp",
+   "gold_delta": 0,
+   "gold_after": 39,
+   "level": [
+    8,
+    8
+   ],
+   "xp": [
+    10,
+    12
+   ]
+  },
+  {
+   "seq": 5,
+   "stage": "4-5",
+   "when": "settlement",
+   "kind": "free_shop",
+   "gold_delta": 0,
+   "gold_after": 39,
+   "released": [
+    "DA_Elise19",
+    "DA_Camille19",
+    "DA_Amumu19",
+    "DA_Braum19",
+    "DA_Garen19"
+   ],
+   "shop": [
+    "DA_Annie19",
+    "DA_Lillia19",
+    "DA_Katarina19",
+    "DA_Draven19",
+    "DA_Malzahar19"
+   ],
+   "sightings": []
+  },
+  {
+   "seq": 6,
+   "stage": "4-6",
+   "when": "settlement",
+   "kind": "combat_result",
+   "gold_delta": 0,
+   "gold_after": 39,
+   "result": "win",
+   "counted_as": "win",
+   "hp_change": 0,
+   "hp_after": 30,
+   "damage_parts": []
+  },
+  {
+   "seq": 7,
+   "stage": "4-6",
+   "when": "settlement",
+   "kind": "pvp_win_gold",
+   "gold_delta": 1,
+   "gold_after": 40
+  },
+  {
+   "seq": 8,
+   "stage": "4-6",
+   "when": "settlement",
+   "kind": "interest",
+   "gold_delta": 4,
+   "gold_after": 44,
+   "basis_gold": 40
+  },
+  {
+   "seq": 9,
+   "stage": "4-6",
+   "when": "settlement",
+   "kind": "passive_income",
+   "gold_delta": 5,
+   "gold_after": 49
+  },
+  {
+   "seq": 10,
+   "stage": "4-6",
+   "when": "settlement",
+   "kind": "streak_gold",
+   "gold_delta": 0,
+   "gold_after": 49,
+   "streak": {
+    "type": "win",
+    "length": 1
+   }
+  },
+  {
+   "seq": 11,
+   "stage": "4-6",
+   "when": "settlement",
+   "kind": "auto_xp",
+   "gold_delta": 0,
+   "gold_after": 49,
+   "level": [
+    8,
+    8
+   ],
+   "xp": [
+    12,
+    14
+   ]
+  },
+  {
+   "seq": 12,
+   "stage": "4-6",
+   "when": "settlement",
+   "kind": "free_shop",
+   "gold_delta": 0,
+   "gold_after": 49,
+   "released": [
+    "DA_Annie19",
+    "DA_Lillia19",
+    "DA_Katarina19",
+    "DA_Draven19",
+    "DA_Malzahar19"
+   ],
+   "shop": [
+    "DA_Xayah19",
+    "DA_Kaisa19",
+    "DA_Kaisa19",
+    "DA_Viego19",
+    "DA_Varus19"
+   ],
+   "sightings": []
+  }
+ ],
+ "final_state": {
+  "stage": "4-7",
+  "phase": "done",
+  "gold": 49,
+  "level": 8,
+  "xp": 14,
+  "xp_to_next": 68,
+  "hp": 30,
+  "streak": {
+   "type": "win",
+   "length": 1
+  },
+  "shop": [
+   "DA_Xayah19",
+   "DA_Kaisa19",
+   "DA_Kaisa19",
+   "DA_Viego19",
+   "DA_Varus19"
+  ],
+  "shop_locked": false,
+  "board": [
+   {
+    "champion": "DA_19_Ahri",
+    "star": 1,
+    "location": "board",
+    "items": 0
+   },
+   {
+    "champion": "DA_Taric19",
+    "star": 1,
+    "location": "board",
+    "items": 0
+   }
+  ],
+  "bench": [
+   {
+    "champion": "DA_19_Ahri",
+    "star": 1,
+    "location": "bench",
+    "items": 0
+   }
+  ],
+  "bench_free": 1,
+  "item_bench": [],
+  "copies": {
+   "DA_19_Ahri": {
+    "bag": 10,
+    "mine": 2,
+    "held_by_opponents": 0,
+    "reserved_in_my_shop": 0,
+    "in_pool": 8
+   },
+   "DA_Taric19": {
+    "bag": 30,
+    "mine": 1,
+    "held_by_opponents": 9,
+    "reserved_in_my_shop": 0,
+    "in_pool": 20
+   },
+   "DA_Karthus19": {
+    "bag": 25,
+    "mine": 0,
+    "held_by_opponents": 3,
+    "reserved_in_my_shop": 0,
+    "in_pool": 22
+   },
+   "DA_Neeko19": {
+    "bag": 30,
+    "mine": 0,
+    "held_by_opponents": 0,
+    "reserved_in_my_shop": 0,
+    "in_pool": 30
+   }
+  },
+  "target_sightings": 0,
+  "unbuyable_target_sightings": 0,
+  "paid_refreshes": 0,
+  "free_shops": 2
+ },
+ "rule_status": {
+  "passive_income": "assumption",
+  "interest_per_gold": "assumption",
+  "interest_cap": "assumption",
+  "interest_basis": "assumption",
+  "pvp_win_gold": "assumption",
+  "streak_gold": "assumption",
+  "draw_counts_as": "assumption",
+  "stage_damage": "assumption",
+  "unit_damage_by_star": "assumption",
+  "auto_xp_per_round": "assumption",
+  "transition_order": "assumption",
+  "shop_lock": "assumption",
+  "eliminated_at_hp": "assumption",
+  "items_in_combat": "assumption"
+ },
+ "fixture_overrides": {},
+ "assumptions": {
+  "opponent_boards": "Scripted: one opponent per round, fixed for the fixture. Their copies are held outside the pool (opponents_held); opponents buy nothing during the episode.",
+  "start_state": "4-5 planning: 30 gold, level 8 with 10/68 XP, 40 HP, a 2-round loss streak, no items. The opening shop (Elise, Camille, Amumu, Braum, Garen) has no Ahri and was already seen.",
+  "fielding": "The fielded board is the holdings marked board, placed on the formation hexes. A bought copy that does not combine goes to the bench and is not fielded.",
+  "economy": "Every settlement value comes from rulesets/episode_rules_19_1.json, where each is labelled an assumption."
+ }
+}

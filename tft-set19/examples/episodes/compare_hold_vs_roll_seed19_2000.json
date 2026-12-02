@@ -1,0 +1,233 @@
+[
+ {
+  "fixture": "ahri-pair-vs-taric3-4-5-to-4-6",
+  "variant": "base",
+  "seed": 19,
+  "episodes": 2000,
+  "reserve": 10,
+  "roll_stages": [
+   "4-5"
+  ],
+  "metrics": {
+   "upgraded_by_4_5_fight": {
+    "hold": 0.0,
+    "roll": 0.616,
+    "roll_minus_hold": [
+     0.616,
+     0.5946794864088355,
+     0.6373205135911645
+    ]
+   },
+   "win_4_5": {
+    "hold": 0.0,
+    "roll": 0.2825,
+    "roll_minus_hold": [
+     0.2825,
+     0.26276387565349657,
+     0.3022361243465034
+    ]
+   },
+   "win_4_6": {
+    "hold": 1.0,
+    "roll": 1.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "hp": {
+    "hold": 30.0,
+    "roll": 32.825,
+    "roll_minus_hold": [
+     2.825,
+     2.627638756534966,
+     3.0223612434650344
+    ]
+   },
+   "gold": {
+    "hold": 48.53,
+    "roll": 28.584,
+    "roll_minus_hold": [
+     -19.946,
+     -20.24349555650106,
+     -19.648504443498943
+    ]
+   },
+   "eliminated": {
+    "hold": 0.0,
+    "roll": 0.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "refreshes": {
+    "hold": 0.0,
+    "roll": 6.7985,
+    "roll_minus_hold": [
+     6.7985,
+     6.650866621711868,
+     6.946133378288131
+    ]
+   }
+  },
+  "example_episode": 1,
+  "runtime_seconds": 10.976
+ },
+ {
+  "fixture": "ahri-pair-vs-taric3-4-5-to-4-6",
+  "variant": "ahri_contested",
+  "seed": 19,
+  "episodes": 2000,
+  "reserve": 10,
+  "roll_stages": [
+   "4-5"
+  ],
+  "metrics": {
+   "upgraded_by_4_5_fight": {
+    "hold": 0.0,
+    "roll": 0.463,
+    "roll_minus_hold": [
+     0.463,
+     0.44114155152100326,
+     0.4848584484789968
+    ]
+   },
+   "win_4_5": {
+    "hold": 0.0,
+    "roll": 0.2065,
+    "roll_minus_hold": [
+     0.2065,
+     0.18875503334860766,
+     0.22424496665139232
+    ]
+   },
+   "win_4_6": {
+    "hold": 1.0,
+    "roll": 1.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "hp": {
+    "hold": 30.0,
+    "roll": 32.065,
+    "roll_minus_hold": [
+     2.065,
+     1.8875503334860766,
+     2.2424496665139233
+    ]
+   },
+   "gold": {
+    "hold": 48.695,
+    "roll": 27.2265,
+    "roll_minus_hold": [
+     -21.4685,
+     -21.737146634313014,
+     -21.199853365686984
+    ]
+   },
+   "eliminated": {
+    "hold": 0.0,
+    "roll": 0.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "refreshes": {
+    "hold": 0.0,
+    "roll": 7.6755,
+    "roll_minus_hold": [
+     7.6755,
+     7.53631327892694,
+     7.814686721073061
+    ]
+   }
+  },
+  "example_episode": 1,
+  "runtime_seconds": 11.412
+ },
+ {
+  "fixture": "ahri-pair-control-vs-neeko2-4-5-to-4-6",
+  "variant": "base",
+  "seed": 19,
+  "episodes": 2000,
+  "reserve": 10,
+  "roll_stages": [
+   "4-5"
+  ],
+  "metrics": {
+   "upgraded_by_4_5_fight": {
+    "hold": 0.0,
+    "roll": 0.616,
+    "roll_minus_hold": [
+     0.616,
+     0.5946794864088355,
+     0.6373205135911645
+    ]
+   },
+   "win_4_5": {
+    "hold": 1.0,
+    "roll": 1.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "win_4_6": {
+    "hold": 1.0,
+    "roll": 1.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "hp": {
+    "hold": 40.0,
+    "roll": 40.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gold": {
+    "hold": 48.53,
+    "roll": 28.584,
+    "roll_minus_hold": [
+     -19.946,
+     -20.24349555650106,
+     -19.648504443498943
+    ]
+   },
+   "eliminated": {
+    "hold": 0.0,
+    "roll": 0.0,
+    "roll_minus_hold": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "refreshes": {
+    "hold": 0.0,
+    "roll": 6.7985,
+    "roll_minus_hold": [
+     6.7985,
+     6.650866621711868,
+     6.946133378288131
+    ]
+   }
+  },
+  "example_episode": null,
+  "runtime_seconds": 9.756
+ }
+]

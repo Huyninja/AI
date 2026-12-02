@@ -271,7 +271,10 @@ def scenario_from_raw(
     variant: str | None = None,
     edits: dict[str, Any] | None = None,
     ruleset: Ruleset | None = None,
+    branch_checks: bool = True,
 ) -> Scenario:
+    """Parse and validate. ``branch_checks=False`` skips the per-branch deadline checks (goal not yet met,
+    copies affordable by the deadline), which do not apply when a player chooses actions one at a time."""
     work = copy.deepcopy(raw)
     vname = "base"
     if variant and variant != "base":
@@ -293,7 +296,7 @@ def scenario_from_raw(
             ruleset = load_ruleset()
     overrides = work.get("mechanics_overrides") or {}
     ruleset = ruleset.with_overrides(overrides, label=work.get("name", "scenario"))
-    return _parse(work, ruleset, path, sha256, vname, tuple(described))
+    return _parse(work, ruleset, path, sha256, vname, tuple(described), branch_checks)
 
 
 # ---------------------------------------------------------------------------
@@ -338,7 +341,8 @@ def _int(d: dict, key: str, default: Any, issues: list[str], where: str, minimum
     return v
 
 
-def _parse(raw: dict[str, Any], rs: Ruleset, path: Path | None, sha: str, variant: str, edits: tuple[str, ...]) -> Scenario:
+def _parse(raw: dict[str, Any], rs: Ruleset, path: Path | None, sha: str, variant: str, edits: tuple[str, ...],
+           branch_checks: bool = True) -> Scenario:
     issues: list[str] = []
     name = raw.get("name", path.stem if path else "scenario")
     known = rs.champions
@@ -669,7 +673,7 @@ def _parse(raw: dict[str, Any], rs: Ruleset, path: Path | None, sha: str, varian
     )
     if issues:
         raise ScenarioError(issues, name)
-    errors, warnings = validate_scenario(sc)
+    errors, warnings = validate_scenario(sc, branch_checks=branch_checks)
     if errors:
         raise ScenarioError(errors, name)
     sc.warnings = warnings
@@ -761,7 +765,7 @@ def _bench_shortfall(sc: Scenario, champion: str, to_buy: int) -> int | None:
     return None
 
 
-def validate_scenario(sc: Scenario) -> tuple[list[str], list[str]]:
+def validate_scenario(sc: Scenario, *, branch_checks: bool = True) -> tuple[list[str], list[str]]:
     rs = sc.ruleset
     errors: list[str] = []
     warnings: list[str] = []
@@ -833,7 +837,7 @@ def validate_scenario(sc: Scenario) -> tuple[list[str], list[str]]:
         )
 
     gold_cap = max_gold_by_phase(sc)
-    for b in sc.branches:
+    for b in (sc.branches if branch_checks else ()):
         cid = b.target.champion
         champ = rs.champions[cid]
         owned = sc.owned_copies(cid)

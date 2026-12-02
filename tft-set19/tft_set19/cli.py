@@ -20,7 +20,8 @@ from .report import render
 from .ruleset import RulesetError, load_ruleset
 from .scenario import ScenarioError, load_scenario
 from .combat import cli as combat_cli
-from . import advisor
+from . import advisor, episode_cli, observed
+from .episode import EpisodeError
 
 
 def _kv(items: list[str] | None, what: str) -> dict[str, int]:
@@ -170,6 +171,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     combat_cli.add_parsers(sub)
     advisor.add_parser(sub)
+    episode_cli.add_parsers(sub)
+    observed.add_parser(sub)
     return p
 
 
@@ -186,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     except (combat_cli.NotModeled, combat_cli.UnresolvedRule) as exc:
         print(f"not simulated: {exc}", file=sys.stderr)
         return 3
-    except advisor.AdvisorError as exc:
+    except (advisor.AdvisorError, EpisodeError, observed.ObservedError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     except combat_cli.COMBAT_ERRORS as exc:

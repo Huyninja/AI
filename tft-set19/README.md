@@ -411,6 +411,19 @@ python -m tft_set19 advise decisions/ahri_third_copy_vs_taric3.json --trials 200
 Rolling wins whenever a refresh is affordable and a copy is left. Holding wins only at the reserve, with an empty bag, or in the control.
 See [research/combat-19.1/roll-vs-hold-taric3.md](research/combat-19.1/roll-vs-hold-taric3.md).
 
+## Headless episode (4-5 to entry to 4-7)
+
+`episode` plays one scripted two-round episode from the Ahri pair vs Taric 3★ fixture. The player chooses one legal action at a time (hold, refresh, buy, buy XP, lock or unlock). The fielded board is derived from the holdings, both rounds are fought with the combat engine, and each round is settled with a traceable, idempotent record. Every settlement value is a labelled assumption.
+
+`episode-compare` runs hold and roll paired by episode. `economy-observed` checks a recorded economy transition separately from the episode.
+
+```bash
+python -m tft_set19 episode episodes/ahri_pair_vs_taric3_4-5_to_4-6.json --policy roll --episode 1
+python -m tft_set19 episode-compare episodes/ahri_pair_vs_taric3_4-5_to_4-6.json episodes/ahri_pair_vs_taric3_4-5_to_4-6.json:ahri_contested episodes/ahri_pair_control_vs_neeko2_4-5_to_4-6.json --episodes 2000 --seed 19
+```
+
+See [research/EPISODE_4-5_TO_4-6.md](research/EPISODE_4-5_TO_4-6.md).
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every

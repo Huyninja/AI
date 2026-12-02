@@ -1,0 +1,118 @@
+{
+  "schema": "tft-set19-episode/1",
+  "name": "ahri-pair-vs-taric3-4-5-to-4-6",
+  "description": "Ahri pair versus a scripted Taric 3-star at 4-5 (where Ahri 2-star can change the fight) and Karthus 2-star at 4-6, from 4-5 planning to entry to 4-7.",
+  "scenario": "../scenarios/ahri_third_copy_roll_vs_hold.json",
+  "scenario_patch": {
+    "player": {
+      "level": 8,
+      "xp": 10,
+      "gold": 30,
+      "bench_free_slots": 1,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ]
+    },
+    "lobby": {
+      "opponents_held": {
+        "DA_Taric19": {
+          "three_star": 1
+        },
+        "DA_Karthus19": {
+          "two_star": 1
+        }
+      }
+    }
+  },
+  "episode": {
+    "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+    },
+    "tracked": [
+      "DA_19_Ahri",
+      "DA_Taric19",
+      "DA_Karthus19",
+      "DA_Neeko19"
+    ],
+    "hp": 40,
+    "streak": {
+      "type": "loss",
+      "length": 2
+    },
+    "item_bench": [],
+    "formation": {
+      "DA_Taric19": [
+        1,
+        4
+      ],
+      "DA_19_Ahri": [
+        1,
+        3
+      ]
+    },
+    "rounds": [
+      {
+        "stage": "4-5",
+        "opponent": "../boards/red_taric3.json"
+      },
+      {
+        "stage": "4-6",
+        "opponent": "../boards/red_karthus2.json"
+      }
+    ],
+    "cutoff": "4-7",
+    "timing_profile": "live",
+    "rules": "../rulesets/episode_rules_19_1.json",
+    "rule_overrides": {}
+  },
+  "variants": [
+    {
+      "name": "ahri_contested",
+      "description": "Opponents hold 3 more Ahri (Ahri copies left in the bag: 5).",
+      "add_opponents_held": {
+        "DA_19_Ahri": 3
+      }
+    },
+    {
+      "name": "ahri_contested_6",
+      "description": "Opponents hold 6 more Ahri (2 left).",
+      "add_opponents_held": {
+        "DA_19_Ahri": 6
+      }
+    },
+    {
+      "name": "ahri_sold_out",
+      "description": "Opponents hold 8 more Ahri: the bag is empty.",
+      "add_opponents_held": {
+        "DA_19_Ahri": 8
+      }
+    }
+  ],
+  "fixture_notes": [
+    "4-5 opponent Taric 3-star (9 copies held by that opponent); 4-6 opponent Karthus 2-star (3 copies). Both stand at red row 1, col 4 and touch both blue units, so nobody moves."
+  ],
+  "assumptions": {
+    "opponent_boards": "Scripted: one opponent per round, fixed for the fixture. Their copies are held outside the pool (opponents_held); opponents buy nothing during the episode.",
+    "start_state": "4-5 planning: 30 gold, level 8 with 10/68 XP, 40 HP, a 2-round loss streak, no items. The opening shop (Elise, Camille, Amumu, Braum, Garen) has no Ahri and was already seen.",
+    "fielding": "The fielded board is the holdings marked board, placed on the formation hexes. A bought copy that does not combine goes to the bench and is not fielded.",
+    "economy": "Every settlement value comes from rulesets/episode_rules_19_1.json, where each is labelled an assumption."
+  }
+}

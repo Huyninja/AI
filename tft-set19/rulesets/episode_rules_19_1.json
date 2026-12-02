@@ -1,0 +1,21 @@
+{
+  "schema": "tft-set19-episode-rules/1",
+  "name": "set19-patch19.1-round-settlement",
+  "note": "Round-transition and settlement rules for the headless episode. None of these values was verified for patch 19.1 in this repository: Riot's 19.1 notes and the set overview do not restate them, and the reachable sources did not return them. Every value is an assumption that a fixture can override (episode.rule_overrides). Codex's observational record is the planned check.",
+  "rules": {
+    "passive_income": {"value": 5, "status": "assumption", "note": "Base gold at every round start in stage 4."},
+    "interest_per_gold": {"value": 10, "status": "assumption", "note": "1 gold of interest per this much gold held."},
+    "interest_cap": {"value": 5, "status": "assumption"},
+    "interest_basis": {"value": "gold_after_combat_before_income", "status": "assumption", "note": "Interest uses the gold held after post-combat gold and before base income and streak gold are added."},
+    "pvp_win_gold": {"value": 1, "status": "assumption", "note": "Paid right after a won player combat."},
+    "streak_gold": {"value": {"1": 0, "2": 0, "3": 1, "4": 1, "5": 2, "6+": 3}, "status": "assumption", "note": "Keyed by the current streak length after this round's combat; paid with round-start income."},
+    "draw_counts_as": {"value": "loss", "status": "assumption", "note": "A timeout or mutual elimination: the player takes damage, gets no win gold, and the round extends or starts a loss streak."},
+    "stage_damage": {"value": {"2": 2, "3": 6, "4": 7, "5": 10, "6": 12, "7": 17}, "status": "assumption", "note": "Fixed damage for a lost round, by stage."},
+    "unit_damage_by_star": {"value": {"1": 1, "2": 2, "3": 3}, "status": "assumption", "note": "Added per surviving enemy unit."},
+    "auto_xp_per_round": {"value": 2, "status": "assumption", "note": "Applied at round start after income."},
+    "transition_order": {"value": ["combat_damage", "pvp_win_gold", "streak_update", "income", "auto_xp", "shop"], "status": "assumption"},
+    "shop_lock": {"value": "lock_keeps_shop_for_one_round_start_then_releases", "status": "assumption", "note": "Same as the shop engine: a locked shop survives one round-start refresh; any paid refresh also clears the lock."},
+    "eliminated_at_hp": {"value": 0, "status": "assumption", "note": "HP at or below this ends the episode at that settlement; no income, XP or shop follows."},
+    "items_in_combat": {"value": "not_modelled", "status": "assumption", "note": "Item counts are tracked as state only. The combat engine applies no item effects."}
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "tft-set19-observed-economy/1",
+  "source": {"kind": "FORMAT TEST ONLY", "note": "Invented values that exercise the comparison rules. Not footage and not evidence; Codex's observational record replaces this for the real check."},
+  "transitions": [
+    {"id": "t1", "boundary": "4-5 -> 4-6", "stage": "4-5", "fields": {
+      "hud_gold_before": {"value": 30, "status": "observed"},
+      "hud_gold_after": {"value": 39, "status": "observed"},
+      "result": {"value": "loss", "status": "observed"},
+      "streak_after": {"value": {"type": "loss", "length": 3}, "status": "observed"},
+      "pvp_win_gold": {"value": 0, "status": "observed"},
+      "interest": {"value": 3, "status": "observed"},
+      "passive_income": {"value": 5, "status": "observed"},
+      "streak_gold": {"value": 1, "status": "observed"},
+      "other_income": {"value": 0, "status": "observed"},
+      "xp_before": {"value": 10, "status": "observed"}, "xp_after": {"value": 12, "status": "observed"},
+      "level_before": {"value": 8, "status": "observed"}, "level_after": {"value": 8, "status": "observed"}}},
+    {"id": "t2", "boundary": "4-6 -> 4-7", "stage": "4-6", "fields": {
+      "hud_gold_before": {"value": 39, "status": "observed"},
+      "hud_gold_after": {"value": 49, "status": "observed"},
+      "result": {"value": "win", "status": "inferred", "note": "board not visible at combat end"}}},
+    {"id": "t3", "boundary": "3-2 -> 3-3", "stage": "3-2", "fields": {
+      "hud_gold_before": {"value": 20, "status": "observed"},
+      "hud_gold_after": {"value": 31, "status": "observed"},
+      "result": {"value": "win", "status": "observed"},
+      "pvp_win_gold": {"value": 1, "status": "observed"},
+      "passive_income": {"value": 4, "status": "observed"},
+      "other_income": {"value": 4, "status": "observed", "note": "augment payout"}}},
+    {"id": "t4", "boundary": "4-1 -> 4-2", "stage": "4-1", "fields": {
+      "hud_gold_before": {"value": 12, "status": "observed"},
+      "hud_gold_after": {"value": null, "status": "unknown"},
+      "streak_after": {"value": {"type": "win", "length": 4}, "status": "inferred"},
+      "streak_gold": {"value": 1, "status": "observed"}}}
+  ]
+}
