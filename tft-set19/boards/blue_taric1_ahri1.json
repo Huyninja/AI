@@ -1,0 +1,8 @@
+{
+  "name": "Taric 1-star front, Ahri 1-star back",
+  "notes": ["Taric (row 1, col 4) is adjacent to the red front-row hex at red row 1, col 4; Ahri (row 4, col 4) is exactly 4 hexes from it."],
+  "units": [
+    {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4, "slot": "frontline"},
+    {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 4, "slot": "carry"}
+  ]
+}

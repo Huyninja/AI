@@ -1,0 +1,242 @@
+{
+  "source": "League of Legends Wiki, Module:TFTUnitData/data",
+  "url": "https://wiki.leagueoflegends.com/en-us/Module:TFTUnitData/data?oldid=4098926",
+  "raw_url": "https://wiki.leagueoflegends.com/en-us/Module:TFTUnitData/data?action=raw",
+  "revision_id": 4098926,
+  "revision_timestamp": "2026-12-02T06:28:21Z",
+  "retrieved_utc": "2026-12-02T08:19Z",
+  "raw_sha256": "facd8577a97a8e7f976ea6960f85e3b783202ea1e6c8faa7596eb9f7bfb045a3",
+  "note": "Community-maintained. Values are the wiki's 1-star base stats; the infobox derives 2/3-star HP and AD with x1.8 and x1.5 per star. Syndra has no Set 19 record in this revision.",
+  "units": {
+    "Ahri": {
+      "set19": {
+        "skin": "KDA FIRESTARTER",
+        "tier": 4,
+        "render": "Ahri KDAFIRESTARTER TFT Render.png",
+        "origin": [
+          "K/DA"
+        ],
+        "class": [
+          "Choreographer"
+        ],
+        "abilityname": "Burn it Down",
+        "abilityicon": "Ahri Charm.png",
+        "passive": "Start combat with 6 fox-fires and gain 2 after casting, up to 14. Then enter a flow state, moving faster and empowering subsequent casts.",
+        "active": "Launch all fox-fires at the target, each dealing {{as|{{ap|28|42|400}}% {{tiptft|AP|{{as|AP}}}}}} {{as|magic damage}}. If in the flow, instead launch a heart at the target that deals {{as|{{ap|235|350|2000}}% {{tiptft|AP|{{as|AP}}}}}} {{as|magic damage}} and split the fox-fires among all enemies within 2 hexes of them.",
+        "hp": 850,
+        "mana": 30,
+        "startmana": 0,
+        "ad": 30,
+        "as": 0.85,
+        "range": 4,
+        "arm": 40,
+        "mr": 40,
+        "behavior": "Ranged",
+        "role": "Magic Caster"
+      },
+      "sets_present": [
+        "1",
+        "3",
+        "3.5",
+        "3.6",
+        "4",
+        "6.5",
+        "9",
+        "9.5",
+        "10",
+        "10.1",
+        "11",
+        "12",
+        "15",
+        "15.1",
+        "16",
+        "18",
+        "19"
+      ]
+    },
+    "Syndra": {
+      "set19": null,
+      "sets_present": [
+        "2",
+        "3",
+        "3.5",
+        "3.6",
+        "5",
+        "5.5",
+        "5.6",
+        "6.5",
+        "8",
+        "8.5",
+        "11",
+        "12",
+        "15",
+        "15.1"
+      ]
+    },
+    "Taric": {
+      "set19": {
+        "skin": "Pool Party",
+        "tier": 1,
+        "render": "Taric PoolParty TFT Render.png",
+        "origin": [
+          "Beach Pop"
+        ],
+        "class": [
+          "Juggernaut"
+        ],
+        "abilityname": "Good Reverberations",
+        "abilityicon": "Taric Bastion.png",
+        "active": "Grant {{as|{{ap|275|350|500|650}}% {{tiptft|AP|{{as|AP}}}}}} {{tiptft|Shield}} to Taric and a nearby damaged ally for 4 seconds.",
+        "hp": 700,
+        "mana": 90,
+        "startmana": 30,
+        "ad": 65,
+        "as": 0.65,
+        "range": 1,
+        "arm": 40,
+        "mr": 40,
+        "behavior": "Melee",
+        "role": "Magic Tank",
+        "star4": true
+      },
+      "sets_present": [
+        "2",
+        "5",
+        "6",
+        "7",
+        "9",
+        "9.5",
+        "10",
+        "10.1",
+        "12",
+        "16",
+        "18",
+        "19"
+      ]
+    },
+    "Neeko": {
+      "set19": {
+        "skin": "KDA Superfan",
+        "tier": 1,
+        "render": "Neeko KDASuperfan TFT Render.png",
+        "origin": [
+          "K/DA"
+        ],
+        "class": [
+          "Encore",
+          "Prodigy"
+        ],
+        "abilityname": "K/DA Fan Club",
+        "abilityicon": "Neeko Shapesplitter.png",
+        "active": "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal {{as|{{ap|70|105|155|275}}% {{tiptft|AP|{{as|AP}}}}}} {{as|magic damage}}. If they kill, permanently gain {{as|1% Ability Power}}.",
+        "hp": 500,
+        "mana": 40,
+        "startmana": 0,
+        "ad": 30,
+        "as": 0.7,
+        "range": 4,
+        "arm": 25,
+        "mr": 25,
+        "behavior": "Ranged",
+        "role": "Magic Caster",
+        "star4": true
+      },
+      "sets_present": [
+        "2",
+        "3",
+        "3.5",
+        "3.6",
+        "4.5",
+        "4.6",
+        "7",
+        "8.5",
+        "9.5",
+        "10",
+        "10.1",
+        "11",
+        "12",
+        "14",
+        "15",
+        "15.1",
+        "16",
+        "19"
+      ]
+    },
+    "Annie": {
+      "set19": {
+        "skin": "Ionic Spark Superfan",
+        "tier": 2,
+        "render": "Annie IonicSparkSuperfan Render.png",
+        "origin": [
+          "Ionic Spark"
+        ],
+        "class": [
+          "Arcanist",
+          "Juggernaut"
+        ],
+        "abilityname": "We DID Start the Fire",
+        "abilityicon": "Annie Molten Shield.png",
+        "active": "Gain {{as|{{ap|325|375|525}}% {{tiptft|AP|{{as|AP}}}}}} {{tiptft|Shield}} for 4 seconds. Unleash a cone of fire, dealing {{as|{{ap|325|375|525}}% {{tiptft|AP|{{as|AP}}}}}} {{as|magic damage}} to enemies. 1% {{tiptft|Burn}} and {{tiptft|Wound}} them for 4 seconds.",
+        "hp": 900,
+        "mana": 80,
+        "startmana": 20,
+        "ad": 50,
+        "as": 0.6,
+        "range": 1,
+        "arm": 45,
+        "mr": 45,
+        "behavior": "Melee",
+        "role": "Magic Tank"
+      },
+      "sets_present": [
+        "2",
+        "3",
+        "3.5",
+        "3.6",
+        "4",
+        "4.5",
+        "4.6",
+        "8",
+        "8.5",
+        "10",
+        "10.1",
+        "11",
+        "14",
+        "16",
+        "19"
+      ]
+    },
+    "Yunara": {
+      "set19": {
+        "skin": "Ionic Spark",
+        "tier": 1,
+        "render": "Yunara IonicSpark Render.png",
+        "origin": [
+          "Ionic Spark"
+        ],
+        "class": [
+          "Swiftstriker"
+        ],
+        "abilityname": "Cultivation of Teen Spirit",
+        "abilityicon": "Yunara Cultivation of Spirit.png",
+        "active": "For the rest of combat, attacks fire an additional orb that deals ({{as|{{ap|13|20|30|50}}% {{tiptft|AD|{{as|AD}}}}}} + {{as|{{ap|3|5|7|12}}% {{tiptft|AP|{{as|AP}}}}}}) {{as|physical damage}}.",
+        "hp": 500,
+        "mana": 80,
+        "startmana": 50,
+        "ad": 50,
+        "as": 0.7,
+        "range": 4,
+        "arm": 25,
+        "mr": 25,
+        "behavior": "Ranged",
+        "role": "Attack Marksman",
+        "star4": true
+      },
+      "sets_present": [
+        "16",
+        "18",
+        "19"
+      ]
+    }
+  }
+}

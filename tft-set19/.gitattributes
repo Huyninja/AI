@@ -2,3 +2,7 @@
 scenarios/*.json text eol=lf
 tests/fixtures/tiny-data/*.json text eol=lf
 research/riot-16.23.1/*.json -text
+# Combat boards, matchups and data are hashed in reports.
+boards/*.json text eol=lf
+matchups/*.json text eol=lf
+combatdata/*.json text eol=lf

@@ -1,0 +1,7 @@
+{
+  "name": "Karthus 3-star in the front row",
+  "notes": ["A lone Karthus activates no trait: Pentakill needs 3 units and Arcanist 2."],
+  "units": [
+    {"champion": "DA_Karthus19", "star": 3, "row": 1, "col": 4, "slot": "opponent"}
+  ]
+}

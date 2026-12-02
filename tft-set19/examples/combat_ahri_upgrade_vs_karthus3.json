@@ -1,0 +1,665 @@
+{
+ "matchup": "Ahri 1-star vs 2-star behind Taric, against Karthus 3-star",
+ "description": "Opponent ladder step. Same blue hexes; one ranged opponent; no movement, no active trait. Karthus adds one unsourced value: the length of his 'brief delay' (modelled as the cast time).",
+ "matchup_file": "matchups/ahri_upgrade_vs_karthus3.json",
+ "blue_boards": {
+  "1": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+  "2": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4"
+ },
+ "red_board": "DA_Karthus19 3* @r1c4",
+ "board_sha256": {
+  "blue": "869045ac581d31b5f15d23c7e0b7224b0baad81ecb82f826b18afd3bfad977ef",
+  "red": "eefdd3f58a08f37c37d2ea172212286447d002b0262f8f889809160c2dcb63b6"
+ },
+ "slot": "carry",
+ "seed": 19,
+ "trials": 2000,
+ "what_varies": "Only basic-attack critical strikes (chance 25%, damage 140%). Trial k gives each board position its own crit stream seeded from (seed, k, side, row, col); the 1-star and 2-star fights in trial k read the same streams, so the n-th attack from a position crits in both fights or in neither.",
+ "deterministic": false,
+ "arms": {
+  "1": {
+   "trials": 2000,
+   "p_blue_win": 0.0,
+   "p_blue_win_ci95": [
+    0.0,
+    0.001917047281252934
+   ],
+   "p_red_win": 1.0,
+   "p_timeout_or_draw": 0.0,
+   "duration_mean": 15.01675135,
+   "duration_min": 13.6667,
+   "duration_max": 15.5,
+   "units": {
+    "blue:frontline": {
+     "unit": "blue:Taric1*",
+     "p_alive": 0.0,
+     "hp_left_mean": 0.0,
+     "max_hp": 700.0
+    },
+    "blue:carry": {
+     "unit": "blue:Ahri1*",
+     "p_alive": 0.0,
+     "hp_left_mean": 0.0,
+     "max_hp": 850.0
+    },
+    "red:opponent": {
+     "unit": "red:Karthus3*",
+     "p_alive": 1.0,
+     "hp_left_mean": 751.188385,
+     "max_hp": 1782.0
+    }
+   },
+   "survivor_sets": {
+    "red:Karthus3*": 2000
+   },
+   "distinct_outcomes": 87
+  },
+  "2": {
+   "trials": 2000,
+   "p_blue_win": 0.0,
+   "p_blue_win_ci95": [
+    0.0,
+    0.001917047281252934
+   ],
+   "p_red_win": 1.0,
+   "p_timeout_or_draw": 0.0,
+   "duration_mean": 15.5,
+   "duration_min": 15.5,
+   "duration_max": 15.5,
+   "units": {
+    "blue:frontline": {
+     "unit": "blue:Taric1*",
+     "p_alive": 0.0,
+     "hp_left_mean": 0.0,
+     "max_hp": 700.0
+    },
+    "blue:carry": {
+     "unit": "blue:Ahri2*",
+     "p_alive": 0.0,
+     "hp_left_mean": 0.0,
+     "max_hp": 1530.0
+    },
+    "red:opponent": {
+     "unit": "red:Karthus3*",
+     "p_alive": 1.0,
+     "hp_left_mean": 330.81347999999997,
+     "max_hp": 1782.0
+    }
+   },
+   "survivor_sets": {
+    "red:Karthus3*": 2000
+   },
+   "distinct_outcomes": 42
+  }
+ },
+ "paired": {
+  "both_win": 0,
+  "only_upgrade_wins": 0,
+  "only_base_wins": 0,
+  "neither_wins": 2000,
+  "example_flip_trials": [],
+  "duration_change_mean": 0.48324865,
+  "hp_lost_change_mean": {
+   "blue:frontline": 0.0,
+   "blue:carry": 680.0,
+   "red:opponent": 420.374905
+  }
+ },
+ "rules_overrides": {},
+ "assumed_unit_values": [],
+ "sensitivity": [
+  {
+   "label": "Ahri attack_speed 0.8 (conflicting source)",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 15.01675135,
+     "duration_min": 13.6667,
+     "duration_max": 15.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 850.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 928.389265,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 86
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 15.5,
+     "duration_min": 15.5,
+     "duration_max": 15.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 1530.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 330.81347999999997,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 42
+    }
+   },
+   "paired": {
+    "both_win": 0,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 2000,
+    "example_flip_trials": [],
+    "duration_change_mean": 0.48324865,
+    "hp_lost_change_mean": {
+     "blue:frontline": 0.0,
+     "blue:carry": 680.0,
+     "red:opponent": 597.575785
+    }
+   }
+  },
+  {
+   "label": "crit damage 130%",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 15.06341685,
+     "duration_min": 13.6667,
+     "duration_max": 15.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 850.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 754.460275,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 77
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 15.5,
+     "duration_min": 15.5,
+     "duration_max": 15.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 1530.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 345.91878499999996,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 42
+    }
+   },
+   "paired": {
+    "both_win": 0,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 2000,
+    "example_flip_trials": [],
+    "duration_change_mean": 0.43658315,
+    "hp_lost_change_mean": {
+     "blue:frontline": 0.0,
+     "blue:carry": 680.0,
+     "red:opponent": 408.54149000000007
+    }
+   }
+  },
+  {
+   "label": "cast time 0 s",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 14.45274865,
+     "duration_min": 13.3333,
+     "duration_max": 14.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 850.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 797.52548,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 54
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 14.58493365,
+     "duration_min": 14.5,
+     "duration_max": 14.6667,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 1530.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 385.87348,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 67
+    }
+   },
+   "paired": {
+    "both_win": 0,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 2000,
+    "example_flip_trials": [],
+    "duration_change_mean": 0.13218500000000027,
+    "hp_lost_change_mean": {
+     "blue:frontline": 0.0,
+     "blue:carry": 680.0,
+     "red:opponent": 411.652
+    }
+   }
+  },
+  {
+   "label": "cast time 1 s",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 16.08750135,
+     "duration_min": 14.6667,
+     "duration_max": 17.0,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 850.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 747.618465,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 87
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 17.0,
+     "duration_min": 17.0,
+     "duration_max": 17.0,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 1530.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 293.034245,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 43
+    }
+   },
+   "paired": {
+    "both_win": 0,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 2000,
+    "example_flip_trials": [],
+    "duration_change_mean": 0.91249865,
+    "hp_lost_change_mean": {
+     "blue:frontline": 0.0,
+     "blue:carry": 680.0,
+     "red:opponent": 454.58422
+    }
+   }
+  },
+  {
+   "label": "first attack immediately",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 13.813049999999999,
+     "duration_min": 13.3333,
+     "duration_max": 13.8333,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 850.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 750.1709050000001,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 63
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 14.270835,
+     "duration_min": 13.8333,
+     "duration_max": 14.6667,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 1530.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 310.97194,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 78
+    }
+   },
+   "paired": {
+    "both_win": 0,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 2000,
+    "example_flip_trials": [],
+    "duration_change_mean": 0.45778500000000055,
+    "hp_lost_change_mean": {
+     "blue:frontline": 0.0,
+     "blue:carry": 680.0,
+     "red:opponent": 439.19896500000004
+    }
+   }
+  },
+  {
+   "label": "no crits (deterministic reference)",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 15.5,
+     "duration_min": 15.5,
+     "duration_max": 15.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 850.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 788.15,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 1
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 0.0,
+     "p_blue_win_ci95": [
+      0.0,
+      0.001917047281252934
+     ],
+     "p_red_win": 1.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 15.5,
+     "duration_min": 15.5,
+     "duration_max": 15.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 1530.0
+      },
+      "red:opponent": {
+       "unit": "red:Karthus3*",
+       "p_alive": 1.0,
+       "hp_left_mean": 391.23,
+       "max_hp": 1782.0
+      }
+     },
+     "survivor_sets": {
+      "red:Karthus3*": 2000
+     },
+     "distinct_outcomes": 1
+    }
+   },
+   "paired": {
+    "both_win": 0,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 2000,
+    "example_flip_trials": [],
+    "duration_change_mean": 0.0,
+    "hp_lost_change_mean": {
+     "blue:frontline": 0.0,
+     "blue:carry": 680.0,
+     "red:opponent": 396.91999999999996
+    }
+   }
+  }
+ ],
+ "runtime_seconds": 13.323
+}

@@ -1,12 +1,14 @@
-# tft-set19: shop and economy experiments for TFT Set 19 (patch 19.1)
+# tft-set19: shop, economy and combat experiments for TFT Set 19 (patch 19.1)
 
-Milestone 1 of a TFT strategy research app. It answers one kind of question
-offline: **from this exact spot, what is the chance I can actually buy the
-upgrade by a deadline, and how much gold will I have left**, for several
-plans at once (roll at 7, save to roll at 8, pivot to a different upgrade).
+A TFT strategy research app, used offline. It answers two kinds of question:
 
-It covers shop and economy outcomes only. It simulates no combat. Training,
-combat simulation, a desktop UI and an overlay come in later milestones.
+* **Shop and economy (milestone 1):** from this exact spot, what is the chance I can actually buy the
+  upgrade by a deadline, and how much gold will I have left? It compares several plans at once (roll at 7,
+  save to roll at 8, pivot to a different upgrade).
+* **Combat (milestone 2, [below](#combat-comparison-milestone-2)):** with the same frontline and opponent,
+  how much does upgrading the carry from 1 star to 2 stars change the fight?
+
+Training, a desktop UI and an overlay come in later milestones.
 
 Use it for standalone practice and post-game review. Riot's game policy lists
 dynamic in-match prescriptions among unapproved uses, so this is not an in-game
@@ -232,6 +234,76 @@ Validation rejects the whole scenario and lists every problem it finds:
 
 An exhausted target is a warning, and its result is P = 0.
 
+## Combat comparison (milestone 2)
+
+```bash
+cd tft-set19
+# One fight between two editable boards; --trace prints every attack, cast, target change and death
+python -m tft_set19 fight boards/blue_taric1_ahri1.json boards/red_neeko2.json --seed 19 --trace
+python -m tft_set19 fight boards/blue_taric1_ahri2.json boards/red_karthus3.json --seed 19 --trial 0 --trace-json fight.json
+# 1-star vs 2-star Ahri in a fixed matchup: winner, duration and survivors, plus sensitivity runs
+python -m tft_set19 upgrade matchups/ahri_upgrade_vs_neeko2.json --trials 2000 --seed 19
+python -m tft_set19 upgrade matchups/ahri_upgrade_vs_karthus2.json
+python -m tft_set19 upgrade matchups/ahri_upgrade_vs_karthus3.json
+# Syndra: refuses and names the missing data (exit code 3), unless you supply it as a labelled assumption
+python -m tft_set19 upgrade matchups/syndra_upgrade_vs_neeko2.json
+python -m tft_set19 upgrade matchups/syndra_upgrade_vs_neeko2.json --assume DA_Syndra19.ad=40 --assume "DA_Syndra19.role=Magic Caster"
+# What-ifs: --rule cast_time=0 | crit_damage=1.3 | first_attack=immediate ; --no-crit for a deterministic fight
+```
+
+**Sources.** Riot publishes no Set 19 unit stats, and CommunityDragon has no Set 19 unit files. Unit values
+come from the League of Legends Wiki data module and OP.GG, captured on launch day, with a status on every
+value. Rules come from Riot patch notes where possible, otherwise from the wiki or explicit assumptions.
+[research/COMBAT_SOURCES_19_1.md](research/COMBAT_SOURCES_19_1.md) has every source, quote, gap and
+approximation.
+
+**Boards.** A board file lists one side's units by Riot ID, star, `row` (1 = front, 4 = back) and `col` (1-7
+from that side's left). The engine refuses three kinds of board rather than guessing:
+* one that needs movement: every target must stay in range
+* one with a targeting tie that Riot's role priority does not break
+* one with an active trait (traits are not modelled)
+
+The shipped boards put Taric (1-star) in blue's front row and Ahri in blue's back row. One ranged red unit
+sits in red's front row, adjacent to Taric and exactly 4 hexes from Ahri. Nobody moves and no trait is
+active.
+
+**What varies.** Only basic-attack crits vary (25% chance, 140% damage). Trial k gives each board position
+its own crit stream seeded from (seed, k, side, row, col). The 1-star and 2-star fights in trial k read the
+same streams, so the n-th attack from a position crits in both fights or in neither. With `--no-crit` every
+fight is deterministic.
+
+**Results** (2,000 trials per arm, seed 19; full output in `examples/combat_ahri_upgrade_vs_*.txt`):
+
+| Opponent | Ahri | Blue wins | Mean duration | End state (mean HP left) | No-crit deterministic fight |
+|---|---|---|---|---|---|
+| Neeko 2-star | 1-star | 100% [99.8, 100] | 10.75 s | Taric 227/700, Ahri untouched | blue wins at 12.06 s, Taric 218 HP |
+| Neeko 2-star | 2-star | 100% [99.8, 100] | 10.15 s | Taric 230/700, Ahri untouched | blue wins at 10.21 s, Taric 250 HP |
+| Karthus 2-star | 1-star | 100% | 14.66 s | Taric alive in 12% of trials; Ahri 720/850 | blue wins at 13.85 s, Taric 3.6 HP |
+| Karthus 2-star | 2-star | 100% | 10.21 s | Taric alive in 12% of trials; Ahri 1524/1530 | blue wins at 10.21 s, Taric 3.6 HP + 275 shield |
+| Karthus 3-star | 1-star | 0% [0, 0.2] | 15.02 s | Karthus 751/1782 left | red wins at 15.50 s, Karthus 788 HP |
+| Karthus 3-star | 2-star | 0% [0, 0.2] | 15.50 s | Karthus 331/1782 left | red wins at 15.50 s, Karthus 391 HP |
+
+In these three matchups the upgrade never changes the winner, under the default rules or any sensitivity
+variant. It changes how the fight goes:
+* against Neeko it ends the fight 0.6 s sooner
+* against Karthus 2-star it ends 4.5 s sooner, and Ahri takes 124 less damage
+* against Karthus 3-star it deals 420 more damage before losing
+
+In the close fight (`examples/fight_ahri2_vs_karthus3_seed19_trace.txt`), 2-star Ahri's third cast leaves
+Karthus at 302 HP at 14.91 s. Karthus's next Requiem resolves at 15.50 s for 714 damage and kills her at
+634.6 HP, before her fourth cast.
+
+**Tests.** `tests/test_combat.py` covers:
+* a hand-calculated duel: 1-star Ahri against a test dummy, with exact cast times, HP after each hit, mana
+  lock, overflow and a 14.9118 s kill
+* star scaling
+* tank mana from damage and Taric's shield
+* Ahri's fox-fire growth into the flow state
+* Neeko's three streams and Karthus's recast
+* targeting role priority, plus refusal of ties, movement and active traits
+* Syndra's missing data, and her assumption-labelled run
+* shared crit streams, reproducibility and the CLI
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every
@@ -279,8 +351,12 @@ tft-set19/
   research/                 SET_19.md, SHOP_EDGE_CASES.md, riot-16.23.1/*.json (bundled snapshots)
   rulesets/                 set19_patch19_1.json  (files, hashes, expectations, rules + evidence)
   scenarios/                midgame_ahri_syndra.json, tibbers_quest.json
+  combatdata/               set19_units.json (unit values + source status), set19_rules.json (combat rules + evidence)
+  boards/, matchups/        editable fight boards and 1-star vs 2-star matchups
+  research/combat-19.1/     launch-day extracts of the wiki and OP.GG Set 19 unit records
   examples/                 real runs (text + JSON)
   tft_set19/                ruleset, scenario, holdings, quests, engine, odds, exact, montecarlo,
                             coverage, experiment, report, cli
+  tft_set19/combat/         data, board, sim (event-driven fight engine), compare, cli
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```

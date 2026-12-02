@@ -1,0 +1,8 @@
+{
+  "name": "Taric 1-star front, Ahri 2-star back",
+  "notes": ["blue_taric1_ahri1.json with the carry upgraded; same hexes."],
+  "units": [
+    {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4, "slot": "frontline"},
+    {"champion": "DA_19_Ahri", "star": 2, "row": 4, "col": 4, "slot": "carry"}
+  ]
+}

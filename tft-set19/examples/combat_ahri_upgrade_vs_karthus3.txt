@@ -1,0 +1,27 @@
+Upgrade comparison: Ahri 1-star vs 2-star behind Taric, against Karthus 3-star
+  Opponent ladder step. Same blue hexes; one ranged opponent; no movement, no active trait. Karthus adds one unsourced value: the length of his 'brief delay' (modelled as the cast time).
+  blue (1-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4
+  blue (2-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4
+  red: DA_Karthus19 3* @r1c4
+  seed 19 | 2000 trials per arm | runtime 13.32 s (measured)
+  varies across trials: Only basic-attack critical strikes (chance 25%, damage 140%). Trial k gives each board position its own crit stream seeded from (seed, k, side, row, col); the 1-star and 2-star fights in trial k read the same streams, so the n-th attack from a position crits in both fights or in neither.
+
+  arm       P(blue wins) [95% CI]          P(red wins)     duration s mean (min-max)
+  1-star    0.0% [0.0%, 0.2%]                   100.0%           15.02 (13.67-15.50)
+  2-star    0.0% [0.0%, 0.2%]                   100.0%           15.50 (15.50-15.50)
+  per unit at the end (P alive, mean HP left / max):
+    1-star: blue:Taric1* 0% alive, 0/700; blue:Ahri1* 0% alive, 0/850; red:Karthus3* 100% alive, 751/1782
+    2-star: blue:Taric1* 0% alive, 0/700; blue:Ahri2* 0% alive, 0/1530; red:Karthus3* 100% alive, 331/1782
+  paired trials: both win 0, only 2-star wins 0, only 1-star wins 0, neither 2000
+  paired mean change from 1-star to 2-star: duration +0.48 s; HP lost (damage taken after shields): blue:frontline +0, blue:carry +680, red:opponent +420
+
+  Sensitivity (same seed and trials; one change at a time):
+  variant                                        1-star P(win)   1-star dur   2-star P(win)   2-star dur  winner flips
+  Ahri attack_speed 0.8 (conflicting source)              0.0%        15.02            0.0%        15.50             0
+  crit damage 130%                                        0.0%        15.06            0.0%        15.50             0
+  cast time 0 s                                           0.0%        14.45            0.0%        14.58             0
+  cast time 1 s                                           0.0%        16.09            0.0%        17.00             0
+  first attack immediately                                0.0%        13.81            0.0%        14.27             0
+  no crits (deterministic reference)                      0.0%        15.50            0.0%        15.50             0
+
+JSON result written to examples/combat_ahri_upgrade_vs_karthus3.json

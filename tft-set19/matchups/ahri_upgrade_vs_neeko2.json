@@ -1,0 +1,7 @@
+{
+  "name": "Ahri 1-star vs 2-star behind Taric, against Neeko 2-star",
+  "description": "Smallest board with verifiable mechanics: one frontline, one carry, one ranged opponent. Nobody has to move and no trait is active.",
+  "blue": "../boards/blue_taric1_ahri1.json",
+  "red": "../boards/red_neeko2.json",
+  "upgrade": {"side": "blue", "slot": "carry", "stars": [1, 2]}
+}

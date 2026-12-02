@@ -19,6 +19,7 @@ from .quests import check_quest_data
 from .report import render
 from .ruleset import RulesetError, load_ruleset
 from .scenario import ScenarioError, load_scenario
+from .combat import cli as combat_cli
 
 
 def _kv(items: list[str] | None, what: str) -> dict[str, int]:
@@ -126,7 +127,7 @@ def cmd_coverage(_a: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="python -m tft_set19", description="TFT Set 19 (patch 19.1) shop and economy experiments")
+    p = argparse.ArgumentParser(prog="python -m tft_set19", description="TFT Set 19 (patch 19.1) shop, economy and combat experiments")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -165,6 +166,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     cv = sub.add_parser("coverage", help="print declared mechanics coverage")
     cv.set_defaults(func=cmd_coverage)
+
+    combat_cli.add_parsers(sub)
     return p
 
 
@@ -173,6 +176,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.func(args)
     except (ScenarioError, RulesetError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except combat_cli.MissingData as exc:
+        print(f"not simulated: {exc}", file=sys.stderr)
+        return 3
+    except (combat_cli.NotModeled, combat_cli.UnresolvedRule) as exc:
+        print(f"not simulated: {exc}", file=sys.stderr)
+        return 3
+    except combat_cli.COMBAT_ERRORS as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

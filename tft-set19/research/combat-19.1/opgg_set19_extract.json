@@ -1,0 +1,117 @@
+{
+  "source": "OP.GG, TFT Set 19: Prismatic Tour overview page (embedded champion records)",
+  "url": "https://op.gg/tft/set/19",
+  "retrieved_utc": "2026-12-02T08:17Z",
+  "page_sha256": "bf30334cd3d75531d31ef9891beea1df5501336fa4368cd6d5235763cd99e646",
+  "note": "Third-party. The embedded stats object has hp, armor, magicResist, attackSpeed and range but no attack damage. The page links 'PBE Comps' and states release on Wednesday, December 2.",
+  "units": {
+    "Ahri": {
+      "cost": 4,
+      "traits": [
+        "K/DA",
+        "Choreographer"
+      ],
+      "mana": 30,
+      "initialMana": 0,
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackSpeed": 0.8,
+        "range": 4
+      },
+      "ability_name": "Burn it Down",
+      "ability_description": "Passive: Start combat with 6 fox-fires and gain 2/2/4 after casting, up to 14. Then enter a flow state, moving faster and empowering subsequent casts.\n\nActive: Launch all fox-fires at the target, each dealing 28/42/400 %i:scaleAP% magic damage. If in the flow, instead launch a heart at the target that deals 235/350/2000 %i:scaleAP% magic damage and split the fox-fires among all enemies within 2 hexes of them."
+    },
+    "Syndra": {
+      "cost": 3,
+      "traits": [
+        "Beach Pop",
+        "Choreographer"
+      ],
+      "mana": 30,
+      "initialMana": 0,
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackSpeed": 0.75,
+        "range": 4
+      },
+      "ability_name": "Serve's Up",
+      "ability_description": "Spike a volleyball at target, dealing 350/525/850 %i:scaleAP% magic damage. It bounces to an enemy behind them with the least items, dealing 110/165/265 %i:scaleAP% magic damage."
+    },
+    "Taric": {
+      "cost": 1,
+      "traits": [
+        "Beach Pop",
+        "Juggernaut"
+      ],
+      "mana": 90,
+      "initialMana": 30,
+      "stats": {
+        "hp": 700,
+        "armor": 40,
+        "magicResist": 40,
+        "attackSpeed": 0.65
+      },
+      "ability_name": "Good Reverberations",
+      "ability_description": "Grant 275/350/500 %i:scaleAP% Shield to Taric and a nearby damaged ally for 4 seconds."
+    },
+    "Neeko": {
+      "cost": 1,
+      "traits": [
+        "K/DA",
+        "Encore",
+        "Prodigy"
+      ],
+      "mana": 40,
+      "initialMana": 0,
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackSpeed": 0.7,
+        "range": 4
+      },
+      "ability_name": "K/DA Fan Club",
+      "ability_description": "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal 70/105/155 %i:scaleAP% magic damage. If they kill, permanently gain 1% Ability Power.\n\nCurrent Bonus: — Ability Power"
+    },
+    "Annie": {
+      "cost": 2,
+      "traits": [
+        "Ionic Spark",
+        "Arcanist",
+        "Juggernaut"
+      ],
+      "mana": 80,
+      "initialMana": 20,
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackSpeed": 0.6
+      },
+      "ability_name": "We DID Start the Fire",
+      "ability_description": "Gain 325/375/525 %i:scaleAP% Shield for 4 seconds. Unleash a cone of fire, dealing 80/120/180 %i:scaleAP% magic damage to enemies. 1% Burn and Wound them for 4 seconds."
+    },
+    "Yunara": {
+      "cost": 1,
+      "traits": [
+        "Ionic Spark",
+        "Swiftstriker"
+      ],
+      "mana": 80,
+      "initialMana": 50,
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackSpeed": 0.7,
+        "range": 4
+      },
+      "ability_name": "Cultivation of Teen Spirit",
+      "ability_description": "For the rest of combat, attacks fire an additional orb that deals 17/26/40 %i:scaleAD% %i:scaleAP% physical damage."
+    }
+  }
+}

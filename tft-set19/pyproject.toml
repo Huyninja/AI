@@ -16,7 +16,7 @@ test = ["pytest>=7"]
 tft-set19 = "tft_set19.cli:main"
 
 [tool.setuptools]
-packages = ["tft_set19"]
+packages = ["tft_set19", "tft_set19.combat"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

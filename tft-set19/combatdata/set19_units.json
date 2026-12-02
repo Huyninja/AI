@@ -1,0 +1,521 @@
+{
+  "schema": "tft-set19-combat-units/1",
+  "patch": "19.1",
+  "data_version": "16.23.1",
+  "checked_on": "2026-12-02",
+  "sources": {
+    "wiki": "research/combat-19.1/wiki_unitdata_set19_extract.json (League of Legends Wiki Module:TFTUnitData/data, revision 4098926)",
+    "opgg": "research/combat-19.1/opgg_set19_extract.json (op.gg/tft/set/19, embedded champion records)"
+  },
+  "status_legend": {
+    "agree": "both sources give this value",
+    "single_source": "only one source gives a value; the other is silent",
+    "conflict": "the sources disagree; value is the default, alternatives are run as sensitivity",
+    "missing": "no reachable source gives a value; the engine refuses to run the unit unless an explicit assumption supplies it",
+    "derived": "computed by a documented rule rather than read from a source"
+  },
+  "units": {
+    "DA_19_Ahri": {
+      "name": "Ahri",
+      "cost": 4,
+      "traits": {
+        "value": [
+          "K/DA",
+          "Choreographer"
+        ],
+        "status": "agree"
+      },
+      "role": {
+        "value": "Magic Caster",
+        "status": "single_source",
+        "wiki": "Magic Caster",
+        "opgg": null
+      },
+      "stats": {
+        "hp": {
+          "value": 850,
+          "status": "agree",
+          "wiki": 850,
+          "opgg": 850
+        },
+        "ad": {
+          "value": 30,
+          "status": "single_source",
+          "wiki": 30,
+          "opgg": null
+        },
+        "attack_speed": {
+          "value": 0.85,
+          "status": "conflict",
+          "wiki": 0.85,
+          "opgg": 0.8,
+          "alternatives": [
+            0.8
+          ]
+        },
+        "armor": {
+          "value": 40,
+          "status": "agree",
+          "wiki": 40,
+          "opgg": 40
+        },
+        "mr": {
+          "value": 40,
+          "status": "agree",
+          "wiki": 40,
+          "opgg": 40
+        },
+        "range": {
+          "value": 4,
+          "status": "agree",
+          "wiki": 4,
+          "opgg": 4
+        },
+        "mana_start": {
+          "value": 0,
+          "status": "agree",
+          "wiki": 0,
+          "opgg": 0
+        },
+        "mana_max": {
+          "value": 30,
+          "status": "agree",
+          "wiki": 30,
+          "opgg": 30
+        }
+      },
+      "ability": {
+        "name": "Burn it Down",
+        "kind": "ahri_burn_it_down",
+        "status": "agree",
+        "text": "Passive: Start combat with 6 fox-fires and gain 2/2/4 after casting, up to 14. Then enter a flow state, moving faster and empowering subsequent casts. Active: Launch all fox-fires at the target, each dealing 28/42/400 (AP) magic damage. If in the flow, instead launch a heart at the target that deals 235/350/2000 (AP) magic damage and split the fox-fires among all enemies within 2 hexes of them.",
+        "params": {
+          "foxfire_start": 6,
+          "foxfire_gain": [
+            2,
+            2,
+            4
+          ],
+          "foxfire_cap": 14,
+          "foxfire_damage": [
+            28,
+            42,
+            400
+          ],
+          "heart_damage": [
+            235,
+            350,
+            2000
+          ],
+          "split_radius_hexes": 2
+        },
+        "source_notes": "Both sources give 6 start, cap 14, 28/42/400 and 235/350/2000. The wiki gives the gain as a flat 2; OP.GG gives 2/2/4. 1-star and 2-star both gain 2.",
+        "interpretation": [
+          "Fox-fires are a counter, not consumed: each cast launches all of them, then the counter rises by the gain, capped at 14.",
+          "The flow state starts once the counter reaches 14, so the first flow cast is the cast after that.",
+          "'Moving faster' has no effect on a board where nobody moves.",
+          "With a single enemy within 2 hexes of the target, all split fox-fires hit the target."
+        ]
+      }
+    },
+    "DA_Syndra19": {
+      "name": "Syndra",
+      "cost": 3,
+      "traits": {
+        "value": [
+          "Beach Pop",
+          "Choreographer"
+        ],
+        "status": "single_source",
+        "wiki": null
+      },
+      "role": {
+        "value": null,
+        "status": "missing",
+        "wiki": null,
+        "opgg": null
+      },
+      "stats": {
+        "hp": {
+          "value": 650,
+          "status": "single_source",
+          "wiki": null,
+          "opgg": 650
+        },
+        "ad": {
+          "value": null,
+          "status": "missing",
+          "wiki": null,
+          "opgg": null
+        },
+        "attack_speed": {
+          "value": 0.75,
+          "status": "single_source",
+          "wiki": null,
+          "opgg": 0.75
+        },
+        "armor": {
+          "value": 35,
+          "status": "single_source",
+          "wiki": null,
+          "opgg": 35
+        },
+        "mr": {
+          "value": 35,
+          "status": "single_source",
+          "wiki": null,
+          "opgg": 35
+        },
+        "range": {
+          "value": 4,
+          "status": "single_source",
+          "wiki": null,
+          "opgg": 4
+        },
+        "mana_start": {
+          "value": 0,
+          "status": "single_source",
+          "wiki": null,
+          "opgg": 0
+        },
+        "mana_max": {
+          "value": 30,
+          "status": "single_source",
+          "wiki": null,
+          "opgg": 30
+        }
+      },
+      "ability": {
+        "name": "Serve's Up",
+        "kind": "syndra_serves_up",
+        "status": "single_source",
+        "text": "Spike a volleyball at target, dealing 350/525/850 (AP) magic damage. It bounces to an enemy behind them with the least items, dealing 110/165/265 (AP) magic damage.",
+        "params": {
+          "primary_damage": [
+            350,
+            525,
+            850
+          ],
+          "bounce_damage": [
+            110,
+            165,
+            265
+          ]
+        },
+        "source_notes": "OP.GG only. The wiki's Syndra page and data module stop at Set 15.",
+        "interpretation": [
+          "'Behind them' has no published geometry. The engine handles only boards where no second enemy exists."
+        ]
+      }
+    },
+    "DA_Taric19": {
+      "name": "Taric",
+      "cost": 1,
+      "traits": {
+        "value": [
+          "Beach Pop",
+          "Juggernaut"
+        ],
+        "status": "agree"
+      },
+      "role": {
+        "value": "Magic Tank",
+        "status": "single_source",
+        "wiki": "Magic Tank",
+        "opgg": null
+      },
+      "stats": {
+        "hp": {
+          "value": 700,
+          "status": "agree",
+          "wiki": 700,
+          "opgg": 700
+        },
+        "ad": {
+          "value": 65,
+          "status": "single_source",
+          "wiki": 65,
+          "opgg": null
+        },
+        "attack_speed": {
+          "value": 0.65,
+          "status": "agree",
+          "wiki": 0.65,
+          "opgg": 0.65
+        },
+        "armor": {
+          "value": 40,
+          "status": "agree",
+          "wiki": 40,
+          "opgg": 40
+        },
+        "mr": {
+          "value": 40,
+          "status": "agree",
+          "wiki": 40,
+          "opgg": 40
+        },
+        "range": {
+          "value": 1,
+          "status": "single_source",
+          "wiki": 1,
+          "opgg": null
+        },
+        "mana_start": {
+          "value": 30,
+          "status": "agree",
+          "wiki": 30,
+          "opgg": 30
+        },
+        "mana_max": {
+          "value": 90,
+          "status": "agree",
+          "wiki": 90,
+          "opgg": 90
+        }
+      },
+      "ability": {
+        "name": "Good Reverberations",
+        "kind": "taric_good_reverberations",
+        "status": "agree",
+        "text": "Grant 275/350/500 (AP) Shield to Taric and a nearby damaged ally for 4 seconds.",
+        "params": {
+          "shield": [
+            275,
+            350,
+            500
+          ],
+          "duration": 4.0,
+          "ally_radius_hexes": 2
+        },
+        "interpretation": [
+          "'Nearby' has no published radius; the engine uses 2 hexes (assumption). No ally is damaged while Taric lives in the shipped boards, so the radius never matters there.",
+          "Taric always shields himself."
+        ]
+      }
+    },
+    "DA_Neeko19": {
+      "name": "Neeko",
+      "cost": 1,
+      "traits": {
+        "value": [
+          "K/DA",
+          "Encore",
+          "Prodigy"
+        ],
+        "status": "agree"
+      },
+      "role": {
+        "value": "Magic Caster",
+        "status": "single_source",
+        "wiki": "Magic Caster",
+        "opgg": null
+      },
+      "stats": {
+        "hp": {
+          "value": 500,
+          "status": "agree",
+          "wiki": 500,
+          "opgg": 500
+        },
+        "ad": {
+          "value": 30,
+          "status": "single_source",
+          "wiki": 30,
+          "opgg": null
+        },
+        "attack_speed": {
+          "value": 0.7,
+          "status": "agree",
+          "wiki": 0.7,
+          "opgg": 0.7
+        },
+        "armor": {
+          "value": 25,
+          "status": "agree",
+          "wiki": 25,
+          "opgg": 25
+        },
+        "mr": {
+          "value": 25,
+          "status": "agree",
+          "wiki": 25,
+          "opgg": 25
+        },
+        "range": {
+          "value": 4,
+          "status": "agree",
+          "wiki": 4,
+          "opgg": 4
+        },
+        "mana_start": {
+          "value": 0,
+          "status": "agree",
+          "wiki": 0,
+          "opgg": 0
+        },
+        "mana_max": {
+          "value": 40,
+          "status": "agree",
+          "wiki": 40,
+          "opgg": 40
+        }
+      },
+      "ability": {
+        "name": "K/DA Fan Club",
+        "kind": "neeko_fan_club",
+        "status": "agree",
+        "text": "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal 70/105/155 (AP) magic damage. If they kill, permanently gain 1% Ability Power.",
+        "params": {
+          "streams": 3,
+          "stream_damage": [
+            70,
+            105,
+            155
+          ],
+          "ap_on_kill": 1
+        },
+        "interpretation": [
+          "A fresh Neeko starts with no stacked Ability Power. A kill during the fight adds 1 AP for the rest of that fight."
+        ]
+      }
+    },
+    "DA_Karthus19": {
+      "name": "Karthus",
+      "cost": 2,
+      "traits": {
+        "value": [
+          "Pentakill",
+          "Arcanist"
+        ],
+        "status": "agree"
+      },
+      "role": {
+        "value": "Magic Caster",
+        "status": "single_source",
+        "wiki": "Magic Caster",
+        "opgg": null
+      },
+      "stats": {
+        "hp": {
+          "value": 550,
+          "status": "agree",
+          "wiki": 550,
+          "opgg": 550
+        },
+        "ad": {
+          "value": 30,
+          "status": "single_source",
+          "wiki": 30,
+          "opgg": null
+        },
+        "attack_speed": {
+          "value": 0.75,
+          "status": "agree",
+          "wiki": 0.75,
+          "opgg": 0.75
+        },
+        "armor": {
+          "value": 30,
+          "status": "agree",
+          "wiki": 30,
+          "opgg": 30
+        },
+        "mr": {
+          "value": 30,
+          "status": "agree",
+          "wiki": 30,
+          "opgg": 30
+        },
+        "range": {
+          "value": 4,
+          "status": "agree",
+          "wiki": 4,
+          "opgg": 4
+        },
+        "mana_start": {
+          "value": 10,
+          "status": "agree",
+          "wiki": 10,
+          "opgg": 10
+        },
+        "mana_max": {
+          "value": 50,
+          "status": "agree",
+          "wiki": 50,
+          "opgg": 50
+        }
+      },
+      "ability": {
+        "name": "Requiem",
+        "kind": "karthus_requiem",
+        "status": "agree",
+        "text": "After a brief delay, deal 440/660/1000 (AP) magic damage to the current target. If they die, recast this ability at 70% effectiveness.",
+        "params": {
+          "damage": [
+            440,
+            660,
+            1000
+          ],
+          "recast_effectiveness": 0.7
+        },
+        "interpretation": [
+          "The 'brief delay' is the cast time (0.5 s default; 0 s and 1 s in the sensitivity runs). No source gives its length.",
+          "A kill recasts immediately on the new current target, again after the cast time, at 70% of the previous cast's damage and with no mana cost. Each further kill recasts again at 70% of the last."
+        ]
+      }
+    }
+  },
+  "traits": {
+    "note": "Traits are not modelled. The engine refuses a board on which any trait reaches its first breakpoint.",
+    "sources": {
+      "riot_overview": "https://teamfighttactics.leagueoflegends.com/en-us/news/media/tft-set-19-prismatic-tour-overview/",
+      "wiki_traits": "https://wiki.leagueoflegends.com/en-us/Module:TFTTraitData/data?oldid=4098837"
+    },
+    "first_breakpoint": {
+      "K/DA": {
+        "value": 3,
+        "counts": "star_levels",
+        "source": "riot_overview + wiki_traits",
+        "quote": "K/DA (3|5|7|10|13|15) ... K/DA champions release new songs based on their total star level."
+      },
+      "Choreographer": {
+        "value": 2,
+        "counts": "units",
+        "source": "wiki_traits"
+      },
+      "Beach Pop": {
+        "value": 3,
+        "counts": "units",
+        "source": "riot_overview",
+        "quote": "BEACH POP (3|5|7)"
+      },
+      "Juggernaut": {
+        "value": 2,
+        "counts": "units",
+        "source": "wiki_traits"
+      },
+      "Encore": {
+        "value": 2,
+        "counts": "units",
+        "source": "wiki_traits"
+      },
+      "Prodigy": {
+        "value": 2,
+        "counts": "units",
+        "source": "wiki_traits"
+      },
+      "Pentakill": {
+        "value": 3,
+        "counts": "units",
+        "source": "riot_overview",
+        "quote": "PENTAKILL (3|5|7)"
+      },
+      "Arcanist": {
+        "value": 2,
+        "counts": "units",
+        "source": "wiki_traits"
+      }
+    }
+  }
+}

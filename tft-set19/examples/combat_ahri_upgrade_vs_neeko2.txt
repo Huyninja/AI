@@ -1,0 +1,27 @@
+Upgrade comparison: Ahri 1-star vs 2-star behind Taric, against Neeko 2-star
+  Smallest board with verifiable mechanics: one frontline, one carry, one ranged opponent. Nobody has to move and no trait is active.
+  blue (1-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4
+  blue (2-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4
+  red: DA_Neeko19 2* @r1c4
+  seed 19 | 2000 trials per arm | runtime 11.21 s (measured)
+  varies across trials: Only basic-attack critical strikes (chance 25%, damage 140%). Trial k gives each board position its own crit stream seeded from (seed, k, side, row, col); the 1-star and 2-star fights in trial k read the same streams, so the n-th attack from a position crits in both fights or in neither.
+
+  arm       P(blue wins) [95% CI]          P(red wins)     duration s mean (min-max)
+  1-star    100.0% [99.8%, 100.0%]                0.0%           10.75 (10.21-12.06)
+  2-star    100.0% [99.8%, 100.0%]                0.0%            10.15 (9.23-10.21)
+  per unit at the end (P alive, mean HP left / max):
+    1-star: blue:Taric1* 100% alive, 227/700; blue:Ahri1* 100% alive, 850/850; red:Neeko2* 0% alive, 0/900
+    2-star: blue:Taric1* 100% alive, 230/700; blue:Ahri2* 100% alive, 1530/1530; red:Neeko2* 0% alive, 0/900
+  paired trials: both win 2000, only 2-star wins 0, only 1-star wins 0, neither 0
+  paired mean change from 1-star to 2-star: duration -0.60 s; HP lost (damage taken after shields): blue:frontline -4, blue:carry +0, red:opponent +0
+
+  Sensitivity (same seed and trials; one change at a time):
+  variant                                        1-star P(win)   1-star dur   2-star P(win)   2-star dur  winner flips
+  Ahri attack_speed 0.8 (conflicting source)            100.0%        10.84          100.0%        10.44             0
+  crit damage 130%                                      100.0%        10.81          100.0%        10.20             0
+  cast time 0 s                                         100.0%        10.60          100.0%         9.41             0
+  cast time 1 s                                         100.0%        11.24          100.0%        10.83             0
+  first attack immediately                              100.0%         9.23          100.0%         8.68             0
+  no crits (deterministic reference)                    100.0%        12.06          100.0%        10.21             0
+
+JSON result written to examples/combat_ahri_upgrade_vs_neeko2.json

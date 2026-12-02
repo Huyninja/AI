@@ -1,0 +1,40 @@
+{
+  "schema": "tft-set19-combat-units/1",
+  "note": "Synthetic units for engine tests only. Not Set 19 data.",
+  "units": {
+    "TEST_Dummy": {
+      "name": "Dummy",
+      "cost": 1,
+      "traits": {"value": [], "status": "test"},
+      "role": {"value": "Magic Specialist", "status": "test"},
+      "stats": {
+        "hp": {"value": 650, "status": "test"},
+        "ad": {"value": 0, "status": "test"},
+        "attack_speed": {"value": 0.01, "status": "test"},
+        "armor": {"value": 20, "status": "test"},
+        "mr": {"value": 30, "status": "test"},
+        "range": {"value": 8, "status": "test"},
+        "mana_start": {"value": 0, "status": "test"},
+        "mana_max": {"value": 1000000, "status": "test"}
+      },
+      "ability": {"name": "None", "kind": "none", "status": "test", "params": {}}
+    },
+    "TEST_Hitter": {
+      "name": "Hitter",
+      "cost": 1,
+      "traits": {"value": [], "status": "test"},
+      "role": {"value": "Attack Fighter", "status": "test"},
+      "stats": {
+        "hp": {"value": 1000, "status": "test"},
+        "ad": {"value": 100, "status": "test"},
+        "attack_speed": {"value": 1.0, "status": "test"},
+        "armor": {"value": 0, "status": "test"},
+        "mr": {"value": 0, "status": "test"},
+        "range": {"value": 8, "status": "test"},
+        "mana_start": {"value": 0, "status": "test"},
+        "mana_max": {"value": 1000000, "status": "test"}
+      },
+      "ability": {"name": "None", "kind": "none", "status": "test", "params": {}}
+    }
+  }
+}

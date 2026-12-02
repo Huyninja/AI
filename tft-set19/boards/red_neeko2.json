@@ -1,0 +1,7 @@
+{
+  "name": "Neeko 2-star in the front row",
+  "notes": ["Red row 1, col 4 is global hex (4, 3): 1 hex from blue row 1 col 4 and 4 hexes from blue row 4 col 4, so every unit stays in range without moving."],
+  "units": [
+    {"champion": "DA_Neeko19", "star": 2, "row": 1, "col": 4, "slot": "opponent"}
+  ]
+}

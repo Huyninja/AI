@@ -1,0 +1,7 @@
+{
+  "name": "Ahri 1-star vs 2-star behind Taric, against Karthus 3-star",
+  "description": "Opponent ladder step. Same blue hexes; one ranged opponent; no movement, no active trait. Karthus adds one unsourced value: the length of his 'brief delay' (modelled as the cast time).",
+  "blue": "../boards/blue_taric1_ahri1.json",
+  "red": "../boards/red_karthus3.json",
+  "upgrade": {"side": "blue", "slot": "carry", "stars": [1, 2]}
+}
