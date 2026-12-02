@@ -1,0 +1,1039 @@
+{
+  "tool": "tft-set19 0.1.0",
+  "set": 19,
+  "patch": "19.1",
+  "data_version": "16.23.1",
+  "ruleset": "set19-patch19.1",
+  "snapshot_sha256": {
+    "tft-champion.json": "5e9aa4d7fe12e1f52f3bf35579ef90ec450e8618c9895cb1beae350ccbdfaf12",
+    "tft-unlockable.json": "ac97538608fdb022ce655dced6851998c051d35b3c82c333603a9eab54a83595",
+    "tft-shop-drop-rates-data.json": "a9e3e346d34337b6d0f5be4f4f53c8cff158fdbea590cb5041d1f5bf35418b0c"
+  },
+  "scenario": {
+    "name": "midgame-ahri-vs-syndra",
+    "file": "/home/user/AI/tft-set19/scenarios/midgame_ahri_syndra.json",
+    "sha256": "e7b6aac468ac49309f4081e0ffe46ca861ba07bbfd86e9da3856b2f890366ff1",
+    "description": "Level 7 at 52/60 XP with 40 gold and a pair each of Ahri and Syndra. Compare rolling at 7 for Ahri, levelling to 8 then rolling for Ahri, and rolling at 7 for Syndra as a pivot. Same deadline, reserve, fixture income and free-shop order for every branch."
+  },
+  "seed": 19,
+  "trials_per_run": 1000000,
+  "workers": 4,
+  "chunk_size": 2000,
+  "started_utc": "2026-12-02T07:23:15+00:00",
+  "runtime_seconds_total": 149.551,
+  "python": "3.13.18",
+  "outcome_kind": "Simulated shop and economy outcomes only. Combat is not simulated: combat steps only record which units were fielded, for post-combat unlock checks. No win/loss, damage or placement is produced.",
+  "variants": [
+    {
+      "name": "base",
+      "warnings": [],
+      "edits": [],
+      "assumptions": {
+        "unseen_holdings": "Opponents hold no Ahri or Syndra beyond lobby.opponents_held, and no unscouted copies (lobby.unseen_held is empty).",
+        "opponent_purchases_before_deadline": "Opponents buy no copies before the deadline and their shops reserve none: the pool changes only through this player's shops and purchases.",
+        "income_and_xp": "Fixture, not a full round-economy model: +5 gold and +2 XP at the next round start for every branch, regardless of interest or streaks.",
+        "free_shop_order": "At the next round start: income, then auto XP, then the free shop. The free shop is drawn at the level held at that moment (7 in every branch).",
+        "bench": "Ahri and Syndra pairs sit on the bench with 3 free slots. The third copy combines at once, so it needs no free slot.",
+        "simultaneous_guarantees": null,
+        "sold_out_guarantee": null,
+        "pass_decay": null,
+        "competition_multiplier": null
+      },
+      "mechanics_overrides": [],
+      "start": {
+        "level": 7,
+        "xp": 52,
+        "gold": 40,
+        "bench_free_slots": 3,
+        "holdings": [
+          {
+            "champion": "DA_19_Ahri",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          },
+          {
+            "champion": "DA_19_Ahri",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          },
+          {
+            "champion": "DA_Syndra19",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          },
+          {
+            "champion": "DA_Syndra19",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          }
+        ],
+        "opponents_held": {},
+        "unseen_held": {},
+        "other_shops_reserved": {},
+        "unlocked": [],
+        "pending_guarantees": [],
+        "current_shop": [
+          "DA_Elise19",
+          "DA_Camille19",
+          "DA_Amumu19",
+          "DA_Braum19",
+          "DA_Garen19"
+        ],
+        "special_shop_slots": "none"
+      },
+      "timeline": {
+        "economy": {
+          "model": "fixture"
+        },
+        "round_start_order": [
+          "opponent_purchases",
+          "income",
+          "auto_xp",
+          "free_shop"
+        ],
+        "phases": [
+          {
+            "index": 0,
+            "label": "now",
+            "income": 0,
+            "auto_xp": 0,
+            "free_shop": false,
+            "opponent_purchases": {},
+            "resolved_unlocks": []
+          },
+          {
+            "index": 1,
+            "label": "next round",
+            "income": 5,
+            "auto_xp": 2,
+            "free_shop": true,
+            "opponent_purchases": {},
+            "resolved_unlocks": []
+          }
+        ],
+        "deadline": "end of planning in phase 1 ('next round'), before its combat"
+      },
+      "targets": [
+        {
+          "champion": "DA_19_Ahri",
+          "name": "Ahri",
+          "shop_tier": 4,
+          "price": 4,
+          "bag_size": 10,
+          "owned_copies": 2,
+          "outside_copies": 0,
+          "pool_at_next_refresh": 8,
+          "eligible_in_tier": 13,
+          "tier_pool_at_next_refresh": 128,
+          "tier_odds_by_level": {
+            "7": 10,
+            "8": 30
+          },
+          "p_slot_by_level": {
+            "7": {
+              "exact": "1/160",
+              "value": 0.00625
+            },
+            "8": {
+              "exact": "3/160",
+              "value": 0.01875
+            }
+          }
+        },
+        {
+          "champion": "DA_Syndra19",
+          "name": "Syndra",
+          "shop_tier": 3,
+          "price": 3,
+          "bag_size": 18,
+          "owned_copies": 2,
+          "outside_copies": 0,
+          "pool_at_next_refresh": 16,
+          "eligible_in_tier": 14,
+          "tier_pool_at_next_refresh": 250,
+          "tier_odds_by_level": {
+            "7": 43,
+            "8": 32
+          },
+          "p_slot_by_level": {
+            "7": {
+              "exact": "86/3125",
+              "value": 0.02752
+            },
+            "8": {
+              "exact": "64/3125",
+              "value": 0.02048
+            }
+          }
+        }
+      ],
+      "branches": [
+        {
+          "name": "A_roll7_ahri",
+          "description": "Stay at 7. Roll for the third Ahri now and again next round, down to the reserve.",
+          "target": {
+            "champion": "DA_19_Ahri",
+            "owned_copies_goal": 3
+          },
+          "copies_needed": 1,
+          "min_gold_reserve": 10,
+          "unit_purchases_respect_reserve": false,
+          "stop_rolling_when_target_unaffordable": true,
+          "lock_shop_when_target_unaffordable": false,
+          "plan": [
+            {
+              "phase": 0,
+              "do": "roll"
+            },
+            {
+              "phase": 1,
+              "do": "roll"
+            }
+          ],
+          "notes": [],
+          "blocked": [],
+          "runs": [
+            {
+              "label": "base",
+              "trials": 1000000,
+              "runtime_seconds": 29.885,
+              "p_bought": 0.430666,
+              "p_bought_ci95_wilson": [
+                0.4296957538577758,
+                0.4316367788275898
+              ],
+              "p_seen_enough": 0.430666,
+              "mean": {
+                "end_gold": 16.559046,
+                "spend_roll": 26.71829,
+                "spend_xp": 0.0,
+                "spend_units": 1.722664,
+                "rolls": 13.359145,
+                "seen_offers": 0.445685,
+                "unbuyable_sightings": 0.0
+              },
+              "stderr": {
+                "end_gold": 0.009112705339869312,
+                "spend_roll": 0.010596421271355901,
+                "spend_xp": 0.0,
+                "spend_units": 0.0019806788397397157,
+                "rolls": 0.005298210635677951,
+                "seen_offers": 0.0005268227010267859,
+                "unbuyable_sightings": 0.0
+              },
+              "end_level": {
+                "7": 1000000
+              },
+              "hit_phase": {
+                "-1": 569334,
+                "0": 374100,
+                "1": 56566
+              },
+              "xp_plan_failed": 0
+            }
+          ]
+        },
+        {
+          "name": "B_save_lvl8_ahri",
+          "description": "Keep the gold now. Next round, after the free shop (drawn at level 7), buy XP to reach 8, then roll for Ahri down to the reserve.",
+          "target": {
+            "champion": "DA_19_Ahri",
+            "owned_copies_goal": 3
+          },
+          "copies_needed": 1,
+          "min_gold_reserve": 10,
+          "unit_purchases_respect_reserve": false,
+          "stop_rolling_when_target_unaffordable": true,
+          "lock_shop_when_target_unaffordable": false,
+          "plan": [
+            {
+              "phase": 1,
+              "do": "buy_xp_to_level",
+              "level": 8
+            },
+            {
+              "phase": 1,
+              "do": "roll"
+            }
+          ],
+          "notes": [],
+          "blocked": [],
+          "runs": [
+            {
+              "label": "base",
+              "trials": 1000000,
+              "runtime_seconds": 21.536,
+              "p_bought": 0.718334,
+              "p_bought_ci95_wilson": [
+                0.717451548500511,
+                0.7192147740637925
+              ],
+              "p_seen_enough": 0.718334,
+              "mean": {
+                "end_gold": 18.957356,
+                "spend_roll": 15.169308,
+                "spend_xp": 8.0,
+                "spend_units": 2.873336,
+                "rolls": 7.584654,
+                "seen_offers": 0.741604,
+                "unbuyable_sightings": 0.0
+              },
+              "stderr": {
+                "end_gold": 0.008023875240296166,
+                "spend_roll": 0.009249346590519158,
+                "spend_xp": 0.0,
+                "spend_units": 0.001799246361227797,
+                "rolls": 0.004624673295259579,
+                "seen_offers": 0.0004887123346343389,
+                "unbuyable_sightings": 0.0
+              },
+              "end_level": {
+                "8": 1000000
+              },
+              "hit_phase": {
+                "-1": 281666,
+                "1": 718334
+              },
+              "xp_plan_failed": 0
+            }
+          ]
+        },
+        {
+          "name": "C_roll7_syndra",
+          "description": "Stay at 7. Roll for the third Syndra as a pivot, same timings and reserve as branch A.",
+          "target": {
+            "champion": "DA_Syndra19",
+            "owned_copies_goal": 3
+          },
+          "copies_needed": 1,
+          "min_gold_reserve": 10,
+          "unit_purchases_respect_reserve": false,
+          "stop_rolling_when_target_unaffordable": true,
+          "lock_shop_when_target_unaffordable": false,
+          "plan": [
+            {
+              "phase": 0,
+              "do": "roll"
+            },
+            {
+              "phase": 1,
+              "do": "roll"
+            }
+          ],
+          "notes": [],
+          "blocked": [],
+          "runs": [
+            {
+              "label": "base",
+              "trials": 1000000,
+              "runtime_seconds": 19.801,
+              "p_bought": 0.919446,
+              "p_bought_ci95_wilson": [
+                0.9189109851645473,
+                0.919977792278759
+              ],
+              "p_seen_enough": 0.919446,
+              "mean": {
+                "end_gold": 28.399048,
+                "spend_roll": 13.842614,
+                "spend_xp": 0.0,
+                "spend_units": 2.758338,
+                "rolls": 6.921307,
+                "seen_offers": 1.081864,
+                "unbuyable_sightings": 0.0
+              },
+              "stderr": {
+                "end_gold": 0.009853211850938749,
+                "spend_roll": 0.010303482702890311,
+                "spend_xp": 0.0,
+                "spend_units": 0.0008164472697866921,
+                "rolls": 0.005151741351445156,
+                "seen_offers": 0.0005115002904559754,
+                "unbuyable_sightings": 0.0
+              },
+              "end_level": {
+                "7": 1000000
+              },
+              "hit_phase": {
+                "-1": 80554,
+                "0": 877183,
+                "1": 42263
+              },
+              "xp_plan_failed": 0
+            }
+          ]
+        }
+      ],
+      "rules_used": [
+        {
+          "key": "bag_size.tier_1",
+          "value": "30",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward (research/SHOP_EDGE_CASES.md)."
+        },
+        {
+          "key": "bag_size.tier_2",
+          "value": "25",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+        },
+        {
+          "key": "bag_size.tier_3",
+          "value": "18",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+        },
+        {
+          "key": "bag_size.tier_4",
+          "value": "10",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+        },
+        {
+          "key": "bag_size.tier_5",
+          "value": "9",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "19.1 confirms nine copies per Legendary, including the seven-gold champions."
+        },
+        {
+          "key": "unlockable_bag_matches_tier",
+          "value": "True",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "Each unlockable has as many copies as a regular champion of its tier; all unlockers share one stock."
+        },
+        {
+          "key": "shop_slots",
+          "value": "5",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Not stated in the bundled 19.1 evidence."
+        },
+        {
+          "key": "refresh_cost",
+          "value": "2",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Not stated in the bundled 19.1 evidence. Override with mechanics_overrides.refresh_cost."
+        },
+        {
+          "key": "refresh_release_order",
+          "value": "release_then_draw",
+          "status": "assumption",
+          "source": "simulator design",
+          "note": "Unbought offers return to the pool before the new shop is drawn. Alternative: draw_then_release."
+        },
+        {
+          "key": "empty_tier_policy",
+          "value": "renormalize_over_stocked_tiers",
+          "status": "assumption",
+          "source": "simulator design",
+          "note": "If the rolled tier has no eligible stock, the tier is redrawn among stocked tiers. Equivalent to renormalizing the level odds."
+        },
+        {
+          "key": "combine_needs_no_bench_slot",
+          "value": "True",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Buying the copy that completes three of a kind combines at once and needs no free bench slot."
+        },
+        {
+          "key": "xp_purchase_cost",
+          "value": "4",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Gold per XP purchase. Not stated in the bundled 19.1 evidence."
+        },
+        {
+          "key": "xp_purchase_amount",
+          "value": "4",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "XP per purchase. Not stated in the bundled 19.1 evidence."
+        },
+        {
+          "key": "xp_to_next_level.7",
+          "value": "60",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "Level 7 to 8 takes 60 XP in 19.1 (research/SET_19.md)."
+        },
+        {
+          "key": "xp_to_next_level.8",
+          "value": "84",
+          "status": "assumption",
+          "source": "pre-19.1 community tables",
+          "note": "Unverified for 19.1."
+        },
+        {
+          "key": "guarantee_slot",
+          "value": "rightmost",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "A newly unlocked champion is offered in the rightmost slot of the next roll."
+        },
+        {
+          "key": "guarantee_reserved_before_ordinary_slots",
+          "value": "True",
+          "status": "assumption",
+          "source": "simulator design",
+          "note": "The guaranteed copy is taken from the pool before the ordinary slots are drawn."
+        }
+      ],
+      "description": "scenario as written"
+    },
+    {
+      "name": "ahri_contested",
+      "warnings": [],
+      "edits": [],
+      "assumptions": {
+        "unseen_holdings": "Opponents hold no Ahri or Syndra beyond lobby.opponents_held, and no unscouted copies (lobby.unseen_held is empty).",
+        "opponent_purchases_before_deadline": "Opponents buy no copies before the deadline and their shops reserve none: the pool changes only through this player's shops and purchases.",
+        "income_and_xp": "Fixture, not a full round-economy model: +5 gold and +2 XP at the next round start for every branch, regardless of interest or streaks.",
+        "free_shop_order": "At the next round start: income, then auto XP, then the free shop. The free shop is drawn at the level held at that moment (7 in every branch).",
+        "bench": "Ahri and Syndra pairs sit on the bench with 3 free slots. The third copy combines at once, so it needs no free slot.",
+        "simultaneous_guarantees": null,
+        "sold_out_guarantee": null,
+        "pass_decay": null,
+        "competition_multiplier": null
+      },
+      "mechanics_overrides": [],
+      "start": {
+        "level": 7,
+        "xp": 52,
+        "gold": 40,
+        "bench_free_slots": 3,
+        "holdings": [
+          {
+            "champion": "DA_19_Ahri",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          },
+          {
+            "champion": "DA_19_Ahri",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          },
+          {
+            "champion": "DA_Syndra19",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          },
+          {
+            "champion": "DA_Syndra19",
+            "star": 1,
+            "location": "bench",
+            "items": 0,
+            "copies": 1
+          }
+        ],
+        "opponents_held": {
+          "DA_19_Ahri": 3
+        },
+        "unseen_held": {},
+        "other_shops_reserved": {},
+        "unlocked": [],
+        "pending_guarantees": [],
+        "current_shop": [
+          "DA_Elise19",
+          "DA_Camille19",
+          "DA_Amumu19",
+          "DA_Braum19",
+          "DA_Garen19"
+        ],
+        "special_shop_slots": "none"
+      },
+      "timeline": {
+        "economy": {
+          "model": "fixture"
+        },
+        "round_start_order": [
+          "opponent_purchases",
+          "income",
+          "auto_xp",
+          "free_shop"
+        ],
+        "phases": [
+          {
+            "index": 0,
+            "label": "now",
+            "income": 0,
+            "auto_xp": 0,
+            "free_shop": false,
+            "opponent_purchases": {},
+            "resolved_unlocks": []
+          },
+          {
+            "index": 1,
+            "label": "next round",
+            "income": 5,
+            "auto_xp": 2,
+            "free_shop": true,
+            "opponent_purchases": {},
+            "resolved_unlocks": []
+          }
+        ],
+        "deadline": "end of planning in phase 1 ('next round'), before its combat"
+      },
+      "targets": [
+        {
+          "champion": "DA_19_Ahri",
+          "name": "Ahri",
+          "shop_tier": 4,
+          "price": 4,
+          "bag_size": 10,
+          "owned_copies": 2,
+          "outside_copies": 3,
+          "pool_at_next_refresh": 5,
+          "eligible_in_tier": 13,
+          "tier_pool_at_next_refresh": 125,
+          "tier_odds_by_level": {
+            "7": 10,
+            "8": 30
+          },
+          "p_slot_by_level": {
+            "7": {
+              "exact": "1/250",
+              "value": 0.004
+            },
+            "8": {
+              "exact": "3/250",
+              "value": 0.012
+            }
+          }
+        },
+        {
+          "champion": "DA_Syndra19",
+          "name": "Syndra",
+          "shop_tier": 3,
+          "price": 3,
+          "bag_size": 18,
+          "owned_copies": 2,
+          "outside_copies": 0,
+          "pool_at_next_refresh": 16,
+          "eligible_in_tier": 14,
+          "tier_pool_at_next_refresh": 250,
+          "tier_odds_by_level": {
+            "7": 43,
+            "8": 32
+          },
+          "p_slot_by_level": {
+            "7": {
+              "exact": "86/3125",
+              "value": 0.02752
+            },
+            "8": {
+              "exact": "64/3125",
+              "value": 0.02048
+            }
+          }
+        }
+      ],
+      "branches": [
+        {
+          "name": "A_roll7_ahri",
+          "description": "Stay at 7. Roll for the third Ahri now and again next round, down to the reserve.",
+          "target": {
+            "champion": "DA_19_Ahri",
+            "owned_copies_goal": 3
+          },
+          "copies_needed": 1,
+          "min_gold_reserve": 10,
+          "unit_purchases_respect_reserve": false,
+          "stop_rolling_when_target_unaffordable": true,
+          "lock_shop_when_target_unaffordable": false,
+          "plan": [
+            {
+              "phase": 0,
+              "do": "roll"
+            },
+            {
+              "phase": 1,
+              "do": "roll"
+            }
+          ],
+          "notes": [],
+          "blocked": [],
+          "runs": [
+            {
+              "label": "base",
+              "trials": 1000000,
+              "runtime_seconds": 34.258,
+              "p_bought": 0.302187,
+              "p_bought_ci95_wilson": [
+                0.3012877343587051,
+                0.30308778541644416
+              ],
+              "p_seen_enough": 0.302187,
+              "mean": {
+                "end_gold": 14.731338,
+                "spend_roll": 29.059914,
+                "spend_xp": 0.0,
+                "spend_units": 1.208748,
+                "rolls": 14.529957,
+                "seen_offers": 0.308303,
+                "unbuyable_sightings": 0.0
+              },
+              "stderr": {
+                "end_gold": 0.00786556333626795,
+                "spend_roll": 0.00927745872444844,
+                "spend_xp": 0.0,
+                "spend_units": 0.0018368243373876683,
+                "rolls": 0.00463872936222422,
+                "seen_offers": 0.00047496787868811274,
+                "unbuyable_sightings": 0.0
+              },
+              "end_level": {
+                "7": 1000000
+              },
+              "hit_phase": {
+                "-1": 697813,
+                "0": 258900,
+                "1": 43287
+              },
+              "xp_plan_failed": 0
+            }
+          ]
+        },
+        {
+          "name": "B_save_lvl8_ahri",
+          "description": "Keep the gold now. Next round, after the free shop (drawn at level 7), buy XP to reach 8, then roll for Ahri down to the reserve.",
+          "target": {
+            "champion": "DA_19_Ahri",
+            "owned_copies_goal": 3
+          },
+          "copies_needed": 1,
+          "min_gold_reserve": 10,
+          "unit_purchases_respect_reserve": false,
+          "stop_rolling_when_target_unaffordable": true,
+          "lock_shop_when_target_unaffordable": false,
+          "plan": [
+            {
+              "phase": 1,
+              "do": "buy_xp_to_level",
+              "level": 8
+            },
+            {
+              "phase": 1,
+              "do": "roll"
+            }
+          ],
+          "notes": [],
+          "blocked": [],
+          "runs": [
+            {
+              "label": "base",
+              "trials": 1000000,
+              "runtime_seconds": 23.744,
+              "p_bought": 0.554351,
+              "p_bought_ci95_wilson": [
+                0.5533766180699481,
+                0.5553249643573993
+              ],
+              "p_seen_enough": 0.554351,
+              "mean": {
+                "end_gold": 16.603052,
+                "spend_roll": 18.179544,
+                "spend_xp": 8.0,
+                "spend_units": 2.217404,
+                "rolls": 9.089772,
+                "seen_offers": 0.564925,
+                "unbuyable_sightings": 0.0
+              },
+              "stderr": {
+                "end_gold": 0.0075585115873691286,
+                "spend_roll": 0.009003322331888212,
+                "spend_xp": 0.0,
+                "spend_units": 0.001988149756311997,
+                "rolls": 0.004501661165944106,
+                "seen_offers": 0.0005167988113918331,
+                "unbuyable_sightings": 0.0
+              },
+              "end_level": {
+                "8": 1000000
+              },
+              "hit_phase": {
+                "-1": 445649,
+                "1": 554351
+              },
+              "xp_plan_failed": 0
+            }
+          ]
+        },
+        {
+          "name": "C_roll7_syndra",
+          "description": "Stay at 7. Roll for the third Syndra as a pivot, same timings and reserve as branch A.",
+          "target": {
+            "champion": "DA_Syndra19",
+            "owned_copies_goal": 3
+          },
+          "copies_needed": 1,
+          "min_gold_reserve": 10,
+          "unit_purchases_respect_reserve": false,
+          "stop_rolling_when_target_unaffordable": true,
+          "lock_shop_when_target_unaffordable": false,
+          "plan": [
+            {
+              "phase": 0,
+              "do": "roll"
+            },
+            {
+              "phase": 1,
+              "do": "roll"
+            }
+          ],
+          "notes": [],
+          "blocked": [],
+          "runs": [
+            {
+              "label": "base",
+              "trials": 1000000,
+              "runtime_seconds": 20.318,
+              "p_bought": 0.919446,
+              "p_bought_ci95_wilson": [
+                0.9189109851645473,
+                0.919977792278759
+              ],
+              "p_seen_enough": 0.919446,
+              "mean": {
+                "end_gold": 28.399048,
+                "spend_roll": 13.842614,
+                "spend_xp": 0.0,
+                "spend_units": 2.758338,
+                "rolls": 6.921307,
+                "seen_offers": 1.081864,
+                "unbuyable_sightings": 0.0
+              },
+              "stderr": {
+                "end_gold": 0.009853211850938749,
+                "spend_roll": 0.010303482702890311,
+                "spend_xp": 0.0,
+                "spend_units": 0.0008164472697866921,
+                "rolls": 0.005151741351445156,
+                "seen_offers": 0.0005115002904559754,
+                "unbuyable_sightings": 0.0
+              },
+              "end_level": {
+                "7": 1000000
+              },
+              "hit_phase": {
+                "-1": 80554,
+                "0": 877183,
+                "1": 42263
+              },
+              "xp_plan_failed": 0
+            }
+          ]
+        }
+      ],
+      "rules_used": [
+        {
+          "key": "bag_size.tier_1",
+          "value": "30",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward (research/SHOP_EDGE_CASES.md)."
+        },
+        {
+          "key": "bag_size.tier_2",
+          "value": "25",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+        },
+        {
+          "key": "bag_size.tier_3",
+          "value": "18",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+        },
+        {
+          "key": "bag_size.tier_4",
+          "value": "10",
+          "status": "historical_carry_forward",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+          "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+        },
+        {
+          "key": "bag_size.tier_5",
+          "value": "9",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "19.1 confirms nine copies per Legendary, including the seven-gold champions."
+        },
+        {
+          "key": "unlockable_bag_matches_tier",
+          "value": "True",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "Each unlockable has as many copies as a regular champion of its tier; all unlockers share one stock."
+        },
+        {
+          "key": "shop_slots",
+          "value": "5",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Not stated in the bundled 19.1 evidence."
+        },
+        {
+          "key": "refresh_cost",
+          "value": "2",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Not stated in the bundled 19.1 evidence. Override with mechanics_overrides.refresh_cost."
+        },
+        {
+          "key": "refresh_release_order",
+          "value": "release_then_draw",
+          "status": "assumption",
+          "source": "simulator design",
+          "note": "Unbought offers return to the pool before the new shop is drawn. Alternative: draw_then_release."
+        },
+        {
+          "key": "empty_tier_policy",
+          "value": "renormalize_over_stocked_tiers",
+          "status": "assumption",
+          "source": "simulator design",
+          "note": "If the rolled tier has no eligible stock, the tier is redrawn among stocked tiers. Equivalent to renormalizing the level odds."
+        },
+        {
+          "key": "combine_needs_no_bench_slot",
+          "value": "True",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Buying the copy that completes three of a kind combines at once and needs no free bench slot."
+        },
+        {
+          "key": "xp_purchase_cost",
+          "value": "4",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "Gold per XP purchase. Not stated in the bundled 19.1 evidence."
+        },
+        {
+          "key": "xp_purchase_amount",
+          "value": "4",
+          "status": "assumption",
+          "source": "long-standing TFT convention",
+          "note": "XP per purchase. Not stated in the bundled 19.1 evidence."
+        },
+        {
+          "key": "xp_to_next_level.7",
+          "value": "60",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "Level 7 to 8 takes 60 XP in 19.1 (research/SET_19.md)."
+        },
+        {
+          "key": "xp_to_next_level.8",
+          "value": "84",
+          "status": "assumption",
+          "source": "pre-19.1 community tables",
+          "note": "Unverified for 19.1."
+        },
+        {
+          "key": "guarantee_slot",
+          "value": "rightmost",
+          "status": "documented",
+          "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+          "note": "A newly unlocked champion is offered in the rightmost slot of the next roll."
+        },
+        {
+          "key": "guarantee_reserved_before_ordinary_slots",
+          "value": "True",
+          "status": "assumption",
+          "source": "simulator design",
+          "note": "The guaranteed copy is taken from the pool before the ordinary slots are drawn."
+        }
+      ],
+      "description": "Opponents hold three more Ahri copies; everything else unchanged."
+    }
+  ],
+  "coverage": [
+    {
+      "mechanic": "ordinary tier odds",
+      "status": "verified",
+      "handling": "Per-slot tier odds from the 16.23.1 shop table; 11 level rows, each summing to 100%."
+    },
+    {
+      "mechanic": "copy weighting and reservation",
+      "status": "implemented",
+      "handling": "Within the rolled tier, eligible champion IDs are weighted by remaining copies x multiplier. Offers are reserved; a refresh releases unbought offers; a purchase moves the reserved copy to holdings once."
+    },
+    {
+      "mechanic": "bag sizes",
+      "status": "partly documented",
+      "handling": "Nine per legendary (incl. the seven-gold champions) is documented for 19.1; tiers 1-4 (30/25/18/10) are carried forward from patch 14.15."
+    },
+    {
+      "mechanic": "refresh cost, XP purchase, shop slots, XP table except 7->8",
+      "status": "assumption",
+      "handling": "Long-standing conventions not restated in the bundled 19.1 evidence; listed with status in every report."
+    },
+    {
+      "mechanic": "Tibbers quest",
+      "status": "end-to-end",
+      "handling": "2-star Annie holding an item must be fielded in a combat; the unlock fires after that combat, once, and reserves Tibbers in the rightmost slot of the next roll when stock exists."
+    },
+    {
+      "mechanic": "other unlocks",
+      "status": "scenario input",
+      "handling": "Already-resolved eligibility via player.unlocked, pending_guarantees or a phase's resolved_unlocks."
+    },
+    {
+      "mechanic": "single pending guarantee",
+      "status": "implemented",
+      "handling": "Rightmost slot of the next roll (paid or free) when stock exists."
+    },
+    {
+      "mechanic": "simultaneous guarantees",
+      "status": "unresolved by Riot",
+      "handling": "Explanation, unless assumptions.simultaneous_guarantees = one_per_roll_in_listed_order."
+    },
+    {
+      "mechanic": "sold-out guarantee",
+      "status": "unresolved by Riot",
+      "handling": "Explanation, unless assumptions.sold_out_guarantee = drop | keep_pending."
+    },
+    {
+      "mechanic": "special shop slots (Malzahar instruments)",
+      "status": "not modeled",
+      "handling": "Scenarios declare special_shop_slots = none; anything else returns an explanation."
+    },
+    {
+      "mechanic": "pass-decay weight curve",
+      "status": "undisclosed",
+      "handling": "Only the 20% floor and the reset on purchase are documented. When it can affect a target, the branch runs twice as an assumption-based sensitivity: weight 1.0 and weight 0.2."
+    },
+    {
+      "mechanic": "competition reduction (4-5 cost unlockables)",
+      "status": "undisclosed",
+      "handling": "Thresholds documented, multipliers not. Runs without the reduction and explains the bias direction, unless assumptions.competition_multiplier is given."
+    },
+    {
+      "mechanic": "combat",
+      "status": "out of scope",
+      "handling": "No combat outcomes are simulated. Combat steps only record who was fielded for post-combat unlock checks."
+    }
+  ]
+}

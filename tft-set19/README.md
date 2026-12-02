@@ -85,6 +85,12 @@ in total. The full output is in `examples/midgame_20k_seed19.txt`, with JSON alo
 | B, Ahri contested | 55.4% [54.7, 56.1] | | | | | |
 | C, Ahri contested | 91.7% [91.3, 92.0] | | | | | |
 
+Offline benchmark, measured: the same scenario with `--trials 1000000 --seed 19 --workers 4` ran 6 runs of 1,000,000
+trials (3 branches × 2 variants) in **149.6 s** total on a 4-core container. Per-run wall times were 19.8-34.3 s. The
+estimates were A 43.1% [43.0, 43.2], B 71.8% [71.7, 71.9] and C 91.9% [91.9, 92.0]. Contested: A 30.2%, B 55.4%,
+C 91.9%. See `examples/midgame_1m_seed19.txt` and `.json`. Re-running the 20,000-trial command with the final code
+reproduced every number in `examples/midgame_20k_seed19.txt`; only the timing columns differed.
+
 In this scenario P(see) equals P(buy). The 10-gold reserve is at least Ahri's price, so every sighting is
 affordable. The tests and the tiny fixture include cases where the two differ.
 
