@@ -165,6 +165,7 @@ class Fight:
                 ABILITIES[tpl.ability_kind].init(f)
                 self.fighters.append(f)
                 order += 1
+        self.pending: list[list] = []  # scheduled ability impacts: [time, order, caster]
         if missing:
             raise MissingData(sorted(set(missing)))
         self.check_traits()
@@ -328,8 +329,17 @@ class Fight:
         f.cast_end = self.t + self.rules.cast_time
         f.mana_blocked_until = f.cast_end + self.rules.mana_lock
         f.stats["casts"] += 1
-        self.log("cast_start", f, ability=f.template.ability_name, resolves_at=round(f.cast_end, 4),
-                 mana_after=round(f.mana, 3))
+        delay = kind.impact_after_spend(self, f)
+        if delay is not None:
+            # Live timing: the damage lands at spend + delay; the cast time still ends the action lock.
+            self.pending.append([self.t + delay, f.order, f])
+            f.state["impact_pending"] = True
+            self.log("cast_start", f, ability=f.template.ability_name, event="mana spend",
+                     action_unlock_at=round(f.cast_end, 4), impact_at=round(self.t + delay, 4),
+                     mana_after=round(f.mana, 3))
+        else:
+            self.log("cast_start", f, ability=f.template.ability_name, resolves_at=round(f.cast_end, 4),
+                     mana_after=round(f.mana, 3))
 
     def recast(self, f: Fighter, why: str) -> None:
         """Start a free cast (no mana spent, no new mana lock) that resolves after the cast time."""
@@ -343,11 +353,27 @@ class Fight:
     def finish_cast(self, f: Fighter) -> None:
         f.casting = False
         kind = ABILITIES[f.template.ability_kind]
+        if f.state.get("impact_pending"):
+            self.log("action_unlock", f, ability=f.template.ability_name, detail="cast time over; damage still in flight")
+            return
         tgt = self.acquire_target(f) if kind.needs_target else None
         if kind.needs_target and tgt is None:
             self.log("cast_fizzle", f, reason="no living enemy")
             return
         self.log("cast_resolve", f, ability=f.template.ability_name, target=tgt.label if tgt else None)
+        kind.cast(self, f, tgt)
+
+    def impact(self, f: Fighter) -> None:
+        """A scheduled ability impact (live timing). It is lost if the caster died before it lands."""
+        f.state["impact_pending"] = False
+        if not f.alive:
+            return
+        kind = ABILITIES[f.template.ability_kind]
+        tgt = self.acquire_target(f)
+        if tgt is None:
+            self.log("cast_fizzle", f, reason="no living enemy at impact")
+            return
+        self.log("impact", f, ability=f.template.ability_name, target=tgt.label)
         kind.cast(self, f, tgt)
 
     def attack(self, f: Fighter) -> None:
@@ -401,6 +427,9 @@ class Fight:
                     best = cand if best is None or cand[:3] < best[:3] else best
                 cand = (max(f.next_attack, self.t), 2, f.order, "attack", f)
                 best = cand if best is None or cand[:3] < best[:3] else best
+            for item in self.pending:
+                cand = (item[0], 0, item[1], "impact", item[2])
+                best = cand if best is None or cand[:3] < best[:3] else best
             assert best is not None
             t_next = best[0]
             if t_next > r.time_limit + EPS:
@@ -412,7 +441,10 @@ class Fight:
             self.advance_mana(t_next)
             self.t = t_next
             f = best[4]
-            if best[3] == "finish_cast":
+            if best[3] == "impact":
+                self.pending = [x for x in self.pending if x[2] is not f or x[0] != t_next]
+                self.impact(f)
+            elif best[3] == "finish_cast":
                 self.finish_cast(f)
             elif best[3] == "start_cast":
                 self.start_cast(f)
@@ -456,6 +488,10 @@ class Ability:
 
     def on_kill(self, fight: Fight, f: Fighter, victim: Fighter) -> None:
         pass
+
+    def impact_after_spend(self, fight: "Fight", f: Fighter) -> float | None:
+        """Seconds from mana spend to damage when a timing profile measures it; None = resolve at cast end."""
+        return None
 
 
 class AhriBurnItDown(Ability):
@@ -531,6 +567,10 @@ class SyndraServesUp(Ability):
 class KarthusRequiem(Ability):
     def init(self, f: Fighter) -> None:
         f.state.update(recast_scale=None)
+
+    def impact_after_spend(self, fight: "Fight", f: Fighter) -> float | None:
+        # Only ordinary (mana-spending) casts were measured; on-kill recasts keep the cast-time delay.
+        return fight.rules.requiem_impact_after_spend
 
     def cast(self, fight: Fight, f: Fighter, target: Fighter | None) -> None:
         p = f.template.ability_params

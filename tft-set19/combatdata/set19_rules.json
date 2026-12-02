@@ -14,109 +14,190 @@
     "method": "research/combat-19.1/timing-verification.md",
     "note": "30 fps playback in an edited pre-test showcase with three-star units and items. The game clock is cropped. These intervals describe visible effects and do not set simulation parameters.",
     "seconds_of_playback": {
-      "ahri_ring_to_first_damage_number": {"frames": [29843, 29864], "bounds": [0.67, 0.73]},
-      "neeko_visible_projectile_to_first_hit": {"frames": [40846, 40858], "bounds": [0.37, 0.43]},
-      "karthus_column_to_lethal_hit": {"start_frames": [37361, 37364], "end_frame": 37387, "bounds": [0.73, 0.87]},
-      "karthus_lethal_hit_to_recast_hit": {"frames": [37387, 37428], "bounds": [1.33, 1.40]}
+      "ahri_ring_to_first_damage_number": {
+        "frames": [
+          29843,
+          29864
+        ],
+        "bounds": [
+          0.67,
+          0.73
+        ]
+      },
+      "neeko_visible_projectile_to_first_hit": {
+        "frames": [
+          40846,
+          40858
+        ],
+        "bounds": [
+          0.37,
+          0.43
+        ]
+      },
+      "karthus_column_to_lethal_hit": {
+        "start_frames": [
+          37361,
+          37364
+        ],
+        "end_frame": 37387,
+        "bounds": [
+          0.73,
+          0.87
+        ]
+      },
+      "karthus_lethal_hit_to_recast_hit": {
+        "frames": [
+          37387,
+          37428
+        ],
+        "bounds": [
+          1.33,
+          1.4
+        ]
+      }
     },
-    "live_cast_durations": {"value": null, "status": "unresolved", "note": "The recording does not identify live cast-start and attack-unlock instants."},
-    "caster_regen_cadence": {"value": null, "status": "unresolved", "note": "The recording lacks an unmodified caster with timed, readable current mana between attacks."}
+    "live_cast_durations": {
+      "value": null,
+      "status": "unresolved",
+      "note": "The recording does not identify live cast-start and attack-unlock instants."
+    },
+    "caster_regen_cadence": {
+      "value": null,
+      "status": "unresolved",
+      "note": "The recording lacks an unmodified caster with timed, readable current mana between attacks."
+    }
   },
   "rules": {
     "star_hp_multiplier": {
-      "value": 1.8, "status": "historical_carry_forward",
+      "value": 1.8,
+      "status": "historical_carry_forward",
       "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-9-24b-notes/",
       "quote": "3-Star scaling Health & Attack Damage from 2-star values: 2x => 1.8x (Ex. Ivern HP 600/1080/1944)",
       "note": "Health is multiplied by 1.8 per star level. The wiki's Set 19 Ahri infobox shows 850/1530/2754, consistent with it."
     },
     "star_ad_multiplier": {
-      "value": 1.5, "status": "historical_carry_forward",
+      "value": 1.5,
+      "status": "historical_carry_forward",
       "source": "https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/teamfight-tactics-patch-12-14-notes/",
       "quote": "Amount of Attack Damage per star level: 80% => 50% (Aatrox Attack Damage: 55/99/178 => 65/98/146)",
       "note": "Attack damage is multiplied by 1.5 per star level. Ability values come per star from the unit data and are not multiplied."
     },
     "ability_power_base": {
-      "value": 100, "status": "community",
+      "value": 100,
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Prismatic_Tour?oldid=4098903",
       "quote": "Each point of ability power increases the strength of abilities, including ... All magic damage and true damage dealt by 1%.",
       "note": "Ability values are listed at the base value, so with no AP modifiers they apply as listed. It cannot change a 1-star versus 2-star comparison without items."
     },
     "resist_multiplier": {
-      "value": "100 / (100 + resist)", "status": "community",
+      "value": "100 / (100 + resist)",
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Champion?oldid=4098333",
       "quote": "Armor works using this formula: Damage multiplier = 100 / (100 + Armor) ... Magic resistance works using this formula: 100 / (100 + MR)"
     },
     "crit_chance": {
-      "value": 0.25, "status": "community",
+      "value": 0.25,
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Champion?oldid=4098333",
       "quote": "Every champion starts with 25% critical strike chance."
     },
     "crit_damage": {
-      "value": 1.4, "status": "community",
+      "value": 1.4,
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Prismatic_Tour?oldid=4098903",
       "quote": "Default critical strike damage is 140%.",
-      "alternatives": [1.3],
+      "alternatives": [
+        1.3
+      ],
       "alternative_source": "https://wiki.leagueoflegends.com/en-us/TFT:Champion?oldid=4098333 ('to deal 30% bonus damage')",
       "note": "The two wiki pages disagree; the Set 19 page is used and 130% is run as a sensitivity."
     },
     "crit_applies_to": {
-      "value": "basic attacks only", "status": "community",
+      "value": "basic attacks only",
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Critical_strike?oldid=3954303",
       "quote": "Most abilities are unable to critically strike on their own.",
       "note": "None of the modelled abilities can crit and no items are modelled."
     },
     "mana_per_attack": {
-      "value": {"Tank": 5, "Fighter": 10, "Assassin": 10, "Marksman": 10, "Caster": 7}, "status": "documented",
+      "value": {
+        "Tank": 5,
+        "Fighter": 10,
+        "Assassin": 10,
+        "Marksman": 10,
+        "Caster": 7
+      },
+      "status": "documented",
       "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025/",
       "quote": "Tank: 5 Mana per attack. Generates Mana from taking damage. ... Fighter: 10 Mana per attack. ... Marksman: 10 Mana per attack. Caster: 7 Mana per attack. Generates 2 mana each second.",
       "note": "Roles Revamped (15.1); 16.1 reworked only Assassin damage reduction. The wiki's TFT:Mana page (revision 4052922) restates the same per-attack values."
     },
     "caster_mana_per_second": {
-      "value": 2, "status": "documented",
+      "value": 2,
+      "status": "documented",
       "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025/",
       "quote": "Caster: ... Generates 2 mana each second.",
       "note": "Riot gives the rate. The simulator assumes continuous regeneration. See the separate cadence observation in the timing evidence."
     },
     "mana_from_damage_taken": {
-      "value": {"applies_to_roles": ["Tank"], "pre_mitigation": 0.01, "post_mitigation": 0.03, "cap_per_instance": 42.5},
+      "value": {
+        "applies_to_roles": [
+          "Tank"
+        ],
+        "pre_mitigation": 0.01,
+        "post_mitigation": 0.03,
+        "cap_per_instance": 42.5
+      },
       "status": "historical_carry_forward",
       "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-23-notes/",
       "quote": "Mana gained from post-mitigation damage went from 5% to 3% (14.23); 15.1: 'Champions no longer generate mana based on damage taken by default ... Tank: Generates Mana from taking damage.'",
       "note": "15.1 restricts damage mana to Tanks without restating the rate; 1% pre + 3% post is the last published rate. The 42.5 cap is from the wiki TFT:Mana page (community). Shield-absorbed damage counts (14.15 fix)."
     },
     "mana_gained_on_attack_not_on_hit": {
-      "value": true, "status": "community",
+      "value": true,
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Mana?oldid=4052922",
       "quote": "Basic attacks generate mana on-attack, even if the triggering attack misses or is parried."
     },
     "mana_lock_after_cast": {
-      "value": 1.0, "status": "community",
+      "value": 1.0,
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Mana?oldid=4052922",
       "quote": "After casting their Special Ability, champions can't accumulate mana for the second thereafter.",
       "note": "Assumption: the second is counted from the end of the cast animation, and no mana is gained during the animation."
     },
     "mana_overflow": {
-      "value": "carry over, at most one cast", "status": "community",
+      "value": "carry over, at most one cast",
+      "status": "community",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Mana?oldid=4052922",
       "quote": "Mana that is gained that would overflow will be carried over up to one cast (50/60 + 20 mana = 10/60 mana after casting)."
     },
     "cast_time": {
-      "value": 0.5, "status": "assumption",
+      "value": 0.5,
+      "status": "assumption",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Champion?oldid=4098333",
       "quote": "On patch V9.15, it was indicated that most ability cast are 0.5 seconds.",
-      "alternatives": [0.0, 1.0],
+      "alternatives": [
+        0.0,
+        1.0
+      ],
       "note": "The older wiki statement describes most casts. For the model, one shared duration governs the attack lock and the time to ability impact, including Requiem. Visible effect intervals from preview footage are recorded separately."
     },
     "first_attack_delay": {
-      "value": "one attack interval (1 / attack speed)", "status": "assumption",
-      "alternatives": ["immediate"],
+      "value": "one attack interval (1 / attack speed)",
+      "status": "assumption",
+      "alternatives": [
+        "immediate"
+      ],
       "note": "No source gives when the first attack lands. The immediate variant is run as a sensitivity."
     },
     "attack_timer_during_cast": {
-      "value": "keeps running; an attack that falls due during a cast happens when the cast ends", "status": "assumption"
+      "value": "keeps running; an attack that falls due during a cast happens when the cast ends",
+      "status": "assumption"
     },
     "projectile_travel": {
-      "value": "instant", "status": "assumption",
+      "value": "instant",
+      "status": "assumption",
       "note": "Attacks and ability damage land at the moment they are released."
     },
     "targeting": {
@@ -127,19 +208,37 @@
       "note": "Nearest-first is long-standing behaviour (community); keeping the target until death is an assumption. A tie that survives the role order is refused rather than randomised."
     },
     "movement": {
-      "value": "not modelled", "status": "assumption",
+      "value": "not modelled",
+      "status": "assumption",
       "note": "Boards must keep every unit's possible targets in range. The engine refuses a fight in which a living unit has a living enemy but none in range."
     },
     "simultaneous_events": {
-      "value": "ability resolution, then attacks; within a kind, board order (blue first)", "status": "assumption"
+      "value": "ability resolution, then attacks; within a kind, board order (blue first)",
+      "status": "assumption"
     },
     "combat_time_limit": {
-      "value": 60.0, "status": "assumption",
+      "value": 60.0,
+      "status": "assumption",
       "note": "A fight still running after 60 s is reported as a timeout with no winner."
     },
     "hex_grid": {
-      "value": "8 rows x 7 columns, odd rows offset right; each side places on 4 rows, row 1 is its front row", "status": "community",
+      "value": "8 rows x 7 columns, odd rows offset right; each side places on 4 rows, row 1 is its front row",
+      "status": "community",
       "note": "Distances are standard hex distances. A side's columns are numbered 1-7 from its own left, so the red side is rotated 180 degrees."
+    }
+  },
+  "timing_profiles": {
+    "default": "original",
+    "original": {
+      "description": "Milestone 2 timing: one shared cast time (0.5 s) sets the attack lock and the moment every ability lands.",
+      "requiem_impact_after_spend": null
+    },
+    "live": {
+      "description": "Original timing except that an ordinary Karthus Requiem deals its damage 0.90 s after the mana spend, measured on launch footage. Attack lock (cast time after the spend), mana lock (1 s after the cast time) and the on-kill recast (cast time after the killing impact) keep their original assumptions.",
+      "requiem_impact_after_spend": 0.9,
+      "evidence": "research/combat-19.1/live-timing-19.1.md",
+      "source": "https://chzzk.naver.com/video/16468804?t=02:42:14",
+      "quote": "Two ordinary Requiem casts: 54 frames at 60 fps from visible mana spend to target impact."
     }
   }
 }

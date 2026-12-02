@@ -1,0 +1,217 @@
+{
+ "rows": [
+  {
+   "decision": "constructed-hold-vs-roll-karthus3",
+   "decision_file": "decisions/constructed/hold_vs_roll_karthus3.json",
+   "lobby": "base",
+   "opponent": "Karthus 3*",
+   "original": {
+    "text": "tie A=B=C=H on win; most gold H",
+    "top": "H",
+    "group": [
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "leader": "H",
+    "runner_up": "A",
+    "margin": 0.0,
+    "margin_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "live": {
+    "text": "tie A=B=C=H on win; most gold H",
+    "top": "H",
+    "group": [
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "leader": "H",
+    "runner_up": "A",
+    "margin": 0.0,
+    "margin_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "flipped": false,
+   "near_tie": true,
+   "plan_shifts": {
+    "H": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.368450693999999,
+      1.3657634647504455,
+      1.3711379232495524
+     ]
+    },
+    "A": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.3404973439999996,
+      1.3384293530377365,
+      1.3425653349622628
+     ]
+    },
+    "B": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.3200020140000002,
+      1.3185478452318873,
+      1.321456182768113
+     ]
+    },
+    "C": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.3049340120000006,
+      1.3041357716674722,
+      1.305732252332529
+     ]
+    }
+   },
+   "trials": 50000,
+   "seed": 2026
+  },
+  {
+   "decision": "constructed-hold-vs-roll-karthus3",
+   "decision_file": "decisions/constructed/hold_vs_roll_karthus3.json",
+   "lobby": "ahri_contested",
+   "opponent": "Karthus 3*",
+   "original": {
+    "text": "tie A=B=C=H on win; most gold H",
+    "top": "H",
+    "group": [
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "leader": "H",
+    "runner_up": "A",
+    "margin": 0.0,
+    "margin_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "live": {
+    "text": "tie A=B=C=H on win; most gold H",
+    "top": "H",
+    "group": [
+     "A",
+     "B",
+     "C",
+     "H"
+    ],
+    "leader": "H",
+    "runner_up": "A",
+    "margin": 0.0,
+    "margin_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "flipped": false,
+   "near_tie": true,
+   "plan_shifts": {
+    "H": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.3691400259999988,
+      1.366436325435981,
+      1.3718437265640167
+     ]
+    },
+    "A": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.3490033579999994,
+      1.346712501161265,
+      1.3512942148387337
+     ]
+    },
+    "B": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.33150734,
+      1.3296582014726535,
+      1.3333564785273464
+     ]
+    },
+    "C": {
+     "win_original": 0.0,
+     "win_live": 0.0,
+     "win_change": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "trials_with_different_winner": 0,
+     "duration_change": [
+      1.3049340120000006,
+      1.3041357716674722,
+      1.305732252332529
+     ]
+    }
+   },
+   "trials": 50000,
+   "seed": 2026
+  }
+ ],
+ "runtime_seconds": 210.283
+}

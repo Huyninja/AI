@@ -84,9 +84,23 @@ class CombatRules:
     cast_time: float
     first_attack: str  # "interval" | "immediate"
     time_limit: float
+    timing_profile: str = "original"
+    requiem_impact_after_spend: float | None = None
     statuses: dict[str, str] = field(default_factory=dict)
     overrides: dict[str, Any] = field(default_factory=dict)
     sha256: str = ""
+
+    def with_timing_profile(self, name: str | None, path: str | Path | None = None) -> "CombatRules":
+        """Apply a named timing profile from the rules file ('original' or 'live')."""
+        name = name or "original"
+        profiles = rules_document(path).get("timing_profiles", {})
+        if name not in profiles or name == "default":
+            raise CombatDataError(f"unknown timing profile {name!r}; available: "
+                                  + ", ".join(k for k in profiles if k != "default"))
+        new = copy.deepcopy(self)
+        new.timing_profile = name
+        new.requiem_impact_after_spend = profiles[name].get("requiem_impact_after_spend")
+        return new
 
     def with_overrides(self, overrides: dict[str, Any] | None) -> "CombatRules":
         if not overrides:

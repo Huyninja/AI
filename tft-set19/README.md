@@ -374,6 +374,21 @@ or the strongest comp for the season.
 * verdicts that rank by win probability
 * the CLI
 
+### Live timing profile (19.1 launch footage)
+
+`--timing-profile live` (on `fight`, `upgrade` and `advise`) makes an ordinary Karthus Requiem land 0.90 s after its
+mana spend. That interval was measured on launch footage. The attack lock, mana lock and on-kill recast keep their
+original assumptions. The Ahri, Neeko and mana-regeneration observations are recorded but not applied.
+`advise-timing` runs decisions under both profiles, paired by trial, and prints the recommendation table:
+
+```bash
+python -m tft_set19 advise-timing decisions/midgame_ahri_syndra.json decisions/constructed/hold_vs_roll_karthus2.json decisions/constructed/hold_vs_roll_karthus3.json decisions/constructed/hold_vs_roll_neeko2.json --trials 20000 --seed 19
+```
+
+Result: 0 of 8 recommendations changed. See
+[research/combat-19.1/live-timing-19.1.md](research/combat-19.1/live-timing-19.1.md) for the evidence, the
+event-by-event trace and the closest case (Karthus 3-star).
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every

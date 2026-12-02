@@ -222,7 +222,8 @@ class FightCache:
 
     def __init__(self, dec: Decision, units, rules, seed: int):
         self.dec, self.units, self.rules, self.seed = dec, units, rules, seed
-        self.cache: dict[tuple[str, int], tuple[bool, float, str | None]] = {}
+        self.profile = rules.timing_profile
+        self.cache: dict[tuple[str, str, int], tuple[bool, float, str | None]] = {}
         self.boards: dict[str, Board] = {}
         self.hits = 0
 
@@ -233,19 +234,19 @@ class FightCache:
     def fight(self, board: Board, k: int) -> tuple[bool, float, str | None]:
         bk = self.key(board)
         self.boards.setdefault(bk, board)
-        hit = self.cache.get((bk, k))
+        hit = self.cache.get((self.profile, bk, k))
         if hit is not None:
             self.hits += 1
             return hit
         r = run_fight(board, self.dec.opponent, self.units, self.rules, seed=self.seed, trial=k)
         res = (r.winner == "blue", r.duration, r.winner)
-        self.cache[(bk, k)] = res
+        self.cache[(self.profile, bk, k)] = res
         return res
 
     def samples(self) -> list[dict[str, Any]]:
         out = []
         for bk, board in self.boards.items():
-            rows = [v for (b, _), v in self.cache.items() if b == bk]
+            rows = [v for (_, b, _), v in self.cache.items() if b == bk]
             out.append({
                 "board": board_label(board, self.units),
                 "board_hexes": board.describe(),
@@ -466,13 +467,14 @@ def explain(plans: list[dict[str, Any]], pairs: dict[tuple[str, str], dict[str, 
     return {"verdict": lines, "plans": per_plan, "indistinguishable": group}
 
 
-def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] | None = None) -> dict[str, Any]:
+def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] | None = None,
+                 timing_profile: str = "original") -> dict[str, Any]:
     t0 = time.perf_counter()
     units = load_units()
     for f in dec.extra_unit_files:
         units.update(load_units(f))
     units = apply_unit_assumptions(units, dec.unit_assumptions or None)
-    rules = load_rules().with_overrides(dec.combat_rules or None)
+    rules = load_rules().with_overrides(dec.combat_rules or None).with_timing_profile(timing_profile)
     cache = FightCache(dec, units, rules, seed)
     out_variants = []
     first_sc = None
@@ -495,6 +497,7 @@ def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] |
             "description": spec.get("description", "") if spec else "scenario as written",
             "opponents_held": dict(sc.opponents_held),
             "plans": [{k: val for k, val in p.items() if not k.startswith("_")} for p in plans],
+            "_per_trial": {p["name"]: {"wins": p["_wins"], "gold": p["_gold"], "dur": p["_dur"]} for p in plans},
             "paired": [{"a": a, "b": b, **{k: d[k] for k in ("win", "gold_left", "duration")}} for (a, b), d in pairs.items()],
             "verdict": ex["verdict"],
             "explanations": ex["plans"],
@@ -533,6 +536,7 @@ def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] |
         "combat_samples": cache.samples(),
         "combat_cache_reuses": cache.hits,
         "combat_rule_overrides": dict(rules.overrides),
+        "timing_profile": rules.timing_profile,
         "variants": out_variants,
         "runtime_seconds": round(time.perf_counter() - t0, 3),
     }
@@ -551,7 +555,8 @@ def render(res: dict[str, Any]) -> str:
              f"({res['deadline']})")
     if res["fixture_note"]:
         L.append(f"Fixture   : {res['fixture_note']}")
-    L.append(f"Run       : seed {res['seed']} | {res['trials_per_plan']:,} trials per plan per lobby | runtime "
+    L.append(f"Run       : seed {res['seed']} | timing profile {res.get('timing_profile', 'original')} | "
+             f"{res['trials_per_plan']:,} trials per plan per lobby | runtime "
              f"{res['runtime_seconds']:.1f} s (measured)")
     L.append(f"Randomness: {res['randomness']}")
     samples = "; ".join(f"{s['board']}: {s['independent_fights']:,} fights, {s['wins']:,} won"
@@ -606,10 +611,11 @@ def render(res: dict[str, Any]) -> str:
 
 def cmd_advise(args) -> int:
     dec = load_decision(args.decision)
-    res = run_decision(dec, trials=args.trials, seed=args.seed, variants=args.variant)
+    res = run_decision(dec, trials=args.trials, seed=args.seed, variants=args.variant,
+                       timing_profile=args.timing_profile)
     print(render(res))
     if args.json:
-        Path(args.json).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+        Path(args.json).write_text(json.dumps(strip_private(res), indent=1) + "\n", encoding="utf-8")
         print(f"\nJSON result written to {args.json}")
     return 0
 
@@ -621,4 +627,131 @@ def add_parser(sub) -> None:
     a.add_argument("--seed", type=int, default=19)
     a.add_argument("--variant", action="append", help="lobby variant(s) to run; default: those listed in the decision")
     a.add_argument("--json", help="also write the full result as JSON")
+    a.add_argument("--timing-profile", default="original", choices=["original", "live"],
+                   help="combat timing profile (live: Requiem lands 0.90 s after mana spend)")
     a.set_defaults(func=cmd_advise)
+
+    t = sub.add_parser("advise-timing", help="run decisions under the original and live timing profiles, paired by trial")
+    t.add_argument("decisions", nargs="+", help="decision JSON files")
+    t.add_argument("--trials", type=int, default=20_000)
+    t.add_argument("--seed", type=int, default=19)
+    t.add_argument("--json", help="also write the comparison as JSON")
+    t.add_argument("--markdown", help="also write the results table as Markdown")
+    t.set_defaults(func=cmd_advise_timing)
+
+
+def strip_private(res: dict[str, Any]) -> dict[str, Any]:
+    out = dict(res)
+    out["variants"] = [{k: v for k, v in var.items() if not k.startswith("_")} for var in res["variants"]]
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Timing-profile comparison
+# ---------------------------------------------------------------------------
+
+def recommendation(var: dict[str, Any]) -> dict[str, Any]:
+    """The advisor's recommendation for one lobby, read from its unchanged objective and tie-breaks.
+
+    Objective: next-fight win probability. Plans whose paired 95% interval against the leader includes
+    zero are tied on win probability; the verdict then names the plan that keeps the most gold.
+    Score margin: win probability of the leader minus the runner-up, with the paired 95% interval.
+    """
+    plans = sorted(var["plans"], key=lambda p: -p["win"]["p"])
+    group = var["indistinguishable_on_win"]
+    by = {p["name"]: p for p in var["plans"]}
+    lead, second = plans[0]["name"], plans[1]["name"]
+    pt = var["_per_trial"]
+    diffs = [a - b for a, b in zip(pt[lead]["wins"], pt[second]["wins"])]
+    m, lo, hi = _mean_ci(diffs)
+    if all(d == diffs[0] for d in diffs):
+        lo = hi = m
+    if len(group) == 1:
+        rec = f"{lead} (wins most)"
+        top = lead
+    else:
+        rich = max((by[x] for x in group), key=lambda p: p["gold_left_mean"])
+        rec = f"tie {'='.join(sorted(group))} on win; most gold {rich['name']}"
+        top = rich["name"]
+    return {"text": rec, "top": top, "group": sorted(group), "leader": lead, "runner_up": second,
+            "margin": m, "margin_ci95": [lo, hi]}
+
+
+def compare_profiles(path: str | Path, *, trials: int, seed: int) -> dict[str, Any]:
+    dec = load_decision(path)
+    t0 = time.perf_counter()
+    runs = {prof: run_decision(dec, trials=trials, seed=seed, timing_profile=prof) for prof in ("original", "live")}
+    rows = []
+    for vo, vl in zip(runs["original"]["variants"], runs["live"]["variants"]):
+        ro, rl = recommendation(vo), recommendation(vl)
+        shifts = {}
+        for p in vo["plans"]:
+            a, b = vo["_per_trial"][p["name"]], vl["_per_trial"][p["name"]]
+            dw = [y - x for x, y in zip(a["wins"], b["wins"])]
+            dd = [y - x for x, y in zip(a["dur"], b["dur"])]
+            assert a["gold"] == b["gold"], "shop draws must be paired across profiles"
+            mw, lw, hw = _mean_ci(dw)
+            md, ld, hd = _mean_ci(dd)
+            shifts[p["name"]] = {
+                "win_original": p["win"]["p"],
+                "win_live": next(q for q in vl["plans"] if q["name"] == p["name"])["win"]["p"],
+                "win_change": [mw, lw, hw],
+                "trials_with_different_winner": sum(1 for d in dw if d),
+                "duration_change": [md, ld, hd],
+            }
+        flipped = ro["top"] != rl["top"] or ro["group"] != rl["group"]
+        near = (not flipped) and (ro["margin_ci95"][0] <= 0 <= ro["margin_ci95"][1] or rl["margin_ci95"][0] <= 0 <= rl["margin_ci95"][1]
+                                  or abs(ro["margin"]) < 0.02 or abs(rl["margin"]) < 0.02)
+        rows.append({
+            "decision": dec.name, "decision_file": str(Path(path)), "lobby": vo["name"],
+            "opponent": runs["original"]["opponent"],
+            "original": ro, "live": rl, "flipped": flipped, "near_tie": near,
+            "plan_shifts": shifts, "trials": trials, "seed": seed,
+        })
+    return {"rows": rows, "runtime_seconds": round(time.perf_counter() - t0, 3)}
+
+
+def _margin(r: dict[str, Any]) -> str:
+    lo, hi = r["margin_ci95"]
+    return f"{r['leader']}-{r['runner_up']} {100 * r['margin']:+.2f} [{100 * lo:+.2f}, {100 * hi:+.2f}]"
+
+
+def timing_table(rows: list[dict[str, Any]]) -> str:
+    L = ["| Scenario | Original recommendation | Live-timing recommendation | Score margin before -> after "
+         "(win pts, paired 95% CI) | Trials | Verdict |", "|---|---|---|---|---|---|"]
+    for r in rows:
+        exact_tie = all(x["margin_ci95"] == [0.0, 0.0] and len(x["group"]) > 1 for x in (r["original"], r["live"]))
+        verdict = ("FLIPPED" if r["flipped"] else
+                   "unchanged (exact tie on win in every trial; gold tie-break is shop-only)" if exact_tie else
+                   "unchanged (near tie)" if r["near_tie"] else "unchanged")
+        L.append(f"| {r['decision']} / {r['lobby']} vs {r['opponent']} | {r['original']['text']} | {r['live']['text']} | "
+                 f"{_margin(r['original'])} -> {_margin(r['live'])} | {r['trials']:,} (seed {r['seed']}) | {verdict} |")
+    return "\n".join(L)
+
+
+def cmd_advise_timing(args) -> int:
+    all_rows = []
+    total = 0.0
+    for d in args.decisions:
+        res = compare_profiles(d, trials=args.trials, seed=args.seed)
+        all_rows.extend(res["rows"])
+        total += res["runtime_seconds"]
+    print(timing_table(all_rows))
+    print()
+    changed = sum(r["flipped"] for r in all_rows)
+    print(f"{changed} of {len(all_rows)} recommendations changed under live timing. Runtime {total:.1f} s (measured).")
+    print("Per-plan win-probability change, live minus original (paired by trial), and fights whose winner changed:")
+    for r in all_rows:
+        parts = []
+        for name, s in r["plan_shifts"].items():
+            c = s["win_change"]
+            parts.append(f"{name} {100 * s['win_original']:.2f}%->{100 * s['win_live']:.2f}% "
+                         f"({100 * c[0]:+.2f} [{100 * c[1]:+.2f}, {100 * c[2]:+.2f}]; {s['trials_with_different_winner']} trials; "
+                         f"fight {s['duration_change'][0]:+.2f} s)")
+        print(f"  {r['decision']} / {r['lobby']}: " + "; ".join(parts))
+    if args.json:
+        Path(args.json).write_text(json.dumps({"rows": all_rows, "runtime_seconds": total}, indent=1) + "\n",
+                                   encoding="utf-8")
+    if args.markdown:
+        Path(args.markdown).write_text(timing_table(all_rows) + "\n", encoding="utf-8")
+    return 0

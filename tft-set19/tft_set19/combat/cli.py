@@ -34,7 +34,7 @@ def _rule_overrides(items: list[str] | None, no_crit: bool) -> dict[str, Any]:
 
 def _setup(args):
     units = apply_unit_assumptions(load_units(), parse_assumptions(args.assume))
-    rules = load_rules().with_overrides(_rule_overrides(args.rule, args.no_crit))
+    rules = load_rules().with_overrides(_rule_overrides(args.rule, args.no_crit)).with_timing_profile(args.timing_profile)
     return units, rules
 
 
@@ -124,6 +124,8 @@ def add_parsers(sub) -> None:
     common.add_argument("--rule", action="append", metavar="name=value",
                         help="override a combat rule, e.g. cast_time=0 or crit_damage=1.3")
     common.add_argument("--no-crit", action="store_true", help="crit chance 0: a fully deterministic fight")
+    common.add_argument("--timing-profile", default="original", choices=["original", "live"],
+                        help="combat timing profile (live: Requiem lands 0.90 s after mana spend)")
 
     f = sub.add_parser("fight", parents=[common], help="simulate one fight between two editable boards")
     f.add_argument("blue", help="blue board JSON")

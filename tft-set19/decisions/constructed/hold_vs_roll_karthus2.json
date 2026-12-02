@@ -1,0 +1,176 @@
+{
+  "schema": "tft-set19-decision/1",
+  "name": "constructed-hold-vs-roll-karthus2",
+  "description": "CONSTRUCTED fixture for the timing check: the shipped midgame decision plus a hold-gold plan, against Karthus 2-star. Boards come from the Ahri upgrade matchups.",
+  "objective": "Win the next fight, played immediately after the scenario deadline, against the specified opponent board. One fight only: no placement, later rounds, or season-wide comp strength.",
+  "scenario": "../../scenarios/midgame_ahri_syndra.json",
+  "variants": [
+    "base",
+    "ahri_contested"
+  ],
+  "fixture_note": "Fixture consistency: every fielded unit is one of the player's held copies, and the opponent's fielded Karthus 2-star copies are in opponents_held. Taric and Karthus share no tier with Ahri or Syndra, so the patch leaves the Ahri and Syndra odds unchanged.",
+  "scenario_patch": {
+    "player": {
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Syndra19",
+          "star": 1,
+          "count": 2,
+          "location": "bench"
+        }
+      ]
+    },
+    "lobby": {
+      "opponents_held": {
+        "DA_Karthus19": {
+          "two_star": 1
+        }
+      }
+    },
+    "assumptions": {
+      "unseen_holdings": "Opponents hold the fielded Karthus 2-star and, in the contested lobby, 3 more Ahri. Nothing else is held outside the pool.",
+      "opponent_purchases_before_deadline": "Unknown enemy shops stay unknown: opponents reserve and buy nothing before the deadline in this model."
+    },
+    "branches": [
+      {
+        "name": "H_hold_gold",
+        "description": "Buy nothing and do not roll. Take a third Ahri only if a free shop offers it.",
+        "target": {
+          "champion": "DA_19_Ahri",
+          "owned_copies_goal": 3
+        },
+        "plan": []
+      },
+      {
+        "name": "A_roll7_ahri",
+        "description": "Stay at 7. Roll for the third Ahri now and again next round, down to the reserve.",
+        "target": {
+          "champion": "DA_19_Ahri",
+          "owned_copies_goal": 3
+        },
+        "plan": [
+          {
+            "phase": 0,
+            "do": "roll"
+          },
+          {
+            "phase": 1,
+            "do": "roll"
+          }
+        ]
+      },
+      {
+        "name": "B_save_lvl8_ahri",
+        "description": "Keep the gold now. Next round, after the free shop (drawn at level 7), buy XP to reach 8, then roll for Ahri down to the reserve.",
+        "target": {
+          "champion": "DA_19_Ahri",
+          "owned_copies_goal": 3
+        },
+        "plan": [
+          {
+            "phase": 1,
+            "do": "buy_xp_to_level",
+            "level": 8
+          },
+          {
+            "phase": 1,
+            "do": "roll"
+          }
+        ]
+      },
+      {
+        "name": "C_roll7_syndra",
+        "description": "Stay at 7. Roll for the third Syndra as a pivot, same timings and reserve as branch A.",
+        "target": {
+          "champion": "DA_Syndra19",
+          "owned_copies_goal": 3
+        },
+        "plan": [
+          {
+            "phase": 0,
+            "do": "roll"
+          },
+          {
+            "phase": 1,
+            "do": "roll"
+          }
+        ]
+      }
+    ]
+  },
+  "opponent": {
+    "board": "../../boards/red_karthus2.json"
+  },
+  "plans": [
+    {
+      "name": "H",
+      "branch": "H_hold_gold",
+      "label": "Hold gold (no rolls)",
+      "on_hit": {
+        "board": "../../boards/blue_taric1_ahri2.json"
+      },
+      "on_miss": {
+        "board": "../../boards/blue_taric1_ahri1.json"
+      }
+    },
+    {
+      "name": "A",
+      "branch": "A_roll7_ahri",
+      "label": "Roll at 7 for Ahri",
+      "on_hit": {
+        "board": "../../boards/blue_taric1_ahri2.json"
+      },
+      "on_miss": {
+        "board": "../../boards/blue_taric1_ahri1.json"
+      }
+    },
+    {
+      "name": "B",
+      "branch": "B_save_lvl8_ahri",
+      "label": "Save, level to 8 next round, then roll for Ahri",
+      "on_hit": {
+        "board": "../../boards/blue_taric1_ahri2.json"
+      },
+      "on_miss": {
+        "board": "../../boards/blue_taric1_ahri1.json"
+      },
+      "disclosures": [
+        "Uses the same combat boards as A, so A vs B isolates the effect of levelling on the shop.",
+        "Level 8 adds a board slot. This example gives that slot no combat credit."
+      ]
+    },
+    {
+      "name": "C",
+      "branch": "C_roll7_syndra",
+      "label": "Roll at 7 for Syndra; pivot only on Syndra 2-star",
+      "on_hit": {
+        "board": "../../boards/blue_taric1_syndra2.json"
+      },
+      "on_miss": {
+        "board": "../../boards/blue_taric1_ahri1.json"
+      },
+      "disclosures": [
+        "Declared fallback: if Syndra does not reach 2-star by the deadline, keep playing Ahri 1-star."
+      ]
+    }
+  ],
+  "constructed": true
+}

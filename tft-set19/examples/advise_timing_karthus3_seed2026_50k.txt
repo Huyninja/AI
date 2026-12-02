@@ -1,0 +1,9 @@
+| Scenario | Original recommendation | Live-timing recommendation | Score margin before -> after (win pts, paired 95% CI) | Trials | Verdict |
+|---|---|---|---|---|---|
+| constructed-hold-vs-roll-karthus3 / base vs Karthus 3* | tie A=B=C=H on win; most gold H | tie A=B=C=H on win; most gold H | H-A +0.00 [+0.00, +0.00] -> H-A +0.00 [+0.00, +0.00] | 50,000 (seed 2026) | unchanged (exact tie on win in every trial; gold tie-break is shop-only) |
+| constructed-hold-vs-roll-karthus3 / ahri_contested vs Karthus 3* | tie A=B=C=H on win; most gold H | tie A=B=C=H on win; most gold H | H-A +0.00 [+0.00, +0.00] -> H-A +0.00 [+0.00, +0.00] | 50,000 (seed 2026) | unchanged (exact tie on win in every trial; gold tie-break is shop-only) |
+
+0 of 2 recommendations changed under live timing. Runtime 210.3 s (measured).
+Per-plan win-probability change, live minus original (paired by trial), and fights whose winner changed:
+  constructed-hold-vs-roll-karthus3 / base: H 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.37 s); A 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.34 s); B 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.32 s); C 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.30 s)
+  constructed-hold-vs-roll-karthus3 / ahri_contested: H 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.37 s); A 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.35 s); B 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.33 s); C 0.00%->0.00% (+0.00 [+0.00, +0.00]; 0 trials; fight +1.30 s)
