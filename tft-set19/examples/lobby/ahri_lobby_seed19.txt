@@ -1,0 +1,46 @@
+Lobby | ahri-lobby-4-5-to-4-6 | seed 19 | coach seat 0 | status done at 4-7
+Combat roster: DA_Taric19 (frontline, row 1 col 4), DA_19_Ahri (carry, row 1 col 3), DA_Karthus19 (carry, row 1 col 3), DA_Neeko19 (carry, row 1 col 3); everything else is held but does not fight.
+
+=== 4-5 planning, turn order [0, 1, 2, 3, 4, 5, 6, 7]
+  seat 0: 11 actions: refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh hold
+  seat 1: 3 actions: buy_xp buy_xp hold
+  seat 2: 10 actions: buy#1 buy_xp buy_xp buy_xp buy_xp buy_xp buy_xp buy_xp buy_xp hold
+  seat 3: 11 actions: sell(bench0) buy#1 refresh refresh refresh refresh refresh buy#2 refresh buy#1 hold
+  seat 4: 11 actions: refresh refresh refresh refresh refresh buy#0 refresh refresh refresh refresh hold
+  seat 5: 24 actions: refresh refresh buy#0 refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh hold
+  seat 6: 8 actions: refresh refresh refresh refresh refresh refresh refresh hold
+  seat 7: 3 actions: buy_xp buy_xp hold
+--- 4-5 combat: pairings [[4, 5], [3, 2], [7, 6], [1, 0]]
+  4 [Taric 2*, Karthus 1*] vs 5 [Taric 1*, Neeko 2*]: winner blue, elimination, 16.40 s (fight --seed 19 --trial 0) -> seat 4 win HP 62->62; seat 5 loss HP 25->15
+  3 [Taric 2*, Neeko 2*] vs 2 [Taric 1*, Karthus 2*]: winner blue, elimination, 17.14 s (fight --seed 19 --trial 1) -> seat 3 win HP 30->30; seat 2 loss HP 48->39
+  7 [Karthus 1*] vs 6 [Taric 1*, Ahri 1*]: winner red, elimination, 8.75 s (fight --seed 19 --trial 2) -> seat 7 loss HP 6->-3; seat 6 win HP 44->44
+  1 [Taric 3*] vs 0 [Taric 1*, Ahri 1*]: winner blue, elimination, 23.31 s (fight --seed 19 --trial 3) -> seat 1 win HP 55->55; seat 0 loss HP 40->30
+  ELIMINATED seat 7 at -3 HP, placement 8; copies returned {'DA_Amumu19': 1, 'DA_Karthus19': 1, 'DA_Kayn19': 1, 'DA_Neeko19': 1, 'DA_RenataGlasc19': 1, 'DA_Yone19': 1, 'DA_Yorick19': 1}
+  copy accounting errors after settlement: none
+
+=== 4-6 planning, turn order [1, 2, 3, 4, 5, 6, 0]
+  seat 0: 1 actions: hold
+  seat 1: 4 actions: buy_xp buy_xp buy_xp hold
+  seat 2: 1 actions: hold
+  seat 3: 6 actions: refresh buy#3 refresh refresh refresh hold
+  seat 4: 7 actions: refresh refresh buy#4 refresh refresh refresh hold
+  seat 5: 1 actions: hold
+  seat 6: 1 actions: hold
+--- 4-6 combat: pairings [[0, 5], [6, 4], [2, 1]], ghost [3, 6]
+  0 [Taric 1*, Ahri 1*] vs 5 [Taric 1*, Neeko 2*]: winner blue, elimination, 25.50 s (fight --seed 19 --trial 100) -> seat 0 win HP 30->30; seat 5 loss HP 15->7
+  6 [Taric 1*, Ahri 1*] vs 4 [Taric 2*, Karthus 2*]: winner red, elimination, 13.85 s (fight --seed 19 --trial 101) -> seat 6 loss HP 44->33; seat 4 win HP 62->62
+  2 [Taric 1*, Karthus 2*] vs 1 [Taric 3*]: winner red, elimination, 24.62 s (fight --seed 19 --trial 102) -> seat 2 loss HP 39->29; seat 1 win HP 55->55
+  3 [Taric 2*, Neeko 2*] vs ghost of seat 6 [Taric 1*, Ahri 1*]: winner blue, elimination, 15.71 s (fight --seed 19 --trial 103) -> seat 3 win HP 30->30
+  copy accounting errors after settlement: none
+
+Seats:
+  0: coach: Ahri pair + Taric     coach                alive          HP  30  gold  24  lvl 8 (14 XP)  streak win 1  lineup [Taric 1*, Ahri 1*]  holdings [Ahri 1*, Taric 1*, Ahri 1*]
+  1: Taric 3-star econ            seat1_econ_cap       alive          HP  55  gold  63  lvl 8 (44 XP)  streak win 5  lineup [Taric 3*]  holdings [Taric 3*, Lux 1*]
+  2: Karthus 2-star tempo         seat2_fast8          alive          HP  29  gold  17  lvl 8 (6 XP)  streak loss 2  lineup [Taric 1*, Karthus 2*]  holdings [Karthus 2*, Taric 1*, Swain 1*, Swain 1*]
+  3: Neeko reroll                 seat3_cheap_reroll   alive          HP  30  gold  40  lvl 6 (8 XP)  streak win 2  lineup [Taric 2*, Neeko 2*]  holdings [Neeko 2*, Taric 2*, Braum 1*, Camille 2*, Elise 1*, Elise 1*, Garen 1*, Lux 2*, Swain 1*]
+  4: slow roll above 50           seat4_slow_roll_50   alive          HP  62  gold  62  lvl 8 (4 XP)  streak win 4  lineup [Taric 2*, Karthus 2*]  holdings [Karthus 2*, Taric 2*]
+  5: all-in at 4-5                seat5_all_in_4_5     alive          HP   7  gold  13  lvl 8 (44 XP)  streak loss 5  lineup [Taric 1*, Neeko 2*]  holdings [Neeko 2*, Taric 1*]
+  6: Ahri contest                 seat6_ahri_contest   alive          HP  33  gold  24  lvl 8 (54 XP)  streak loss 1  lineup [Taric 1*, Ahri 1*]  holdings [Ahri 1*, Taric 1*, Ahri 1*]
+  7: level-9 greedy, low HP       seat7_level9_greedy  out (place 8)  HP  -3  gold  42  lvl 9 (0 XP)  streak loss 5  lineup [-]  holdings [-]
+Actions: 102; copy accounting errors: none
+JSON written to examples/lobby/ahri_lobby_seed19.json

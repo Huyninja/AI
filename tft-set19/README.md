@@ -424,6 +424,17 @@ python -m tft_set19 episode-compare episodes/ahri_pair_vs_taric3_4-5_to_4-6.json
 
 See [research/EPISODE_4-5_TO_4-6.md](research/EPISODE_4-5_TO_4-6.md).
 
+## Eight-seat lobby (4-5 to entry to 4-7)
+
+`lobby` runs eight seats against one shared pool. Seat 0 is the coach, and seven seats run the scripted policies in `tft_set19/opponent_policies.py`. Seats buy, sell, refresh, lock and combine one action at a time. The lobby then resolves pairings, ghosts, combat, HP and eliminations (eliminated seats return all their copies), and carries the survivors into 4-6. Only an explicit restricted roster fights (Taric, Ahri, Karthus and Neeko).
+
+```bash
+python -m tft_set19 lobby lobbies/ahri_lobby_4-5.json --seed 19 --coach-policy seat6_ahri_contest --json run.json
+python -m tft_set19 lobby lobbies/ahri_lobby_4-5.json --replay examples/lobby/ahri_lobby_seed19.json
+```
+
+See [research/LOBBY_4-5.md](research/LOBBY_4-5.md).
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every

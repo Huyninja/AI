@@ -247,3 +247,19 @@ def test_custom_config_and_stage_order():
     cfg = SeatConfig(name="x", strategy="custom", roll_from="4-5", roll_floor=0, targets=(AHRI,))
     pol = make_policy(cfg)
     assert pol(obs(stage="4-5", gold=2)) == REFRESH and pol(obs(stage="4-4", gold=40)) == HOLD
+
+
+def test_sells_a_spare_bench_unit_only_to_make_room_for_a_wanted_offer():
+    pol = make_policy("seat6_ahri_contest")
+    bench = [{"champion": "DA_Lux19", "star": 1, "location": "bench", "items": 0},
+             {"champion": "DA_Swain19", "star": 1, "location": "bench", "items": 0},
+             {"champion": "DA_Swain19", "star": 1, "location": "bench", "items": 0}]
+    full = [offer(0, AHRI, 4, 20, fits=False)]
+    sells = [{"type": "sell", "location": "bench", "index": k, "champion": u["champion"], "star": 1}
+             for k, u in enumerate(bench)]
+    o = obs(stage="4-5", gold=20, level=8, bench=bench, shop=full, legal=[HOLD, REFRESH, XP, LOCK] + sells)
+    assert pol(o) is sells[0]                      # Lux is the only spare: Swain is a pair
+    no_spare = obs(stage="4-5", gold=20, level=8, bench=bench[1:], shop=full, legal=[HOLD, REFRESH, XP, LOCK] + sells[1:])
+    assert pol(no_spare) == REFRESH                # nothing spare: keeps rolling instead
+    room = [offer(0, AHRI, 4, 20)]
+    assert pol(obs(stage="4-5", gold=20, level=8, bench=bench, shop=room))["type"] == "buy"  # fits: no sale

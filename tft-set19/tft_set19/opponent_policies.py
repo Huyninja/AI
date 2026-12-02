@@ -11,7 +11,8 @@ Each decision walks the seat's rules in a fixed order and takes the first that a
 
 1. ``continue`` at a round-boundary checkpoint (it is then the only legal action);
 2. **buy**: a listed, buyable offer the seat wants (a target, a copy that combines, or a pair it collects),
-   if gold after the purchase stays at or above ``buy_floor``;
+   if gold after the purchase stays at or above ``buy_floor``; if a wanted, affordable offer does not fit
+   on the bench, **sell** a *spare* bench unit first (a 1-star with no other copy held, not a target);
 3. **level**: ``buy_xp`` while the level is below the seat's plan for this stage and gold after the
    purchase stays at or above ``xp_floor``;
 4. **lock**: when a wanted offer is visible but unaffordable, lock once (only if ``lock`` is listed);
@@ -20,7 +21,9 @@ Each decision walks the seat's rules in a fixed order and takes the first that a
 
 Planning always ends: every buy, XP purchase and refresh costs at least 1 gold, so gold strictly falls; a
 lock is chosen only while ``lock`` (not ``unlock``) is listed, so it cannot repeat without a paid action in
-between; and ``hold`` is always the fallback. Lobby and pool integration (seating these policies against
+between; a sale removes a spare unit, purchases never create one (a target is never spare and a collected
+pair leaves two copies), so sales are bounded by the spare units held at the start; and ``hold`` is always
+the fallback. Lobby and pool integration (seating these policies against
 each other in one shared pool) is the next batch; here they act on single-player observations.
 """
 
@@ -70,6 +73,8 @@ class SeatConfig:
     stop_rolling_when_targets_complete: bool = True
     # locking
     lock_unaffordable_targets: bool = False
+    # selling
+    sell_to_make_room: bool = True         # sell a spare bench unit when a wanted offer does not fit
 
     def level_target(self, stage: str) -> int:
         want = 0
@@ -196,6 +201,10 @@ class ScriptedPolicy:
         have = _copies(units)
         return bool(self.config.targets) and all(have.get(t, 0) >= 3 for t in self.config.targets)
 
+    def spare(self, unit: Mapping[str, Any], units: list[Mapping[str, Any]]) -> bool:
+        return (int(unit["star"]) == 1 and unit["champion"] not in self.config.targets
+                and _copies(units).get(unit["champion"], 0) == 1)
+
     def __call__(self, obs: Mapping[str, Any]) -> dict[str, Any]:
         o = {k: obs[k] for k in OBSERVATION_KEYS}  # KeyError if the contract is not met; nothing else is read
         legal = o["legal_actions"]
@@ -221,6 +230,14 @@ class ScriptedPolicy:
                 a = _find(legal, type="buy", slot=s["slot"])
                 if a is not None and gold - int(s["price"]) >= floor:
                     return a
+                if (a is None and c.sell_to_make_room and s.get("affordable") and not s.get("fits", True)
+                        and gold - int(s["price"]) >= floor):
+                    bench = list(o["bench"])
+                    for k, u in enumerate(bench):
+                        if u["champion"] != s["champion"] and self.spare(u, units):
+                            sell = _find(legal, type="sell", location="bench", index=k)
+                            if sell is not None:
+                                return sell
 
         # 3. level
         if int(o["level"]) < c.level_target(stage) and gold - XP_COST_HINT >= c.xp_floor:

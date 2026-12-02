@@ -1,0 +1,125 @@
+"""CLI for the eight-seat lobby: run, save/restore, and replay."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from .lobby import COMBAT_ROSTER, Lobby, LobbyError, coach_from_actions, load_lobby, replay
+from .opponent_policies import SEATS, make_policy
+
+COACH_POLICIES = ["hold", *sorted(SEATS)]
+
+
+def _coach(name: str):
+    if name == "hold":
+        return lambda obs: next(a for a in obs["legal_actions"] if a["type"] == "hold")
+    return make_policy(name)
+
+
+def _u(units: list[dict[str, Any]]) -> str:
+    return ", ".join(f"{u['champion'].replace('DA_', '').replace('19', '').strip('_')} {u['star']}*" for u in units) or "-"
+
+
+def render(lb: Lobby) -> str:
+    r = lb.result()
+    L = [f"Lobby | {r['lobby']} | seed {r['seed']} | coach seat {r['coach_seat']} | status {r['phase']} at {r['stopped_at']}",
+         "Combat roster: " + ", ".join(f"{k} ({v['role']}, row {v['hex'][0]} col {v['hex'][1]})"
+                                       for k, v in r["combat_roster"].items())
+         + "; everything else is held but does not fight."]
+    for rd in r["rounds"]:
+        L.append("")
+        L.append(f"=== {rd['stage']} planning, turn order {rd['order']}")
+        acts = [a for a in r["actions"] if a["stage"] == rd["stage"]]
+        by_seat: dict[int, list[str]] = {}
+        for a in acts:
+            by_seat.setdefault(a["seat"], []).append(a["type"] + (f"#{a['slot']}" if "slot" in a else "")
+                                                     + (f"({a['location']}{a['index']})" if a["type"] == "sell" else ""))
+        for seat in sorted(by_seat):
+            L.append(f"  seat {seat}: {len(by_seat[seat])} actions: {' '.join(by_seat[seat])}")
+        st = rd.get("settlement")
+        if not st:
+            L.append("  (planning in progress)")
+            continue
+        L.append(f"--- {rd['stage']} combat: pairings {st['pairings']}" + (f", ghost {st['ghost']}" if st["ghost"] else ""))
+        for f in st["fights"]:
+            outs = "; ".join(f"seat {o['seat']} {o['result']} HP {o['hp_before']}->{o['hp_after']}" for o in f["outcomes"])
+            trial = f" (fight --seed {f['combat_seed']} --trial {f['combat_trial']})" if "combat_trial" in f else ""
+            L.append(f"  {f['blue']} [{_u(f['blue_lineup'])}] vs {f['red']} [{_u(f['red_lineup'])}]: winner "
+                     f"{f['winner'] or 'none'}, {f['end_reason']}, {f['duration']:.2f} s{trial} -> {outs}")
+        for e in st["eliminated"]:
+            L.append(f"  ELIMINATED seat {e['seat']} at {e['hp']} HP, placement {e['placement']}; copies returned "
+                     f"{e['copies_returned']}")
+        L.append(f"  copy accounting errors after settlement: {st['conservation_errors'] or 'none'}")
+    L.append("")
+    L.append("Seats:")
+    for k, s in r["seats"].items():
+        L.append(f"  {k}: {s['label']:<28} {s['policy']:<20} {'alive' if s['alive'] else 'out (place ' + str(s['placement']) + ')':<14} "
+                 f"HP {s['hp']:>3}  gold {s['gold']:>3}  lvl {s['level']} ({s['xp']} XP)  streak {s['streak']['type']} "
+                 f"{s['streak']['length']}  lineup [{_u(s['combat_lineup'])}]  holdings [{_u(s['board'] + s['bench'])}]")
+    L.append(f"Actions: {len(r['actions'])}; copy accounting errors: {r['conservation_errors'] or 'none'}")
+    return "\n".join(L)
+
+
+def cmd_lobby(args) -> int:
+    if args.replay:
+        rec = json.loads(Path(args.replay).read_text(encoding="utf-8"))
+        lb = replay(load_lobby(args.fixture), rec["seed"], rec["actions"])
+        same = json.loads(json.dumps(lb.result())) == rec
+        print(render(lb))
+        print(f"\nReplay of {args.replay}: {len(rec['actions'])} actions; result identical: {same}")
+        return 0 if same else 1
+    if args.restore:
+        lb = Lobby.restore(json.loads(Path(args.restore).read_text(encoding="utf-8")))
+        print(f"Restored {args.restore}: {lb.phase} at {lb.stage}, {len(lb.actions)} actions so far")
+    else:
+        lb = Lobby(load_lobby(args.fixture), args.seed)
+    if args.coach_actions:
+        acts = json.loads(Path(args.coach_actions).read_text(encoding="utf-8"))
+        acts = [a for a in (acts["actions"] if isinstance(acts, dict) else acts) if a.get("seat", lb.spec.coach_seat) == lb.spec.coach_seat]
+        done = sum(1 for a in lb.actions if a["seat"] == lb.spec.coach_seat)
+        coach = coach_from_actions(acts[done:])
+    else:
+        coach = _coach(args.coach_policy)
+    while not lb.done and (args.stop_after is None or len(lb.actions) < args.stop_after):
+        seat = lb.acting_seat()
+        if seat == lb.spec.coach_seat:
+            lb.step(coach(lb.observation(seat)), seat)
+        else:
+            lb.step(lb.policies[seat](lb.observation(seat)), seat)
+    print(render(lb))
+    if args.save:
+        Path(args.save).write_text(json.dumps(lb.save(), indent=1) + "\n", encoding="utf-8")
+        print(f"Saved to {args.save}")
+    if args.json:
+        Path(args.json).write_text(json.dumps(lb.result(), indent=1) + "\n", encoding="utf-8")
+        print(f"JSON written to {args.json}")
+    if args.coach_log:
+        mine = [a for a in lb.actions if a["seat"] == lb.spec.coach_seat]
+        Path(args.coach_log).write_text(json.dumps(mine, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+def add_parser(sub) -> None:
+    p = sub.add_parser("lobby", help="eight-seat lobby from 4-5: one coach seat, seven scripted seats, shared pool")
+    p.add_argument("fixture", nargs="?", default=None, help="lobby fixture JSON (not needed with --restore)")
+    p.add_argument("--seed", type=int, default=19)
+    p.add_argument("--coach-policy", choices=COACH_POLICIES, default="hold",
+                   help="scripted stand-in for the coach seat (default hold)")
+    p.add_argument("--coach-actions", help="JSON list of coach actions (or a saved result) to play back, then hold")
+    p.add_argument("--stop-after", type=int, help="stop after this many lobby actions in total (for --save)")
+    p.add_argument("--save", help="write a save file")
+    p.add_argument("--restore", help="continue from a save file")
+    p.add_argument("--replay", help="replay a saved --json result action by action and check it is identical")
+    p.add_argument("--json", help="write the full result")
+    p.add_argument("--coach-log", help="write only the coach seat's actions")
+
+    def run(args) -> int:
+        if not args.fixture and not args.restore:
+            raise LobbyError("give a lobby fixture or --restore")
+        return cmd_lobby(args)
+    p.set_defaults(func=run)
+
+
+__all__ = ["add_parser", "render", "COMBAT_ROSTER"]
