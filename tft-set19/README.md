@@ -1,12 +1,15 @@
 # tft-set19: shop, economy and combat experiments for TFT Set 19 (patch 19.1)
 
-A TFT strategy research app, used offline. It answers two kinds of question:
+A TFT strategy research app, used offline. It answers three kinds of question:
 
 * **Shop and economy (milestone 1):** from this exact spot, what is the chance I can actually buy the
   upgrade by a deadline, and how much gold will I have left? It compares several plans at once (roll at 7,
   save to roll at 8, pivot to a different upgrade).
 * **Combat (milestone 2, [below](#combat-comparison-milestone-2)):** with the same frontline and opponent,
   how much does upgrading the carry from 1 star to 2 stars change the fight?
+* **Decision advisor (milestone 3, [below](#decision-advisor-milestone-3)):** from one starting position,
+  which shop plan gives the best chance to win the next fight against a known opponent, and what does each
+  plan gain or give up in gold and fight time?
 
 Training, a desktop UI and an overlay come in later milestones.
 
@@ -295,6 +298,82 @@ applies Ahri's fox-fires first, leaving Karthus at 302 HP. Requiem then kills Ah
 * Syndra's default run, unresolved bounce targeting, missing-field errors and explicitly labelled overrides
 * shared crit streams, reproducibility and the CLI
 
+## Decision advisor (milestone 3)
+
+```bash
+cd tft-set19
+python -m tft_set19 advise decisions/midgame_ahri_syndra.json --trials 20000 --seed 19
+python -m tft_set19 advise decisions/midgame_ahri_syndra.json --variant ahri_contested --json advise.json
+```
+
+The advisor connects the shop simulator to the combat simulator. For every lobby variant, plan and trial k:
+
+1. It runs the plan's shop branch from the scenario. These are the same streams as `compare`, so the upgrade
+   rates match `compare` for the same seed and trial count.
+2. It fields the plan's **hit board** if `TrialOutcome.bought` is true and its **miss board** otherwise.
+   Seeing the unit without buying it, whether for lack of gold or reserve, counts as a miss.
+3. It fights the fixed opponent immediately after the scenario deadline, using combat crit stream k. That is
+   the same stream as `fight --trial k`.
+
+The shop and combat streams are seeded from different material, so they are independent. Every plan and lobby
+uses combat stream k for trial k, so competing plans get the same combat luck. Fights are cached per
+(board, k). A cached result is reused only for the same board on the same combat stream, so each trial is one
+independent sample, and the 95% intervals use the number of trials. Paired differences between plans use the
+shared trials.
+
+**The decision file** (`decisions/midgame_ahri_syndra.json`) names five things, all editable:
+* the scenario and its lobby variants
+* a `scenario_patch` that keeps the fixture consistent: every fielded unit is one of the player's held
+  copies, and the opponent's fielded units are listed in `opponents_held`
+* the opponent board
+* the objective
+* for each plan, its shop branch and its hit and miss boards
+
+The advisor refuses a fixture that fields copies the player would not hold after that outcome. It also refuses
+an opponent whose fielded copies are missing from the shared pool. Unknown enemy shops stay unknown: they reserve
+and buy nothing.
+
+**The shipped example** is level 7, 52/60 XP and 40 gold, with a pair each of Ahri and Syndra. Taric 1-star is
+the frontline, and Karthus 2-star is the opponent.
+* **A:** roll at 7 for Ahri. Fields Ahri 2-star on a hit, Ahri 1-star on a miss.
+* **B:** save, level to 8, then roll for Ahri. It uses the same boards as A, so A vs B isolates the effect of
+  levelling on the shop. The extra level-8 slot gets no combat credit.
+* **C:** roll at 7 for Syndra and pivot only on Syndra 2-star. The fallback is declared before simulation: on
+  a miss it keeps playing Ahri 1-star.
+
+The full output is in `examples/advise_midgame_ahri_syndra_20k_seed19.txt`, with JSON alongside it. Run: 20,000
+trials per plan per lobby, seed 19, 41.3 s measured.
+
+| Lobby | Plan | Upgrade | Win next fight [95% CI] | Gold left | Fight s |
+|---|---|---|---|---|---|
+| base | A | 42.7% | 100% [99.98, 100] | 16.6 | 13.17 |
+| base | B | 71.8% | 100% [99.98, 100] | 18.9 | 11.82 |
+| base | C | 91.7% | 100% [99.98, 100] | 28.3 | 10.50 |
+| Ahri contested | A | 30.2% | 100% [99.98, 100] | 14.8 | 13.74 |
+| Ahri contested | B | 55.4% | 100% [99.98, 100] | 16.6 | 12.57 |
+| Ahri contested | C | 91.7% | 100% [99.98, 100] | 28.3 | 10.50 |
+
+Every board in this example beats Karthus 2-star in every trial. The verdict therefore says win probability
+cannot separate the plans, and it moves to the trade-offs. C keeps the most gold (28.3, versus 18.9 for B and
+16.6 for A) and ends the fight fastest (10.5 s). B reaches level 8 but spends 8 gold on XP. A has the lowest
+upgrade chance. When boards do differ, the verdict ranks plans by win probability with paired 95% intervals,
+not by upgrade odds. `tests/test_advisor.py` includes a case where C upgrades most often but B wins most often.
+
+**Objective.** This is one fight against one specified opponent. It does not estimate placement, later rounds,
+or the strongest comp for the season.
+
+**Tests** (`tests/test_advisor.py`):
+* fixture consistency, including three rejected fixtures
+* the shop half matching `compare` exactly
+* a guaranteed hit
+* an unaffordable offer, which counts as a miss
+* a missed Syndra pivot fielding Ahri 1-star
+* reproducibility
+* a hand-checkable case: with P(upgrade) = 0.51, the hit board cannot win and the miss board always wins, so
+  P(win) = 0.49
+* verdicts that rank by win probability
+* the CLI
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every
@@ -349,5 +428,7 @@ tft-set19/
   tft_set19/                ruleset, scenario, holdings, quests, engine, odds, exact, montecarlo,
                             coverage, experiment, report, cli
   tft_set19/combat/         data, board, sim (event-driven fight engine), compare, cli
+  tft_set19/advisor.py      shop plan -> fielded board -> next fight; the advise command
+  decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```

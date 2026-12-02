@@ -1,0 +1,78 @@
+Decision advisor | TFT Set 19, patch 19.1 (Data Dragon 16.23.1) | midgame-ahri-syndra-next-fight
+File      : decisions/midgame_ahri_syndra.json (sha256 ac9f8a21bbb4)
+Question  : Level 7, 52/60 XP, 40 gold, a pair each of Ahri and Syndra. Which shop plan gives the best chance to win the next fight against a known Karthus 2-star, and what does each plan cost in gold and fight time?
+Objective : Win the next fight, played immediately after the scenario deadline, against the specified opponent board. One fight only: no placement, later rounds, or season-wide comp strength.
+Start     : level 7 (52 XP), 40 gold; holdings Taric 1* (board), Ahri 1* (board), Ahri 1* (bench), Syndra 1* (bench), Syndra 1* (bench)
+Opponent  : red Karthus 2* (DA_Karthus19 2* @r1c4); fought right after the deadline (end of planning in phase 1 ('next round'), before its combat)
+Fixture   : Fixture consistency: every fielded unit is one of the player's held copies, and the opponent's fielded Karthus 2-star is three copies in opponents_held. Taric and Karthus share no tier with Ahri or Syndra, so the patch leaves the Ahri and Syndra odds unchanged.
+Run       : seed 19 | 20,000 trials per plan per lobby | runtime 41.3 s (measured)
+Randomness: Shop trial k draws from the shop stream (seed, chunk of 2,000 trials), identical to the compare command. Its fight draws basic-attack crits from the combat stream (seed, k, side, row, col), identical to the fight/upgrade commands with --trial k. The two streams use different seed material and are independent. Every plan and lobby uses combat stream k for trial k. Fights are cached per (board, k), so each trial is one independent sample and intervals use the number of trials.
+Fights simulated (independent samples per board): Taric 1* + Ahri 2*: 18,956 fights, 18,956 won; Taric 1* + Ahri 1*: 19,080 fights, 19,080 won; Taric 1* + Syndra 2*: 18,333 fights, 18,333 won; cache reuses 63,631
+
+==============================================================================================================
+Lobby: base - scenario as written | opponents hold DA_Karthus19 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+A        42.7%  100.00% [99.98, 100.00]             16.6    13.17  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+B        71.8%  100.00% [99.98, 100.00]             18.9    11.82  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+C        91.7%  100.00% [99.98, 100.00]             28.3    10.50  Taric 1* + Syndra 2* -> Taric 1* + Ahri 1*
+  A Roll at 7 for Ahri: | hit 8,540 trials, wins 100.0%, 10.50 s, 24.2 gold | miss 11,460 trials, wins 100.0%, 15.15 s, 11.0 gold
+  B Save, level to 8 next round, then roll for Ahri: | hit 14,368 trials, wins 100.0%, 10.50 s, 22.0 gold | miss 5,632 trials, wins 100.0%, 15.16 s, 11.0 gold
+  C Roll at 7 for Syndra; pivot only on Syndra 2-star: | hit 18,333 trials, wins 100.0%, 10.07 s, 29.9 gold | miss 1,667 trials, wins 100.0%, 15.12 s, 11.0 gold
+  NOTE B: Uses the same combat boards as A, so A vs B isolates the effect of levelling on the shop.
+  NOTE B: Level 8 adds a board slot. This example gives that slot no combat credit.
+  NOTE C: Declared fallback: if Syndra does not reach 2-star by the deadline, keep playing Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    A - B: win +0.00 pts [+0.00, +0.00] | gold -2.31 [-2.48, -2.15] | fight +1.35 s [+1.31, +1.40]
+    A - C: win +0.00 pts [+0.00, +0.00] | gold -11.66 [-11.85, -11.47] | fight +2.67 s [+2.63, +2.71]
+    B - C: win +0.00 pts [+0.00, +0.00] | gold -9.35 [-9.52, -9.17] | fight +1.32 s [+1.28, +1.36]
+  What each plan gains and gives up:
+    A (Roll at 7 for Ahri)
+      gets: 42.7% chance to field Taric 1* + Ahri 2*.
+      gives up: 11.7 gold vs C; 2.7 s longer fights vs C; 49.0 points of upgrade chance vs C.
+      In 57.3% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    B (Save, level to 8 next round, then roll for Ahri)
+      gets: 71.8% chance to field Taric 1* + Ahri 2*; level 8 in 100.0% of trials.
+      gives up: 8.0 gold on XP; 9.3 gold vs C; 1.3 s longer fights vs C; 19.8 points of upgrade chance vs C.
+      In 28.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    C (Roll at 7 for Syndra; pivot only on Syndra 2-star)
+      gets: 91.7% chance to field Taric 1* + Syndra 2* (the most likely upgrade); the most gold left (28.3); the shortest fights among plans tied on win chance (10.5 s).
+      gives up: nothing measured here.
+      In 8.3% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (base): All 3 plans won the next fight against Karthus 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: C keeps the most (28.3 on average; A 16.6, B 18.9). Fight length: C ends the fight fastest (10.5 s on average; A 13.2 s, B 11.8 s).
+
+==============================================================================================================
+Lobby: ahri_contested - Opponents hold three more Ahri copies; everything else unchanged. | opponents hold DA_Karthus19 3, DA_19_Ahri 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+A        30.2%  100.00% [99.98, 100.00]             14.8    13.74  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+B        55.4%  100.00% [99.98, 100.00]             16.6    12.57  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+C        91.7%  100.00% [99.98, 100.00]             28.3    10.50  Taric 1* + Syndra 2* -> Taric 1* + Ahri 1*
+  A Roll at 7 for Ahri: | hit 6,049 trials, wins 100.0%, 10.50 s, 23.6 gold | miss 13,951 trials, wins 100.0%, 15.15 s, 11.0 gold
+  B Save, level to 8 next round, then roll for Ahri: | hit 11,078 trials, wins 100.0%, 10.50 s, 21.1 gold | miss 8,922 trials, wins 100.0%, 15.14 s, 11.0 gold
+  C Roll at 7 for Syndra; pivot only on Syndra 2-star: | hit 18,333 trials, wins 100.0%, 10.07 s, 29.9 gold | miss 1,667 trials, wins 100.0%, 15.12 s, 11.0 gold
+  NOTE B: Uses the same combat boards as A, so A vs B isolates the effect of levelling on the shop.
+  NOTE B: Level 8 adds a board slot. This example gives that slot no combat credit.
+  NOTE C: Declared fallback: if Syndra does not reach 2-star by the deadline, keep playing Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    A - B: win +0.00 pts [+0.00, +0.00] | gold -1.80 [-1.95, -1.65] | fight +1.17 s [+1.13, +1.22]
+    A - C: win +0.00 pts [+0.00, +0.00] | gold -13.49 [-13.66, -13.31] | fight +3.25 s [+3.21, +3.29]
+    B - C: win +0.00 pts [+0.00, +0.00] | gold -11.68 [-11.86, -11.51] | fight +2.08 s [+2.04, +2.12]
+  What each plan gains and gives up:
+    A (Roll at 7 for Ahri)
+      gets: 30.2% chance to field Taric 1* + Ahri 2*.
+      gives up: 13.5 gold vs C; 3.2 s longer fights vs C; 61.4 points of upgrade chance vs C.
+      In 69.8% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    B (Save, level to 8 next round, then roll for Ahri)
+      gets: 55.4% chance to field Taric 1* + Ahri 2*; level 8 in 100.0% of trials.
+      gives up: 8.0 gold on XP; 11.7 gold vs C; 2.1 s longer fights vs C; 36.3 points of upgrade chance vs C.
+      In 44.6% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    C (Roll at 7 for Syndra; pivot only on Syndra 2-star)
+      gets: 91.7% chance to field Taric 1* + Syndra 2* (the most likely upgrade); the most gold left (28.3); the shortest fights among plans tied on win chance (10.5 s).
+      gives up: nothing measured here.
+      In 8.3% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (ahri_contested): All 3 plans won the next fight against Karthus 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: C keeps the most (28.3 on average; A 14.8, B 16.6). Fight length: C ends the fight fastest (10.5 s on average; A 13.7 s, B 12.6 s).
+
+Scope: this ranks plans for one fight against one specified opponent. It does not estimate placement, later rounds, or the strongest comp for the season.
+
+JSON result written to examples/advise_midgame_ahri_syndra_20k_seed19.json

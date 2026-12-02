@@ -103,6 +103,19 @@ def run_chunk(cp: CompiledBranch, seed: int, chunk: int, n: int) -> Accumulator:
     return acc
 
 
+def iter_outcomes(cp: CompiledBranch, trials: int, seed: int):
+    """Yield each trial's TrialOutcome in trial order, from the same streams as ``simulate``."""
+    k = 0
+    left = trials
+    while left > 0:
+        n = min(CHUNK_SIZE, left)
+        chooser = RandomChooser(random.Random(chunk_seed(seed, cp, k)))
+        for _ in range(n):
+            yield Session(cp, chooser).run()
+        left -= n
+        k += 1
+
+
 def _chunk_job(args):
     cp, seed, chunk, n = args
     return run_chunk(cp, seed, chunk, n)

@@ -1,0 +1,789 @@
+{
+ "tool": "tft-set19 advise",
+ "decision": "midgame-ahri-syndra-next-fight",
+ "decision_file": "/home/user/AI/tft-set19/decisions/midgame_ahri_syndra.json",
+ "decision_sha256": "ac9f8a21bbb413223ff10043d923135e01f8ecff2ef22cbcd186083c63ffae82",
+ "description": "Level 7, 52/60 XP, 40 gold, a pair each of Ahri and Syndra. Which shop plan gives the best chance to win the next fight against a known Karthus 2-star, and what does each plan cost in gold and fight time?",
+ "objective": "Win the next fight, played immediately after the scenario deadline, against the specified opponent board. One fight only: no placement, later rounds, or season-wide comp strength.",
+ "fixture_note": "Fixture consistency: every fielded unit is one of the player's held copies, and the opponent's fielded Karthus 2-star is three copies in opponents_held. Taric and Karthus share no tier with Ahri or Syndra, so the patch leaves the Ahri and Syndra odds unchanged.",
+ "patch": "19.1",
+ "data_version": "16.23.1",
+ "scenario": "midgame-ahri-vs-syndra",
+ "deadline": "end of planning in phase 1 ('next round'), before its combat",
+ "start": {
+  "level": 7,
+  "xp": 52,
+  "gold": 40,
+  "holdings": [
+   "Taric 1* (board)",
+   "Ahri 1* (board)",
+   "Ahri 1* (bench)",
+   "Syndra 1* (bench)",
+   "Syndra 1* (bench)"
+  ]
+ },
+ "opponent": "Karthus 2*",
+ "opponent_hexes": "DA_Karthus19 2* @r1c4",
+ "seed": 19,
+ "trials_per_plan": 20000,
+ "randomness": "Shop trial k draws from the shop stream (seed, chunk of 2,000 trials), identical to the compare command. Its fight draws basic-attack crits from the combat stream (seed, k, side, row, col), identical to the fight/upgrade commands with --trial k. The two streams use different seed material and are independent. Every plan and lobby uses combat stream k for trial k. Fights are cached per (board, k), so each trial is one independent sample and intervals use the number of trials.",
+ "combat_samples": [
+  {
+   "board": "Taric 1* + Ahri 2*",
+   "board_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4",
+   "independent_fights": 18956,
+   "wins": 18956,
+   "duration_mean": 10.503283920658367
+  },
+  {
+   "board": "Taric 1* + Ahri 1*",
+   "board_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+   "independent_fights": 19080,
+   "wins": 19080,
+   "duration_mean": 15.148661525157232
+  },
+  {
+   "board": "Taric 1* + Syndra 2*",
+   "board_hexes": "DA_Taric19 1* @r1c4, DA_Syndra19 2* @r4c4",
+   "independent_fights": 18333,
+   "wins": 18333,
+   "duration_mean": 10.074281001472754
+  }
+ ],
+ "combat_cache_reuses": 63631,
+ "combat_rule_overrides": {},
+ "variants": [
+  {
+   "name": "base",
+   "description": "scenario as written",
+   "opponents_held": {
+    "DA_Karthus19": 3
+   },
+   "plans": [
+    {
+     "name": "A",
+     "label": "Roll at 7 for Ahri",
+     "branch": "A_roll7_ahri",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "7": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 8540,
+      "n": 20000,
+      "p": 0.427,
+      "ci95": [
+       0.42015939607463704,
+       0.43386864118955426
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 20000,
+      "n": 20000,
+      "p": 1.0,
+      "ci95": [
+       0.9998079639438954,
+       1.0
+      ]
+     },
+     "gold_left_mean": 16.6204,
+     "gold_left_ci95": [
+      16.49333165837771,
+      16.74746834162229
+     ],
+     "duration_mean": 13.168218825,
+     "duration_ci95": [
+      13.135000977460233,
+      13.201436672539767
+     ],
+     "on_hit": {
+      "trials": 8540,
+      "win": {
+       "k": 8540,
+       "n": 8540,
+       "p": 1.0,
+       "ci95": [
+        0.9995503827125994,
+        1.0
+       ]
+      },
+      "gold_mean": 24.162529274004683,
+      "duration_mean": 10.503249414519907
+     },
+     "on_miss": {
+      "trials": 11460,
+      "win": {
+       "k": 11460,
+       "n": 11460,
+       "p": 1.0,
+       "ci95": [
+        0.9996649064945208,
+        1.0
+       ]
+      },
+      "gold_mean": 11.0,
+      "duration_mean": 15.154155890052357
+     }
+    },
+    {
+     "name": "B",
+     "label": "Save, level to 8 next round, then roll for Ahri",
+     "branch": "B_save_lvl8_ahri",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+     "spend_xp_mean": 8.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Uses the same combat boards as A, so A vs B isolates the effect of levelling on the shop.",
+      "Level 8 adds a board slot. This example gives that slot no combat credit."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 14368,
+      "n": 20000,
+      "p": 0.7184,
+      "ci95": [
+       0.7121250079295955,
+       0.724591110721098
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 20000,
+      "n": 20000,
+      "p": 1.0,
+      "ci95": [
+       0.9998079639438954,
+       1.0
+      ]
+     },
+     "gold_left_mean": 18.9351,
+     "gold_left_ci95": [
+      18.824491005525775,
+      19.04570899447422
+     ],
+     "duration_mean": 11.815113760000001,
+     "duration_ci95": [
+      11.78535705063069,
+      11.844870469369312
+     ],
+     "on_hit": {
+      "trials": 14368,
+      "win": {
+       "k": 14368,
+       "n": 14368,
+       "p": 1.0,
+       "ci95": [
+        0.9997327093517067,
+        1.0
+       ]
+      },
+      "gold_mean": 22.045517817371937,
+      "duration_mean": 10.503027561247215
+     },
+     "on_miss": {
+      "trials": 5632,
+      "win": {
+       "k": 5632,
+       "n": 5632,
+       "p": 1.0,
+       "ci95": [
+        0.9993183877068292,
+        1.0
+       ]
+      },
+      "gold_mean": 11.0,
+      "duration_mean": 15.162424573863637
+     }
+    },
+    {
+     "name": "C",
+     "label": "Roll at 7 for Syndra; pivot only on Syndra 2-star",
+     "branch": "C_roll7_syndra",
+     "target": {
+      "champion": "DA_Syndra19",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Syndra 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_Syndra19 2* @r4c4",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "7": 20000
+     },
+     "disclosures": [
+      "Declared fallback: if Syndra does not reach 2-star by the deadline, keep playing Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 18333,
+      "n": 20000,
+      "p": 0.91665,
+      "ci95": [
+       0.912738736428993,
+       0.9204012399254549
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 20000,
+      "n": 20000,
+      "p": 1.0,
+      "ci95": [
+       0.9998079639438954,
+       1.0
+      ]
+     },
+     "gold_left_mean": 28.28245,
+     "gold_left_ci95": [
+      28.145092399055613,
+      28.419807600944388
+     ],
+     "duration_mean": 10.495031115,
+     "duration_ci95": [
+      10.472440222463458,
+      10.517622007536541
+     ],
+     "on_hit": {
+      "trials": 18333,
+      "win": {
+       "k": 18333,
+       "n": 18333,
+       "p": 1.0,
+       "ci95": [
+        0.999790505969672,
+        1.0
+       ]
+      },
+      "gold_mean": 29.853924616811216,
+      "duration_mean": 10.074281001472754
+     },
+     "on_miss": {
+      "trials": 1667,
+      "win": {
+       "k": 1667,
+       "n": 1667,
+       "p": 1.0,
+       "ci95": [
+        0.99770088370718,
+        1.0
+       ]
+      },
+      "gold_mean": 11.0,
+      "duration_mean": 15.12227276544691
+     }
+    }
+   ],
+   "paired": [
+    {
+     "a": "A",
+     "b": "B",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": -2.3147,
+      "ci95": [
+       -2.4818423204012534,
+       -2.147557679598747
+      ]
+     },
+     "duration": {
+      "mean": 1.3531050649999998,
+      "ci95": [
+       1.309462820130801,
+       1.3967473098691987
+      ]
+     }
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": -11.66205,
+      "ci95": [
+       -11.849687664154601,
+       -11.4744123358454
+      ]
+     },
+     "duration": {
+      "mean": 2.67318771,
+      "ci95": [
+       2.6332448589493618,
+       2.7131305610506384
+      ]
+     }
+    },
+    {
+     "a": "B",
+     "b": "C",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": -9.34735,
+      "ci95": [
+       -9.52428050246347,
+       -9.170419497536532
+      ]
+     },
+     "duration": {
+      "mean": 1.3200826450000003,
+      "ci95": [
+       1.282859383740175,
+       1.3573059062598256
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "All 3 plans won the next fight against Karthus 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length.",
+    "Gold: C keeps the most (28.3 on average; A 16.6, B 18.9).",
+    "Fight length: C ends the fight fastest (10.5 s on average; A 13.2 s, B 11.8 s)."
+   ],
+   "explanations": {
+    "A": {
+     "gains": [
+      "42.7% chance to field Taric 1* + Ahri 2*"
+     ],
+     "gives_up": [
+      "11.7 gold vs C",
+      "2.7 s longer fights vs C",
+      "49.0 points of upgrade chance vs C"
+     ],
+     "on_miss": "in 57.3% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%"
+    },
+    "B": {
+     "gains": [
+      "71.8% chance to field Taric 1* + Ahri 2*",
+      "level 8 in 100.0% of trials"
+     ],
+     "gives_up": [
+      "8.0 gold on XP",
+      "9.3 gold vs C",
+      "1.3 s longer fights vs C",
+      "19.8 points of upgrade chance vs C"
+     ],
+     "on_miss": "in 28.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%"
+    },
+    "C": {
+     "gains": [
+      "91.7% chance to field Taric 1* + Syndra 2* (the most likely upgrade)",
+      "the most gold left (28.3)",
+      "the shortest fights among plans tied on win chance (10.5 s)"
+     ],
+     "gives_up": [],
+     "on_miss": "in 8.3% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "A",
+    "B",
+    "C"
+   ],
+   "runtime_seconds": 31.835
+  },
+  {
+   "name": "ahri_contested",
+   "description": "Opponents hold three more Ahri copies; everything else unchanged.",
+   "opponents_held": {
+    "DA_Karthus19": 3,
+    "DA_19_Ahri": 3
+   },
+   "plans": [
+    {
+     "name": "A",
+     "label": "Roll at 7 for Ahri",
+     "branch": "A_roll7_ahri",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "7": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 6049,
+      "n": 20000,
+      "p": 0.30245,
+      "ci95": [
+       0.2961227145260179,
+       0.30885315891974907
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 20000,
+      "n": 20000,
+      "p": 1.0,
+      "ci95": [
+       0.9998079639438954,
+       1.0
+      ]
+     },
+     "gold_left_mean": 14.7971,
+     "gold_left_ci95": [
+      14.686894767293321,
+      14.90730523270668
+     ],
+     "duration_mean": 13.744700685,
+     "duration_ci95": [
+      13.713359948931192,
+      13.776041421068808
+     ],
+     "on_hit": {
+      "trials": 6049,
+      "win": {
+       "k": 6049,
+       "n": 6049,
+       "p": 1.0,
+       "ci95": [
+        0.9993653462019734,
+        1.0
+       ]
+      },
+      "gold_mean": 23.554471813522895,
+      "duration_mean": 10.503471648206315
+     },
+     "on_miss": {
+      "trials": 13951,
+      "win": {
+       "k": 13951,
+       "n": 13951,
+       "p": 1.0,
+       "ci95": [
+        0.9997247221452116,
+        1.0
+       ]
+      },
+      "gold_mean": 11.0,
+      "duration_mean": 15.150061909540536
+     }
+    },
+    {
+     "name": "B",
+     "label": "Save, level to 8 next round, then roll for Ahri",
+     "branch": "B_save_lvl8_ahri",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+     "spend_xp_mean": 8.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Uses the same combat boards as A, so A vs B isolates the effect of levelling on the shop.",
+      "Level 8 adds a board slot. This example gives that slot no combat credit."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 11078,
+      "n": 20000,
+      "p": 0.5539,
+      "ci95": [
+       0.5470011649462584,
+       0.5607781335668934
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 20000,
+      "n": 20000,
+      "p": 1.0,
+      "ci95": [
+       0.9998079639438954,
+       1.0
+      ]
+     },
+     "gold_left_mean": 16.5975,
+     "gold_left_ci95": [
+      16.49300961966739,
+      16.70199038033261
+     ],
+     "duration_mean": 12.573423544999999,
+     "duration_ci95": [
+      12.5403887145395,
+      12.606458375460498
+     ],
+     "on_hit": {
+      "trials": 11078,
+      "win": {
+       "k": 11078,
+       "n": 11078,
+       "p": 1.0,
+       "ci95": [
+        0.9996533555515148,
+        1.0
+       ]
+      },
+      "gold_mean": 21.105614731901063,
+      "duration_mean": 10.503791298068244
+     },
+     "on_miss": {
+      "trials": 8922,
+      "win": {
+       "k": 8922,
+       "n": 8922,
+       "p": 1.0,
+       "ci95": [
+        0.9995696250220871,
+        1.0
+       ]
+      },
+      "gold_mean": 11.0,
+      "duration_mean": 15.143182122842411
+     }
+    },
+    {
+     "name": "C",
+     "label": "Roll at 7 for Syndra; pivot only on Syndra 2-star",
+     "branch": "C_roll7_syndra",
+     "target": {
+      "champion": "DA_Syndra19",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Syndra 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_Syndra19 2* @r4c4",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "7": 20000
+     },
+     "disclosures": [
+      "Declared fallback: if Syndra does not reach 2-star by the deadline, keep playing Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 18333,
+      "n": 20000,
+      "p": 0.91665,
+      "ci95": [
+       0.912738736428993,
+       0.9204012399254549
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 20000,
+      "n": 20000,
+      "p": 1.0,
+      "ci95": [
+       0.9998079639438954,
+       1.0
+      ]
+     },
+     "gold_left_mean": 28.28245,
+     "gold_left_ci95": [
+      28.145092399055613,
+      28.419807600944388
+     ],
+     "duration_mean": 10.495031115,
+     "duration_ci95": [
+      10.472440222463458,
+      10.517622007536541
+     ],
+     "on_hit": {
+      "trials": 18333,
+      "win": {
+       "k": 18333,
+       "n": 18333,
+       "p": 1.0,
+       "ci95": [
+        0.999790505969672,
+        1.0
+       ]
+      },
+      "gold_mean": 29.853924616811216,
+      "duration_mean": 10.074281001472754
+     },
+     "on_miss": {
+      "trials": 1667,
+      "win": {
+       "k": 1667,
+       "n": 1667,
+       "p": 1.0,
+       "ci95": [
+        0.99770088370718,
+        1.0
+       ]
+      },
+      "gold_mean": 11.0,
+      "duration_mean": 15.12227276544691
+     }
+    }
+   ],
+   "paired": [
+    {
+     "a": "A",
+     "b": "B",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": -1.8004,
+      "ci95": [
+       -1.9513717479476695,
+       -1.6494282520523305
+      ]
+     },
+     "duration": {
+      "mean": 1.17127714,
+      "ci95": [
+       1.1268155925349053,
+       1.2157386874650946
+      ]
+     }
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": -13.48535,
+      "ci95": [
+       -13.662181729242155,
+       -13.308518270757846
+      ]
+     },
+     "duration": {
+      "mean": 3.24966957,
+      "ci95": [
+       3.211744972757316,
+       3.287594167242684
+      ]
+     }
+    },
+    {
+     "a": "B",
+     "b": "C",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": -11.68495,
+      "ci95": [
+       -11.857129858060558,
+       -11.512770141939443
+      ]
+     },
+     "duration": {
+      "mean": 2.07839243,
+      "ci95": [
+       2.038531921412136,
+       2.1182529385878643
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "All 3 plans won the next fight against Karthus 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length.",
+    "Gold: C keeps the most (28.3 on average; A 14.8, B 16.6).",
+    "Fight length: C ends the fight fastest (10.5 s on average; A 13.7 s, B 12.6 s)."
+   ],
+   "explanations": {
+    "A": {
+     "gains": [
+      "30.2% chance to field Taric 1* + Ahri 2*"
+     ],
+     "gives_up": [
+      "13.5 gold vs C",
+      "3.2 s longer fights vs C",
+      "61.4 points of upgrade chance vs C"
+     ],
+     "on_miss": "in 69.8% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%"
+    },
+    "B": {
+     "gains": [
+      "55.4% chance to field Taric 1* + Ahri 2*",
+      "level 8 in 100.0% of trials"
+     ],
+     "gives_up": [
+      "8.0 gold on XP",
+      "11.7 gold vs C",
+      "2.1 s longer fights vs C",
+      "36.3 points of upgrade chance vs C"
+     ],
+     "on_miss": "in 44.6% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%"
+    },
+    "C": {
+     "gains": [
+      "91.7% chance to field Taric 1* + Syndra 2* (the most likely upgrade)",
+      "the most gold left (28.3)",
+      "the shortest fights among plans tied on win chance (10.5 s)"
+     ],
+     "gives_up": [],
+     "on_miss": "in 8.3% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "A",
+    "B",
+    "C"
+   ],
+   "runtime_seconds": 9.451
+  }
+ ],
+ "runtime_seconds": 41.313
+}

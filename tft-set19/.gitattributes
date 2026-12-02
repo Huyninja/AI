@@ -6,3 +6,4 @@ research/riot-16.23.1/*.json -text
 boards/*.json text eol=lf
 matchups/*.json text eol=lf
 combatdata/*.json text eol=lf
+decisions/*.json text eol=lf

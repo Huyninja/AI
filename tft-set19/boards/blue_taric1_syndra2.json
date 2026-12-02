@@ -1,0 +1,8 @@
+{
+  "name": "Taric 1-star front, Syndra 2-star back",
+  "notes": ["Same hexes as blue_taric1_ahri1.json: only the carry changes."],
+  "units": [
+    {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4, "slot": "frontline"},
+    {"champion": "DA_Syndra19", "star": 2, "row": 4, "col": 4, "slot": "carry"}
+  ]
+}
