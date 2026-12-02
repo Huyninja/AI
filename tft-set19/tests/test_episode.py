@@ -9,7 +9,7 @@ from tft_set19.cli import main
 from tft_set19.combat.board import load_board
 from tft_set19.combat.data import load_rules, load_units
 from tft_set19.combat.sim import FightResult, run_fight
-from tft_set19.episode import POLICIES, Episode, EpisodeError, load_episode, play, replay
+from tft_set19.episode import POLICIES, Episode, EpisodeError, load_episode, play, replay, run_policy
 
 from .conftest import ROOT
 
@@ -30,9 +30,12 @@ def test_observation_and_legal_actions_one_at_a_time():
     assert (obs["stage"], obs["gold"], obs["level"], obs["xp"], obs["hp"]) == ("4-5", 30, 8, 10, 40)
     assert obs["streak"] == {"type": "loss", "length": 2}
     assert [u["champion"] for u in obs["board"]] == [AHRI, TARIC] and obs["bench"][0]["champion"] == AHRI
-    assert obs["copies"][AHRI] == {"bag": 10, "mine": 2, "held_by_opponents": 0, "reserved_in_my_shop": 0, "in_pool": 8}
-    assert obs["copies"][TARIC]["held_by_opponents"] == 9
-    assert AHRI not in obs["shop"] and obs["next_opponent"]["board"] == "DA_Taric19 3* @r1c4"
+    assert obs["owned_copies"] == {AHRI: 2, TARIC: 1}
+    assert (obs["refresh_cost"], obs["xp_purchase_cost"], obs["xp_purchase_amount"]) == (2, 4, 4)
+    assert AHRI not in obs["shop"]
+    assert [(u["champion"], u["row"], u["col"]) for u in obs["fielded_board"]] == [(AHRI, 1, 3), (TARIC, 1, 4)]
+    assert ep.snapshot()["copies"][AHRI] == {"bag": 10, "mine": 2, "held_by_opponents": 0,
+                                          "reserved_in_my_shop": 0, "in_pool": 8}
     types = [a["type"] for a in obs["legal_actions"]]
     assert types[:2] == ["hold", "refresh"] and "buy_xp" in types and "lock" in types
     assert any(a["type"] == "buy" for a in obs["legal_actions"])  # bench has 1 free slot
@@ -156,7 +159,7 @@ def test_unaffordable_sighting_is_visible_but_not_buyable():
     slot = obs["shop_slots"][0]
     assert slot["champion"] == AHRI and not slot["affordable"] and slot["fits"] and not slot["buyable"]
     assert not any(a["type"] == "buy" and a["champion"] == AHRI for a in obs["legal_actions"])
-    assert obs["unbuyable_target_sightings"] == 1 and {"type": "refresh"} in obs["legal_actions"]
+    assert ep.snapshot()["unbuyable_target_sightings"] == 1 and {"type": "refresh"} in obs["legal_actions"]
     assert ep._sightings()[0]["why_not"] == "unaffordable"
     with pytest.raises(EpisodeError):
         ep.step({"type": "buy", "slot": 0})
@@ -175,6 +178,64 @@ def test_instant_combine_at_full_bench():
     assert [(u["champion"], u["star"]) for u in snap["board"]] == [(AHRI, 2), (TARIC, 1)]
     assert snap["bench"] == [] and snap["bench_free"] == 1 and snap["gold"] == 26
     assert ep.fielded_board().describe() == "DA_19_Ahri 2* @r1c3, DA_Taric19 1* @r1c4"
+
+
+def test_public_view_hides_fixture_knowledge_until_a_visible_event():
+    base = Episode(load_episode(MAIN), seed=19, episode=1)
+    sold_out = Episode(load_episode(MAIN, "ahri_sold_out"), seed=2026)
+    other_opponent = Episode(load_episode(CONTROL, patch={"episode": {"tracked": [AHRI]}}))
+    assert base.copies()[AHRI]["in_pool"] == 8 and sold_out.copies()[AHRI]["in_pool"] == 0
+    assert base.spec.rounds[0].opponent != other_opponent.spec.rounds[0].opponent
+    assert base.observation() == sold_out.observation() == other_opponent.observation()
+    for action in ({"type": "lock"}, {"type": "buy_xp"}):
+        assert base.step(action) == sold_out.step(action) == other_opponent.step(action)
+    assert Episode.restore(sold_out.save()).observation() == base.observation()
+    public = base.observation()
+    public["board"][0]["star"] = 3
+    public["legal_actions"].clear()
+    assert base.observation() == sold_out.observation()
+
+
+def test_policy_sees_only_player_state_at_every_decision():
+    ep = Episode(load_episode(MAIN), seed=19, episode=1)
+    forbidden = {"copies", "held_by_opponents", "in_pool", "next_opponent", "seed", "target_sightings",
+                 "unbuyable_target_sightings", "combat_trial", "tracked", "variant", "knowledge_note"}
+    stages = []
+
+    def check_view(value):
+        if isinstance(value, dict):
+            assert forbidden.isdisjoint(value)
+            for child in value.values():
+                check_view(child)
+        elif isinstance(value, list):
+            for child in value:
+                check_view(child)
+
+    def choose(obs):
+        check_view(obs)
+        stages.append((obs["stage"], obs["phase"]))
+        if obs["phase"] == "combat_settled":
+            assert all(not offer.get("buyable") for offer in obs["shop_slots"])
+            return obs["legal_actions"][0]
+        return {"type": "hold"}
+
+    assert run_policy(ep, choose, max_steps=4) is ep
+    assert stages == [("4-5", "planning"), ("4-5", "combat_settled"), ("4-6", "planning"), ("4-6", "combat_settled")]
+    check_view(ep.observation())
+    assert ep.observation()["legal_actions"] == []
+
+
+def test_stale_labelled_purchase_leaves_the_episode_untouched():
+    ep = Episode(load_episode(MAIN))
+    stale = next(a for a in ep.legal_actions() if a["type"] == "buy")
+    fresh = ep.step({"type": "refresh"})
+    assert stale["champion"] != fresh["shop"][stale["slot"]]
+    saved = ep.save()
+    for invalid in (stale, {"type": "buy", "slot": True}, {"type": "buy", "slot": 1.0}):
+        with pytest.raises(EpisodeError):
+            ep.step(invalid)
+        assert ep.save() == saved
+    assert ep.observation() == fresh
 
 
 def test_elimination_before_the_cutoff():

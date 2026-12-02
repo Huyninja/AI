@@ -24,7 +24,7 @@ import json
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from . import holdings as H
 from .combat.board import Board, Placement, board_from_dict, load_board
@@ -265,16 +265,23 @@ class Episode:
             }
         return out
 
-    def snapshot(self) -> dict[str, Any]:
-        """Complete externally meaningful state (used for openings, settlements, save checks and equality)."""
+    def _player_state(self) -> dict[str, Any]:
         s = self.shop
+        units = self._units()
         return {
             "stage": self.stage, "phase": self.phase, "gold": s.gold, "level": s.level, "xp": s.xp,
             "xp_to_next": self.spec.cp.xp_next.get(s.level), "hp": self.hp, "streak": dict(self.streak),
             "shop": [self._ids(c) for c in s.shop], "shop_locked": s.locked,
-            "board": [u for u in self._units() if u["location"] == "board"],
-            "bench": [u for u in self._units() if u["location"] == "bench"],
-            "bench_free": s.bench_free, "item_bench": list(self.item_bench), "copies": self.copies(),
+            "board": [u for u in units if u["location"] == "board"],
+            "bench": [u for u in units if u["location"] == "bench"],
+            "bench_free": s.bench_free, "item_bench": list(self.item_bench),
+        }
+
+    def snapshot(self) -> dict[str, Any]:
+        """Diagnostic state for openings, settlement and replay. Includes hidden pool information."""
+        s = self.shop
+        return {
+            **self._player_state(), "copies": self.copies(),
             "target_sightings": s.seen_offers, "unbuyable_target_sightings": s.unbuyable,
             "paid_refreshes": s.rolls, "free_shops": s.free_shops,
         }
@@ -300,8 +307,15 @@ class Episode:
 
     # ---- observation and legal actions ------------------------------------
     def observation(self) -> dict[str, Any]:
+        """Detached player view for policies. Only the player's holdings and offers are visible."""
         s, cp = self.shop, self.spec.cp
-        obs = self.snapshot()
+        obs = self._player_state()
+        obs["owned_copies"] = {
+            cp.ids[c]: H.copies_of(s.units, c) for c in sorted({u[0] for u in s.units})
+        }
+        obs["refresh_cost"] = cp.refresh_cost
+        obs["xp_purchase_cost"] = cp.xp_cost
+        obs["xp_purchase_amount"] = cp.xp_amount
         slots = []
         for i, c in enumerate(s.shop):
             if c is None:
@@ -310,15 +324,10 @@ class Episode:
             price = cp.price[c]
             place = H.can_place(s.units, s.bench_free, c, cp.combine_free)
             slots.append({"slot": i, "champion": cp.ids[c], "price": price, "affordable": s.gold >= price,
-                          "fits": place, "buyable": s.gold >= price and place,
+                          "fits": place, "buyable": self.phase == "planning" and s.gold >= price and place,
                           "combines_on_buy": cp.combine_free and sum(1 for u in s.units if u[0] == c and u[1] == 1) >= 2})
         obs["shop_slots"] = slots
-        if self.phase == "planning":
-            r = self.spec.rounds[self.round]
-            obs["next_opponent"] = {"stage": r.stage, "board": r.opponent.describe(), "source": "scripted fixture"}
-            obs["fielded_board"] = self.fielded_board().describe()
-        obs["knowledge_note"] = ("copies.held_by_opponents and copies.in_pool are fixture knowledge (scouted lobby), "
-                                 "not on-screen values")
+        obs["fielded_board"] = [dataclasses.asdict(p) for p in self.fielded_board().units]
         obs["legal_actions"] = self.legal_actions()
         return obs
 
@@ -376,8 +385,15 @@ class Episode:
         if self.done:
             raise EpisodeError(f"the episode has ended ({self.phase} at {self.stage})")
         a = {k: action[k] for k in ("type", "slot") if k in action}
-        legal = [{k: x[k] for k in ("type", "slot") if k in x} for x in self.legal_actions()]
-        if a not in legal:
+        candidate = a
+        if a.get("type") == "buy":
+            slot = a.get("slot")
+            if type(slot) is not int or not 0 <= slot < len(self.shop.shop):
+                raise EpisodeError("buy requires a valid integer slot")
+            offered = self._ids(self.shop.shop[slot])
+            candidate = {**a, "champion": action.get("champion", offered)}
+        legal = self.legal_actions()
+        if candidate not in legal:
             raise EpisodeError(f"illegal action {action!r} at {self.stage}; legal: {legal}")
         self.actions.append({"stage": self.stage, **a})
         s, cp = self.shop, self.spec.cp
@@ -657,7 +673,7 @@ class Episode:
 
 def policy_hold(obs: dict[str, Any], target: str, goal: int, **_: Any) -> dict[str, Any]:
     """Never refresh. Buy the target only if a shop already offers it and it is still needed."""
-    if obs["copies"][target]["mine"] < goal:
+    if obs["owned_copies"].get(target, 0) < goal:
         for a in obs["legal_actions"]:
             if a["type"] == "buy" and a["champion"] == target:
                 return a
@@ -667,12 +683,12 @@ def policy_hold(obs: dict[str, Any], target: str, goal: int, **_: Any) -> dict[s
 def policy_roll(obs: dict[str, Any], target: str, goal: int, reserve: int = 10,
                 roll_stages: tuple[str, ...] = ("4-5",), **_: Any) -> dict[str, Any]:
     """Buy the target when offered; in ``roll_stages`` refresh while gold stays at or above ``reserve``."""
-    need = obs["copies"][target]["mine"] < goal
+    need = obs["owned_copies"].get(target, 0) < goal
     if need:
         for a in obs["legal_actions"]:
             if a["type"] == "buy" and a["champion"] == target:
                 return a
-        if obs["stage"] in roll_stages and obs["gold"] - 2 >= reserve and {"type": "refresh"} in obs["legal_actions"]:
+        if obs["stage"] in roll_stages and obs["gold"] - obs["refresh_cost"] >= reserve and {"type": "refresh"} in obs["legal_actions"]:
             return {"type": "refresh"}
     return {"type": "hold"}
 
@@ -680,16 +696,27 @@ def policy_roll(obs: dict[str, Any], target: str, goal: int, reserve: int = 10,
 POLICIES = {"hold": policy_hold, "roll": policy_roll}
 
 
-def play(ep: Episode, policy, max_steps: int = 500, **kw: Any) -> Episode:
-    """Run a scripted player; at each round boundary checkpoint it continues to the next round."""
+def run_policy(ep: Episode, choose_action: Callable[[dict[str, Any]], dict[str, Any]],
+               max_steps: int = 500) -> Episode:
+    """Run a coach or opponent from its player view, including the continue action at checkpoints."""
+    obs = ep.observation()
     for _ in range(max_steps):
         if ep.done:
             return ep
-        if ep.phase == "combat_settled":
-            ep.step({"type": "continue"})
-            continue
-        ep.step(policy(ep.observation(), ep.spec.target, ep.spec.goal, **kw))
+        obs = ep.step(choose_action(obs))
+    if ep.done:
+        return ep
     raise EpisodeError("policy did not finish the episode")
+
+
+def play(ep: Episode, policy, max_steps: int = 500, **kw: Any) -> Episode:
+    """Run an existing goal-directed policy and handle the round boundary on its behalf."""
+    def choose_action(obs: dict[str, Any]) -> dict[str, Any]:
+        if obs["phase"] == "combat_settled":
+            return {"type": "continue"}
+        return policy(obs, ep.spec.target, ep.spec.goal, **kw)
+
+    return run_policy(ep, choose_action, max_steps)
 
 
 def replay(spec: EpisodeSpec, seed: int, episode: int, actions: list[dict[str, Any]]) -> Episode:
