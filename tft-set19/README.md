@@ -194,6 +194,7 @@ See `scenarios/midgame_ahri_syndra.json`. Every field below is editable.
 * `current_shop`:
   * `{offers: [ids or null], guaranteed?: id}` for an existing shop, whose offers are reserved.
   * `{generate_at_start: true}` for a fresh free shop at phase 0.
+  * `null` for no shop on screen: the first shop is the next roll or free shop.
 * `pending_guarantees`, `special_shop_slots`, `track_quests` (default: Tibbers).
 * `timeline`:
   * `economy`: `{model: fixture}` uses each phase's `income`. `{model: base_plus_interest, base, interest_per_gold,
