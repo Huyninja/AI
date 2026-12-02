@@ -127,7 +127,8 @@ def cmd_lobby(args) -> int:
         return 0
     if args.replay:
         rec = json.loads(Path(args.replay).read_text(encoding="utf-8"))
-        lb = replay(load_lobby(args.fixture), rec["seed"], rec["actions"], rec.get("policy_overrides"))
+        spec = load_lobby(args.fixture, expected_sha256=rec["fixture_sha256"])
+        lb = replay(spec, rec["seed"], rec["actions"], rec.get("policy_overrides"))
         same = json.loads(json.dumps(lb.result())) == rec
         print(render(lb))
         print(f"\nReplay of {args.replay}: {len(rec['actions'])} actions; result identical: {same}")

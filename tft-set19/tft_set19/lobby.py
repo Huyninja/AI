@@ -120,9 +120,16 @@ class LobbySpec:
     assumptions: dict[str, str]
 
 
-def load_lobby(path: str | Path, patch: dict[str, Any] | None = None) -> LobbySpec:
+def load_lobby(path: str | Path, patch: dict[str, Any] | None = None, *,
+               expected_sha256: str | None = None) -> LobbySpec:
     p = Path(path).resolve()
-    raw = p.read_bytes()
+    raw = p.read_bytes().replace(b"\r\n", b"\n")
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and expected_sha256 != digest:
+        # Old Windows saves recorded the CRLF checkout's hash. Preserve their replay identity.
+        if expected_sha256 != hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest():
+            raise LobbyError("the lobby fixture changed since this recording")
+        digest = expected_sha256
     doc = json.loads(raw.decode("utf-8"))
     if doc.get("schema") != SCHEMA:
         raise LobbyError(f"{p.name}: schema must be {SCHEMA!r}")
@@ -183,7 +190,7 @@ def load_lobby(path: str | Path, patch: dict[str, Any] | None = None) -> LobbySp
     rules_doc = load_rules_doc(base / doc["settlement_rules"])
     return LobbySpec(
         name=doc.get("name", p.stem), description=doc.get("description", ""), path=p,
-        sha256=hashlib.sha256(raw).hexdigest(), patch=patch, seats=seats, cps=cps, rounds=list(doc["rounds"]),
+        sha256=digest, patch=patch, seats=seats, cps=cps, rounds=list(doc["rounds"]),
         cutoff=doc["cutoff"], coach_seat=coach, timing_profile=doc.get("timing_profile", "live"),
         rules={k: v["value"] for k, v in rules_doc["rules"].items()},
         rule_status={k: v["status"] for k, v in rules_doc["rules"].items()},
@@ -679,24 +686,23 @@ class Lobby:
 
     # ---- save / restore ---------------------------------------------------------
     def save(self) -> dict[str, Any]:
-        return {
+        return copy.deepcopy({
             "schema": SAVE_SCHEMA, "fixture": _portable(self.spec.path), "fixture_sha256": self.spec.sha256,
             "patch": self.spec.patch, "seed": self.seed, "overrides": self.overrides, "pool": list(self.pool),
-            "seats": [{k: copy.deepcopy(getattr(s, k)) for k in _SEAT_FIELDS} for s in self.sessions],
+            "seats": [{k: getattr(s, k) for k in _SEAT_FIELDS} for s in self.sessions],
             "hp": self.hp, "streak": self.streak, "alive": self.alive, "placement": self.placement,
             "round": self.round, "phase": self.phase, "shop_draws": self.shop_draws, "actions": self.actions,
             "ledger": self.ledger, "rounds_log": self.rounds_log, "last_opponent": self.last_opponent,
             "turn_order": self.turn_order, "turn_idx": self.turn_idx, "planning_actions": self.planning_actions,
-        }
+        })
 
     @classmethod
     def restore(cls, saved: dict[str, Any]) -> "Lobby":
         if saved.get("schema") != SAVE_SCHEMA:
             raise LobbyError("not a lobby save")
         fx = Path(saved["fixture"])
-        spec = load_lobby(fx if fx.is_absolute() else ROOT / fx, saved.get("patch") or None)
-        if spec.sha256 != saved["fixture_sha256"]:
-            raise LobbyError("the lobby fixture changed since this save was written")
+        spec = load_lobby(fx if fx.is_absolute() else ROOT / fx, saved.get("patch") or None,
+                          expected_sha256=saved["fixture_sha256"])
         lb = cls(spec, saved["seed"], overrides=saved.get("overrides"), _fresh=False)
         saved = json.loads(json.dumps(saved))
         intkeys = lambda d: {int(k): v for k, v in d.items()}  # noqa: E731
@@ -732,12 +738,11 @@ def replay(spec: LobbySpec, seed: int, actions: list[dict[str, Any]],
         if seat is None or a["seat"] != seat or a["stage"] != lb.stage:
             raise LobbyError(f"replay diverged at action {k}: log says seat {a['seat']} at {a['stage']}, "
                              f"lobby has seat {seat} at {lb.stage}")
-        act = {x: a[x] for x in ("type", "slot", "location", "index") if x in a}
         if seat != spec.coach_seat:
             mine = lb.policies[seat](lb.observation(seat))
-            if {x: mine[x] for x in act} != act:
-                raise LobbyError(f"replay diverged at action {k}: seat {seat} policy chose {mine}, log has {act}")
-        lb.step(act, seat)
+            if lb._match(seat, mine) != lb._match(seat, a):
+                raise LobbyError(f"replay diverged at action {k}: seat {seat} policy chose {mine}, log has {a}")
+        lb.step(a, seat)
     return lb
 
 
@@ -746,8 +751,7 @@ def coach_from_actions(actions: list[dict[str, Any]]) -> Callable[[dict[str, Any
     it = iter(actions)
 
     def coach(obs: dict[str, Any]) -> dict[str, Any]:
-        a = next(it, {"type": "hold"})
-        return {k: a[k] for k in ("type", "slot", "location", "index") if k in a}
+        return next(it, {"type": "hold"})
     return coach
 
 
@@ -770,7 +774,7 @@ def replay_log(spec: LobbySpec, seed: int, actions: list[dict[str, Any]], *, cap
         if a["type"] == "skip":
             lb._skip_turn(a["seat"], a.get("note", ""))
         else:
-            lb.step({x: a[x] for x in ("type", "slot", "location", "index") if x in a}, a["seat"])
+            lb.step(a, a["seat"])
     return lb
 
 
