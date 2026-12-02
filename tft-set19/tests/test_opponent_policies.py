@@ -263,3 +263,16 @@ def test_sells_a_spare_bench_unit_only_to_make_room_for_a_wanted_offer():
     assert pol(no_spare) == REFRESH                # nothing spare: keeps rolling instead
     room = [offer(0, AHRI, 4, 20)]
     assert pol(obs(stage="4-5", gold=20, level=8, bench=bench, shop=room))["type"] == "buy"  # fits: no sale
+
+
+def test_fields_into_empty_hexes_and_upgrades_but_never_loops():
+    pol = make_policy("seat1_econ_cap")
+    f1 = {"type": "field", "index": 0, "champion": "DA_Karthus19", "star": 1, "hex": [1, 3], "replaces": None}
+    f2 = {"type": "field", "index": 1, "champion": "DA_Neeko19", "star": 2, "hex": [1, 3], "replaces": None}
+    assert pol(obs(gold=10, legal=[HOLD, LOCK, f1, f2])) is f2          # the higher star fills the empty hex
+    up = {"type": "field", "index": 0, "champion": AHRI, "star": 2, "hex": [1, 3],
+          "replaces": {"champion": "DA_Neeko19", "star": 1}}
+    side = {"type": "field", "index": 1, "champion": "DA_Karthus19", "star": 1, "hex": [1, 3],
+            "replaces": {"champion": "DA_Neeko19", "star": 1}}
+    assert pol(obs(gold=10, legal=[HOLD, LOCK, side, up])) is up        # a swap only for a higher star
+    assert pol(obs(gold=10, legal=[HOLD, LOCK, side])) == HOLD           # equal star: no swap, so no loop

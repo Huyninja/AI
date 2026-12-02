@@ -18,6 +18,13 @@ are held but do not fight. Pairings are seeded per round; with an odd number of 
 a ghost (a copy of another seat's lineup) that reserves no copies and whose result does not touch its owner.
 After combat: HP, streaks, win gold, eliminations (all of an eliminated seat's copies return to the pool),
 then interest, income, streak gold, auto XP and new shops for survivors, with the episode's settlement rules.
+
+Calendar mode (a fixture with ``"calendar"``): the lobby follows an explicit round calendar (PvP, PvE and
+selection rounds, from ``calendars/``) to its cutoff, ending early when one seat remains. PvE and selection
+rounds have no sourced 19.1 rules here, so their outcomes come from the fixture's ``scenario_outcomes`` and
+every record carries that provenance. With ``"field_mode": "fielded"`` only units the seat actually placed on
+its board fight: seats move units with ``field`` and ``bench`` actions, onto the roster hexes only. Fixtures
+without a calendar keep the original two-round behaviour and output exactly.
 """
 
 from __future__ import annotations
@@ -68,14 +75,27 @@ def _seed_int(material: str) -> int:
     return int.from_bytes(hashlib.sha256(material.encode()).digest()[:8], "big")
 
 
+# Coach plans that differ only in what they do at 4-5 (otherwise the same Ahri-first play).
+COACH_PLANS = {
+    "ahri_roll_4_5": dataclasses.replace(SEATS["seat6_ahri_contest"], name="ahri_roll_4_5",
+                                         description="At 4-5: roll to 10 gold for the third Ahri. Afterwards: buy Ahri when "
+                                                     "offered, field, level 8 at 4-1+, never roll."),
+    "ahri_hold_4_5": dataclasses.replace(SEATS["seat6_ahri_contest"], name="ahri_hold_4_5", roll_from=None,
+                                         roll_until=None,
+                                         description="At 4-5: hold (no refresh). Afterwards: the same as ahri_roll_4_5."),
+}
+
+
 def _hold_policy(obs: dict[str, Any]) -> dict[str, Any]:
     return next(a for a in obs["legal_actions"] if a["type"] == "hold")
 
 
 def policy_by_name(name: str) -> Callable[[dict[str, Any]], dict[str, Any]]:
-    """'hold' (never acts) or a seat configuration name from opponent_policies.SEATS."""
+    """'hold' (never acts), a coach plan from COACH_PLANS, or a seat configuration from opponent_policies.SEATS."""
     if name == "hold":
         return _hold_policy
+    if name in COACH_PLANS:
+        return make_policy(COACH_PLANS[name])
     if name not in SEATS:
         raise LobbyError(f"unknown policy {name!r}; use 'hold' or one of {', '.join(sorted(SEATS))}")
     return make_policy(name)
@@ -102,6 +122,18 @@ class SeatSpec:
     shop: list[str | None] | None
 
 
+ROUND_TYPES = ("pvp", "pve", "selection")
+
+
+@dataclass
+class RoundSpec:
+    stage: str
+    type: str
+    planning: bool
+    economy_on_entry: bool
+    streak: str  # "updates" | "unchanged"
+
+
 @dataclass
 class LobbySpec:
     name: str
@@ -118,6 +150,36 @@ class LobbySpec:
     rules: dict[str, Any]
     rule_status: dict[str, str]
     assumptions: dict[str, str]
+    calendar: list[RoundSpec] = dataclasses.field(default_factory=list)
+    calendar_meta: dict[str, Any] | None = None   # None: legacy two-round fixture (no calendar)
+    field_mode: str = "auto_lineup"
+    scenario_outcomes: dict[str, Any] = dataclasses.field(default_factory=dict)
+
+
+def _load_calendar(doc: dict[str, Any], base: Path) -> tuple[list[RoundSpec], str, dict[str, Any] | None]:
+    if "calendar" not in doc:
+        cal = [RoundSpec(st, "pvp", True, True, "updates") for st in doc["rounds"]]
+        return cal, doc["cutoff"], None
+    ref = doc["calendar"]
+    meta = json.loads((base / ref).read_text(encoding="utf-8")) if isinstance(ref, str) else copy.deepcopy(ref)
+    if meta.get("schema") != "tft-set19-calendar/1":
+        raise LobbyError("calendar schema must be tft-set19-calendar/1")
+    types = meta["round_types"]
+    for t in types:
+        if t not in ROUND_TYPES:
+            raise LobbyError(f"calendar: unknown round type {t!r}")
+    start = doc.get("start", meta["rounds"][0]["stage"])
+    stages = [r["stage"] for r in meta["rounds"]]
+    if start not in stages:
+        raise LobbyError(f"start stage {start} is not in the calendar")
+    cal = []
+    for r in meta["rounds"][stages.index(start):]:
+        t = types[r["type"]]
+        cal.append(RoundSpec(r["stage"], r["type"], bool(t["planning"]), bool(t["economy_on_entry"]), t["streak"]))
+    if not cal[0].planning:
+        raise LobbyError("the first calendar round must have a planning phase")
+    meta = {**meta, "source": ref if isinstance(ref, str) else "inline"}
+    return cal, meta["cutoff"], meta
 
 
 def load_lobby(path: str | Path, patch: dict[str, Any] | None = None) -> LobbySpec:
@@ -181,13 +243,41 @@ def load_lobby(path: str | Path, patch: dict[str, Any] | None = None) -> LobbySp
         seats.append(SeatSpec(i, s.get("label", f"seat {i}"), s.get("policy"), int(s["hp"]),
                               {"type": s["streak"]["type"], "length": int(s["streak"]["length"])}, s.get("shop")))
     rules_doc = load_rules_doc(base / doc["settlement_rules"])
+    cal, cutoff, meta = _load_calendar(doc, base)
+    field_mode = doc.get("field_mode", "auto_lineup")
+    if field_mode not in ("auto_lineup", "fielded"):
+        raise LobbyError(f"field_mode must be auto_lineup or fielded, got {field_mode!r}")
+    if field_mode == "fielded":
+        for s in seats_doc:
+            roles: dict[str, int] = {}
+            for h in s["holdings"]:
+                if h["location"] != "board":
+                    continue
+                if h["champion"] not in COMBAT_ROSTER:
+                    raise LobbyError(f"seat {s['seat']}: {h['champion']} is on the board but outside the combat roster")
+                if h["champion"] in KDA and int(h["star"]) >= 3:
+                    raise LobbyError(f"seat {s['seat']}: a K/DA 3-star cannot be fielded (trait not modelled)")
+                role = COMBAT_ROSTER[h["champion"]]["role"]
+                roles[role] = roles.get(role, 0) + int(h.get("count", 1))
+                if roles[role] > 1:
+                    raise LobbyError(f"seat {s['seat']}: more than one {role} on the board")
+    outcomes = dict(doc.get("scenario_outcomes") or {})
+    for r in cal:
+        if r.type in ("pve", "selection"):
+            o = outcomes.get(r.stage)
+            if not o or not o.get("provenance"):
+                raise LobbyError(f"{r.stage} is a {r.type} round with no sourced rule: give scenario_outcomes"
+                                 f"[{r.stage!r}] with a provenance label")
+        elif r.stage in outcomes:
+            raise LobbyError(f"scenario_outcomes[{r.stage!r}]: {r.stage} is a {r.type} round, settled by combat")
     return LobbySpec(
         name=doc.get("name", p.stem), description=doc.get("description", ""), path=p,
-        sha256=hashlib.sha256(raw).hexdigest(), patch=patch, seats=seats, cps=cps, rounds=list(doc["rounds"]),
-        cutoff=doc["cutoff"], coach_seat=coach, timing_profile=doc.get("timing_profile", "live"),
+        sha256=hashlib.sha256(raw).hexdigest(), patch=patch, seats=seats, cps=cps, rounds=[r.stage for r in cal],
+        cutoff=cutoff, coach_seat=coach, timing_profile=doc.get("timing_profile", "live"),
         rules={k: v["value"] for k, v in rules_doc["rules"].items()},
         rule_status={k: v["status"] for k, v in rules_doc["rules"].items()},
-        assumptions=dict(doc.get("assumptions") or {}),
+        assumptions=dict(doc.get("assumptions") or {}), calendar=cal, calendar_meta=meta, field_mode=field_mode,
+        scenario_outcomes=outcomes,
     )
 
 
@@ -225,6 +315,7 @@ class Lobby:
             s.pool = self.pool
             self.sessions.append(s)
         self._share_tier_stock()
+        self.items: dict[int, list[str]] = {s.seat: [] for s in spec.seats}
         self.hp = {s.seat: s.hp for s in spec.seats}
         self.streak = {s.seat: dict(s.streak) for s in spec.seats}
         self.alive = {s.seat: True for s in spec.seats}
@@ -259,6 +350,14 @@ class Lobby:
     @property
     def stage(self) -> str:
         return self.spec.rounds[self.round] if self.round < len(self.spec.rounds) else self.spec.cutoff
+
+    @property
+    def round_spec(self) -> RoundSpec | None:
+        return self.spec.calendar[self.round] if self.round < len(self.spec.calendar) else None
+
+    @property
+    def calendar_mode(self) -> bool:
+        return self.spec.calendar_meta is not None
 
     @property
     def done(self) -> bool:
@@ -318,7 +417,14 @@ class Lobby:
         return sorted(out, key=lambda u: (u["location"], u["champion"], -u["star"]))
 
     def lineup(self, seat: int) -> list[dict[str, Any]]:
-        """The restricted-roster combat lineup: best Taric on (1,4), best carry on (1,3), from all holdings."""
+        """The combat lineup. Fielded mode: the units on the board, on their roster hexes (frontline first).
+        Auto-lineup mode (legacy): best Taric on (1,4), best carry on (1,3), from all holdings."""
+        if self.spec.field_mode == "fielded":
+            board = [u for u in self._units(seat) if u["location"] == "board" and u["champion"] in COMBAT_ROSTER
+                     and not (u["champion"] in KDA and u["star"] >= 3)]
+            board.sort(key=lambda u: (COMBAT_ROSTER[u["champion"]]["role"] != "frontline",))
+            return [{"champion": u["champion"], "star": u["star"], "row": COMBAT_ROSTER[u["champion"]]["hex"][0],
+                     "col": COMBAT_ROSTER[u["champion"]]["hex"][1]} for u in board]
         units = [u for u in self._units(seat) if u["champion"] in COMBAT_ROSTER]
         front = sorted((u for u in units if COMBAT_ROSTER[u["champion"]]["role"] == "frontline"),
                        key=lambda u: -u["star"])
@@ -344,7 +450,7 @@ class Lobby:
                 "shop": [self._id(c) for c in s.shop], "shop_locked": s.locked,
                 "board": [u for u in units if u["location"] == "board"],
                 "bench": [u for u in units if u["location"] == "bench"], "bench_free": s.bench_free,
-                "item_bench": []}
+                "item_bench": list(self.items[seat])}
 
     def snapshot(self, seat: int) -> dict[str, Any]:
         """Diagnostic state for logs, saves and results (not given to policies)."""
@@ -398,9 +504,32 @@ class Lobby:
         if s.level < cp.max_level and s.gold >= cp.xp_cost:
             acts.append({"type": "buy_xp"})
         acts.append({"type": "unlock"} if s.locked else {"type": "lock"})
+        if self.spec.field_mode == "fielded":
+            acts.extend(self._field_actions(seat, snap))
         return acts
 
-    IDENTIFYING = {"buy": ("slot",), "sell": ("location", "index")}
+    def _field_actions(self, seat: int, snap: dict[str, Any]) -> list[dict[str, Any]]:
+        """Fielded mode: put a roster unit on its role's hex (swapping out the unit there), or take one off."""
+        s = self.sessions[seat]
+        on_board = {COMBAT_ROSTER[u["champion"]]["role"]: u for u in snap["board"] if u["champion"] in COMBAT_ROSTER}
+        acts = []
+        for k, u in enumerate(snap["bench"]):
+            c = u["champion"]
+            if c not in COMBAT_ROSTER or (c in KDA and u["star"] >= 3):
+                continue
+            role = COMBAT_ROSTER[c]["role"]
+            here = on_board.get(role)
+            if here is None and len(snap["board"]) >= s.level:
+                continue
+            acts.append({"type": "field", "index": k, "champion": c, "star": u["star"],
+                         "hex": list(COMBAT_ROSTER[c]["hex"]),
+                         "replaces": None if here is None else {"champion": here["champion"], "star": here["star"]}})
+        if s.bench_free >= 1:
+            for k, u in enumerate(snap["board"]):
+                acts.append({"type": "bench", "index": k, "champion": u["champion"], "star": u["star"]})
+        return acts
+
+    IDENTIFYING = {"buy": ("slot",), "sell": ("location", "index"), "field": ("index",), "bench": ("index",)}
 
     def _match(self, seat: int, action: dict[str, Any]) -> dict[str, Any]:
         """The logged form of a legal action. Identifying keys select it; extra keys (champion, star) must agree."""
@@ -433,8 +562,11 @@ class Lobby:
         self.turn_order = self._rotation(self.round)
         self.turn_idx = 0
         self.planning_actions = {i: 0 for i in self.turn_order}
-        self.rounds_log.append({"stage": self.stage, "order": list(self.turn_order),
-                                "opening": {i: self.snapshot(i) for i in self.live()}})
+        entry = {"stage": self.stage, "order": list(self.turn_order),
+                 "opening": {i: self.snapshot(i) for i in self.live()}}
+        if self.calendar_mode:
+            entry = {"stage": self.stage, "type": self.round_spec.type, **{k: v for k, v in entry.items() if k != "stage"}}
+        self.rounds_log.append(entry)
 
     def step(self, action: dict[str, Any], seat: int | None = None) -> None:
         """Apply one action for the acting seat (the coach, when called from outside)."""
@@ -471,6 +603,26 @@ class Lobby:
         elif t in ("lock", "unlock"):
             s.locked = t == "lock"
             self._log(seat, "planning", t)
+        elif t == "field":
+            pos = self._unit_pos(seat, "bench", a["index"])
+            u = s.units[pos]
+            role = COMBAT_ROSTER[self.ids[u[0]]]["role"]
+            out = next((x for x in s.units if x[2] == "board" and self.ids[x[0]] in COMBAT_ROSTER
+                        and COMBAT_ROSTER[self.ids[x[0]]]["role"] == role), None)
+            if out is not None:
+                out[2] = "bench"
+            else:
+                s.bench_free += 1
+            u[2] = "board"
+            self._log(seat, "planning", "field", champion=self.ids[u[0]], star=u[1],
+                      hex=list(COMBAT_ROSTER[self.ids[u[0]]]["hex"]),
+                      replaced=None if out is None else {"champion": self.ids[out[0]], "star": out[1]})
+        elif t == "bench":
+            pos = self._unit_pos(seat, "board", a["index"])
+            u = s.units[pos]
+            u[2] = "bench"
+            s.bench_free -= 1
+            self._log(seat, "planning", "bench", champion=self.ids[u[0]], star=u[1])
         if t == "hold":
             self.turn_order.pop(self.turn_idx)
             if self.turn_order:
@@ -559,97 +711,211 @@ class Lobby:
         return {"seat": seat, "result": result, "counted_as": counted, "hp_before": hp0, "hp_after": self.hp[seat],
                 "hp_change": -dmg, "streak_after": dict(self.streak[seat])}
 
-    def _resolve_round(self) -> None:
+    def _settle_pvp(self, used: dict[str, str]) -> dict[str, Any]:
+        pairs, ghost = self._pairings()
+        fights = []
+        r = self.round
+        for k, (a, b) in enumerate(pairs):
+            la, lb = self.lineup(a), self.lineup(b)
+            f = self._fight(la, lb, trial=100 * r + k)
+            res_a = {"blue": "win", "red": "loss"}.get(f["winner"], "draw")
+            res_b = {"blue": "loss", "red": "win"}.get(f["winner"], "draw")
+            fights.append({"blue": a, "red": b, "blue_lineup": la, "red_lineup": lb, **f,
+                           "outcomes": [self._apply_result(a, res_a, f["red_left"], used),
+                                        self._apply_result(b, res_b, f["blue_left"], used)]})
+            self.last_opponent[a], self.last_opponent[b] = b, a
+        if ghost:
+            me, src = ghost
+            lm, lg = self.lineup(me), self.lineup(src)
+            before = (list(self.pool), [list(s.shop) for s in self.sessions])
+            f = self._fight(lm, lg, trial=100 * r + len(pairs))
+            assert before == (list(self.pool), [list(s.shop) for s in self.sessions]), "a ghost changed the pool"
+            res = {"blue": "win", "red": "loss"}.get(f["winner"], "draw")
+            fights.append({"blue": me, "red": f"ghost of seat {src}", "blue_lineup": lm, "red_lineup": lg, **f,
+                           "ghost_of": src, "outcomes": [self._apply_result(me, res, f["red_left"], used)]})
+            self.last_opponent[me] = src
+        return {"pairings": [list(p) for p in pairs], "ghost": list(ghost) if ghost else None,
+                "pairing_attempt": self._pairing_attempt, "fights": fights}
+
+    def _outcome(self, stage: str, seat: int) -> dict[str, Any]:
+        spec = self.spec.scenario_outcomes[stage]
+        o = dict(spec.get("default") or {})
+        o.update((spec.get("seats") or {}).get(str(seat), {}))
+        return o
+
+    def _grant_copy(self, seat: int, cid: str, why: str) -> str:
+        """Move one copy from the shared pool to a seat (scenario reward or selection pick)."""
+        if cid not in self.index:
+            raise LobbyError(f"{why}: unknown champion {cid!r}")
+        c = self.index[cid]
+        s = self.sessions[seat]
+        if self.pool[c] < 1:
+            return "unavailable: no copy left in the pool"
+        if not H.can_place(s.units, s.bench_free, c, s.cp.combine_free):
+            return "not taken: no bench slot and no combine"
+        s._take(c, 1)
+        s.bench_free = H.add_copy(s.units, s.bench_free, c)
+        return "taken from the pool"
+
+    def _settle_pve(self, used: dict[str, str]) -> dict[str, Any]:
         stage = self.stage
+        spec = self.spec.scenario_outcomes[stage]
+        rows = []
+        for seat in self.live():
+            o = self._outcome(stage, seat)
+            result = o.get("result")
+            if result not in ("win", "loss"):
+                raise LobbyError(f"{stage} seat {seat}: PvE outcome needs result win or loss")
+            if result == "loss" and "hp_loss" not in o:
+                raise LobbyError(f"{stage} seat {seat}: a PvE loss needs hp_loss")
+            loss = int(o.get("hp_loss", 0)) if result == "loss" else 0
+            hp0 = self.hp[seat]
+            self.hp[seat] -= loss
+            self._log(seat, "combat", "pve_result", 0, result=result, hp=[hp0, self.hp[seat]],
+                      provenance=spec["provenance"])
+            rw = o.get("rewards") or {}
+            granted = []
+            if rw.get("gold"):
+                self.sessions[seat].gold += int(rw["gold"])
+                self._log(seat, "combat", "pve_reward_gold", int(rw["gold"]), provenance=spec["provenance"])
+            for item in rw.get("items", []):
+                self.items[seat].append(item)
+            for cid in rw.get("champions", []):
+                granted.append({"champion": cid, "status": self._grant_copy(seat, cid, f"{stage} reward")})
+            if rw.get("items") or granted:
+                self._log(seat, "combat", "pve_reward", 0, items=list(rw.get("items", [])), champions=granted,
+                          provenance=spec["provenance"])
+            rows.append({"seat": seat, "result": result, "hp_before": hp0, "hp_after": self.hp[seat],
+                         "hp_change": -loss, "rewards": rw, "champions_granted": granted,
+                         "streak_after": dict(self.streak[seat])})
+        return {"provenance": spec["provenance"], "outcomes": rows,
+                "streak": "unchanged (calendar round type pve)"}
+
+    def _settle_selection(self) -> dict[str, Any]:
+        stage = self.stage
+        spec = self.spec.scenario_outcomes[stage]
+        order = sorted(self.live(), key=lambda i: (self.hp[i], i))  # lowest HP picks first (assumption)
+        picks = []
+        for seat in order:
+            o = self._outcome(stage, seat)
+            cid = o.get("champion")
+            status = "no pick" if cid is None else self._grant_copy(seat, cid, f"{stage} selection")
+            if o.get("item"):
+                self.items[seat].append(o["item"])
+            self._log(seat, "selection", "selection_pick", 0, champion=cid, item=o.get("item"), status=status,
+                      provenance=spec["provenance"])
+            picks.append({"seat": seat, "champion": cid, "item": o.get("item"), "status": status})
+        return {"provenance": spec["provenance"], "pick_order": order,
+                "pick_order_rule": "lowest HP first, then seat number (assumption)", "picks": picks}
+
+    def _eliminate(self, used: dict[str, str]) -> list[dict[str, Any]]:
+        out = [i for i in self.live() if self.hp[i] <= int(self._rule("eliminated_at_hp", used))]
+        alive_before = len(self.live())
+        out.sort(key=lambda i: (self.hp[i], -i))  # lowest HP places last
+        eliminated = []
+        for rank, i in enumerate(out):
+            s = self.sessions[i]
+            returned: dict[str, int] = {}
+            for u in s.units:
+                s._give(u[0], 3 ** (u[1] - 1))
+                returned[self.ids[u[0]]] = returned.get(self.ids[u[0]], 0) + 3 ** (u[1] - 1)
+            for c in s.shop:
+                if c is not None:
+                    s._give(c)
+                    returned[self.ids[c]] = returned.get(self.ids[c], 0) + 1
+            s.units, s.shop, s.locked = [], [None] * len(s.shop), False
+            self.alive[i] = False
+            self.placement[i] = alive_before - rank
+            eliminated.append({"seat": i, "hp": self.hp[i], "placement": self.placement[i],
+                               "copies_returned": dict(sorted(returned.items()))})
+            self._log(i, "combat", "eliminated", 0, placement=self.placement[i], copies_returned=returned)
+        return eliminated
+
+    def _round_start_economy(self, used: dict[str, str]) -> None:
+        for i in self.live():
+            s = self.sessions[i]
+            basis = s.gold
+            interest = min(basis // int(self._rule("interest_per_gold", used)), int(self._rule("interest_cap", used)))
+            s.gold += interest
+            self._log(i, "round_start", "interest", interest, basis_gold=basis)
+            base = int(self._rule("passive_income", used))
+            s.gold += base
+            self._log(i, "round_start", "passive_income", base)
+            table = self._rule("streak_gold", used)
+            n = self.streak[i]["length"]
+            sg = int(table.get(str(n), table.get("6+", 0) if n >= 6 else 0))
+            s.gold += sg
+            self._log(i, "round_start", "streak_gold", sg, streak=dict(self.streak[i]))
+            lv, xp = s.level, s.xp
+            s.add_xp(int(self._rule("auto_xp_per_round", used)))
+            self._log(i, "round_start", "auto_xp", 0, level=[lv, s.level], xp=[xp, s.xp])
+
+    def _new_shops(self, used: dict[str, str]) -> None:
+        self._rule("shop_lock", used)
+        for i in self._rotation(self.round):  # shared pool: free shops drawn in turn order
+            s = self.sessions[i]
+            if s.locked:
+                s.locked = False
+                self._log(i, "round_start", "shop_kept_locked", 0, shop=[self._id(c) for c in s.shop])
+            else:
+                old = self._draw(i, "free", paid=False)
+                self._log(i, "round_start", "free_shop", 0, released=old, shop=[self._id(c) for c in s.shop])
+
+    def _finish(self, entry: dict[str, Any], record: dict[str, Any], used: dict[str, str]) -> None:
+        record["rules_used"] = dict(sorted(used.items()))
+        record["after"] = {i: self.snapshot(i) for i in range(8)}
+        record["conservation_errors"] = self.conservation_errors()
+        entry["settlement"] = record
+
+    def _resolve_round(self) -> None:
+        """Settle the round whose planning just ended, then move through the calendar to the next planning
+        round (settling selection rounds on the way), the cutoff, or the end of the game."""
+        stage = self.stage
+        rs = self.round_spec
+        entry = self.rounds_log[-1]
         self._settling = stage
         used: dict[str, str] = {}
         try:
-            pairs, ghost = self._pairings()
-            fights = []
-            r = self.round
-            for k, (a, b) in enumerate(pairs):
-                la, lb = self.lineup(a), self.lineup(b)
-                f = self._fight(la, lb, trial=100 * r + k)
-                res_a = {"blue": "win", "red": "loss"}.get(f["winner"], "draw")
-                res_b = {"blue": "loss", "red": "win"}.get(f["winner"], "draw")
-                fights.append({"blue": a, "red": b, "blue_lineup": la, "red_lineup": lb, **f,
-                               "outcomes": [self._apply_result(a, res_a, f["red_left"], used),
-                                            self._apply_result(b, res_b, f["blue_left"], used)]})
-                self.last_opponent[a], self.last_opponent[b] = b, a
-            if ghost:
-                me, src = ghost
-                lm, lg = self.lineup(me), self.lineup(src)
-                before = (list(self.pool), [list(s.shop) for s in self.sessions])
-                f = self._fight(lm, lg, trial=100 * r + len(pairs))
-                assert before == (list(self.pool), [list(s.shop) for s in self.sessions]), "a ghost changed the pool"
-                res = {"blue": "win", "red": "loss"}.get(f["winner"], "draw")
-                fights.append({"blue": me, "red": f"ghost of seat {src}", "blue_lineup": lm, "red_lineup": lg, **f,
-                               "ghost_of": src, "outcomes": [self._apply_result(me, res, f["red_left"], used)]})
-                self.last_opponent[me] = src
-            # eliminations: all copies return to the pool
-            out = [i for i in self.live() if self.hp[i] <= int(self._rule("eliminated_at_hp", used))]
-            alive_before = len(self.live())
-            out.sort(key=lambda i: (self.hp[i], -i))  # lowest HP places last
-            eliminated = []
-            for rank, i in enumerate(out):
-                s = self.sessions[i]
-                returned: dict[str, int] = {}
-                for u in s.units:
-                    s._give(u[0], 3 ** (u[1] - 1))
-                    returned[self.ids[u[0]]] = returned.get(self.ids[u[0]], 0) + 3 ** (u[1] - 1)
-                for c in s.shop:
-                    if c is not None:
-                        s._give(c)
-                        returned[self.ids[c]] = returned.get(self.ids[c], 0) + 1
-                s.units, s.shop, s.locked = [], [None] * len(s.shop), False
-                self.alive[i] = False
-                self.placement[i] = alive_before - rank
-                eliminated.append({"seat": i, "hp": self.hp[i], "placement": self.placement[i],
-                                   "copies_returned": dict(sorted(returned.items()))})
-                self._log(i, "combat", "eliminated", 0, placement=self.placement[i], copies_returned=returned)
-            record = {"stage": stage, "pairings": [list(p) for p in pairs], "ghost": list(ghost) if ghost else None,
-                      "pairing_attempt": self._pairing_attempt, "fights": fights, "eliminated": eliminated}
-            # round start for survivors
-            live = self.live()
-            if len(live) <= 1:
-                for i in live:
-                    self.placement[i] = 1
-                self.round = len(self.spec.rounds)
-                self.phase = "done"
-                record["winner"] = live[0] if live else None
+            if rs.type == "pvp":
+                record = {"stage": stage, **self._settle_pvp(used)}
             else:
-                for i in live:
-                    s = self.sessions[i]
-                    basis = s.gold
-                    interest = min(basis // int(self._rule("interest_per_gold", used)), int(self._rule("interest_cap", used)))
-                    s.gold += interest
-                    self._log(i, "round_start", "interest", interest, basis_gold=basis)
-                    base = int(self._rule("passive_income", used))
-                    s.gold += base
-                    self._log(i, "round_start", "passive_income", base)
-                    table = self._rule("streak_gold", used)
-                    n = self.streak[i]["length"]
-                    sg = int(table.get(str(n), table.get("6+", 0) if n >= 6 else 0))
-                    s.gold += sg
-                    self._log(i, "round_start", "streak_gold", sg, streak=dict(self.streak[i]))
-                    lv, xp = s.level, s.xp
-                    s.add_xp(int(self._rule("auto_xp_per_round", used)))
-                    self._log(i, "round_start", "auto_xp", 0, level=[lv, s.level], xp=[xp, s.xp])
+                record = {"stage": stage, "type": rs.type, **self._settle_pve(used)}
+            record["eliminated"] = self._eliminate(used)
+            if self.calendar_mode and "type" not in record:
+                record = {"stage": stage, "type": rs.type, **{k: v for k, v in record.items() if k != "stage"}}
+            while True:
+                live = self.live()
+                if len(live) <= 1:
+                    for i in live:
+                        self.placement[i] = 1
+                    self.phase = "done"
+                    record["winner"] = live[0] if live else None
+                    if self.calendar_mode:
+                        record["ended_early"] = f"one seat left after {self._settling}"
+                    self._finish(entry, record, used)
+                    return
+                nxt = self.spec.calendar[self.round + 1] if self.round + 1 < len(self.spec.calendar) else None
+                economy = nxt is None or nxt.economy_on_entry
+                if economy:
+                    self._round_start_economy(used)
                 self.round += 1
-                self._rule("shop_lock", used)
-                for i in self._rotation(self.round):  # shared pool: free shops drawn in turn order
-                    s = self.sessions[i]
-                    if s.locked:
-                        s.locked = False
-                        self._log(i, "round_start", "shop_kept_locked", 0, shop=[self._id(c) for c in s.shop])
-                    else:
-                        old = self._draw(i, "free", paid=False)
-                        self._log(i, "round_start", "free_shop", 0, released=old, shop=[self._id(c) for c in s.shop])
-                self.phase = "done" if self.round >= len(self.spec.rounds) else "planning"
-            record["rules_used"] = dict(sorted(used.items()))
-            record["after"] = {i: self.snapshot(i) for i in range(8)}
-            record["conservation_errors"] = self.conservation_errors()
-            self.rounds_log[-1]["settlement"] = record
+                if economy:
+                    self._new_shops(used)
+                if nxt is None:
+                    self.phase = "done"
+                    self._finish(entry, record, used)
+                    return
+                if nxt.planning:
+                    self.phase = "planning"
+                    self._finish(entry, record, used)
+                    break
+                # a round without planning (selection): settle it now, then continue the calendar
+                self._finish(entry, record, used)
+                self._settling = self.stage
+                used = {}
+                entry = {"stage": self.stage, "type": nxt.type, "order": [], "opening": {i: self.snapshot(i) for i in self.live()}}
+                self.rounds_log.append(entry)
+                record = {"stage": self.stage, "type": nxt.type, **self._settle_selection(), "eliminated": []}
         finally:
             self._settling = None
         if self.phase == "planning":
@@ -675,7 +941,21 @@ class Lobby:
             "combat_roster": {k: {"role": v["role"], "hex": list(v["hex"])} for k, v in COMBAT_ROSTER.items()},
             "excluded_from_combat": EXCLUDED_FROM_COMBAT, "rule_status": self.spec.rule_status,
             "assumptions": self.spec.assumptions, "conservation_errors": self.conservation_errors(),
+            **({"calendar": {"source": self.spec.calendar_meta["source"], "status": self.spec.calendar_meta.get("status"),
+                             "rounds": [dataclasses.asdict(r) for r in self.spec.calendar], "cutoff": self.spec.cutoff},
+                "field_mode": self.spec.field_mode,
+                "scenario_outcome_provenance": {k: v["provenance"] for k, v in self.spec.scenario_outcomes.items()},
+                "standing": self.standing()} if self.calendar_mode else {}),
         }
+
+    def standing(self) -> list[dict[str, Any]]:
+        """Final placements for eliminated seats; survivors ranked by HP (ties: seat) and marked provisional."""
+        alive = sorted(self.live(), key=lambda i: (-self.hp[i], i))
+        rows = [{"seat": i, "place": k + 1, "hp": self.hp[i], "status": "winner" if self.placement.get(i) == 1
+                 else "alive (provisional, by HP)"} for k, i in enumerate(alive)]
+        out = sorted((i for i in range(8) if not self.alive[i]), key=lambda i: self.placement[i])
+        rows += [{"seat": i, "place": self.placement[i], "hp": self.hp[i], "status": "eliminated"} for i in out]
+        return rows
 
     # ---- save / restore ---------------------------------------------------------
     def save(self) -> dict[str, Any]:
@@ -687,6 +967,7 @@ class Lobby:
             "round": self.round, "phase": self.phase, "shop_draws": self.shop_draws, "actions": self.actions,
             "ledger": self.ledger, "rounds_log": self.rounds_log, "last_opponent": self.last_opponent,
             "turn_order": self.turn_order, "turn_idx": self.turn_idx, "planning_actions": self.planning_actions,
+            "items": self.items,
         }
 
     @classmethod
@@ -708,6 +989,7 @@ class Lobby:
         lb.hp, lb.streak, lb.alive = intkeys(saved["hp"]), intkeys(saved["streak"]), intkeys(saved["alive"])
         lb.placement, lb.last_opponent = intkeys(saved["placement"]), intkeys(saved["last_opponent"])
         lb.planning_actions = intkeys(saved["planning_actions"])
+        lb.items = intkeys(saved.get("items") or {str(i): [] for i in range(8)})
         for k in ("round", "phase", "shop_draws", "actions", "ledger", "rounds_log", "turn_order", "turn_idx"):
             setattr(lb, k, saved[k])
         if lb.conservation_errors():
@@ -838,3 +1120,61 @@ def shop_effect(spec: LobbySpec, seed: int, coach: Callable[[dict[str, Any]], di
 
 def norm_result(lb: Lobby) -> dict[str, Any]:
     return json.loads(json.dumps(lb.result()))
+
+
+# ---------------------------------------------------------------------------
+# A coach choice at one stage and its effect later
+# ---------------------------------------------------------------------------
+
+def coach_timeline(lb: Lobby) -> list[dict[str, Any]]:
+    """The coach seat round by round: result, HP, gold, level and fielded lineup after each settlement."""
+    c = lb.spec.coach_seat
+    rows = []
+    for rd in lb.rounds_log:
+        st = rd.get("settlement")
+        if not st:
+            continue
+        after = st["after"].get(c) or st["after"].get(str(c))
+        result = None
+        for f in st.get("fights", []):
+            for o in f["outcomes"]:
+                if o["seat"] == c:
+                    result = (o["result"] + (f" vs ghost of {f['ghost_of']}" if "ghost_of" in f else
+                                             f" vs seat {f['red'] if f['blue'] == c else f['blue']}"))
+        for o in st.get("outcomes", []):
+            if o["seat"] == c:
+                result = f"{o['result']} (PvE, scenario outcome)"
+        for pk in st.get("picks", []):
+            if pk["seat"] == c:
+                result = f"picks {pk['champion']} ({pk['status']})"
+        out = [e for e in st.get("eliminated", []) if e["seat"] == c]
+        rows.append({"stage": rd["stage"], "type": rd.get("type", "pvp"), "result": result,
+                     "hp": after["hp"], "gold": after["gold"], "level": after["level"],
+                     "lineup": [f"{u['champion']} {u['star']}*" for u in after["combat_lineup"]],
+                     "eliminated": out[0]["placement"] if out else None,
+                     "alive": not any(e["seat"] == c for r2 in lb.rounds_log[:lb.rounds_log.index(rd) + 1]
+                                      for e in (r2.get("settlement") or {}).get("eliminated", []))})
+    return rows
+
+
+def choice_effect(spec: LobbySpec, seed: int, plan_a: str, plan_b: str) -> dict[str, Any]:
+    """Run the same lobby and seed twice with two coach plans and line up the coach's rounds."""
+    runs = {}
+    for plan in (plan_a, plan_b):
+        lb = Lobby(spec, seed)
+        lb.run(policy_by_name(plan))
+        runs[plan] = lb
+    c = spec.coach_seat
+    tl = {k: coach_timeline(v) for k, v in runs.items()}
+    first_actions = {k: [{x: a[x] for x in ("type", "slot", "champion") if x in a} for a in v.actions
+                         if a["seat"] == c and a["stage"] == spec.calendar[0].stage] for k, v in runs.items()}
+    standing = {k: next(x for x in v.standing() if x["seat"] == c) for k, v in runs.items()}
+    diffs = []
+    for ra, rb in zip(tl[plan_a], tl[plan_b]):
+        d = {k: (ra[k], rb[k]) for k in ("result", "hp", "gold", "level", "lineup", "alive") if ra[k] != rb[k]}
+        if d:
+            diffs.append({"stage": ra["stage"], **d})
+    return {"seed": seed, "plans": [plan_a, plan_b], "coach_seat": c,
+            "plan_descriptions": {p: (COACH_PLANS[p].description if p in COACH_PLANS else p) for p in (plan_a, plan_b)},
+            "first_stage_actions": first_actions, "timelines": tl, "differences": diffs, "standing": standing,
+            "results": {k: norm_result(v) for k, v in runs.items()}}

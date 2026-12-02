@@ -6,17 +6,15 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .lobby import (COMBAT_ROSTER, Lobby, LobbyError, coach_from_actions, load_lobby, replay, replay_log,
-                    shop_effect)
+from .lobby import (COACH_PLANS, COMBAT_ROSTER, Lobby, LobbyError, choice_effect, coach_from_actions, load_lobby,
+                    policy_by_name, replay, replay_log, shop_effect)
 from .opponent_policies import SEATS, make_policy
 
-COACH_POLICIES = ["hold", *sorted(SEATS)]
+COACH_POLICIES = ["hold", *sorted(COACH_PLANS), *sorted(SEATS)]
 
 
 def _coach(name: str):
-    if name == "hold":
-        return lambda obs: next(a for a in obs["legal_actions"] if a["type"] == "hold")
-    return make_policy(name)
+    return policy_by_name(name)
 
 
 def _u(units: list[dict[str, Any]]) -> str:
@@ -25,7 +23,8 @@ def _u(units: list[dict[str, Any]]) -> str:
 
 def render(lb: Lobby) -> str:
     r = lb.result()
-    L = [f"Lobby | {r['lobby']} | seed {r['seed']} | coach seat {r['coach_seat']} | status {r['phase']} at {r['stopped_at']}",
+    L = [f"Lobby | {r['lobby']} | seed {r['seed']} | coach seat {r['coach_seat']} | status {r['phase']} at {r['stopped_at']}"
+         + (f" | calendar {r['calendar']['source']} ({r['calendar']['status']}), {r['field_mode']} mode" if "calendar" in r else ""),
          "Combat roster: " + ", ".join(f"{k} ({v['role']}, row {v['hex'][0]} col {v['hex'][1]})"
                                        for k, v in r["combat_roster"].items())
          + "; everything else is held but does not fight."]
@@ -43,6 +42,22 @@ def render(lb: Lobby) -> str:
         if not st:
             L.append("  (planning in progress)")
             continue
+        if st.get("type") in ("pve", "selection"):
+            L.append(f"--- {rd['stage']} {st['type']} (provenance: {st['provenance']})")
+            for o in st.get("outcomes", []):
+                L.append(f"  seat {o['seat']}: {o['result']} HP {o['hp_before']}->{o['hp_after']} rewards {o['rewards']}"
+                         + (f" champions {o['champions_granted']}" if o["champions_granted"] else ""))
+            if "picks" in st:
+                L.append(f"  pick order {st['pick_order']} ({st['pick_order_rule']})")
+                for pk in st["picks"]:
+                    L.append(f"  seat {pk['seat']}: {pk['champion']} + item {pk['item']}: {pk['status']}")
+            for e in st["eliminated"]:
+                L.append(f"  ELIMINATED seat {e['seat']} at {e['hp']} HP, placement {e['placement']}; copies returned "
+                         f"{e['copies_returned']}")
+            if st.get("ended_early"):
+                L.append(f"  GAME OVER: {st['ended_early']}; winner seat {st['winner']}")
+            L.append(f"  copy accounting errors after settlement: {st['conservation_errors'] or 'none'}")
+            continue
         L.append(f"--- {rd['stage']} combat: pairings {st['pairings']}" + (f", ghost {st['ghost']}" if st["ghost"] else ""))
         for f in st["fights"]:
             outs = "; ".join(f"seat {o['seat']} {o['result']} HP {o['hp_before']}->{o['hp_after']}" for o in f["outcomes"])
@@ -52,8 +67,13 @@ def render(lb: Lobby) -> str:
         for e in st["eliminated"]:
             L.append(f"  ELIMINATED seat {e['seat']} at {e['hp']} HP, placement {e['placement']}; copies returned "
                      f"{e['copies_returned']}")
+        if st.get("ended_early"):
+            L.append(f"  GAME OVER: {st['ended_early']}; winner seat {st['winner']}")
         L.append(f"  copy accounting errors after settlement: {st['conservation_errors'] or 'none'}")
     L.append("")
+    if "standing" in r:
+        L.append("Standing (eliminated seats have final places; survivors are ranked by HP, provisional): "
+                 + ", ".join(f"{x['place']}. seat {x['seat']} ({x['hp']} HP, {x['status']})" for x in r["standing"]))
     L.append("Seats:")
     for k, s in r["seats"].items():
         L.append(f"  {k}: {s['label']:<28} {s['policy']:<20} {'alive' if s['alive'] else 'out (place ' + str(s['placement']) + ')':<14} "
@@ -69,6 +89,50 @@ def _overrides(items: list[str] | None) -> dict[int, str]:
         seat, _, name = it.partition("=")
         out[int(seat)] = name
     return out
+
+
+def render_choice(r: dict[str, Any]) -> str:
+    a, b = r["plans"]
+    L = [f"Coach choice | seed {r['seed']} | coach seat {r['coach_seat']} | same lobby, same seed, two coach plans"]
+    for p in (a, b):
+        acts = r["first_stage_actions"][p]
+        L.append(f"  {p}: {r['plan_descriptions'][p]}")
+        L.append(f"    4-5 actions: " + (" ".join(x["type"] + (f"#{x['slot']}({x['champion']})" if "slot" in x else "")
+                                           for x in acts) or "-"))
+    L.append("")
+    L.append(f"{'stage':<6}{'type':<10}| {a:<58}| {b}")
+    for ra, rb in zip(r["timelines"][a], r["timelines"][b]):
+        def cell(x):
+            if not x["alive"] and x["eliminated"] is None:
+                return "(out)"
+            short = ", ".join(u.replace("DA_", "").replace("19", "").strip("_") for u in x["lineup"])
+            res = (x["result"] or "-").replace("DA_19_Ahri", "Ahri").replace(" (PvE, scenario outcome)", " (PvE)")
+            s = f"{res}; HP {x['hp']}, {x['gold']}g [{short}]"
+            return s + (f" ELIMINATED, place {x['eliminated']}" if x["eliminated"] else "")
+        L.append(f"{ra['stage']:<6}{ra['type']:<10}| {cell(ra):<58}| {cell(rb)}")
+    L.append("")
+    for p in (a, b):
+        s = r["standing"][p]
+        L.append(f"  {p}: place {s['place']} ({s['status']}), final HP {s['hp']}")
+    stage5 = [d for d in r["differences"] if d["stage"].startswith("5-")]
+    L.append(f"Stage-5 rounds where the coach's result, HP, gold, level, lineup or survival differ: "
+             f"{', '.join(d['stage'] for d in stage5) or 'none'}")
+    return "\n".join(L)
+
+
+def cmd_choice(args) -> int:
+    r = choice_effect(load_lobby(args.fixture), args.seed, args.plan_a, args.plan_b)
+    print(render_choice(r))
+    if args.json:
+        Path(args.json).write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")
+    if args.markdown:
+        Path(args.markdown).write_text("```\n" + render_choice(r) + "\n```\n", encoding="utf-8")
+    if args.runs:
+        out = Path(args.runs)
+        out.mkdir(parents=True, exist_ok=True)
+        for p, res in r["results"].items():
+            (out / f"{p}.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    return 0
 
 
 def render_shop_effect(r: dict[str, Any]) -> str:
@@ -185,6 +249,16 @@ def add_parser(sub) -> None:
             raise LobbyError("give a lobby fixture or --restore")
         return cmd_lobby(args)
     p.set_defaults(func=run)
+
+    ch = sub.add_parser("lobby-choice", help="the same lobby and seed with two coach plans, round by round")
+    ch.add_argument("fixture")
+    ch.add_argument("--seed", type=int, default=19)
+    ch.add_argument("--plan-a", choices=COACH_POLICIES, default="ahri_roll_4_5")
+    ch.add_argument("--plan-b", choices=COACH_POLICIES, default="ahri_hold_4_5")
+    ch.add_argument("--json")
+    ch.add_argument("--markdown")
+    ch.add_argument("--runs", help="directory for both full results (each replays with lobby --replay)")
+    ch.set_defaults(func=cmd_choice)
 
     e = sub.add_parser("lobby-shop-effect", help="replay a lobby without one opponent purchase and compare the coach's shops")
     e.add_argument("fixture")

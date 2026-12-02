@@ -13,6 +13,8 @@ Each decision walks the seat's rules in a fixed order and takes the first that a
 2. **buy**: a listed, buyable offer the seat wants (a target, a copy that combines, or a pair it collects),
    if gold after the purchase stays at or above ``buy_floor``; if a wanted, affordable offer does not fit
    on the bench, **sell** a *spare* bench unit first (a 1-star with no other copy held, not a target);
+2b. **field** (only when ``field`` actions are listed): put a bench unit on an empty board hex, or swap it for
+   a lower-star unit on that hex (the higher star level is fielded);
 3. **level**: ``buy_xp`` while the level is below the seat's plan for this stage and gold after the
    purchase stays at or above ``xp_floor``;
 4. **lock**: when a wanted offer is visible but unaffordable, lock once (only if ``lock`` is listed);
@@ -21,7 +23,7 @@ Each decision walks the seat's rules in a fixed order and takes the first that a
 
 Planning always ends: every buy, XP purchase and refresh costs at least 1 gold, so gold strictly falls; a
 lock is chosen only while ``lock`` (not ``unlock``) is listed, so it cannot repeat without a paid action in
-between; a sale removes a spare unit, purchases never create one (a target is never spare and a collected
+between; a field action fills an empty hex or raises the fielded star total, both bounded; a sale removes a spare unit, purchases never create one (a target is never spare and a collected
 pair leaves two copies), so sales are bounded by the spare units held at the start; and ``hold`` is always
 the fallback. Lobby and pool integration (seating these policies against
 each other in one shared pool) is the next batch; here they act on single-player observations.
@@ -238,6 +240,15 @@ class ScriptedPolicy:
                             sell = _find(legal, type="sell", location="bench", index=k)
                             if sell is not None:
                                 return sell
+
+        # 2b. field: fill an empty hex first, then upgrade a hex to a higher star (never benches a unit on its own)
+        fields = [a for a in legal if a["type"] == "field"]
+        empty = [a for a in fields if a.get("replaces") is None]
+        if empty:
+            return max(empty, key=lambda a: (int(a["star"]), -int(a["index"])))
+        better = [a for a in fields if int(a["star"]) > int(a["replaces"]["star"])]
+        if better:
+            return max(better, key=lambda a: (int(a["star"]), -int(a["index"])))
 
         # 3. level
         if int(o["level"]) < c.level_target(stage) and gold - XP_COST_HINT >= c.xp_floor:

@@ -1,0 +1,77 @@
+[
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "refresh"
+ },
+ {
+  "stage": "4-5",
+  "seat": 0,
+  "type": "hold"
+ },
+ {
+  "stage": "4-6",
+  "seat": 0,
+  "type": "hold"
+ },
+ {
+  "stage": "4-7",
+  "seat": 0,
+  "type": "hold"
+ },
+ {
+  "stage": "5-1",
+  "seat": 0,
+  "type": "hold"
+ },
+ {
+  "stage": "5-2",
+  "seat": 0,
+  "type": "hold"
+ }
+]

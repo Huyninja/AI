@@ -1,0 +1,405 @@
+{
+  "schema": "tft-set19-lobby/1",
+  "name": "ahri-lobby-4-5-to-6-1-uncontested",
+  "description": "Eight seats from 4-5 planning to entry to 6-1 on the round calendar, units fight only where fielded. Ahri is uncontested: only the coach holds copies (8 of 10 left in the pool).",
+  "base_scenario": "../scenarios/ahri_third_copy_roll_vs_hold.json",
+  "settlement_rules": "../rulesets/episode_rules_19_1.json",
+  "calendar": "../calendars/set19_4-5_to_6-1.json",
+  "start": "4-5",
+  "field_mode": "fielded",
+  "timing_profile": "live",
+  "coach_seat": 0,
+  "seats": [
+    {
+      "seat": 0,
+      "label": "coach: Ahri pair + Taric",
+      "policy": null,
+      "hp": 24,
+      "gold": 30,
+      "level": 8,
+      "xp": 10,
+      "streak": {
+        "type": "loss",
+        "length": 2
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": [
+        "DA_Elise19",
+        "DA_Camille19",
+        "DA_Amumu19",
+        "DA_Braum19",
+        "DA_Garen19"
+      ]
+    },
+    {
+      "seat": 1,
+      "label": "Taric 3-star econ",
+      "policy": "seat1_econ_cap",
+      "hp": 55,
+      "gold": 58,
+      "level": 8,
+      "xp": 20,
+      "streak": {
+        "type": "win",
+        "length": 3
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 3,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Lux19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": null
+    },
+    {
+      "seat": 2,
+      "label": "Karthus 2-star tempo",
+      "policy": "seat2_fast8",
+      "hp": 40,
+      "gold": 40,
+      "level": 7,
+      "xp": 30,
+      "streak": {
+        "type": "win",
+        "length": 1
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 2,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Swain19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": null
+    },
+    {
+      "seat": 3,
+      "label": "Neeko reroll, full bench",
+      "policy": "seat3_cheap_reroll",
+      "hp": 18,
+      "gold": 45,
+      "level": 6,
+      "xp": 4,
+      "streak": {
+        "type": "loss",
+        "length": 1
+      },
+      "bench_free_slots": 2,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 2,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 2,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Lux19",
+          "star": 1,
+          "count": 2,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Swain19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Elise19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Garen19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Braum19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Amumu19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": null
+    },
+    {
+      "seat": 4,
+      "label": "slow roll above 50",
+      "policy": "seat4_slow_roll_50",
+      "hp": 62,
+      "gold": 70,
+      "level": 8,
+      "xp": 0,
+      "streak": {
+        "type": "win",
+        "length": 2
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 2,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": null
+    },
+    {
+      "seat": 5,
+      "label": "all-in at 4-5",
+      "policy": "seat5_all_in_4_5",
+      "hp": 20,
+      "gold": 45,
+      "level": 8,
+      "xp": 40,
+      "streak": {
+        "type": "loss",
+        "length": 3
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": null
+    },
+    {
+      "seat": 6,
+      "label": "Karthus tempo",
+      "policy": "seat2_fast8",
+      "hp": 30,
+      "gold": 25,
+      "level": 8,
+      "xp": 50,
+      "streak": {
+        "type": "loss",
+        "length": 1
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": null
+    },
+    {
+      "seat": 7,
+      "label": "level-9 greedy, low HP",
+      "policy": "seat7_level9_greedy",
+      "hp": 12,
+      "gold": 50,
+      "level": 8,
+      "xp": 60,
+      "streak": {
+        "type": "loss",
+        "length": 4
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": null
+    }
+  ],
+  "scenario_outcomes": {
+    "4-7": {
+      "provenance": "scenario-specified: no sourced Set 19 PvE monster stats or loot tables; outcomes constructed for this fixture",
+      "default": {
+        "result": "win",
+        "rewards": {
+          "gold": 2
+        }
+      },
+      "seats": {
+        "0": {
+          "result": "win",
+          "rewards": {
+            "gold": 2,
+            "items": [
+              "Needlessly Large Rod"
+            ]
+          }
+        },
+        "3": {
+          "result": "loss",
+          "hp_loss": 4,
+          "rewards": {
+            "gold": 1
+          }
+        },
+        "5": {
+          "result": "win",
+          "rewards": {
+            "gold": 1,
+            "champions": [
+              "DA_Neeko19"
+            ]
+          }
+        }
+      }
+    },
+    "5-4": {
+      "provenance": "scenario-specified: no sourced Set 19 selection-round contents or pick rules; picks constructed for this fixture",
+      "default": {
+        "champion": "DA_Taric19"
+      },
+      "seats": {
+        "0": {
+          "champion": "DA_19_Ahri",
+          "item": "Rabadon's Deathcap"
+        },
+        "2": {
+          "champion": "DA_Karthus19"
+        },
+        "7": {
+          "champion": null,
+          "item": "Giant's Belt"
+        }
+      }
+    },
+    "5-7": {
+      "provenance": "scenario-specified: no sourced Set 19 PvE monster stats or loot tables; outcomes constructed for this fixture",
+      "default": {
+        "result": "win",
+        "rewards": {
+          "gold": 3
+        }
+      },
+      "seats": {
+        "3": {
+          "result": "loss",
+          "hp_loss": 6,
+          "rewards": {}
+        },
+        "7": {
+          "result": "loss",
+          "hp_loss": 6,
+          "rewards": {}
+        }
+      }
+    }
+  },
+  "assumptions": {
+    "starting_state": "Constructed 4-5 lobby, not from a real game. Low HP on seats 3, 5 and 7 makes stage-5 eliminations likely.",
+    "calendar": "calendars/set19_4-5_to_6-1.json (status assumption): round types, streak handling and when income is paid.",
+    "fielding": "Only units on the board fight. A board holds at most one frontline (Taric, row 1 col 4) and one carry (Ahri, Karthus or Neeko, row 1 col 3); other units can be held but not fielded.",
+    "planning_order": "Seats act one action at a time in seat order rotated by the calendar index; real planning is simultaneous.",
+    "pve_and_selection": "Outcomes are scenario inputs with provenance labels; rewarded or picked champions come from the shared pool, lowest HP picks first.",
+    "items": "Item rewards are tracked on each seat's item bench only; combat applies no item effects.",
+    "economy": "Settlement values come from rulesets/episode_rules_19_1.json (labelled assumptions)."
+  }
+}

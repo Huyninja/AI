@@ -1,0 +1,137 @@
+Lobby | ahri-lobby-4-5-to-6-1-contested | seed 19 | coach seat 0 | status done at 6-1 | calendar ../calendars/set19_4-5_to_6-1.json (assumption), fielded mode
+Combat roster: DA_Taric19 (frontline, row 1 col 4), DA_19_Ahri (carry, row 1 col 3), DA_Karthus19 (carry, row 1 col 3), DA_Neeko19 (carry, row 1 col 3); everything else is held but does not fight.
+
+=== 4-5 planning, turn order [0, 1, 2, 3, 4, 5, 6, 7]
+  seat 0: 11 actions: refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh hold
+  seat 1: 3 actions: buy_xp buy_xp hold
+  seat 2: 10 actions: buy#1 buy_xp buy_xp buy_xp buy_xp buy_xp buy_xp buy_xp buy_xp hold
+  seat 3: 9 actions: buy#1 refresh refresh refresh refresh refresh buy#2 refresh hold
+  seat 4: 11 actions: refresh refresh refresh refresh refresh buy#0 refresh refresh refresh refresh hold
+  seat 5: 24 actions: refresh refresh buy#0 refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh hold
+  seat 6: 8 actions: refresh refresh refresh refresh refresh refresh refresh hold
+  seat 7: 3 actions: buy_xp buy_xp hold
+--- 4-5 combat: pairings [[4, 5], [3, 2], [7, 6], [1, 0]]
+  4 [Taric 2*, Karthus 1*] vs 5 [Taric 1*, Neeko 2*]: winner blue, elimination, 16.40 s (fight --seed 19 --trial 0) -> seat 4 win HP 62->62; seat 5 loss HP 20->10
+  3 [Taric 2*, Neeko 2*] vs 2 [Taric 1*, Karthus 2*]: winner blue, elimination, 17.14 s (fight --seed 19 --trial 1) -> seat 3 win HP 18->18; seat 2 loss HP 40->31
+  7 [Karthus 1*] vs 6 [Taric 1*, Ahri 1*]: winner red, elimination, 8.75 s (fight --seed 19 --trial 2) -> seat 7 loss HP 12->3; seat 6 win HP 30->30
+  1 [Taric 3*] vs 0 [Taric 1*, Ahri 1*]: winner blue, elimination, 23.31 s (fight --seed 19 --trial 3) -> seat 1 win HP 55->55; seat 0 loss HP 24->14
+  copy accounting errors after settlement: none
+
+=== 4-6 planning, turn order [1, 2, 3, 4, 5, 6, 7, 0]
+  seat 0: 1 actions: hold
+  seat 1: 4 actions: buy_xp buy_xp buy_xp hold
+  seat 2: 1 actions: hold
+  seat 3: 5 actions: refresh refresh refresh refresh hold
+  seat 4: 7 actions: refresh refresh buy#4 refresh refresh refresh hold
+  seat 5: 1 actions: hold
+  seat 6: 1 actions: hold
+  seat 7: 1 actions: hold
+--- 4-6 combat: pairings [[0, 6], [3, 5], [4, 2], [1, 7]]
+  0 [Taric 1*, Ahri 1*] vs 6 [Taric 1*, Ahri 1*]: winner blue, elimination, 25.50 s (fight --seed 19 --trial 100) -> seat 0 win HP 14->14; seat 6 loss HP 30->22
+  3 [Taric 2*, Neeko 2*] vs 5 [Taric 1*, Neeko 2*]: winner blue, elimination, 15.71 s (fight --seed 19 --trial 101) -> seat 3 win HP 18->18; seat 5 loss HP 10->-1
+  4 [Taric 2*, Karthus 2*] vs 2 [Taric 1*, Karthus 2*]: winner blue, elimination, 13.85 s (fight --seed 19 --trial 102) -> seat 4 win HP 62->62; seat 2 loss HP 31->20
+  1 [Taric 3*] vs 7 [Karthus 1*]: winner blue, elimination, 7.69 s (fight --seed 19 --trial 103) -> seat 1 win HP 55->55; seat 7 loss HP 3->-7
+  ELIMINATED seat 7 at -7 HP, placement 8; copies returned {'DA_Gragas19': 1, 'DA_KSante19': 1, 'DA_Karthus19': 1, 'DA_Kennen19': 1, 'DA_MissFortune19': 1, 'DA_Neeko19': 1, 'DA_Vi19': 1}
+  ELIMINATED seat 5 at -1 HP, placement 7; copies returned {'DA_19_Ahri': 1, 'DA_Aurora19': 1, 'DA_DrMundo19': 1, 'DA_Ekko19': 1, 'DA_Neeko19': 3, 'DA_Taric19': 1, 'DA_Yuumi19': 1}
+  copy accounting errors after settlement: none
+
+=== 4-7 planning, turn order [2, 3, 4, 6, 0, 1]
+  seat 0: 1 actions: hold
+  seat 1: 4 actions: buy_xp buy_xp buy_xp hold
+  seat 2: 1 actions: hold
+  seat 3: 7 actions: refresh refresh refresh refresh buy#3 refresh hold
+  seat 4: 6 actions: refresh buy#4 refresh refresh refresh hold
+  seat 6: 1 actions: hold
+--- 4-7 pve (provenance: scenario-specified: no sourced Set 19 PvE monster stats or loot tables; outcomes constructed for this fixture)
+  seat 0: win HP 14->14 rewards {'gold': 2, 'items': ['Needlessly Large Rod']}
+  seat 1: win HP 55->55 rewards {'gold': 2}
+  seat 2: win HP 20->20 rewards {'gold': 2}
+  seat 3: loss HP 18->14 rewards {'gold': 1}
+  seat 4: win HP 62->62 rewards {'gold': 2}
+  seat 6: win HP 22->22 rewards {'gold': 2}
+  copy accounting errors after settlement: none
+
+=== 5-1 planning, turn order [3, 4, 6, 0, 1, 2]
+  seat 0: 1 actions: hold
+  seat 1: 4 actions: buy_xp buy_xp buy_xp hold
+  seat 2: 3 actions: refresh buy#3 hold
+  seat 3: 6 actions: refresh refresh refresh refresh refresh hold
+  seat 4: 7 actions: refresh refresh refresh refresh refresh refresh hold
+  seat 6: 1 actions: hold
+--- 5-1 combat: pairings [[4, 6], [1, 0], [3, 2]]
+  4 [Taric 2*, Karthus 2*] vs 6 [Taric 1*, Ahri 1*]: winner blue, elimination, 13.85 s (fight --seed 19 --trial 300) -> seat 4 win HP 62->62; seat 6 loss HP 22->8
+  1 [Taric 3*] vs 0 [Taric 1*, Ahri 1*]: winner blue, elimination, 21.77 s (fight --seed 19 --trial 301) -> seat 1 win HP 55->55; seat 0 loss HP 14->1
+  3 [Taric 2*, Neeko 2*] vs 2 [Taric 1*, Karthus 2*]: winner blue, elimination, 18.57 s (fight --seed 19 --trial 302) -> seat 3 win HP 14->14; seat 2 loss HP 20->8
+  copy accounting errors after settlement: none
+
+=== 5-2 planning, turn order [4, 6, 0, 1, 2, 3]
+  seat 0: 1 actions: hold
+  seat 1: 1 actions: hold
+  seat 2: 5 actions: refresh refresh refresh refresh hold
+  seat 3: 6 actions: refresh refresh refresh refresh refresh hold
+  seat 4: 8 actions: refresh refresh refresh refresh refresh refresh refresh hold
+  seat 6: 1 actions: hold
+--- 5-2 combat: pairings [[6, 2], [0, 3], [1, 4]]
+  6 [Taric 1*, Ahri 1*] vs 2 [Taric 1*, Karthus 2*]: winner red, elimination, 16.40 s (fight --seed 19 --trial 400) -> seat 6 loss HP 8->-4; seat 2 win HP 8->8
+  0 [Taric 1*, Ahri 1*] vs 3 [Taric 2*, Neeko 2*]: winner red, elimination, 17.14 s (fight --seed 19 --trial 401) -> seat 0 loss HP 1->-13; seat 3 win HP 14->14
+  1 [Taric 3*] vs 4 [Taric 2*, Karthus 2*]: winner red, elimination, 23.57 s (fight --seed 19 --trial 402) -> seat 1 loss HP 55->43; seat 4 win HP 62->62
+  ELIMINATED seat 0 at -13 HP, placement 6; copies returned {'DA_19_Ahri': 2, 'DA_Bard19': 1, 'DA_Draven19': 1, 'DA_Ekko19': 1, 'DA_Galio19': 1, 'DA_Locke19': 1, 'DA_Taric19': 1}
+  ELIMINATED seat 6 at -4 HP, placement 5; copies returned {'DA_19_Ahri': 2, 'DA_Jax19': 1, 'DA_Leona19': 1, 'DA_Mel19': 1, 'DA_RenataGlasc19': 1, 'DA_Taric19': 1, 'DA_Yorick19': 1}
+  copy accounting errors after settlement: none
+
+=== 5-3 planning, turn order [2, 3, 4, 1]
+  seat 1: 1 actions: hold
+  seat 2: 5 actions: refresh refresh refresh refresh hold
+  seat 3: 6 actions: refresh refresh refresh refresh refresh hold
+  seat 4: 8 actions: refresh refresh refresh refresh refresh refresh refresh hold
+--- 5-3 combat: pairings [[1, 2], [4, 3]]
+  1 [Taric 3*] vs 2 [Taric 1*, Karthus 2*]: winner blue, elimination, 21.54 s (fight --seed 19 --trial 500) -> seat 1 win HP 43->43; seat 2 loss HP 8->-5
+  4 [Taric 2*, Karthus 2*] vs 3 [Taric 2*, Neeko 2*]: winner blue, elimination, 23.63 s (fight --seed 19 --trial 501) -> seat 4 win HP 62->62; seat 3 loss HP 14->2
+  ELIMINATED seat 2 at -5 HP, placement 4; copies returned {'DA_Ekko19': 1, 'DA_Ezreal19': 1, 'DA_Karthus19': 3, 'DA_Kennen19': 1, 'DA_Sett19': 1, 'DA_Swain19': 3, 'DA_Taric19': 1, 'DA_TwistedFate19': 1}
+  copy accounting errors after settlement: none
+
+=== 5-4 planning, turn order []
+--- 5-4 selection (provenance: scenario-specified: no sourced Set 19 selection-round contents or pick rules; picks constructed for this fixture)
+  pick order [3, 1, 4] (lowest HP first, then seat number (assumption))
+  seat 3: DA_Taric19 + item None: taken from the pool
+  seat 1: DA_Taric19 + item None: taken from the pool
+  seat 4: DA_Taric19 + item None: taken from the pool
+  copy accounting errors after settlement: none
+
+=== 5-5 planning, turn order [3, 4, 1]
+  seat 1: 1 actions: hold
+  seat 3: 5 actions: refresh refresh refresh refresh hold
+  seat 4: 8 actions: refresh refresh refresh refresh refresh refresh refresh hold
+--- 5-5 combat: pairings [[1, 4]], ghost [3, 1]
+  1 [Taric 3*] vs 4 [Taric 2*, Karthus 2*]: winner red, elimination, 23.57 s (fight --seed 19 --trial 700) -> seat 1 loss HP 43->31; seat 4 win HP 62->62
+  3 [Taric 2*, Neeko 2*] vs ghost of seat 1 [Taric 3*]: winner red, elimination, 31.23 s (fight --seed 19 --trial 701) -> seat 3 loss HP 2->-11
+  ELIMINATED seat 3 at -11 HP, placement 3; copies returned {'DA_Amumu19': 1, 'DA_Bard19': 1, 'DA_Braum19': 1, 'DA_Draven19': 1, 'DA_Elise19': 3, 'DA_Galio19': 1, 'DA_Garen19': 1, 'DA_Karthus19': 1, 'DA_Lux19': 3, 'DA_Neeko19': 3, 'DA_Qiyana19': 1, 'DA_Swain19': 1, 'DA_Taric19': 4}
+  copy accounting errors after settlement: none
+
+=== 5-6 planning, turn order [1, 4]
+  seat 1: 1 actions: hold
+  seat 4: 7 actions: buy#3 refresh refresh refresh refresh refresh hold
+--- 5-6 combat: pairings [[1, 4]]
+  1 [Taric 3*] vs 4 [Taric 2*, Karthus 2*]: winner red, elimination, 23.57 s (fight --seed 19 --trial 800) -> seat 1 loss HP 31->19; seat 4 win HP 62->62
+  copy accounting errors after settlement: none
+
+=== 5-7 planning, turn order [4, 1]
+  seat 1: 1 actions: hold
+  seat 4: 8 actions: refresh refresh refresh refresh refresh refresh refresh hold
+--- 5-7 pve (provenance: scenario-specified: no sourced Set 19 PvE monster stats or loot tables; outcomes constructed for this fixture)
+  seat 1: win HP 19->19 rewards {'gold': 3}
+  seat 4: win HP 62->62 rewards {'gold': 3}
+  copy accounting errors after settlement: none
+
+Standing (eliminated seats have final places; survivors are ranked by HP, provisional): 1. seat 4 (62 HP, alive (provisional, by HP)), 2. seat 1 (19 HP, alive (provisional, by HP)), 3. seat 3 (-11 HP, eliminated), 4. seat 2 (-5 HP, eliminated), 5. seat 6 (-4 HP, eliminated), 6. seat 0 (-13 HP, eliminated), 7. seat 5 (-1 HP, eliminated), 8. seat 7 (-7 HP, eliminated)
+Seats:
+  0: coach: Ahri pair + Taric     coach                out (place 6)  HP -13  gold  41  lvl 8 (18 XP)  streak loss 2  lineup [-]  holdings [-]
+  1: Taric 3-star econ            seat1_econ_cap       alive          HP  19  gold 123  lvl 9 (14 XP)  streak loss 2  lineup [Taric 3*]  holdings [Taric 3*, Lux 1*, Taric 1*]
+  2: Karthus 2-star tempo         seat2_fast8          out (place 4)  HP  -5  gold  21  lvl 8 (12 XP)  streak loss 1  lineup [-]  holdings [-]
+  3: Neeko reroll, full bench     seat3_cheap_reroll   out (place 3)  HP -11  gold  30  lvl 6 (16 XP)  streak loss 2  lineup [-]  holdings [-]
+  4: slow roll above 50, one Ahri seat4_slow_roll_50   alive          HP  62  gold  66  lvl 8 (18 XP)  streak win 9  lineup [Taric 2*, Karthus 2*]  holdings [Karthus 2*, Taric 2*, Ahri 2*, Taric 1*]
+  5: all-in at 4-5                seat5_all_in_4_5     out (place 7)  HP  -1  gold   6  lvl 8 (42 XP)  streak loss 5  lineup [-]  holdings [-]
+  6: second Ahri player           seat6_ahri_contest   out (place 5)  HP  -4  gold  42  lvl 8 (58 XP)  streak loss 3  lineup [-]  holdings [-]
+  7: level-9 greedy, low HP       seat7_level9_greedy  out (place 8)  HP  -7  gold  53  lvl 9 (2 XP)  streak loss 6  lineup [-]  holdings [-]
+Actions: 215; copy accounting errors: none
+JSON written to examples/lobby_calendar/contested_seed19.json

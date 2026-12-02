@@ -438,6 +438,17 @@ The last command replays the same game without one opponent purchase. It shows t
 
 See [research/LOBBY_4-5.md](research/LOBBY_4-5.md).
 
+### Round calendar: 4-5 to entry to 6-1
+
+Lobby fixtures with a `"calendar"` follow `calendars/set19_4-5_to_6-1.json` (PvP, PvE and selection rounds; status: assumption). They stop early when one seat remains. In `"field_mode": "fielded"`, only units placed on the board fight, and seats move units with `field` and `bench` actions. PvE and selection outcomes are scenario inputs labelled with their provenance.
+
+```bash
+python -m tft_set19 lobby lobbies/ahri_lobby_4-5_to_6-1_contested.json --seed 19 --coach-policy ahri_roll_4_5
+python -m tft_set19 lobby-choice lobbies/ahri_lobby_4-5_to_6-1_uncontested.json --seed 31
+```
+
+The second command compares rolling with holding at 4-5. Rolling survives to 6-1, while holding loses at 5-1 and 5-2 and places 4th. See [research/LOBBY_CALENDAR_4-5_TO_6-1.md](research/LOBBY_CALENDAR_4-5_TO_6-1.md).
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every
