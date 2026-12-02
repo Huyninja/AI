@@ -24,13 +24,31 @@ Fixtures are in `episodes/` and the settlement rules are in `rulesets/episode_ru
 | Combat | The existing `run_fight` with the `live` timing profile. Round r of episode k uses combat stream `(seed, trial 10k + r)`. Replay a fight with `fight --seed S --trial T --timing-profile live`. |
 | Shop streams | Shop n of stage s comes from `sha256("tft-set19-episode\|seed\|episode\|s\|shop n")`. Two policies on the same (seed, episode) share every stream position they both reach. A save needs only counters, not generator state. |
 
-The observation tracks:
-- opening and closing gold, level and XP, HP and streak
-- board, bench, free bench slots, item counts and the item bench
-- the current shop and its lock state
-- per champion: copies held by the player, by opponents and in the player's shop, plus the pool
+### Player input for coaches and opponent policies
 
-Copies held by opponents and the pool are fixture knowledge (scouted lobby), and the observation marks them as such.
+`Episode.observation()` and the return value of `Episode.step(action)` are detached, JSON-compatible player views.
+
+| Fields | Meaning |
+|---|---|
+| `stage`, `phase`, `gold`, `level`, `xp`, `xp_to_next`, `hp`, `streak` | Current stage, decision window and player resources. |
+| `board`, `bench`, `fielded_board`, `owned_copies`, `bench_free`, `item_bench` | Own units, their item counts, structured field placements and free space. Owned copies count the underlying one-star copies per champion. An absent ID means zero. |
+| `shop`, `shop_locked`, `shop_slots`, `refresh_cost`, `xp_purchase_cost`, `xp_purchase_amount` | Own offers, their prices, whether each fits, and the costs of shop actions. Slots use zero-based indices. |
+| `legal_actions` | Action dictionaries valid at this decision. Return a listed buy action with its champion label to detect a stale offer. The combat checkpoint offers only `continue`. Terminal and eliminated episodes have an empty list. |
+
+Pass an observation-only callable to `run_policy(ep, choose_action)`. This example ends each planning phase immediately and continues through the two checkpoints.
+
+```python
+from tft_set19.episode import Episode, load_episode, run_policy
+
+def save_gold(obs):
+    action_type = "hold" if obs["phase"] == "planning" else "continue"
+    return next(a for a in obs["legal_actions"] if a["type"] == action_type)
+
+ep = Episode(load_episode("episodes/ahri_pair_vs_taric3_4-5_to_4-6.json"), seed=19)
+run_policy(ep, save_gold)
+```
+
+The driver can use `ep.snapshot()["copies"]` for true pool counts and opponent holdings, and `ep.spec.rounds` for scripted opponent boards. These are diagnostic inputs. Scouting observations would need an explicit player-visible action and are outside this two-round slice.
 
 ## Settlement
 
