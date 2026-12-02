@@ -1,0 +1,18 @@
+{
+ "type": "tft-unlockable",
+ "version": "tiny-1",
+ "data": {
+  "TINY_U": {
+   "requiredPlayerLevel": 0,
+   "requiresPostCombatUnlock": true,
+   "fieldInCombat": true,
+   "conditions": [
+    {
+     "name": "TINY_U_Unlock",
+     "description": "test-only unlock",
+     "requiredValue": 1
+    }
+   ]
+  }
+ }
+}

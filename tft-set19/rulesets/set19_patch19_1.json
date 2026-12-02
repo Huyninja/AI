@@ -1,0 +1,163 @@
+{
+  "name": "set19-patch19.1",
+  "set": 19,
+  "patch": "19.1",
+  "data_version": "16.23.1",
+  "checked_on": "2026-12-02",
+  "data_dir": "../research/riot-16.23.1",
+  "files": {
+    "champions": {
+      "file": "tft-champion.json",
+      "sha256": "5e9aa4d7fe12e1f52f3bf35579ef90ec450e8618c9895cb1beae350ccbdfaf12",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/tft-champion.json"
+    },
+    "unlockables": {
+      "file": "tft-unlockable.json",
+      "sha256": "ac97538608fdb022ce655dced6851998c051d35b3c82c333603a9eab54a83595",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/tft-unlockable.json"
+    },
+    "shop_odds": {
+      "file": "tft-shop-drop-rates-data.json",
+      "sha256": "a9e3e346d34337b6d0f5be4f4f53c8cff158fdbea590cb5041d1f5bf35418b0c",
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/tft-shop-drop-rates-data.json"
+    }
+  },
+  "expected": {
+    "champion_count": 94,
+    "unlock_count": 32,
+    "shop_level_rows": 11,
+    "seven_gold_tier5": ["DA_BaronNashor19", "DA_Rakan19", "DA_Smeech19", "DA_Sona19"],
+    "pool_by_price": {
+      "1": {"tier": 1, "natural": 14, "unlockable": 1},
+      "2": {"tier": 2, "natural": 13, "unlockable": 5},
+      "3": {"tier": 3, "natural": 14, "unlockable": 2},
+      "4": {"tier": 4, "natural": 13, "unlockable": 9},
+      "5": {"tier": 5, "natural": 8, "unlockable": 11},
+      "7": {"tier": 5, "natural": 0, "unlockable": 4}
+    }
+  },
+  "rules": {
+    "bag_size.tier_1": {
+      "value": 30, "status": "historical_carry_forward",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+      "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward (research/SHOP_EDGE_CASES.md)."
+    },
+    "bag_size.tier_2": {
+      "value": 25, "status": "historical_carry_forward",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+      "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+    },
+    "bag_size.tier_3": {
+      "value": 18, "status": "historical_carry_forward",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+      "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+    },
+    "bag_size.tier_4": {
+      "value": 10, "status": "historical_carry_forward",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+      "note": "Patch 14.15 bag-size table. Not restated for 19.1; carried forward."
+    },
+    "bag_size.tier_5": {
+      "value": 9, "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "19.1 confirms nine copies per Legendary, including the seven-gold champions."
+    },
+    "unlockable_bag_matches_tier": {
+      "value": true, "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "Each unlockable has as many copies as a regular champion of its tier; all unlockers share one stock."
+    },
+    "shop_slots": {
+      "value": 5, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Not stated in the bundled 19.1 evidence."
+    },
+    "refresh_cost": {
+      "value": 2, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Not stated in the bundled 19.1 evidence. Override with mechanics_overrides.refresh_cost."
+    },
+    "xp_purchase_cost": {
+      "value": 4, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Gold per XP purchase. Not stated in the bundled 19.1 evidence."
+    },
+    "xp_purchase_amount": {
+      "value": 4, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "XP per purchase. Not stated in the bundled 19.1 evidence."
+    },
+    "xp_to_next_level.2": {"value": 2, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.3": {"value": 6, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.4": {"value": 10, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.5": {"value": 20, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.6": {"value": 36, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.7": {
+      "value": 60, "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "Level 7 to 8 takes 60 XP in 19.1 (research/SET_19.md)."
+    },
+    "xp_to_next_level.8": {"value": 84, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.9": {"value": 100, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "bench_capacity": {
+      "value": 9, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Used only to validate scenario bench space."
+    },
+    "board_slots_equal_level": {
+      "value": true, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Used only to reject impossible boards. Augments can raise it; set to false to skip the check."
+    },
+    "item_cap_per_unit": {
+      "value": 3, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Used only to validate holdings."
+    },
+    "guarantee_slot": {
+      "value": "rightmost", "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "A newly unlocked champion is offered in the rightmost slot of the next roll."
+    },
+    "guarantee_reserved_before_ordinary_slots": {
+      "value": true, "status": "assumption",
+      "source": "simulator design",
+      "note": "The guaranteed copy is taken from the pool before the ordinary slots are drawn."
+    },
+    "refresh_release_order": {
+      "value": "release_then_draw", "status": "assumption",
+      "source": "simulator design",
+      "note": "Unbought offers return to the pool before the new shop is drawn. Alternative: draw_then_release."
+    },
+    "empty_tier_policy": {
+      "value": "renormalize_over_stocked_tiers", "status": "assumption",
+      "source": "simulator design",
+      "note": "If the rolled tier has no eligible stock, the tier is redrawn among stocked tiers. Equivalent to renormalizing the level odds."
+    },
+    "combine_needs_no_bench_slot": {
+      "value": true, "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Buying the copy that completes three of a kind combines at once and needs no free bench slot."
+    },
+    "sell_refund_per_copy": {
+      "value": "price", "status": "assumption",
+      "source": "simulator design",
+      "note": "Sale refund is only used by the pool-conservation API; no branch sells."
+    },
+    "pass_decay_floor": {
+      "value": "1/5", "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "Endpoint only. Passing an unlocked champion while owning none lowers its weight to a floor of 20%; the intermediate steps are undisclosed."
+    },
+    "competition_reduction_min_held": {
+      "value": 3, "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "Applies to four- and five-cost unlockables once the player holds three copies."
+    },
+    "competition_reduction_unlocker_threshold": {
+      "value": 4, "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "The reduction disappears once four players have unlocked the champion. The multipliers for one to three unlockers are undisclosed."
+    }
+  }
+}

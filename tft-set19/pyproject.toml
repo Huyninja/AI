@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tft-set19"
+version = "0.1.0"
+description = "Offline TFT Set 19 (patch 19.1) shop and economy experiments"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+tft-set19 = "tft_set19.cli:main"
+
+[tool.setuptools]
+packages = ["tft_set19"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

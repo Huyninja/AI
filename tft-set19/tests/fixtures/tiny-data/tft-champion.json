@@ -1,0 +1,30 @@
+{
+ "type": "tft-champion",
+ "version": "tiny-1",
+ "data": {
+  "TINY_X": {
+   "id": "TINY_X",
+   "name": "Ex",
+   "tier": 1,
+   "cost": 1
+  },
+  "TINY_Y": {
+   "id": "TINY_Y",
+   "name": "Why",
+   "tier": 1,
+   "cost": 1
+  },
+  "TINY_Z": {
+   "id": "TINY_Z",
+   "name": "Zed",
+   "tier": 2,
+   "cost": 2
+  },
+  "TINY_U": {
+   "id": "TINY_U",
+   "name": "You",
+   "tier": 2,
+   "cost": 2
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "tft-set19-scenario/1",
+  "name": "tibbers-quest",
+  "description": "End-to-end Tibbers unlock: a 2-star Annie holding an item must be fielded in a combat; the unlock fires after that combat and reserves Tibbers in the rightmost slot of the next roll.",
+  "ruleset": "../rulesets/set19_patch19_1.json",
+
+  "player": {
+    "level": 7,
+    "xp": 20,
+    "gold": 20,
+    "bench_free_slots": 5,
+    "holdings": [
+      {"champion": "DA_Annie19", "star": 2, "count": 1, "location": "board", "items": 1}
+    ],
+    "unlocked": []
+  },
+  "lobby": {
+    "opponents_held": {},
+    "other_unlockers": {}
+  },
+  "current_shop": {"offers": ["DA_Elise19", "DA_Camille19", "DA_Amumu19", "DA_Braum19", "DA_Garen19"]},
+  "pending_guarantees": [],
+  "special_shop_slots": "none",
+  "track_quests": ["DA_Tibbers19"],
+
+  "timeline": {
+    "economy": {"model": "fixture"},
+    "round_start_order": ["opponent_purchases", "income", "auto_xp", "free_shop"],
+    "phases": [
+      {"label": "now (Annie fielded, quest not yet checked)"},
+      {"label": "after the first combat", "income": 5, "auto_xp": 2, "free_shop": true},
+      {"label": "after the second combat", "income": 5, "auto_xp": 2, "free_shop": true}
+    ]
+  },
+
+  "defaults": {"min_gold_reserve": 0},
+
+  "branches": [
+    {
+      "name": "wait_for_guarantee",
+      "description": "Buy nothing; take the guaranteed Tibbers from the first shop after the qualifying combat.",
+      "target": {"champion": "DA_Tibbers19", "owned_copies_goal": 1},
+      "plan": []
+    },
+    {
+      "name": "roll_before_combat",
+      "description": "Roll 3 times now, before any combat. Tibbers is still locked, so these shops cannot offer him.",
+      "target": {"champion": "DA_Tibbers19", "owned_copies_goal": 1},
+      "plan": [{"phase": 0, "do": "roll", "max_rolls": 3}]
+    }
+  ],
+
+  "variants": [
+    {
+      "name": "annie_benched",
+      "description": "Same Annie, but on the bench: the quest stays pending, so Tibbers never unlocks.",
+      "set": {"player": {"holdings": [{"champion": "DA_Annie19", "star": 2, "count": 1, "location": "bench", "items": 1}]}}
+    },
+    {
+      "name": "sold_out",
+      "description": "Two other players unlocked Tibbers and hold all 18 copies: the guarantee has no stock (undocumented case).",
+      "set": {"lobby": {"opponents_held": {"DA_Tibbers19": 18}, "other_unlockers": {"DA_Tibbers19": 2}}}
+    },
+    {
+      "name": "sold_out_assume_drop",
+      "description": "As sold_out, with the explicit assumption that a guarantee without stock is dropped.",
+      "set": {
+        "lobby": {"opponents_held": {"DA_Tibbers19": 18}, "other_unlockers": {"DA_Tibbers19": 2}},
+        "assumptions": {"sold_out_guarantee": "drop"}
+      }
+    }
+  ],
+
+  "assumptions": {
+    "unseen_holdings": "No Tibbers or Annie copies are held anywhere except as listed.",
+    "opponent_purchases_before_deadline": "Opponents buy nothing before the deadline.",
+    "income_and_xp": "Fixture: +5 gold and +2 XP at each round start."
+  }
+}

@@ -1,0 +1,58 @@
+{
+ "type": "tft-shop-drop-rates",
+ "version": "tiny-1",
+ "data": {
+  "Shop": [
+   {
+    "level": 1,
+    "dropRatesByTier": [
+     {
+      "cost": 1,
+      "rate": 70
+     },
+     {
+      "cost": 2,
+      "rate": 30
+     },
+     {
+      "cost": 3,
+      "rate": 0
+     },
+     {
+      "cost": 4,
+      "rate": 0
+     },
+     {
+      "cost": 5,
+      "rate": 0
+     }
+    ]
+   },
+   {
+    "level": 2,
+    "dropRatesByTier": [
+     {
+      "cost": 1,
+      "rate": 40
+     },
+     {
+      "cost": 2,
+      "rate": 60
+     },
+     {
+      "cost": 3,
+      "rate": 0
+     },
+     {
+      "cost": 4,
+      "rate": 0
+     },
+     {
+      "cost": 5,
+      "rate": 0
+     }
+    ]
+   }
+  ]
+ }
+}

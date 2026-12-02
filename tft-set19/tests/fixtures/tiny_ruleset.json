@@ -1,0 +1,162 @@
+{
+  "name": "tiny-test",
+  "set": 0,
+  "patch": "test",
+  "data_version": "tiny-1",
+  "checked_on": "2026-12-02",
+  "data_dir": "tiny-data",
+  "files": {
+    "champions": {
+      "file": "tft-champion.json",
+      "sha256": "d51c54be1dec2765f27d9f3d6cc6d4eae1bd6b62fe6cda32e8420c7eda8315c9"
+    },
+    "unlockables": {
+      "file": "tft-unlockable.json",
+      "sha256": "816cc14affba8c9a18b00529b88faeb9e473235643eef90180d91b7c9df58de6"
+    },
+    "shop_odds": {
+      "file": "tft-shop-drop-rates-data.json",
+      "sha256": "d8c742a337f6738ca0f55c0751da3d7f2e25eb369d8656c38a1f90c53964fc32"
+    }
+  },
+  "expected": {
+    "champion_count": 4,
+    "unlock_count": 1,
+    "shop_level_rows": 2
+  },
+  "rules": {
+    "bag_size.tier_1": {
+      "value": 3,
+      "status": "assumption",
+      "source": "test fixture",
+      "note": "tiny pool"
+    },
+    "bag_size.tier_2": {
+      "value": 2,
+      "status": "assumption",
+      "source": "test fixture",
+      "note": "tiny pool"
+    },
+    "bag_size.tier_3": {
+      "value": 1,
+      "status": "assumption",
+      "source": "test fixture",
+      "note": "tiny pool"
+    },
+    "bag_size.tier_4": {
+      "value": 1,
+      "status": "assumption",
+      "source": "test fixture",
+      "note": "tiny pool"
+    },
+    "bag_size.tier_5": {
+      "value": 1,
+      "status": "assumption",
+      "source": "test fixture",
+      "note": "tiny pool"
+    },
+    "unlockable_bag_matches_tier": {
+      "value": true,
+      "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "Each unlockable has as many copies as a regular champion of its tier; all unlockers share one stock."
+    },
+    "shop_slots": {
+      "value": 2,
+      "status": "assumption",
+      "source": "test fixture"
+    },
+    "refresh_cost": {
+      "value": 1,
+      "status": "assumption",
+      "source": "test fixture"
+    },
+    "xp_purchase_cost": {
+      "value": 1,
+      "status": "assumption",
+      "source": "test fixture"
+    },
+    "xp_purchase_amount": {
+      "value": 2,
+      "status": "assumption",
+      "source": "test fixture"
+    },
+    "bench_capacity": {
+      "value": 9,
+      "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Used only to validate scenario bench space."
+    },
+    "board_slots_equal_level": {
+      "value": true,
+      "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Used only to reject impossible boards. Augments can raise it; set to false to skip the check."
+    },
+    "item_cap_per_unit": {
+      "value": 3,
+      "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Used only to validate holdings."
+    },
+    "guarantee_slot": {
+      "value": "rightmost",
+      "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "A newly unlocked champion is offered in the rightmost slot of the next roll."
+    },
+    "guarantee_reserved_before_ordinary_slots": {
+      "value": true,
+      "status": "assumption",
+      "source": "simulator design",
+      "note": "The guaranteed copy is taken from the pool before the ordinary slots are drawn."
+    },
+    "refresh_release_order": {
+      "value": "release_then_draw",
+      "status": "assumption",
+      "source": "simulator design",
+      "note": "Unbought offers return to the pool before the new shop is drawn. Alternative: draw_then_release."
+    },
+    "empty_tier_policy": {
+      "value": "renormalize_over_stocked_tiers",
+      "status": "assumption",
+      "source": "simulator design",
+      "note": "If the rolled tier has no eligible stock, the tier is redrawn among stocked tiers. Equivalent to renormalizing the level odds."
+    },
+    "combine_needs_no_bench_slot": {
+      "value": true,
+      "status": "assumption",
+      "source": "long-standing TFT convention",
+      "note": "Buying the copy that completes three of a kind combines at once and needs no free bench slot."
+    },
+    "sell_refund_per_copy": {
+      "value": "price",
+      "status": "assumption",
+      "source": "simulator design",
+      "note": "Sale refund is only used by the pool-conservation API; no branch sells."
+    },
+    "pass_decay_floor": {
+      "value": "1/5",
+      "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "Endpoint only. Passing an unlocked champion while owning none lowers its weight to a floor of 20%; the intermediate steps are undisclosed."
+    },
+    "competition_reduction_min_held": {
+      "value": 3,
+      "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "Applies to four- and five-cost unlockables once the player holds three copies."
+    },
+    "competition_reduction_unlocker_threshold": {
+      "value": 4,
+      "status": "documented",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "note": "The reduction disappears once four players have unlocked the champion. The multipliers for one to three unlockers are undisclosed."
+    },
+    "xp_to_next_level.1": {
+      "value": 2,
+      "status": "assumption",
+      "source": "test fixture"
+    }
+  }
+}

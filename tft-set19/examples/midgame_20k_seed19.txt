@@ -1,0 +1,116 @@
+TFT shop and economy experiment | Set 19, patch 19.1 | Riot Data Dragon 16.23.1 | tft-set19 0.1.0
+Scenario : midgame-ahri-vs-syndra (scenarios/midgame_ahri_syndra.json, sha256 e7b6aac468ac)
+Run      : seed 19 | 20,000 trials per run | workers 1 | total runtime 12.29 s (measured) | Python 3.13.18
+Outcomes : Simulated shop and economy outcomes only. Combat is not simulated: combat steps only record which units were fielded, for post-combat unlock checks. No win/loss, damage or placement is produced.
+
+====================================================================================================
+Variant: base - scenario as written
+====================================================================================================
+Start    : level 7 (52 XP), 40 gold, 3 free bench slots
+Holdings : 2x Ahri 1-star (bench); 2x Syndra 1-star (bench)
+Lobby    : opponents hold none | unseen none | other shops none
+Unlocks  : unlocked none | pending guarantees none | special shop slots none
+Shop now : [Elise, Camille, Amumu, Braum, Garen] (already resolved)
+Timeline : FIXTURE income and XP events (explicit, identical for every branch; not a full round-economy model)
+  phase 0 'now': planning in progress
+  combat (participation only) -> phase 1 'next round': income +5 -> auto XP +2 -> free shop (0 gold)
+  deadline: end of planning in phase 1 ('next round'), before its combat
+
+branch                          P(buy)   95% CI (Wilson)  P(see)    end gold  rolls $   XP $  units $  rolls   secs
+-------------------------------------------------------------------------------------------------------------------
+A_roll7_ahri                     42.7%    [42.0%, 43.4%]   42.7%  16.62±0.13    26.67   0.00     1.71  13.34   2.67
+B_save_lvl8_ahri                 71.8%    [71.2%, 72.5%]   71.8%  18.94±0.11    15.19   8.00     2.87   7.60   2.15
+C_roll7_syndra                   91.7%    [91.3%, 92.0%]   91.7%  28.28±0.14    13.97   0.00     2.75   6.98   1.45
+  P(buy) = owned the goal copies by the deadline. P(see) = target offers seen >= copies needed. Money columns are means; end gold ± is a 95% normal interval.
+  A_roll7_ahri: target Ahri (DA_19_Ahri) to 3 copies (needs 1); reserve 10 gold; plan: phase 0: roll; phase 1: roll
+      Stay at 7. Roll for the third Ahri now and again next round, down to the reserve.
+      [base] end level L7: 100.0%; hits by phase no hit 57.3%, phase 0 37.3%, phase 1 5.4%; mean unbuyable sightings 0.000
+  B_save_lvl8_ahri: target Ahri (DA_19_Ahri) to 3 copies (needs 1); reserve 10 gold; plan: phase 1: buy_xp_to_level to level 8; phase 1: roll
+      Keep the gold now. Next round, after the free shop (drawn at level 7), buy XP to reach 8, then roll for Ahri down to the reserve.
+      [base] end level L8: 100.0%; hits by phase no hit 28.2%, phase 1 71.8%; mean unbuyable sightings 0.000
+  C_roll7_syndra: target Syndra (DA_Syndra19) to 3 copies (needs 1); reserve 10 gold; plan: phase 0: roll; phase 1: roll
+      Stay at 7. Roll for the third Syndra as a pivot, same timings and reserve as branch A.
+      [base] end level L7: 100.0%; hits by phase no hit 8.3%, phase 0 87.3%, phase 1 4.4%; mean unbuyable sightings 0.000
+
+Why the targets have different upgrade odds (exact, one fresh ordinary slot at the next refresh):
+  Ahri (tier 4, 4 gold, 10-copy pool; you own 2, others hold 0; 13 eligible tier-4 champions): level 7: 10% x 8/128 = 1/160 = 0.625%; level 8: 30% x 8/128 = 3/160 = 1.875%
+  Syndra (tier 3, 3 gold, 18-copy pool; you own 2, others hold 0; 14 eligible tier-3 champions): level 7: 43% x 16/250 = 86/3125 = 2.752%; level 8: 32% x 16/250 = 64/3125 = 2.048%
+  The odds differ because each target sits in a different tier (different level odds), shares its tier with a different number of champions and copies, has a different bag size and remaining stock, and costs a different amount, which changes how many shops the same gold buys.
+  These are odds of acquiring a unit, not of winning fights. A two-star 3-cost and a two-star 4-cost differ in stats, traits, items and board fit, so upgrade odds alone cannot rank their combat value; combat simulation is a later milestone.
+
+Rules used (value, evidence status):
+  documented                bag_size.tier_5=9, unlockable_bag_matches_tier=True, xp_to_next_level.7=60, guarantee_slot=rightmost
+  historical_carry_forward  bag_size.tier_1=30, bag_size.tier_2=25, bag_size.tier_3=18, bag_size.tier_4=10
+  assumption                shop_slots=5, refresh_cost=2, refresh_release_order=release_then_draw, empty_tier_policy=renormalize_over_stocked_tiers, combine_needs_no_bench_slot=True, xp_purchase_cost=4, xp_purchase_amount=4, xp_to_next_level.8=84, guarantee_reserved_before_ordinary_slots=True
+Mechanics overrides : none
+Scenario assumptions:
+  unseen_holdings: Opponents hold no Ahri or Syndra beyond lobby.opponents_held, and no unscouted copies (lobby.unseen_held is empty).
+  opponent_purchases_before_deadline: Opponents buy no copies before the deadline and their shops reserve none: the pool changes only through this player's shops and purchases.
+  income_and_xp: Fixture, not a full round-economy model: +5 gold and +2 XP at the next round start for every branch, regardless of interest or streaks.
+  free_shop_order: At the next round start: income, then auto XP, then the free shop. The free shop is drawn at the level held at that moment (7 in every branch).
+  bench: Ahri and Syndra pairs sit on the bench with 3 free slots. The third copy combines at once, so it needs no free slot.
+  simultaneous_guarantees: not set (an affected branch returns an explanation or sensitivity run)
+  sold_out_guarantee: not set (an affected branch returns an explanation or sensitivity run)
+  pass_decay: not set (an affected branch returns an explanation or sensitivity run)
+  competition_multiplier: not set (an affected branch returns an explanation or sensitivity run)
+
+====================================================================================================
+Variant: ahri_contested - Opponents hold three more Ahri copies; everything else unchanged.
+====================================================================================================
+Start    : level 7 (52 XP), 40 gold, 3 free bench slots
+Holdings : 2x Ahri 1-star (bench); 2x Syndra 1-star (bench)
+Lobby    : opponents hold Ahri 3 | unseen none | other shops none
+Unlocks  : unlocked none | pending guarantees none | special shop slots none
+Shop now : [Elise, Camille, Amumu, Braum, Garen] (already resolved)
+Timeline : FIXTURE income and XP events (explicit, identical for every branch; not a full round-economy model)
+  phase 0 'now': planning in progress
+  combat (participation only) -> phase 1 'next round': income +5 -> auto XP +2 -> free shop (0 gold)
+  deadline: end of planning in phase 1 ('next round'), before its combat
+
+branch                          P(buy)   95% CI (Wilson)  P(see)    end gold  rolls $   XP $  units $  rolls   secs
+-------------------------------------------------------------------------------------------------------------------
+A_roll7_ahri                     30.2%    [29.6%, 30.9%]   30.2%  14.80±0.11    28.99   0.00     1.21  14.50   2.50
+B_save_lvl8_ahri                 55.4%    [54.7%, 56.1%]   55.4%  16.60±0.10    18.19   8.00     2.22   9.09   2.00
+C_roll7_syndra                   91.7%    [91.3%, 92.0%]   91.7%  28.28±0.14    13.97   0.00     2.75   6.98   1.52
+  P(buy) = owned the goal copies by the deadline. P(see) = target offers seen >= copies needed. Money columns are means; end gold ± is a 95% normal interval.
+  A_roll7_ahri: target Ahri (DA_19_Ahri) to 3 copies (needs 1); reserve 10 gold; plan: phase 0: roll; phase 1: roll
+      Stay at 7. Roll for the third Ahri now and again next round, down to the reserve.
+      [base] end level L7: 100.0%; hits by phase no hit 69.8%, phase 0 26.1%, phase 1 4.2%; mean unbuyable sightings 0.000
+  B_save_lvl8_ahri: target Ahri (DA_19_Ahri) to 3 copies (needs 1); reserve 10 gold; plan: phase 1: buy_xp_to_level to level 8; phase 1: roll
+      Keep the gold now. Next round, after the free shop (drawn at level 7), buy XP to reach 8, then roll for Ahri down to the reserve.
+      [base] end level L8: 100.0%; hits by phase no hit 44.6%, phase 1 55.4%; mean unbuyable sightings 0.000
+  C_roll7_syndra: target Syndra (DA_Syndra19) to 3 copies (needs 1); reserve 10 gold; plan: phase 0: roll; phase 1: roll
+      Stay at 7. Roll for the third Syndra as a pivot, same timings and reserve as branch A.
+      [base] end level L7: 100.0%; hits by phase no hit 8.3%, phase 0 87.3%, phase 1 4.4%; mean unbuyable sightings 0.000
+
+Why the targets have different upgrade odds (exact, one fresh ordinary slot at the next refresh):
+  Ahri (tier 4, 4 gold, 10-copy pool; you own 2, others hold 3; 13 eligible tier-4 champions): level 7: 10% x 5/125 = 1/250 = 0.400%; level 8: 30% x 5/125 = 3/250 = 1.200%
+  Syndra (tier 3, 3 gold, 18-copy pool; you own 2, others hold 0; 14 eligible tier-3 champions): level 7: 43% x 16/250 = 86/3125 = 2.752%; level 8: 32% x 16/250 = 64/3125 = 2.048%
+  The odds differ because each target sits in a different tier (different level odds), shares its tier with a different number of champions and copies, has a different bag size and remaining stock, and costs a different amount, which changes how many shops the same gold buys.
+  These are odds of acquiring a unit, not of winning fights. A two-star 3-cost and a two-star 4-cost differ in stats, traits, items and board fit, so upgrade odds alone cannot rank their combat value; combat simulation is a later milestone.
+
+Rules used (value, evidence status):
+  documented                bag_size.tier_5=9, unlockable_bag_matches_tier=True, xp_to_next_level.7=60, guarantee_slot=rightmost
+  historical_carry_forward  bag_size.tier_1=30, bag_size.tier_2=25, bag_size.tier_3=18, bag_size.tier_4=10
+  assumption                shop_slots=5, refresh_cost=2, refresh_release_order=release_then_draw, empty_tier_policy=renormalize_over_stocked_tiers, combine_needs_no_bench_slot=True, xp_purchase_cost=4, xp_purchase_amount=4, xp_to_next_level.8=84, guarantee_reserved_before_ordinary_slots=True
+Mechanics overrides : none
+Scenario assumptions:
+  unseen_holdings: Opponents hold no Ahri or Syndra beyond lobby.opponents_held, and no unscouted copies (lobby.unseen_held is empty).
+  opponent_purchases_before_deadline: Opponents buy no copies before the deadline and their shops reserve none: the pool changes only through this player's shops and purchases.
+  income_and_xp: Fixture, not a full round-economy model: +5 gold and +2 XP at the next round start for every branch, regardless of interest or streaks.
+  free_shop_order: At the next round start: income, then auto XP, then the free shop. The free shop is drawn at the level held at that moment (7 in every branch).
+  bench: Ahri and Syndra pairs sit on the bench with 3 free slots. The third copy combines at once, so it needs no free slot.
+  simultaneous_guarantees: not set (an affected branch returns an explanation or sensitivity run)
+  sold_out_guarantee: not set (an affected branch returns an explanation or sensitivity run)
+  pass_decay: not set (an affected branch returns an explanation or sensitivity run)
+  competition_multiplier: not set (an affected branch returns an explanation or sensitivity run)
+
+Variant comparison, P(buy) [95% CI]:
+  branch                                                base              ahri_contested
+  A_roll7_ahri                          42.7% [42.0%, 43.4%]        30.2% [29.6%, 30.9%]
+  B_save_lvl8_ahri                      71.8% [71.2%, 72.5%]        55.4% [54.7%, 56.1%]
+  C_roll7_syndra                        91.7% [91.3%, 92.0%]        91.7% [91.3%, 92.0%]
+
+Coverage: run `python -m tft_set19 coverage` for the full mechanics coverage table.
+
+JSON result written to examples/midgame_20k_seed19.json

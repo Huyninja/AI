@@ -1,0 +1,40 @@
+{
+  "schema": "tft-set19-scenario/1",
+  "name": "tiny-exact",
+  "description": "Synthetic 4-champion ruleset (2 shop slots, bags of 3 and 2) small enough for exact enumeration: several slots, paid rolls, an XP purchase between shops, a combat and a free shop.",
+  "ruleset": "tiny_ruleset.json",
+  "player": {"level": 1, "xp": 0, "gold": 2, "bench_free_slots": 3, "holdings": []},
+  "lobby": {"opponents_held": {"TINY_Z": 1}},
+  "current_shop": {"generate_at_start": true},
+  "special_shop_slots": "none",
+  "track_quests": [],
+  "timeline": {
+    "economy": {"model": "fixture"},
+    "phases": [
+      {"label": "now"},
+      {"label": "next", "income": 1, "auto_xp": 0, "free_shop": true}
+    ]
+  },
+  "defaults": {"min_gold_reserve": 0},
+  "branches": [
+    {
+      "name": "roll_lvl1",
+      "target": {"champion": "TINY_Z", "owned_copies_goal": 1},
+      "plan": [{"phase": 0, "do": "roll"}, {"phase": 1, "do": "roll"}]
+    },
+    {
+      "name": "level_then_roll",
+      "target": {"champion": "TINY_Z", "owned_copies_goal": 1},
+      "plan": [{"phase": 0, "do": "buy_xp_to_level", "level": 2}, {"phase": 0, "do": "roll"}, {"phase": 1, "do": "roll"}]
+    },
+    {
+      "name": "roll_lvl1_for_x",
+      "target": {"champion": "TINY_X", "owned_copies_goal": 1},
+      "plan": [{"phase": 0, "do": "roll"}, {"phase": 1, "do": "roll"}]
+    }
+  ],
+  "assumptions": {
+    "unseen_holdings": "One TINY_Z copy is held by an opponent; nothing else is outside the pool.",
+    "opponent_purchases_before_deadline": "None."
+  }
+}
