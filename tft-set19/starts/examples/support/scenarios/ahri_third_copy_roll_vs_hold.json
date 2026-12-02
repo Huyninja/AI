@@ -1,0 +1,310 @@
+{
+  "schema": "tft-set19-scenario/1",
+  "name": "ahri-third-copy-roll-vs-hold",
+  "description": "Level 8 with an Ahri pair and an opening shop that shows no Ahri. Before the next fight, either keep the gold or roll down to a 10-gold reserve and buy the third Ahri if it appears. One planning phase: the fight follows immediately.",
+  "ruleset": "../rulesets/set19_patch19_1.json",
+  "player": {
+    "level": 8,
+    "xp": 0,
+    "gold": 30,
+    "bench_free_slots": 1,
+    "holdings": [
+      {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "count": 2,
+        "location": "bench"
+      }
+    ],
+    "unlocked": []
+  },
+  "lobby": {
+    "opponents_held": {},
+    "unseen_held": {},
+    "other_shops_reserved": {},
+    "other_unlockers": {}
+  },
+  "current_shop": {
+    "offers": [
+      "DA_Elise19",
+      "DA_Camille19",
+      "DA_Amumu19",
+      "DA_Braum19",
+      "DA_Garen19"
+    ],
+    "note": "The opening shop, already seen: no Ahri. Nothing in it is bought, so its five copies stay reserved until the first refresh."
+  },
+  "pending_guarantees": [],
+  "special_shop_slots": "none",
+  "timeline": {
+    "economy": {
+      "model": "fixture"
+    },
+    "round_start_order": [
+      "opponent_purchases",
+      "income",
+      "auto_xp",
+      "free_shop"
+    ],
+    "phases": [
+      {
+        "label": "this planning phase (the fight follows)"
+      }
+    ]
+  },
+  "defaults": {
+    "min_gold_reserve": 10,
+    "unit_purchases_respect_reserve": false,
+    "stop_rolling_when_target_unaffordable": true,
+    "lock_shop_when_target_unaffordable": false
+  },
+  "branches": [
+    {
+      "name": "H_hold",
+      "description": "Keep the gold: no refresh, no purchase. The opening shop has no Ahri, so Ahri stays 1-star for the fight.",
+      "target": {
+        "champion": "DA_19_Ahri",
+        "owned_copies_goal": 3
+      },
+      "plan": []
+    },
+    {
+      "name": "R_roll_to_10",
+      "description": "Refresh (2 gold each) while gold is above the 10-gold reserve; buy the third Ahri (4 gold) as soon as a shop offers it, even if that takes gold below the reserve, then stop.",
+      "target": {
+        "champion": "DA_19_Ahri",
+        "owned_copies_goal": 3
+      },
+      "plan": [
+        {
+          "phase": 0,
+          "do": "roll"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "g10_held0",
+      "description": "10 gold; opponents hold 0 Ahri (uncontested)",
+      "set": {
+        "player": {
+          "gold": 10
+        }
+      }
+    },
+    {
+      "name": "g10_held3",
+      "description": "10 gold; opponents hold 3 Ahri",
+      "set": {
+        "player": {
+          "gold": 10
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 3
+      }
+    },
+    {
+      "name": "g10_held6",
+      "description": "10 gold; opponents hold 6 Ahri",
+      "set": {
+        "player": {
+          "gold": 10
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 6
+      }
+    },
+    {
+      "name": "g12_held0",
+      "description": "12 gold; opponents hold 0 Ahri (uncontested)",
+      "set": {
+        "player": {
+          "gold": 12
+        }
+      }
+    },
+    {
+      "name": "g12_held3",
+      "description": "12 gold; opponents hold 3 Ahri",
+      "set": {
+        "player": {
+          "gold": 12
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 3
+      }
+    },
+    {
+      "name": "g12_held6",
+      "description": "12 gold; opponents hold 6 Ahri",
+      "set": {
+        "player": {
+          "gold": 12
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 6
+      }
+    },
+    {
+      "name": "g14_held0",
+      "description": "14 gold; opponents hold 0 Ahri (uncontested)",
+      "set": {
+        "player": {
+          "gold": 14
+        }
+      }
+    },
+    {
+      "name": "g14_held3",
+      "description": "14 gold; opponents hold 3 Ahri",
+      "set": {
+        "player": {
+          "gold": 14
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 3
+      }
+    },
+    {
+      "name": "g14_held6",
+      "description": "14 gold; opponents hold 6 Ahri",
+      "set": {
+        "player": {
+          "gold": 14
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 6
+      }
+    },
+    {
+      "name": "g20_held0",
+      "description": "20 gold; opponents hold 0 Ahri (uncontested)",
+      "set": {
+        "player": {
+          "gold": 20
+        }
+      }
+    },
+    {
+      "name": "g20_held3",
+      "description": "20 gold; opponents hold 3 Ahri",
+      "set": {
+        "player": {
+          "gold": 20
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 3
+      }
+    },
+    {
+      "name": "g20_held6",
+      "description": "20 gold; opponents hold 6 Ahri",
+      "set": {
+        "player": {
+          "gold": 20
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 6
+      }
+    },
+    {
+      "name": "g30_held0",
+      "description": "30 gold; opponents hold 0 Ahri (uncontested)",
+      "set": {
+        "player": {
+          "gold": 30
+        }
+      }
+    },
+    {
+      "name": "g30_held3",
+      "description": "30 gold; opponents hold 3 Ahri",
+      "set": {
+        "player": {
+          "gold": 30
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 3
+      }
+    },
+    {
+      "name": "g30_held6",
+      "description": "30 gold; opponents hold 6 Ahri",
+      "set": {
+        "player": {
+          "gold": 30
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 6
+      }
+    },
+    {
+      "name": "g50_held0",
+      "description": "50 gold; opponents hold 0 Ahri (uncontested)",
+      "set": {
+        "player": {
+          "gold": 50
+        }
+      }
+    },
+    {
+      "name": "g50_held3",
+      "description": "50 gold; opponents hold 3 Ahri",
+      "set": {
+        "player": {
+          "gold": 50
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 3
+      }
+    },
+    {
+      "name": "g50_held6",
+      "description": "50 gold; opponents hold 6 Ahri",
+      "set": {
+        "player": {
+          "gold": 50
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 6
+      }
+    },
+    {
+      "name": "g50_held8",
+      "description": "50 gold; opponents hold 8 Ahri, so with the player's 2 the bag of 10 is empty",
+      "set": {
+        "player": {
+          "gold": 50
+        }
+      },
+      "add_opponents_held": {
+        "DA_19_Ahri": 8
+      }
+    }
+  ],
+  "assumptions": {
+    "unseen_holdings": "Opponents hold only the copies in lobby.opponents_held (plus the variant's Ahri copies); nothing unscouted.",
+    "opponent_purchases_before_deadline": "Opponents buy and reserve nothing during this planning phase.",
+    "income_and_xp": "Not used: the deadline is the end of the current planning phase, so no income or XP arrives before the fight.",
+    "free_shop_order": "Not used: there is no next-round free shop before the fight.",
+    "bench": "One free bench slot. The third Ahri combines on purchase, so it needs no free slot either way.",
+    "simultaneous_guarantees": null,
+    "sold_out_guarantee": null,
+    "pass_decay": null,
+    "competition_multiplier": null
+  },
+  "mechanics_overrides": {}
+}

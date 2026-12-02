@@ -1,0 +1,12 @@
+{
+ "schema": "tft-coach-starts/v1",
+ "split": "heldout",
+ "starts": [
+  {
+   "id": "heldout-017",
+   "family": "healthy-finish-pair",
+   "fixture": "fixtures/heldout-017.json",
+   "state_hash": "6e7d230e01e81fc9bf81c1cb7f2da25400209c28b39d2ae25c2e8d6472f15a81"
+  }
+ ]
+}

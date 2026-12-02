@@ -1,0 +1,69 @@
+{
+  "schema": "tft-set19-calendar/1",
+  "name": "Set 19 rounds from 4-5 to entry to 6-1",
+  "status": "assumption",
+  "note": "Round layout carried from recent TFT sets (PvE at x-7, shared selection at x-4, PvP otherwise). Neither the Set 19 overview nor the 19.1 notes restate it, and no 19.1 source in this repository confirms it. Every round type's rules below are assumptions a fixture relies on explicitly.",
+  "rounds": [
+    {
+      "stage": "4-5",
+      "type": "pvp"
+    },
+    {
+      "stage": "4-6",
+      "type": "pvp"
+    },
+    {
+      "stage": "4-7",
+      "type": "pve"
+    },
+    {
+      "stage": "5-1",
+      "type": "pvp"
+    },
+    {
+      "stage": "5-2",
+      "type": "pvp"
+    },
+    {
+      "stage": "5-3",
+      "type": "pvp"
+    },
+    {
+      "stage": "5-4",
+      "type": "selection"
+    },
+    {
+      "stage": "5-5",
+      "type": "pvp"
+    },
+    {
+      "stage": "5-6",
+      "type": "pvp"
+    },
+    {
+      "stage": "5-7",
+      "type": "pve"
+    }
+  ],
+  "cutoff": "6-1",
+  "round_types": {
+    "pvp": {
+      "planning": true,
+      "economy_on_entry": true,
+      "streak": "updates",
+      "settlement": "simulated combat between paired seats (ghost when odd); damage, win gold and streaks from rulesets/episode_rules_19_1.json"
+    },
+    "pve": {
+      "planning": true,
+      "economy_on_entry": true,
+      "streak": "unchanged",
+      "settlement": "scenario outcome per seat (result, HP loss, rewards) with a provenance label; no sourced 19.1 monster stats or loot"
+    },
+    "selection": {
+      "planning": false,
+      "economy_on_entry": false,
+      "streak": "unchanged",
+      "settlement": "scenario pick per seat with a provenance label, taken from the shared pool in lowest-HP-first order; no sourced 19.1 carousel rules. No income or shop on entry; the next planning round starts normally"
+    }
+  }
+}

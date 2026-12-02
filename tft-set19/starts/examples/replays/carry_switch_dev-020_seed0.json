@@ -1,0 +1,1139 @@
+{
+ "schema": "tft-coach-start-replay/v1",
+ "name": "carry_switch_dev-020_seed0",
+ "title": "A real switch of the fielded carry",
+ "start_id": "dev-020",
+ "fixture": "../fixtures/dev-020.json",
+ "fixture_sha256": "2b148f000f26f1b3d33175aaec536d9beb1a0152299930a11867e629d56ba2e8",
+ "state_hash": "80ad8d73536c04ac05a6c65b731800ff3651f18b309a1fa31b61db3a7d34704c",
+ "seed": 0,
+ "coach_plan": "pivot",
+ "coach_seat": 0,
+ "actions": [
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_19_Ahri"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "field",
+   "index": 0
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_Karthus19"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_Karthus19"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "buy",
+   "slot": 1,
+   "champion": "DA_Gragas19"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "buy",
+   "slot": 0,
+   "champion": "DA_Gragas19"
+  },
+  {
+   "stage": "5-1",
+   "seat": 6,
+   "type": "buy",
+   "slot": 1,
+   "champion": "DA_Draven19"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 5,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_Karthus19"
+  },
+  {
+   "stage": "5-5",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-6",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-7",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-7",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 5,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_Karthus19"
+  },
+  {
+   "stage": "5-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 5,
+   "type": "hold"
+  }
+ ],
+ "result_sha256": "27b840b29b6b1ac3cadf00db88abb2baf64a78f81f9b3335148427e8ef813f45",
+ "checkpoint": {
+  "after_actions": 1,
+  "why": "the coach has bought the alternative carry and not yet fielded it"
+ },
+ "summary": {
+  "coach_actions_at_4_5": [
+   {
+    "seq": 0,
+    "kind": "buy",
+    "gold_delta": -4,
+    "gold_after": 26,
+    "champion": "DA_19_Ahri",
+    "stars_after": [
+     2
+    ]
+   },
+   {
+    "seq": 6,
+    "kind": "field",
+    "gold_delta": 0,
+    "gold_after": 26,
+    "champion": "DA_19_Ahri",
+    "star": 2,
+    "hex": [
+     1,
+     3
+    ],
+    "replaced": {
+     "champion": "DA_Karthus19",
+     "star": 1
+    }
+   }
+  ],
+  "outcome_at_cutoff": {
+   "stopped_at": "6-1",
+   "alive": true,
+   "hp": 32,
+   "gold": 130,
+   "standing": {
+    "seat": 0,
+    "place": 2,
+    "hp": 32,
+    "status": "alive (provisional, by HP)"
+   },
+   "lineup": [
+    "DA_Taric19 1*",
+    "DA_19_Ahri 2*"
+   ]
+  },
+  "coach_rounds": [
+   {
+    "stage": "4-5",
+    "type": "pvp",
+    "result": "win vs seat 3",
+    "hp": 44,
+    "gold": 35,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "4-6",
+    "type": "pvp",
+    "result": "win vs seat 6",
+    "hp": 44,
+    "gold": 46,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "4-7",
+    "type": "pve",
+    "result": "win (PvE, scenario outcome)",
+    "hp": 44,
+    "gold": 58,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-1",
+    "type": "pvp",
+    "result": "win vs seat 4",
+    "hp": 44,
+    "gold": 72,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-2",
+    "type": "pvp",
+    "result": "win vs ghost of 7",
+    "hp": 44,
+    "gold": 86,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-3",
+    "type": "pvp",
+    "result": "loss vs seat 5",
+    "hp": 32,
+    "gold": 86,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-4",
+    "type": "selection",
+    "result": "picks DA_Bard19 (taken from the pool)",
+    "hp": 32,
+    "gold": 96,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-5",
+    "type": "pvp",
+    "result": "win vs ghost of 1",
+    "hp": 32,
+    "gold": 107,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-6",
+    "type": "pvp",
+    "result": "win vs seat 1",
+    "hp": 32,
+    "gold": 119,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-7",
+    "type": "pve",
+    "result": "win (PvE, scenario outcome)",
+    "hp": 32,
+    "gold": 130,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 2*"
+    ],
+    "alive": true
+   }
+  ],
+  "first_board_change": {
+   "ledger_seq": 6,
+   "stage": "4-5",
+   "fielded": {
+    "champion": "DA_19_Ahri",
+    "star": 2,
+    "hex": [
+     1,
+     3
+    ]
+   },
+   "replaced": {
+    "champion": "DA_Karthus19",
+    "star": 1
+   }
+  },
+  "same_seed_without_the_switch": {
+   "coach_plan": "keep",
+   "outcome_at_cutoff": {
+    "stopped_at": "6-1",
+    "alive": false,
+    "hp": -6,
+    "gold": 78,
+    "standing": {
+     "seat": 0,
+     "place": 5,
+     "hp": -6,
+     "status": "eliminated"
+    },
+    "lineup": []
+   },
+   "first_different_round": {
+    "with_switch": {
+     "stage": "4-5",
+     "type": "pvp",
+     "result": "win vs seat 3",
+     "hp": 44,
+     "gold": 35,
+     "lineup": [
+      "DA_Taric19 1*",
+      "DA_19_Ahri 2*"
+     ],
+     "alive": true
+    },
+    "without": {
+     "stage": "4-5",
+     "type": "pvp",
+     "result": "loss vs seat 3",
+     "hp": 35,
+     "gold": 38,
+     "lineup": [
+      "DA_Taric19 1*",
+      "DA_Karthus19 1*"
+     ],
+     "alive": true
+    }
+   }
+  }
+ },
+ "replay_command": "python -m tft_set19 starts-replay starts/examples/replays/carry_switch_dev-020_seed0.json",
+ "lobby_command": "python -m tft_set19 lobby starts/examples/fixtures/dev-020.json --seed 0 --coach-actions starts/examples/replays/carry_switch_dev-020_seed0.json"
+}

@@ -1,0 +1,1482 @@
+{
+ "schema": "tft-coach-start-replay/v1",
+ "name": "contested_upgrade_dev-041_seed0",
+ "title": "An attempted upgrade under contest",
+ "start_id": "dev-041",
+ "fixture": "../fixtures/dev-041.json",
+ "fixture_sha256": "3b6b2ae142b1e32ecff9c6b28b70994c19831989729d39e286738e156fbfe063",
+ "state_hash": "f55c071c8c4ed9f44607b2b54774196d6952109405fca5569ae902e8fa499b52",
+ "seed": 0,
+ "coach_plan": "roll-4-5",
+ "coach_seat": 0,
+ "actions": [
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 6,
+   "type": "buy",
+   "slot": 2,
+   "champion": "DA_Illaoi19"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_19_Ahri"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 7,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_Xayah19"
+  },
+  {
+   "stage": "4-6",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 6,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_Kaisa19"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-7",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 4,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-1",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 6,
+   "type": "buy",
+   "slot": 0,
+   "champion": "DA_Kaisa19"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_Annie19"
+  },
+  {
+   "stage": "5-1",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-1",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-2",
+   "seat": 6,
+   "type": "buy",
+   "slot": 1,
+   "champion": "DA_Illaoi19"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-2",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "buy",
+   "slot": 2,
+   "champion": "DA_Kayn19"
+  },
+  {
+   "stage": "5-2",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-2",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "buy",
+   "slot": 0,
+   "champion": "DA_Kayn19"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_Xayah19"
+  },
+  {
+   "stage": "5-2",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 6,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "5-3",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-3",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-3",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "field",
+   "index": 0
+  },
+  {
+   "stage": "5-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-5",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "5-6",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-6",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 7,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_RenataGlasc19"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 7,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_Taric19"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_19_Ahri"
+  },
+  {
+   "stage": "5-6",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "5-6",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "5-7",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "5-7",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "5-7",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 6,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "5-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 7,
+   "type": "refresh"
+  },
+  {
+   "stage": "5-7",
+   "seat": 7,
+   "type": "hold"
+  }
+ ],
+ "result_sha256": "7349d147f00a51b92cc8f5608baccf175386c562ad2bd5e0d2240b0ac4b57f36",
+ "checkpoint": {
+  "after_actions": 1,
+  "why": "mid-roll: the coach has made its first paid refresh at 4-5"
+ },
+ "summary": {
+  "coach_actions_at_4_5": [
+   {
+    "seq": 0,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 45,
+    "shop": [
+     "DA_Zoe19",
+     "DA_Garen19",
+     "DA_Amumu19",
+     "DA_Ziggs19",
+     "DA_TwistedFate19"
+    ]
+   },
+   {
+    "seq": 7,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 43,
+    "shop": [
+     "DA_Nasus19",
+     "DA_Locke19",
+     "DA_MissFortune19",
+     "DA_Aurora19",
+     "DA_Shyvana19"
+    ]
+   },
+   {
+    "seq": 13,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 41,
+    "shop": [
+     "DA_Camille19",
+     "DA_Rell19",
+     "DA_Galio19",
+     "DA_Renekton19",
+     "DA_Yone19"
+    ]
+   },
+   {
+    "seq": 18,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 39,
+    "shop": [
+     "DA_Qiyana19",
+     "DA_Nidalee19",
+     "DA_Yone19",
+     "DA_Yorick19",
+     "DA_Yorick19"
+    ]
+   },
+   {
+    "seq": 21,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 37,
+    "shop": [
+     "DA_Camille19",
+     "DA_Karthus19",
+     "DA_Syndra19",
+     "DA_Nidalee19",
+     "DA_Locke19"
+    ]
+   },
+   {
+    "seq": 22,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 35,
+    "shop": [
+     "DA_Briar19",
+     "DA_Jhin19",
+     "DA_RenataGlasc19",
+     "DA_Bard19",
+     "DA_Malzahar19"
+    ]
+   },
+   {
+    "seq": 23,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 33,
+    "shop": [
+     "DA_Lucian19",
+     "DA_Leona19",
+     "DA_Renekton19",
+     "DA_Kayn19",
+     "DA_Ekko19"
+    ]
+   },
+   {
+    "seq": 24,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 31,
+    "shop": [
+     "DA_Shyvana19",
+     "DA_Jhin19",
+     "DA_Kennen19",
+     "DA_Jhin19",
+     "DA_Illaoi19"
+    ]
+   },
+   {
+    "seq": 25,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 29,
+    "shop": [
+     "DA_Jhin19",
+     "DA_Bard19",
+     "DA_Aurora19",
+     "DA_Kaisa19",
+     "DA_Garen19"
+    ]
+   },
+   {
+    "seq": 26,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 27,
+    "shop": [
+     "DA_Nidalee19",
+     "DA_Sett19",
+     "DA_Zeri19",
+     "DA_Locke19",
+     "DA_Renekton19"
+    ]
+   },
+   {
+    "seq": 27,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 25,
+    "shop": [
+     "DA_Gnar19",
+     "DA_Garen19",
+     "DA_Camille19",
+     "DA_Yorick19",
+     "DA_Ekko19"
+    ]
+   },
+   {
+    "seq": 28,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 23,
+    "shop": [
+     "DA_Ezreal19",
+     "DA_Garen19",
+     "DA_Shyvana19",
+     "DA_Briar19",
+     "DA_Nasus19"
+    ]
+   },
+   {
+    "seq": 29,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 21,
+    "shop": [
+     "DA_Ezreal19",
+     "DA_Jax19",
+     "DA_Briar19",
+     "DA_Briar19",
+     "DA_Nidalee19"
+    ]
+   },
+   {
+    "seq": 30,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 19,
+    "shop": [
+     "DA_Braum19",
+     "DA_Yorick19",
+     "DA_Braum19",
+     "DA_Aurora19",
+     "DA_Qiyana19"
+    ]
+   },
+   {
+    "seq": 31,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 17,
+    "shop": [
+     "DA_Nidalee19",
+     "DA_Rell19",
+     "DA_KSante19",
+     "DA_Yone19",
+     "DA_Lux19"
+    ]
+   },
+   {
+    "seq": 32,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 15,
+    "shop": [
+     "DA_Senna19",
+     "DA_Nidalee19",
+     "DA_Aurora19",
+     "DA_Malzahar19",
+     "DA_MissFortune19"
+    ]
+   },
+   {
+    "seq": 33,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 13,
+    "shop": [
+     "DA_Draven19",
+     "DA_Shyvana19",
+     "DA_Braum19",
+     "DA_MissFortune19",
+     "DA_Shyvana19"
+    ]
+   },
+   {
+    "seq": 34,
+    "kind": "refresh",
+    "gold_delta": -2,
+    "gold_after": 11,
+    "shop": [
+     "DA_Garen19",
+     "DA_Nunu19",
+     "DA_Syndra19",
+     "DA_Rell19",
+     "DA_Elise19"
+    ]
+   }
+  ],
+  "outcome_at_cutoff": {
+   "stopped_at": "6-1",
+   "alive": false,
+   "hp": -11,
+   "gold": 64,
+   "standing": {
+    "seat": 0,
+    "place": 5,
+    "hp": -11,
+    "status": "eliminated"
+   },
+   "lineup": []
+  },
+  "coach_rounds": [
+   {
+    "stage": "4-5",
+    "type": "pvp",
+    "result": "loss vs seat 3",
+    "hp": 52,
+    "gold": 17,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 1*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "4-6",
+    "type": "pvp",
+    "result": "loss vs seat 6",
+    "hp": 42,
+    "gold": 24,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 1*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "4-7",
+    "type": "pve",
+    "result": "win (PvE, scenario outcome)",
+    "hp": 42,
+    "gold": 33,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 1*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-1",
+    "type": "pvp",
+    "result": "loss vs seat 2",
+    "hp": 28,
+    "gold": 42,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 1*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-2",
+    "type": "pvp",
+    "result": "loss vs seat 1",
+    "hp": 14,
+    "gold": 52,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 1*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-3",
+    "type": "pvp",
+    "result": "loss vs seat 6",
+    "hp": 1,
+    "gold": 52,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 1*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-4",
+    "type": "selection",
+    "result": "picks None (no pick)",
+    "hp": 1,
+    "gold": 64,
+    "lineup": [
+     "DA_Taric19 1*",
+     "DA_19_Ahri 1*"
+    ],
+    "alive": true
+   },
+   {
+    "stage": "5-5",
+    "type": "pvp",
+    "result": "loss vs seat 3",
+    "hp": -11,
+    "gold": 64,
+    "lineup": [],
+    "alive": false
+   },
+   {
+    "stage": "5-6",
+    "type": "pvp",
+    "result": null,
+    "hp": -11,
+    "gold": 64,
+    "lineup": [],
+    "alive": false
+   },
+   {
+    "stage": "5-7",
+    "type": "pve",
+    "result": null,
+    "hp": -11,
+    "gold": 64,
+    "lineup": [],
+    "alive": false
+   }
+  ],
+  "contest": {
+   "carry": "DA_19_Ahri",
+   "contesting_seats": {
+    "3": {
+     "role": "contester",
+     "champion": "DA_19_Ahri",
+     "one_stars": 2,
+     "policy": "seat6_ahri_contest"
+    },
+    "7": {
+     "role": "collector",
+     "champion": "DA_19_Ahri",
+     "one_stars": 1,
+     "policy": "seat4_slow_roll_50"
+    }
+   },
+   "opponent_purchases_of_the_carry": [
+    {
+     "action_index": 11,
+     "stage": "4-5",
+     "seat": 3
+    },
+    {
+     "action_index": 171,
+     "stage": "5-6",
+     "seat": 6
+    }
+   ],
+   "coach_refreshes_at_4_5": 18,
+   "coach_refresh_shops_showing_the_carry": 0,
+   "carry_copies_in_pool_before_each_coach_refresh_at_4_5": [
+    {
+     "actions_so_far": 1,
+     "carry_in_pool": 5
+    },
+    {
+     "actions_so_far": 9,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 16,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 22,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 27,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 30,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 31,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 32,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 33,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 34,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 35,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 36,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 37,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 38,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 39,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 40,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 41,
+     "carry_in_pool": 4
+    },
+    {
+     "actions_so_far": 42,
+     "carry_in_pool": 4
+    }
+   ],
+   "upgrade_completed_at_4_5": false
+  },
+  "first_shop_change": {
+   "counterfactual": "seat 3 does not make its first DA_19_Ahri purchase (action 11, 4-5); every other action is replayed as logged",
+   "coach_draw": {
+    "stage": "5-2",
+    "kind": "free",
+    "number": 0,
+    "action_index": 105
+   },
+   "coach_offers": {
+    "with_purchase": [
+     "DA_Nasus19",
+     "DA_Shyvana19",
+     "DA_Camille19",
+     "DA_RenataGlasc19",
+     "DA_Locke19"
+    ],
+    "without": [
+     "DA_Nasus19",
+     "DA_Mel19",
+     "DA_Camille19",
+     "DA_RenataGlasc19",
+     "DA_Locke19"
+    ]
+   },
+   "slots_changed": [
+    1
+   ],
+   "pool_before_draw_differs": {
+    "DA_19_Ahri": {
+     "with_purchase": 4,
+     "without": 5
+    }
+   }
+  }
+ },
+ "replay_command": "python -m tft_set19 starts-replay starts/examples/replays/contested_upgrade_dev-041_seed0.json",
+ "lobby_command": "python -m tft_set19 lobby starts/examples/fixtures/dev-041.json --seed 0 --coach-actions starts/examples/replays/contested_upgrade_dev-041_seed0.json"
+}

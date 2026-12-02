@@ -42,7 +42,7 @@ from . import holdings as H
 from .combat.board import Board, Placement
 from .combat.data import load_rules, load_units
 from .combat.sim import run_fight
-from .engine import RandomChooser, Session, compile_branch
+from .engine import RandomChooser, Session, UnresolvedRule, compile_branch
 from .episode import load_rules_doc
 from .opponent_policies import SEATS, make_policy
 from .scenario import Target, deep_merge, load_raw, scenario_from_raw
@@ -508,7 +508,7 @@ class Lobby:
         for loc in ("bench", "board"):
             for k, u in enumerate(snap[loc]):
                 acts.append({"type": "sell", "location": loc, "index": k, "champion": u["champion"], "star": u["star"]})
-        if s.level < cp.max_level and s.gold >= cp.xp_cost:
+        if s.level < cp.max_level and s.gold >= cp.xp_cost and cp.xp_next.get(s.level) is not None:
             acts.append({"type": "buy_xp"})
         acts.append({"type": "unlock"} if s.locked else {"type": "lock"})
         if self.spec.field_mode == "fielded":
@@ -605,7 +605,7 @@ class Lobby:
             lv, xp = s.level, s.xp
             s.gold -= cp.xp_cost
             s.spend_xp += cp.xp_cost
-            s.add_xp(cp.xp_amount)
+            _add_xp(s, cp.xp_amount)
             self._log(seat, "planning", "buy_xp", -cp.xp_cost, level=[lv, s.level], xp=[xp, s.xp])
         elif t in ("lock", "unlock"):
             s.locked = t == "lock"
@@ -854,8 +854,9 @@ class Lobby:
             s.gold += sg
             self._log(i, "round_start", "streak_gold", sg, streak=dict(self.streak[i]))
             lv, xp = s.level, s.xp
-            s.add_xp(int(self._rule("auto_xp_per_round", used)))
-            self._log(i, "round_start", "auto_xp", 0, level=[lv, s.level], xp=[xp, s.xp])
+            applied = _add_xp(s, int(self._rule("auto_xp_per_round", used)))
+            self._log(i, "round_start", "auto_xp", 0, level=[lv, s.level], xp=[xp, s.xp],
+                      **({} if applied else {"note": f"no XP bar for level {s.level} in the ruleset; XP held, not applied"}))
 
     def _new_shops(self, used: dict[str, str]) -> None:
         self._rule("shop_lock", used)
@@ -1001,6 +1002,18 @@ class Lobby:
         if lb.conservation_errors():
             raise LobbyError("restored lobby breaks copy accounting: " + "; ".join(lb.conservation_errors()))
         return lb
+
+
+def _add_xp(s: Session, amount: int) -> bool:
+    """Add XP. The 19.1 ruleset has no XP bar above level 9 -> 10, so a seat at level 10 gains no further XP
+    and XP left over when it reaches 10 is held, not converted. Returns False when XP could not be applied."""
+    if s.cp.xp_next.get(s.level) is None:
+        return False
+    try:
+        s.add_xp(amount)
+    except UnresolvedRule:
+        return False  # levelled into a level with no XP bar; add_xp already set level and leftover XP
+    return True
 
 
 def _portable(p: Path) -> str:

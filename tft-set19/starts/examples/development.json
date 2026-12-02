@@ -1,0 +1,24 @@
+{
+ "schema": "tft-coach-starts/v1",
+ "split": "development",
+ "starts": [
+  {
+   "id": "dev-020",
+   "family": "mid-keep-or-pivot",
+   "fixture": "fixtures/dev-020.json",
+   "state_hash": "80ad8d73536c04ac05a6c65b731800ff3651f18b309a1fa31b61db3a7d34704c"
+  },
+  {
+   "id": "dev-026",
+   "family": "mid-roll-for-copy",
+   "fixture": "fixtures/dev-026.json",
+   "state_hash": "5cd78cf273b3f585aab38a48a86ff6b2063cb2b81186cda283ec8a20c239f3e0"
+  },
+  {
+   "id": "dev-041",
+   "family": "healthy-roll-for-copy",
+   "fixture": "fixtures/dev-041.json",
+   "state_hash": "f55c071c8c4ed9f44607b2b54774196d6952109405fca5569ae902e8fa499b52"
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "schema": "tft-set19-lobby/1",
+ "name": "dev-026-reserved-b",
+ "description": "Generated 4-5 start: roll-for-copy with a fielded ahri (alternative neeko), mid economy, contest pressure.",
+ "base_scenario": "../support/scenarios/ahri_third_copy_roll_vs_hold.json",
+ "settlement_rules": "../support/rulesets/episode_rules_19_1.json",
+ "calendar": "../support/calendars/set19_4-5_to_6-1.json",
+ "start": "4-5",
+ "field_mode": "fielded",
+ "timing_profile": "live",
+ "coach_seat": 0,
+ "seats": [
+  {
+   "seat": 0,
+   "label": "coach: ahri roll-for-copy",
+   "policy": null,
+   "hp": 32,
+   "gold": 24,
+   "level": 7,
+   "xp": 9,
+   "streak": {
+    "type": "loss",
+    "length": 1
+   },
+   "bench_free_slots": 2,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Jhin19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Lucian19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Briar19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_RenataGlasc19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Renekton19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_KSante19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_Syndra19",
+    "DA_Camille19",
+    "DA_Ziggs19",
+    "DA_Varus19",
+    "DA_Elise19"
+   ]
+  },
+  {
+   "seat": 1,
+   "label": "collector ahri",
+   "policy": "seat4_slow_roll_50",
+   "hp": 14,
+   "gold": 15,
+   "level": 8,
+   "xp": 48,
+   "streak": {
+    "type": "win",
+    "length": 2
+   },
+   "bench_free_slots": 8,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Jhin19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_Yone19",
+    "DA_Syndra19",
+    "DA_Yuumi19",
+    "DA_Karthus19",
+    "DA_Nasus19"
+   ]
+  },
+  {
+   "seat": 2,
+   "label": "filler",
+   "policy": "seat7_level9_greedy",
+   "hp": 36,
+   "gold": 54,
+   "level": 8,
+   "xp": 11,
+   "streak": {
+    "type": "win",
+    "length": 2
+   },
+   "bench_free_slots": 8,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Camille19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_19_Ahri",
+    "DA_19_Ahri",
+    "DA_Shyvana19",
+    "DA_Kaisa19",
+    "DA_Draven19"
+   ]
+  },
+  {
+   "seat": 3,
+   "label": "contester ahri",
+   "policy": "seat6_ahri_contest",
+   "hp": 11,
+   "gold": 40,
+   "level": 7,
+   "xp": 13,
+   "streak": {
+    "type": "loss",
+    "length": 4
+   },
+   "bench_free_slots": 6,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 3,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Draven19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Syndra19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_Ezreal19",
+    "DA_KSante19",
+    "DA_Briar19",
+    "DA_Zoe19",
+    "DA_Yone19"
+   ]
+  },
+  {
+   "seat": 4,
+   "label": "filler",
+   "policy": "seat3_cheap_reroll",
+   "hp": 17,
+   "gold": 36,
+   "level": 6,
+   "xp": 27,
+   "streak": {
+    "type": "win",
+    "length": 4
+   },
+   "bench_free_slots": 7,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 2,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Olaf19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Bard19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_Galio19",
+    "DA_RenataGlasc19",
+    "DA_Neeko19",
+    "DA_Kennen19",
+    "DA_Syndra19"
+   ]
+  },
+  {
+   "seat": 5,
+   "label": "filler",
+   "policy": "seat4_slow_roll_50",
+   "hp": 59,
+   "gold": 39,
+   "level": 8,
+   "xp": 32,
+   "streak": {
+    "type": "loss",
+    "length": 2
+   },
+   "bench_free_slots": 6,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 3,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 2,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Gragas19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Yuumi19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Malzahar19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_Briar19",
+    "DA_Malzahar19",
+    "DA_Aurora19",
+    "DA_Illaoi19",
+    "DA_Kaisa19"
+   ]
+  },
+  {
+   "seat": 6,
+   "label": "filler",
+   "policy": "seat3_cheap_reroll",
+   "hp": 68,
+   "gold": 50,
+   "level": 6,
+   "xp": 17,
+   "streak": {
+    "type": "win",
+    "length": 3
+   },
+   "bench_free_slots": 8,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Galio19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_Annie19",
+    "DA_Katarina19",
+    "DA_Malzahar19",
+    "DA_Ekko19",
+    "DA_Illaoi19"
+   ]
+  },
+  {
+   "seat": 7,
+   "label": "filler",
+   "policy": "seat3_cheap_reroll",
+   "hp": 6,
+   "gold": 52,
+   "level": 6,
+   "xp": 28,
+   "streak": {
+    "type": "loss",
+    "length": 4
+   },
+   "bench_free_slots": 7,
+   "holdings": [
+    {
+     "champion": "DA_Taric19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "count": 1,
+     "location": "board"
+    },
+    {
+     "champion": "DA_Annie19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    },
+    {
+     "champion": "DA_Lillia19",
+     "star": 1,
+     "count": 1,
+     "location": "bench"
+    }
+   ],
+   "shop": [
+    "DA_Illaoi19",
+    "DA_Kayn19",
+    "DA_Camille19",
+    "DA_Lux19",
+    "DA_Ezreal19"
+   ]
+  }
+ ],
+ "scenario_outcomes": {
+  "4-7": {
+   "provenance": "constructed by tft_set19.starts 1.0.0, round-input scheme 'item-loot' drawn from the start seed; no sourced Set 19 PvE loot tables or selection-round contents",
+   "default": {
+    "result": "win",
+    "rewards": {
+     "gold": 0
+    }
+   },
+   "seats": {
+    "0": {
+     "result": "win",
+     "rewards": {
+      "gold": 2,
+      "items": [
+       "Giant's Belt"
+      ]
+     }
+    },
+    "1": {
+     "result": "win",
+     "rewards": {
+      "gold": 2,
+      "items": [
+       "Giant's Belt"
+      ]
+     }
+    },
+    "2": {
+     "result": "win",
+     "rewards": {
+      "gold": 0,
+      "items": [
+       "B.F. Sword"
+      ]
+     }
+    },
+    "3": {
+     "result": "loss",
+     "hp_loss": 3,
+     "rewards": {}
+    },
+    "4": {
+     "result": "win",
+     "rewards": {
+      "gold": 0,
+      "items": [
+       "Giant's Belt"
+      ]
+     }
+    },
+    "5": {
+     "result": "win",
+     "rewards": {
+      "gold": 0,
+      "items": [
+       "Negatron Cloak"
+      ]
+     }
+    },
+    "6": {
+     "result": "win",
+     "rewards": {
+      "gold": 1,
+      "items": [
+       "Tear of the Goddess"
+      ]
+     }
+    },
+    "7": {
+     "result": "win",
+     "rewards": {
+      "gold": 1,
+      "items": [
+       "Chain Vest"
+      ]
+     }
+    }
+   }
+  },
+  "5-4": {
+   "provenance": "constructed by tft_set19.starts 1.0.0, round-input selection picks for scheme 'item-loot' drawn from the start seed; no sourced Set 19 PvE loot tables or selection-round contents",
+   "default": {
+    "champion": null
+   },
+   "seats": {
+    "0": {
+     "champion": "DA_19_Ahri",
+     "item": "Negatron Cloak"
+    },
+    "1": {
+     "champion": "DA_19_Ahri",
+     "item": "Chain Vest"
+    },
+    "2": {
+     "champion": "DA_Taric19",
+     "item": "Giant's Belt"
+    },
+    "3": {
+     "champion": "DA_19_Ahri",
+     "item": "Chain Vest"
+    },
+    "4": {
+     "champion": "DA_19_Ahri",
+     "item": "Giant's Belt"
+    },
+    "5": {
+     "champion": "DA_Karthus19",
+     "item": "Giant's Belt"
+    },
+    "6": {
+     "champion": "DA_Ziggs19",
+     "item": "Negatron Cloak"
+    },
+    "7": {
+     "champion": "DA_19_Ahri",
+     "item": "Recurve Bow"
+    }
+   }
+  },
+  "5-7": {
+   "provenance": "constructed by tft_set19.starts 1.0.0, round-input scheme 'item-loot' drawn from the start seed; no sourced Set 19 PvE loot tables or selection-round contents",
+   "default": {
+    "result": "win",
+    "rewards": {
+     "gold": 0
+    }
+   },
+   "seats": {
+    "0": {
+     "result": "loss",
+     "hp_loss": 5,
+     "rewards": {}
+    },
+    "1": {
+     "result": "win",
+     "rewards": {
+      "gold": 2,
+      "items": [
+       "Giant's Belt"
+      ]
+     }
+    },
+    "2": {
+     "result": "win",
+     "rewards": {
+      "gold": 0,
+      "items": [
+       "Chain Vest"
+      ]
+     }
+    },
+    "3": {
+     "result": "win",
+     "rewards": {
+      "gold": 0,
+      "items": [
+       "Sparring Gloves"
+      ]
+     }
+    },
+    "4": {
+     "result": "loss",
+     "hp_loss": 6,
+     "rewards": {}
+    },
+    "5": {
+     "result": "loss",
+     "hp_loss": 7,
+     "rewards": {}
+    },
+    "6": {
+     "result": "win",
+     "rewards": {
+      "gold": 2,
+      "items": [
+       "Recurve Bow"
+      ]
+     }
+    },
+    "7": {
+     "result": "win",
+     "rewards": {
+      "gold": 1,
+      "items": [
+       "Tear of the Goddess"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "assumptions": {
+  "starting_state": "Constructed by tft_set19.starts 1.0.0 from the settings in 'generator'; not from a real game. Opening offers are drawn by tier with the 19.1 level odds and by champion in proportion to copies left (a constructed distribution, not the engine's draw).",
+  "round_inputs": "PvE and selection outcomes are scenario inputs from a constructed distribution (see 'generator.round_input_distribution'); rewarded or picked champions come from the shared pool.",
+  "calendar": "support/calendars/set19_4-5_to_6-1.json (status assumption).",
+  "fielding": "Only units on the board fight: one Taric frontline (row 1 col 4) and one carry among Ahri, Karthus and Neeko (row 1 col 3); no K/DA 3-star.",
+  "economy": "Settlement values come from support/rulesets/episode_rules_19_1.json (labelled assumptions).",
+  "items": "Items are inert labels on the item bench."
+ },
+ "generator": {
+  "name": "tft_set19.starts",
+  "version": "1.0.0",
+  "settings": {
+   "situation": "roll-for-copy",
+   "carry": "ahri",
+   "economy": "mid",
+   "pressure": "contest",
+   "start_seed": 1998556008,
+   "alternative": null,
+   "round_inputs": null,
+   "hp": null,
+   "gold": null,
+   "level": null,
+   "xp": null,
+   "bench_units": null,
+   "contest_copies": null
+  },
+  "alternative": "neeko",
+  "round_inputs": "item-loot",
+  "round_input_distribution": {
+   "pve_4_7_and_5_7": "each seat independently: loss with probability 0.2 (hp_loss uniform 2-6 at 4-7, 4-8 at 5-7, no reward); otherwise a win with the scheme's reward",
+   "gold-loot": "gold uniform 1-5",
+   "champion-loot": "gold uniform 0-2 plus one champion copy from the shared pool: the coach gets its carry, the alternative or a 1-3 cost non-roster champion with equal probability; opponents a non-roster 1-3 cost champion",
+   "item-loot": "gold uniform 0-2 plus one inert component item",
+   "selection_5_4": "the coach picks its carry (2/5), the alternative (1/5), nothing (1/5) or a 1-3 cost non-roster champion (1/5); an opponent holding the coach's carry or the alternative picks one it holds; others pick Taric, a non-roster 1-3 cost champion or a roster carry; every seat also takes an inert component item"
+  },
+  "opponent_roles": {
+   "1": {
+    "role": "collector",
+    "champion": "DA_19_Ahri",
+    "one_stars": 1,
+    "policy": "seat4_slow_roll_50"
+   },
+   "2": {
+    "role": "filler",
+    "policy": "seat7_level9_greedy"
+   },
+   "3": {
+    "role": "contester",
+    "champion": "DA_19_Ahri",
+    "one_stars": 2,
+    "policy": "seat6_ahri_contest"
+   },
+   "4": {
+    "role": "filler",
+    "policy": "seat3_cheap_reroll"
+   },
+   "5": {
+    "role": "filler",
+    "policy": "seat4_slow_roll_50"
+   },
+   "6": {
+    "role": "filler",
+    "policy": "seat3_cheap_reroll"
+   },
+   "7": {
+    "role": "filler",
+    "policy": "seat3_cheap_reroll"
+   }
+  },
+  "coach_detail": {},
+  "rng": "start seed only (sha256 of the settings); gameplay uses the separate lobby seed"
+ },
+ "matched_pair": {
+  "intervention": "opponent reserved offers",
+  "seat": 2,
+  "opening_shop": [
+   "DA_19_Ahri",
+   "DA_19_Ahri",
+   "DA_Shyvana19",
+   "DA_Kaisa19",
+   "DA_Draven19"
+  ],
+  "from_start": "dev-026"
+ }
+}
