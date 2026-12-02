@@ -57,6 +57,16 @@ def test_contested_and_uncontested_differ_only_in_ahri_holders():
     assert u.copies(AHRI)["held"] == {0: 2} and u.copies(AHRI)["pool"] + sum(u.copies(AHRI)["shops"].values()) == 8
 
 
+def test_auto_xp_is_applied_on_reaching_level_10_then_held():
+    spec = load_lobby(UNCONTESTED, {"seats": {"0": {"level": 9, "xp": 67}}})
+    lobby = play(Lobby(spec, 19), coach=policy_by_name("hold"), until=lambda lb: lb.stage == "4-7")
+    crossing, capped = [entry for entry in lobby.ledger if entry["seat"] == 0 and entry["kind"] == "auto_xp"]
+    assert crossing["level"] == [9, 10] and crossing["xp"] == [67, 1]
+    assert "note" not in crossing
+    assert capped["level"] == [10, 10] and capped["xp"] == [1, 1]
+    assert "not applied" in capped["note"]
+
+
 def test_special_rounds_need_scenario_outcomes_with_provenance():
     with pytest.raises(LobbyError, match="4-7 is a pve round with no sourced rule"):
         load_lobby(CONTESTED, {"scenario_outcomes": {"4-7": {"provenance": ""}}})

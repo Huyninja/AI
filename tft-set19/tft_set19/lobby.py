@@ -1012,7 +1012,9 @@ def _add_xp(s: Session, amount: int) -> bool:
     try:
         s.add_xp(amount)
     except UnresolvedRule:
-        return False  # levelled into a level with no XP bar; add_xp already set level and leftover XP
+        # add_xp credited the gain and carried the excess into the level with no XP bar.
+        if s.cp.xp_next.get(s.level) is not None:
+            raise
     return True
 
 
