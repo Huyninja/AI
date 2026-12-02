@@ -1,0 +1,29 @@
+Legal geometries by opponent and (1-star wins, 2-star wins) out of 20:
+  DA_19_Ahri 1*: (20, 20)  x251
+  DA_19_Ahri 2*: (4, 20)  x85
+  DA_19_Ahri 2*: (5, 20)  x35
+  DA_19_Ahri 2*: (6, 20)  x42
+  DA_19_Ahri 2*: (7, 20)  x13
+  DA_19_Ahri 2*: (8, 20)  x76
+  DA_Karthus19 1*: (20, 20)  x251
+  DA_Karthus19 2*: (20, 20)  x251
+  DA_Karthus19 3*: (0, 0)  x251
+  DA_Neeko19 1*: (20, 20)  x251
+  DA_Neeko19 2*: (20, 20)  x251
+  DA_Taric19 1*: (20, 20)  x251
+  DA_Taric19 2*: (20, 20)  x12
+  DA_Taric19 3*: (0, 9)  x2
+  DA_Taric19 3*: (0, 10)  x2
+  DA_Taric19 3*: (0, 11)  x4
+  DA_Taric19 3*: (0, 13)  x4
+Matchups where the upgrade turns a usual loss into more wins (first 4 geometries per opponent):
+  DA_Taric19 3* red r1c1 | Taric r1c6 | Ahri r1c7 | [0, 11]
+  DA_Taric19 3* red r1c1 | Taric r1c7 | Ahri r1c6 | [0, 11]
+  DA_Taric19 3* red r1c2 | Taric r1c5 | Ahri r1c6 | [0, 13]
+  DA_Taric19 3* red r1c2 | Taric r1c6 | Ahri r1c5 | [0, 13]
+  DA_19_Ahri 2* red r1c1 | Taric r1c6 | Ahri r1c3 | [8, 20]
+  DA_19_Ahri 2* red r1c1 | Taric r1c6 | Ahri r1c4 | [8, 20]
+  DA_19_Ahri 2* red r1c1 | Taric r1c6 | Ahri r1c5 | [8, 20]
+  DA_19_Ahri 2* red r1c1 | Taric r1c6 | Ahri r1c7 | [8, 20]
+  DA_Taric19 3*: 12 geometries in all
+  DA_19_Ahri 2*: 251 geometries in all

@@ -1,0 +1,7 @@
+{
+  "name": "Ahri 1-star vs 2-star beside Taric, against Taric 3-star",
+  "description": "Taric and Ahri share the front row against one melee Taric 3-star with no active traits. Every unit stays in range without moving. Basic-attack crits are the only random element.",
+  "blue": "../boards/blue_taric1_ahri1_front.json",
+  "red": "../boards/red_taric3.json",
+  "upgrade": {"side": "blue", "slot": "carry", "stars": [1, 2]}
+}

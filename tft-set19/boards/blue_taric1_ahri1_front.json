@@ -1,0 +1,11 @@
+{
+  "name": "Taric 1-star and Ahri 1-star side by side in the front row",
+  "notes": [
+    "Taric keeps the shipped hex (row 1, col 4). Ahri moves to row 1, col 3 so both blue units touch the red hex row 1, col 4.",
+    "Chosen so a lone melee opponent at red row 1, col 4 always has a target in range: the engine does not model movement."
+  ],
+  "units": [
+    {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4, "slot": "frontline"},
+    {"champion": "DA_19_Ahri", "star": 1, "row": 1, "col": 3, "slot": "carry"}
+  ]
+}

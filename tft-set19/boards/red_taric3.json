@@ -1,0 +1,10 @@
+{
+  "name": "Taric 3-star in the front row",
+  "notes": [
+    "A lone Taric activates no trait: Beach Pop needs 3 units and Juggernaut 2.",
+    "Red row 1, col 4 is global hex (4, 3). It touches blue Taric (3, 3) and blue Ahri (3, 2) on the *_front boards, so this melee unit never has to move. Both are 1 hex away; the Tank role tie-break makes blue Taric its first target."
+  ],
+  "units": [
+    {"champion": "DA_Taric19", "star": 3, "row": 1, "col": 4, "slot": "opponent"}
+  ]
+}

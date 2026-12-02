@@ -1,0 +1,160 @@
+Decision advisor | TFT Set 19, patch 19.1 (Data Dragon 16.23.1) | ahri-third-copy-control-vs-neeko2
+File      : decisions/ahri_third_copy_control_vs_neeko2.json (sha256 f414d8b24b70)
+Question  : CONTROL. The same shop decision, but the opponent is Neeko 2-star, which the Ahri 1-star board already beats. Rolling cannot raise the win chance, so the advisor should keep the gold.
+Objective : Win the next fight, played immediately after this planning phase, against the specified opponent board. One fight only: no placement, later rounds, or the future value of saved gold.
+Start     : level 8 (0 XP), 10 gold; holdings Taric 1* (board), Ahri 1* (board), Ahri 1* (bench)
+Opponent  : red Neeko 2* (DA_Neeko19 2* @r1c4); fought right after the deadline (end of planning in phase 0 ('this planning phase (the fight follows)'), before its combat)
+Fixture   : Fixture consistency: as in ahri_third_copy_vs_taric3.json; the opponent's Neeko 2-star is 3 copies in opponents_held (1-cost bag, no shared tier with Ahri).
+Run       : seed 19 | timing profile live | 20,000 trials per plan per lobby | runtime 30.9 s (measured)
+Randomness: Shop trial k draws from the shop stream (seed, chunk of 2,000 trials), identical to the compare command. Its fight draws basic-attack crits from the combat stream (seed, k, side, row, col), identical to the fight/upgrade commands with --trial k. The two streams use different seed material and are independent. Every plan and lobby uses combat stream k for trial k. Fights are cached per (board, k), so each trial is one independent sample and intervals use the number of trials.
+Fights simulated (independent samples per board): Taric 1* + Ahri 1*: 20,000 fights, 20,000 won; Taric 1* + Ahri 2*: 19,425 fights, 19,425 won; cache reuses 200,575
+
+==============================================================================================================
+Lobby: g10_held0 - 10 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Neeko19 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  100.00% [99.98, 100.00]             10.0    10.83  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         0.0%  100.00% [99.98, 100.00]             10.0    10.83  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 100.0%, 10.83 s, 10.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 0 trials | miss 20,000 trials, wins 100.0%, 10.83 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +0.00 [+0.00, +0.00] | fight +0.00 s [+0.00, +0.00]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (10.0); the shortest fights among plans tied on win chance (10.8 s).
+      gives up: nothing measured here.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*.
+      gives up: 0.0 gold vs H.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (g10_held0): All 2 plans won the next fight against Neeko 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: H keeps the most (10.0 on average; R 10.0). Fight length: H ends the fight fastest (10.8 s on average; R 10.8 s).
+
+==============================================================================================================
+Lobby: g12_held0 - 12 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Neeko19 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  100.00% [99.98, 100.00]             12.0    10.83  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         9.1%  100.00% [99.98, 100.00]              9.6    10.79  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 100.0%, 10.83 s, 12.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 1,829 trials, wins 100.0%, 10.44 s, 6.0 gold | miss 18,171 trials, wins 100.0%, 10.83 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +2.37 [+2.35, +2.38] | fight +0.04 s [+0.03, +0.04]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (12.0).
+      gives up: 9.1 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 9.1% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the shortest fights among plans tied on win chance (10.8 s).
+      gives up: 2.4 gold vs H.
+      In 90.9% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (g12_held0): All 2 plans won the next fight against Neeko 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: H keeps the most (12.0 on average; R 9.6). Fight length: R ends the fight fastest (10.8 s on average; H 10.8 s).
+
+==============================================================================================================
+Lobby: g14_held0 - 14 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Neeko19 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  100.00% [99.98, 100.00]             14.0    10.83  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        17.4%  100.00% [99.98, 100.00]              9.5    10.76  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 100.0%, 10.83 s, 14.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 3,477 trials, wins 100.0%, 10.44 s, 7.0 gold | miss 16,523 trials, wins 100.0%, 10.83 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +4.52 [+4.50, +4.53] | fight +0.07 s [+0.06, +0.07]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (14.0).
+      gives up: 0.1 s longer fights vs R; 17.4 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 17.4% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the shortest fights among plans tied on win chance (10.8 s).
+      gives up: 4.5 gold vs H.
+      In 82.6% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (g14_held0): All 2 plans won the next fight against Neeko 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: H keeps the most (14.0 on average; R 9.5). Fight length: R ends the fight fastest (10.8 s on average; H 10.8 s).
+
+==============================================================================================================
+Lobby: g20_held0 - 20 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Neeko19 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  100.00% [99.98, 100.00]             20.0    10.83  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        37.5%  100.00% [99.98, 100.00]             10.2    10.69  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 100.0%, 10.83 s, 20.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 7,491 trials, wins 100.0%, 10.44 s, 10.4 gold | miss 12,509 trials, wins 100.0%, 10.83 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +9.83 [+9.81, +9.86] | fight +0.14 s [+0.14, +0.15]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (20.0).
+      gives up: 0.1 s longer fights vs R; 37.5 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 37.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the shortest fights among plans tied on win chance (10.7 s).
+      gives up: 9.8 gold vs H.
+      In 62.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (g20_held0): All 2 plans won the next fight against Neeko 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: H keeps the most (20.0 on average; R 10.2). Fight length: R ends the fight fastest (10.7 s on average; H 10.8 s).
+
+==============================================================================================================
+Lobby: g30_held0 - 30 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Neeko19 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  100.00% [99.98, 100.00]             30.0    10.83  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        61.2%  100.00% [99.98, 100.00]             14.0    10.59  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 100.0%, 10.83 s, 30.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 12,238 trials, wins 100.0%, 10.44 s, 16.5 gold | miss 7,762 trials, wins 100.0%, 10.83 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +16.01 [+15.93, +16.08] | fight +0.24 s [+0.23, +0.24]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (30.0).
+      gives up: 0.2 s longer fights vs R; 61.2 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 61.2% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the shortest fights among plans tied on win chance (10.6 s).
+      gives up: 16.0 gold vs H.
+      In 38.8% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (g30_held0): All 2 plans won the next fight against Neeko 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: H keeps the most (30.0 on average; R 14.0). Fight length: R ends the fight fastest (10.6 s on average; H 10.8 s).
+
+==============================================================================================================
+Lobby: g50_held0 - 50 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Neeko19 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  100.00% [99.98, 100.00]             50.0    10.83  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        84.9%  100.00% [99.98, 100.00]             27.8    10.50  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 100.0%, 10.83 s, 50.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 16,970 trials, wins 100.0%, 10.44 s, 31.0 gold | miss 3,030 trials, wins 100.0%, 10.83 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +22.20 [+22.03, +22.37] | fight +0.33 s [+0.32, +0.33]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (50.0).
+      gives up: 0.3 s longer fights vs R; 84.9 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 84.9% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the shortest fights among plans tied on win chance (10.5 s).
+      gives up: 22.2 gold vs H.
+      In 15.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 100.0%.
+  Verdict (g50_held0): All 2 plans won the next fight against Neeko 2* in all 20,000 trials, so win probability cannot separate them (each 95% interval is [99.98%, 100%]). Choose on gold and fight length. Gold: H keeps the most (50.0 on average; R 27.8). Fight length: R ends the fight fastest (10.5 s on average; H 10.8 s).
+
+Scope: this ranks plans for one fight against one specified opponent. It does not estimate placement, later rounds, or the strongest comp for the season.
+
+Summary (one row per lobby; seed 19, 20,000 paired trials per plan, timing profile live):
+| Lobby | Start gold | Target copies held by opponents | Upgrade P (H) | Upgrade P (R) | Win next fight (H) | Win next fight (R) | Avg gold left (H) | Avg gold left (R) | Leader's win gain over runner-up [paired 95% CI] | Gold given up for it | Recommended action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| g10_held0 | 10 | 0 | 0.00% | 0.00% | 100.00% | 100.00% | 10.00 | 10.00 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g12_held0 | 12 | 0 | 0.00% | 9.14% | 100.00% | 100.00% | 12.00 | 9.63 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g14_held0 | 14 | 0 | 0.00% | 17.39% | 100.00% | 100.00% | 14.00 | 9.48 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g20_held0 | 20 | 0 | 0.00% | 37.45% | 100.00% | 100.00% | 20.00 | 10.17 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g30_held0 | 30 | 0 | 0.00% | 61.19% | 100.00% | 100.00% | 30.00 | 13.99 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g50_held0 | 50 | 0 | 0.00% | 84.85% | 100.00% | 100.00% | 50.00 | 27.80 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+
+No close lobby to confirm at seed 2026.
+
+Markdown summary written to examples/advise_ahri_third_copy_control_vs_neeko2_live_seed19_20k.md
+
+JSON result written to examples/advise_ahri_third_copy_control_vs_neeko2_live_seed19_20k.json

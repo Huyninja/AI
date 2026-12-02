@@ -274,7 +274,7 @@ def evaluate_plan(dec: Decision, sc: Scenario, pl: PlanSpec, cache: FightCache, 
     spec = bp.runs[0]
     cp = compile_branch(sc, br, pass_decay=spec.pass_decay, competition_multiplier=spec.competition_multiplier,
                         run_label=spec.label)
-    wins, gold, dur, bought, seen = [], [], [], [], []
+    wins, gold, dur, bought, seen, rolls = [], [], [], [], [], []
     xp_spend, levels = 0, {}
     for k, o in enumerate(iter_outcomes(cp, trials, seed)):
         xp_spend += o.spend_xp
@@ -286,6 +286,7 @@ def evaluate_plan(dec: Decision, sc: Scenario, pl: PlanSpec, cache: FightCache, 
         dur.append(d)
         bought.append(bool(o.bought))
         seen.append(bool(o.seen_enough))
+        rolls.append(o.rolls)
     n = len(wins)
     hit_idx = [i for i in range(n) if bought[i]]
     miss_idx = [i for i in range(n) if not bought[i]]
@@ -318,6 +319,7 @@ def evaluate_plan(dec: Decision, sc: Scenario, pl: PlanSpec, cache: FightCache, 
         "win": _rate(sum(wins), n),
         "gold_left_mean": g[0],
         "gold_left_ci95": [g[1], g[2]],
+        "rolls_mean": statistics.fmean(rolls) if rolls else 0.0,
         "duration_mean": dd[0],
         "duration_ci95": [dd[1], dd[2]],
         "on_hit": cond(hit_idx),
@@ -325,6 +327,8 @@ def evaluate_plan(dec: Decision, sc: Scenario, pl: PlanSpec, cache: FightCache, 
         "_wins": wins,
         "_gold": gold,
         "_dur": dur,
+        "_bought": bought,
+        "_rolls": rolls,
     }
 
 
@@ -436,7 +440,7 @@ def explain(plans: list[dict[str, Any]], pairs: dict[tuple[str, str], dict[str, 
     for p in plans:
         gains, gives = [], []
         gains.append(f"{_fmt_pct(p['upgrade']['p'])} chance to field {p['board_on_hit']}"
-                     + (" (the most likely upgrade)" if p is best_up else ""))
+                     + (" (the most likely upgrade)" if p is best_up and p["upgrade"]["p"] > 0 else ""))
         if p["name"] in group and len(group) < len(plans):
             gains.append(f"{'the best' if len(group) == 1 else 'a top'} win chance ({_ci(p['win'])})")
         if p["spend_xp_mean"] > 0:
@@ -452,12 +456,12 @@ def explain(plans: list[dict[str, Any]], pairs: dict[tuple[str, str], dict[str, 
             if p is best_dur:
                 if len(grp) > 1:
                     gains.append(f"the shortest fights among plans tied on win chance ({p['duration_mean']:.1f} s)")
-            else:
+            elif p["duration_mean"] - best_dur["duration_mean"] >= 0.05:
                 gives.append(f"{p['duration_mean'] - best_dur['duration_mean']:.1f} s longer fights vs {best_dur['name']}")
         else:
             m, lo, hi = _diff(pairs, p["name"], best["name"], "win")
             gives.append(f"{-100 * m:.1f} points of win chance vs {best['name']} [{-100 * hi:.1f}, {-100 * lo:.1f}]")
-        if p is not best_up:
+        if p is not best_up and best_up["upgrade"]["p"] > p["upgrade"]["p"]:
             gives.append(f"{100 * (best_up['upgrade']['p'] - p['upgrade']['p']):.1f} points of upgrade chance vs "
                          f"{best_up['name']}")
         miss = p["on_miss"]
@@ -497,7 +501,12 @@ def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] |
             "description": spec.get("description", "") if spec else "scenario as written",
             "opponents_held": dict(sc.opponents_held),
             "plans": [{k: val for k, val in p.items() if not k.startswith("_")} for p in plans],
-            "_per_trial": {p["name"]: {"wins": p["_wins"], "gold": p["_gold"], "dur": p["_dur"]} for p in plans},
+            "start_gold": sc.gold,
+            "level": sc.level,
+            "target_held_by_opponents": {c: sc.opponents_held.get(c, 0)
+                                         for c in sorted({sc.branch(pl.branch).target.champion for pl in dec.plans})},
+            "_per_trial": {p["name"]: {"wins": p["_wins"], "gold": p["_gold"], "dur": p["_dur"], "bought": p["_bought"],
+                                       "rolls": p["_rolls"]} for p in plans},
             "paired": [{"a": a, "b": b, **{k: d[k] for k in ("win", "gold_left", "duration")}} for (a, b), d in pairs.items()],
             "verdict": ex["verdict"],
             "explanations": ex["plans"],
@@ -614,10 +623,124 @@ def cmd_advise(args) -> int:
     res = run_decision(dec, trials=args.trials, seed=args.seed, variants=args.variant,
                        timing_profile=args.timing_profile)
     print(render(res))
+    rows = summary_rows(res)
+    print()
+    print(f"Summary (one row per lobby; seed {res['seed']}, {res['trials_per_plan']:,} paired trials per plan, "
+          f"timing profile {res['timing_profile']}):")
+    print(summary_table(rows))
+    confirm = None
+    close = [r["lobby"] for r in rows if r["close"]]
+    if args.confirm_seed is not None:
+        if close:
+            res2 = run_decision(dec, trials=args.trials, seed=args.confirm_seed, variants=close,
+                                timing_profile=args.timing_profile)
+            confirm = summary_rows(res2)
+            print()
+            print(f"Close lobbies re-run at independent seed {args.confirm_seed} ({args.trials:,} trials per plan):")
+            print(summary_table(confirm))
+        else:
+            print(f"\nNo close lobby to confirm at seed {args.confirm_seed}.")
+    for k in args.show_trial or []:
+        print()
+        print(show_trial(res, k))
+    if args.markdown:
+        md = [summary_table(rows)]
+        if confirm:
+            md += ["", f"Close lobbies re-run at independent seed {args.confirm_seed}:", "", summary_table(confirm)]
+        Path(args.markdown).write_text("\n".join(md) + "\n", encoding="utf-8")
+        print(f"\nMarkdown summary written to {args.markdown}")
     if args.json:
-        Path(args.json).write_text(json.dumps(strip_private(res), indent=1) + "\n", encoding="utf-8")
+        out = strip_private(res)
+        out["summary"] = rows
+        if confirm is not None:
+            out["confirmation"] = {"seed": args.confirm_seed, "rows": confirm}
+        Path(args.json).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
         print(f"\nJSON result written to {args.json}")
     return 0
+
+
+# ---------------------------------------------------------------------------
+# One row per lobby, and single-trial replay
+# ---------------------------------------------------------------------------
+
+CLOSE_POINTS = 0.02  # a lead whose paired 95% lower bound is under 2 win points counts as close
+
+
+def summary_rows(res: dict[str, Any]) -> list[dict[str, Any]]:
+    """One row per lobby: start gold, target copies held by opponents, upgrade and win chance per plan,
+    gold left per plan, the recommendation, and the leader's paired win gain over the runner-up.
+
+    A row is *close* when the leader's paired 95% interval against the runner-up starts below
+    CLOSE_POINTS, or when the plans tie on win without being identical in every trial.
+    """
+    rows = []
+    for v in res["variants"]:
+        rec = recommendation(v)
+        by = {p["name"]: p for p in v["plans"]}
+        lo = rec["margin_ci95"][0]
+        exact = rec["margin_ci95"] == [0.0, 0.0] and rec["margin"] == 0.0
+        if len(rec["group"]) == 1:
+            close = lo < CLOSE_POINTS
+        else:
+            close = not exact
+        top = by[rec["top"]]
+        rows.append({
+            "lobby": v["name"], "start_gold": v.get("start_gold"), "level": v.get("level"),
+            "target_held_by_opponents": v.get("target_held_by_opponents", {}),
+            "plans": {p["name"]: {"label": p["label"], "upgrade": p["upgrade"]["p"], "win": p["win"]["p"],
+                                  "win_ci95": p["win"]["ci95"], "gold_left": p["gold_left_mean"],
+                                  "rolls_mean": p.get("rolls_mean")} for p in v["plans"]},
+            "recommended": rec["top"], "recommended_label": top["label"],
+            "decided_by": "win probability" if len(rec["group"]) == 1 else "gold (tied on win)",
+            "leader": rec["leader"], "runner_up": rec["runner_up"],
+            "win_gain": rec["margin"], "win_gain_ci95": rec["margin_ci95"],
+            "gold_cost": by[rec["runner_up"]]["gold_left_mean"] - by[rec["leader"]]["gold_left_mean"],
+            "close": close, "seed": res["seed"], "trials": res["trials_per_plan"],
+        })
+    return rows
+
+
+def summary_table(rows: list[dict[str, Any]]) -> str:
+    if not rows:
+        return ""
+    names = list(rows[0]["plans"])
+    head = (["Lobby", "Start gold", "Target copies held by opponents"]
+            + [f"Upgrade P ({n})" for n in names] + [f"Win next fight ({n})" for n in names]
+            + [f"Avg gold left ({n})" for n in names]
+            + ["Leader's win gain over runner-up [paired 95% CI]", "Gold given up for it", "Recommended action"])
+    L = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for r in rows:
+        held = ", ".join(f"{n}" for n in r["target_held_by_opponents"].values()) or "0"
+        g, (glo, ghi) = r["win_gain"], r["win_gain_ci95"]
+        gain = (f"{r['leader']} - {r['runner_up']}: {100 * g:+.2f} pts [{100 * glo:+.2f}, {100 * ghi:+.2f}]"
+                if not (g == 0 and glo == 0 and ghi == 0) else "0 (identical in every trial)")
+        cells = ([r["lobby"], str(r["start_gold"]), held]
+                 + [f"{100 * r['plans'][n]['upgrade']:.2f}%" for n in names]
+                 + [f"{100 * r['plans'][n]['win']:.2f}%" for n in names]
+                 + [f"{r['plans'][n]['gold_left']:.2f}" for n in names]
+                 + [gain, f"{r['gold_cost']:.2f}" if r["decided_by"] == "win probability" else "-",
+                    f"{r['recommended']}: {r['recommended_label']} (by {r['decided_by']})" + (" - CLOSE" if r["close"] else "")])
+        L.append("| " + " | ".join(cells) + " |")
+    return "\n".join(L)
+
+
+def show_trial(res: dict[str, Any], k: int) -> str:
+    """Trial k of every plan and lobby. Replay the fight with ``fight <board> <opponent> --seed S --trial k``."""
+    L = [f"Trial {k} (seed {res['seed']}, timing profile {res['timing_profile']}): the same shop stream position and "
+         "combat stream k for every plan"]
+    for v in res["variants"]:
+        pt = v["_per_trial"]
+        if k >= len(next(iter(pt.values()))["wins"]):
+            raise AdvisorError(f"--show-trial {k}: only {res['trials_per_plan']} trials were run")
+        parts = []
+        for p in v["plans"]:
+            t = pt[p["name"]]
+            board = p["board_on_hit"] if t["bought"][k] else p["board_on_miss"]
+            parts.append(f"{p['name']}: {'HIT' if t['bought'][k] else 'miss'} after {t['rolls'][k]} refreshes, "
+                         f"{t['gold'][k]} gold left, fields {board}, {'WINS' if t['wins'][k] else 'loses'} "
+                         f"({t['dur'][k]:.2f} s)")
+        L.append(f"  {v['name']}: " + " | ".join(parts))
+    return "\n".join(L)
 
 
 def add_parser(sub) -> None:
@@ -629,6 +752,11 @@ def add_parser(sub) -> None:
     a.add_argument("--json", help="also write the full result as JSON")
     a.add_argument("--timing-profile", default="original", choices=["original", "live"],
                    help="combat timing profile (live: Requiem lands 0.90 s after mana spend)")
+    a.add_argument("--markdown", help="also write one summary row per lobby as a Markdown table")
+    a.add_argument("--show-trial", type=int, action="append", metavar="K",
+                   help="print trial K of every plan and lobby: shop result, refreshes, gold and fight winner")
+    a.add_argument("--confirm-seed", type=int,
+                   help="re-run every close lobby (see summary) at this independent seed and report both")
     a.set_defaults(func=cmd_advise)
 
     t = sub.add_parser("advise-timing", help="run decisions under the original and live timing profiles, paired by trial")

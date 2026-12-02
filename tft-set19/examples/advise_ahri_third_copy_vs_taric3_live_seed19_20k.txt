@@ -1,0 +1,483 @@
+Decision advisor | TFT Set 19, patch 19.1 (Data Dragon 16.23.1) | ahri-third-copy-vs-taric3
+File      : decisions/ahri_third_copy_vs_taric3.json (sha256 7fe644095585)
+Question  : Level 8, an Ahri pair (one fielded beside Taric, one on the bench), no Ahri in the opening shop. Hold the gold, or roll down to 10 gold and buy the third Ahri if it appears, before fighting a known Taric 3-star?
+Objective : Win the next fight, played immediately after this planning phase, against the specified opponent board. One fight only: no placement, later rounds, or the future value of saved gold.
+Start     : level 8 (0 XP), 10 gold; holdings Taric 1* (board), Ahri 1* (board), Ahri 1* (bench)
+Opponent  : red Taric 3* (DA_Taric19 3* @r1c4); fought right after the deadline (end of planning in phase 0 ('this planning phase (the fight follows)'), before its combat)
+Fixture   : Fixture consistency: blue fields only held copies (Taric 1-star; Ahri 1-star, or 2-star after the third copy combines). The opponent's Taric 3-star is 9 copies in opponents_held, from the 1-cost bag; Taric shares no tier with the 4-cost Ahri, so it leaves the Ahri odds unchanged. Ahri copies held by opponents come from each lobby variant.
+Run       : seed 19 | timing profile live | 20,000 trials per plan per lobby | runtime 55.9 s (measured)
+Randomness: Shop trial k draws from the shop stream (seed, chunk of 2,000 trials), identical to the compare command. Its fight draws basic-attack crits from the combat stream (seed, k, side, row, col), identical to the fight/upgrade commands with --trial k. The two streams use different seed material and are independent. Every plan and lobby uses combat stream k for trial k. Fights are cached per (board, k), so each trial is one independent sample and intervals use the number of trials.
+Fights simulated (independent samples per board): Taric 1* + Ahri 1*: 20,000 fights, 0 won; Taric 1* + Ahri 2*: 19,975 fights, 9,479 won; cache reuses 720,025
+
+==============================================================================================================
+Lobby: g10_held0 - 10 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Taric19 9
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  10.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         0.0%  0.00% [0.00, 0.02]                  10.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 10.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +0.00 [+0.00, +0.00] | fight +0.00 s [+0.00, +0.00]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (10.0); the shortest fights among plans tied on win chance (22.4 s).
+      gives up: nothing measured here.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*.
+      gives up: 0.0 gold vs H.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g10_held0): All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length. Gold: H keeps the most (10.0 on average; R 10.0). Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s).
+
+==============================================================================================================
+Lobby: g10_held3 - 10 gold; opponents hold 3 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  10.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         0.0%  0.00% [0.00, 0.02]                  10.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 10.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +0.00 [+0.00, +0.00] | fight +0.00 s [+0.00, +0.00]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (10.0); the shortest fights among plans tied on win chance (22.4 s).
+      gives up: nothing measured here.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*.
+      gives up: 0.0 gold vs H.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g10_held3): All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length. Gold: H keeps the most (10.0 on average; R 10.0). Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s).
+
+==============================================================================================================
+Lobby: g10_held6 - 10 gold; opponents hold 6 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 6
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  10.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         0.0%  0.00% [0.00, 0.02]                  10.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 10.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +0.00 [+0.00, +0.00] | fight +0.00 s [+0.00, +0.00]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (10.0); the shortest fights among plans tied on win chance (22.4 s).
+      gives up: nothing measured here.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*.
+      gives up: 0.0 gold vs H.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g10_held6): All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length. Gold: H keeps the most (10.0 on average; R 10.0). Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s).
+
+==============================================================================================================
+Lobby: g12_held0 - 12 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Taric19 9
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  12.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         9.1%  4.23% [3.96, 4.52]                   9.6    23.16  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 12.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 1,829 trials, wins 46.3%, 30.94 s, 6.0 gold | miss 18,171 trials, wins 0.0%, 22.38 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -4.23 pts [-4.51, -3.95] | gold +2.37 [+2.35, +2.38] | fight -0.79 s [-0.82, -0.75]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (12.0).
+      gives up: 4.2 points of win chance vs R [4.0, 4.5]; 9.1 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 9.1% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (4.23% [3.96, 4.52]).
+      gives up: 2.4 gold vs H.
+      In 90.9% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g12_held0): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 4.23% [3.96, 4.52]. It leads H by +4.2 points [+4.0, +4.5] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g12_held3 - 12 gold; opponents hold 3 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  12.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         5.8%  2.75% [2.53, 2.99]                   9.8    22.88  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 12.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 1,167 trials, wins 47.1%, 30.96 s, 6.0 gold | miss 18,833 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -2.75 pts [-2.98, -2.52] | gold +2.23 [+2.22, +2.25] | fight -0.50 s [-0.53, -0.48]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (12.0).
+      gives up: 2.8 points of win chance vs R [2.5, 3.0]; 5.8 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 5.8% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (2.75% [2.53, 2.99]).
+      gives up: 2.2 gold vs H.
+      In 94.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g12_held3): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 2.75% [2.53, 2.99]. It leads H by +2.8 points [+2.5, +3.0] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g12_held6 - 12 gold; opponents hold 6 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 6
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  12.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         2.5%  1.16% [1.02, 1.32]                   9.9    22.59  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 12.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 496 trials, wins 46.8%, 30.96 s, 6.0 gold | miss 19,504 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -1.16 pts [-1.31, -1.01] | gold +2.10 [+2.09, +2.11] | fight -0.21 s [-0.23, -0.20]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (12.0).
+      gives up: 1.2 points of win chance vs R [1.0, 1.3]; 2.5 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 2.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (1.16% [1.02, 1.32]).
+      gives up: 2.1 gold vs H.
+      In 97.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g12_held6): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 1.16% [1.02, 1.32]. It leads H by +1.2 points [+1.0, +1.3] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g14_held0 - 14 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Taric19 9
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  14.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        17.4%  8.22% [7.85, 8.61]                   9.5    23.86  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 14.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 3,477 trials, wins 47.3%, 30.95 s, 7.0 gold | miss 16,523 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -8.22 pts [-8.61, -7.84] | gold +4.52 [+4.50, +4.53] | fight -1.49 s [-1.54, -1.45]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (14.0).
+      gives up: 8.2 points of win chance vs R [7.8, 8.6]; 17.4 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 17.4% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (8.22% [7.85, 8.61]).
+      gives up: 4.5 gold vs H.
+      In 82.6% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g14_held0): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 8.22% [7.85, 8.61]. It leads H by +8.2 points [+7.8, +8.6] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g14_held3 - 14 gold; opponents hold 3 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  14.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        11.5%  5.66% [5.34, 5.98]                   9.7    23.35  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 14.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 2,292 trials, wins 49.3%, 30.97 s, 7.0 gold | miss 17,708 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -5.66 pts [-5.98, -5.33] | gold +4.34 [+4.33, +4.36] | fight -0.98 s [-1.02, -0.94]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (14.0).
+      gives up: 5.7 points of win chance vs R [5.3, 6.0]; 11.5 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 11.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (5.66% [5.34, 5.98]).
+      gives up: 4.3 gold vs H.
+      In 88.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g14_held3): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 5.66% [5.34, 5.98]. It leads H by +5.7 points [+5.3, +6.0] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g14_held6 - 14 gold; opponents hold 6 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 6
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  14.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         4.8%  2.34% [2.14, 2.56]                   9.9    22.78  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 14.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 966 trials, wins 48.4%, 30.97 s, 6.9 gold | miss 19,034 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -2.34 pts [-2.55, -2.13] | gold +4.15 [+4.14, +4.16] | fight -0.41 s [-0.44, -0.39]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (14.0).
+      gives up: 2.3 points of win chance vs R [2.1, 2.5]; 4.8 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 4.8% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (2.34% [2.14, 2.56]).
+      gives up: 4.1 gold vs H.
+      In 95.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g14_held6): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 2.34% [2.14, 2.56]. It leads H by +2.3 points [+2.1, +2.5] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g20_held0 - 20 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Taric19 9
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  20.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        37.5%  17.68% [17.15, 18.21]               10.2    25.59  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 20.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 7,491 trials, wins 47.2%, 30.95 s, 10.4 gold | miss 12,509 trials, wins 0.0%, 22.38 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -17.68 pts [-18.20, -17.15] | gold +9.83 [+9.81, +9.86] | fight -3.22 s [-3.27, -3.16]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (20.0).
+      gives up: 17.7 points of win chance vs R [17.1, 18.2]; 37.5 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 37.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (17.68% [17.15, 18.21]).
+      gives up: 9.8 gold vs H.
+      In 62.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g20_held0): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 17.68% [17.15, 18.21]. It leads H by +17.7 points [+17.1, +18.2] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g20_held3 - 20 gold; opponents hold 3 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  20.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        25.9%  12.11% [11.67, 12.57]               10.1    24.60  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 20.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 5,186 trials, wins 46.7%, 30.94 s, 10.3 gold | miss 14,814 trials, wins 0.0%, 22.38 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -12.11 pts [-12.56, -11.66] | gold +9.92 [+9.90, +9.94] | fight -2.22 s [-2.28, -2.17]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (20.0).
+      gives up: 12.1 points of win chance vs R [11.7, 12.6]; 25.9 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 25.9% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (12.11% [11.67, 12.57]).
+      gives up: 9.9 gold vs H.
+      In 74.1% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g20_held3): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 12.11% [11.67, 12.57]. It leads H by +12.1 points [+11.7, +12.6] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g20_held6 - 20 gold; opponents hold 6 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 6
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  20.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        11.3%  5.33% [5.03, 5.65]                  10.0    23.34  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 20.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 2,266 trials, wins 47.0%, 30.94 s, 10.1 gold | miss 17,734 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -5.33 pts [-5.64, -5.02] | gold +9.98 [+9.97, +10.00] | fight -0.97 s [-1.01, -0.93]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (20.0).
+      gives up: 5.3 points of win chance vs R [5.0, 5.6]; 11.3 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 11.3% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (5.33% [5.03, 5.65]).
+      gives up: 10.0 gold vs H.
+      In 88.7% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g20_held6): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 5.33% [5.03, 5.65]. It leads H by +5.3 points [+5.0, +5.6] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g30_held0 - 30 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Taric19 9
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  30.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        61.2%  29.21% [28.58, 29.84]               14.0    27.62  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 30.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 12,238 trials, wins 47.7%, 30.95 s, 16.5 gold | miss 7,762 trials, wins 0.0%, 22.36 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -29.21 pts [-29.84, -28.58] | gold +16.01 [+15.93, +16.08] | fight -5.25 s [-5.30, -5.19]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (30.0).
+      gives up: 29.2 points of win chance vs R [28.6, 29.8]; 61.2 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 61.2% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (29.21% [28.58, 29.84]).
+      gives up: 16.0 gold vs H.
+      In 38.8% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g30_held0): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 29.21% [28.58, 29.84]. It leads H by +29.2 points [+28.6, +29.8] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g30_held3 - 30 gold; opponents hold 3 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  30.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        45.2%  21.83% [21.26, 22.41]               12.7    26.25  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 30.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 9,043 trials, wins 48.3%, 30.96 s, 16.1 gold | miss 10,957 trials, wins 0.0%, 22.36 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -21.83 pts [-22.40, -21.26] | gold +17.25 [+17.18, +17.32] | fight -3.88 s [-3.94, -3.82]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (30.0).
+      gives up: 21.8 points of win chance vs R [21.3, 22.4]; 45.2 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 45.2% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (21.83% [21.26, 22.41]).
+      gives up: 17.3 gold vs H.
+      In 54.8% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g30_held3): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 21.83% [21.26, 22.41]. It leads H by +21.8 points [+21.3, +22.4] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g30_held6 - 30 gold; opponents hold 6 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 6
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  30.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        21.5%  10.39% [9.98, 10.83]                11.2    24.22  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 30.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 4,308 trials, wins 48.3%, 30.96 s, 15.4 gold | miss 15,692 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -10.39 pts [-10.82, -9.97] | gold +18.83 [+18.78, +18.88] | fight -1.85 s [-1.90, -1.80]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (30.0).
+      gives up: 10.4 points of win chance vs R [10.0, 10.8]; 21.5 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 21.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (10.39% [9.98, 10.83]).
+      gives up: 18.8 gold vs H.
+      In 78.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g30_held6): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 10.39% [9.98, 10.83]. It leads H by +10.4 points [+10.0, +10.8] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g50_held0 - 50 gold; opponents hold 0 Ahri (uncontested) | opponents hold DA_Taric19 9
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  50.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        84.9%  40.30% [39.63, 40.99]               27.8    29.65  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 50.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 16,970 trials, wins 47.5%, 30.95 s, 31.0 gold | miss 3,030 trials, wins 0.0%, 22.36 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -40.30 pts [-40.98, -39.63] | gold +22.20 [+22.03, +22.37] | fight -7.28 s [-7.32, -7.23]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (50.0).
+      gives up: 40.3 points of win chance vs R [39.6, 41.0]; 84.9 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 84.9% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (40.30% [39.63, 40.99]).
+      gives up: 22.2 gold vs H.
+      In 15.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g50_held0): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 40.30% [39.63, 40.99]. It leads H by +40.3 points [+39.6, +41.0] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g50_held3 - 50 gold; opponents hold 3 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 3
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  50.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        70.0%  33.34% [32.68, 33.99]               23.2    28.38  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 50.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 13,998 trials, wins 47.6%, 30.96 s, 28.9 gold | miss 6,002 trials, wins 0.0%, 22.36 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -33.34 pts [-33.99, -32.68] | gold +26.78 [+26.60, +26.96] | fight -6.01 s [-6.06, -5.95]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (50.0).
+      gives up: 33.3 points of win chance vs R [32.7, 34.0]; 70.0 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 70.0% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (33.34% [32.68, 33.99]).
+      gives up: 26.8 gold vs H.
+      In 30.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g50_held3): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 33.34% [32.68, 33.99]. It leads H by +33.3 points [+32.7, +34.0] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g50_held6 - 50 gold; opponents hold 6 Ahri | opponents hold DA_Taric19 9, DA_19_Ahri 6
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  50.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R        38.9%  18.45% [17.91, 18.99]               16.4    25.71  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 50.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 7,785 trials, wins 47.4%, 30.95 s, 26.5 gold | miss 12,215 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win -18.45 pts [-18.98, -17.91] | gold +33.57 [+33.42, +33.72] | fight -3.34 s [-3.40, -3.28]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (50.0).
+      gives up: 18.4 points of win chance vs R [17.9, 19.0]; 38.9 points of upgrade chance vs R.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 38.9% chance to field Taric 1* + Ahri 2* (the most likely upgrade); the best win chance (18.45% [17.91, 18.99]).
+      gives up: 33.6 gold vs H.
+      In 61.1% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g50_held6): Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 18.45% [17.91, 18.99]. It leads H by +18.4 points [+17.9, +19.0] (paired 95% intervals).
+
+==============================================================================================================
+Lobby: g50_held8 - 50 gold; opponents hold 8 Ahri, so with the player's 2 the bag of 10 is empty | opponents hold DA_Taric19 9, DA_19_Ahri 8
+==============================================================================================================
+plan   upgrade  win next fight [95% CI]        gold left  fight s  board on hit -> on miss
+H         0.0%  0.00% [0.00, 0.02]                  50.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+R         0.0%  0.00% [0.00, 0.02]                  10.0    22.37  Taric 1* + Ahri 2* -> Taric 1* + Ahri 1*
+  H Hold gold: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 50.0 gold
+  R Roll down to 10 gold for the third Ahri: | hit 0 trials | miss 20,000 trials, wins 0.0%, 22.37 s, 10.0 gold
+  NOTE H: Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star.
+  Paired differences (same trials, same combat streams), 95% CI:
+    H - R: win +0.00 pts [+0.00, +0.00] | gold +40.00 [+40.00, +40.00] | fight +0.00 s [+0.00, +0.00]
+  What each plan gains and gives up:
+    H (Hold gold)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*; the most gold left (50.0); the shortest fights among plans tied on win chance (22.4 s).
+      gives up: nothing measured here.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+    R (Roll down to 10 gold for the third Ahri)
+      gets: 0.0% chance to field Taric 1* + Ahri 2*.
+      gives up: 40.0 gold vs H.
+      In 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%.
+  Verdict (g50_held8): All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length. Gold: H keeps the most (50.0 on average; R 10.0). Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s).
+
+Scope: this ranks plans for one fight against one specified opponent. It does not estimate placement, later rounds, or the strongest comp for the season.
+
+Summary (one row per lobby; seed 19, 20,000 paired trials per plan, timing profile live):
+| Lobby | Start gold | Target copies held by opponents | Upgrade P (H) | Upgrade P (R) | Win next fight (H) | Win next fight (R) | Avg gold left (H) | Avg gold left (R) | Leader's win gain over runner-up [paired 95% CI] | Gold given up for it | Recommended action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| g10_held0 | 10 | 0 | 0.00% | 0.00% | 0.00% | 0.00% | 10.00 | 10.00 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g10_held3 | 10 | 3 | 0.00% | 0.00% | 0.00% | 0.00% | 10.00 | 10.00 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g10_held6 | 10 | 6 | 0.00% | 0.00% | 0.00% | 0.00% | 10.00 | 10.00 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+| g12_held0 | 12 | 0 | 0.00% | 9.14% | 0.00% | 4.23% | 12.00 | 9.63 | R - H: +4.23 pts [+3.95, +4.51] | 2.37 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g12_held3 | 12 | 3 | 0.00% | 5.83% | 0.00% | 2.75% | 12.00 | 9.77 | R - H: +2.75 pts [+2.52, +2.98] | 2.23 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g12_held6 | 12 | 6 | 0.00% | 2.48% | 0.00% | 1.16% | 12.00 | 9.90 | R - H: +1.16 pts [+1.01, +1.31] | 2.10 | R: Roll down to 10 gold for the third Ahri (by win probability) - CLOSE |
+| g14_held0 | 14 | 0 | 0.00% | 17.39% | 0.00% | 8.22% | 14.00 | 9.48 | R - H: +8.22 pts [+7.84, +8.61] | 4.52 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g14_held3 | 14 | 3 | 0.00% | 11.46% | 0.00% | 5.66% | 14.00 | 9.66 | R - H: +5.66 pts [+5.33, +5.98] | 4.34 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g14_held6 | 14 | 6 | 0.00% | 4.83% | 0.00% | 2.34% | 14.00 | 9.85 | R - H: +2.34 pts [+2.13, +2.55] | 4.15 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g20_held0 | 20 | 0 | 0.00% | 37.45% | 0.00% | 17.68% | 20.00 | 10.17 | R - H: +17.68 pts [+17.15, +18.20] | 9.83 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g20_held3 | 20 | 3 | 0.00% | 25.93% | 0.00% | 12.11% | 20.00 | 10.08 | R - H: +12.11 pts [+11.66, +12.56] | 9.92 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g20_held6 | 20 | 6 | 0.00% | 11.33% | 0.00% | 5.33% | 20.00 | 10.02 | R - H: +5.33 pts [+5.02, +5.64] | 9.98 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g30_held0 | 30 | 0 | 0.00% | 61.19% | 0.00% | 29.21% | 30.00 | 13.99 | R - H: +29.21 pts [+28.58, +29.84] | 16.01 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g30_held3 | 30 | 3 | 0.00% | 45.21% | 0.00% | 21.83% | 30.00 | 12.75 | R - H: +21.83 pts [+21.26, +22.40] | 17.25 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g30_held6 | 30 | 6 | 0.00% | 21.54% | 0.00% | 10.39% | 30.00 | 11.17 | R - H: +10.39 pts [+9.97, +10.82] | 18.83 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g50_held0 | 50 | 0 | 0.00% | 84.85% | 0.00% | 40.30% | 50.00 | 27.80 | R - H: +40.30 pts [+39.63, +40.98] | 22.20 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g50_held3 | 50 | 3 | 0.00% | 69.99% | 0.00% | 33.34% | 50.00 | 23.22 | R - H: +33.34 pts [+32.68, +33.99] | 26.78 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g50_held6 | 50 | 6 | 0.00% | 38.92% | 0.00% | 18.45% | 50.00 | 16.43 | R - H: +18.45 pts [+17.91, +18.98] | 33.57 | R: Roll down to 10 gold for the third Ahri (by win probability) |
+| g50_held8 | 50 | 8 | 0.00% | 0.00% | 0.00% | 0.00% | 50.00 | 10.00 | 0 (identical in every trial) | - | H: Hold gold (by gold (tied on win)) |
+
+Close lobbies re-run at independent seed 2026 (20,000 trials per plan):
+| Lobby | Start gold | Target copies held by opponents | Upgrade P (H) | Upgrade P (R) | Win next fight (H) | Win next fight (R) | Avg gold left (H) | Avg gold left (R) | Leader's win gain over runner-up [paired 95% CI] | Gold given up for it | Recommended action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| g12_held6 | 12 | 6 | 0.00% | 2.40% | 0.00% | 1.17% | 12.00 | 9.90 | R - H: +1.17 pts [+1.02, +1.31] | 2.10 | R: Roll down to 10 gold for the third Ahri (by win probability) - CLOSE |
+
+Trial 40 (seed 19, timing profile live): the same shop stream position and combat stream k for every plan
+  g10_held0: H: miss after 0 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 0 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g10_held3: H: miss after 0 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 0 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g10_held6: H: miss after 0 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 0 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g12_held0: H: miss after 0 refreshes, 12 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: HIT after 1 refreshes, 6 gold left, fields Taric 1* + Ahri 2*, WINS (31.50 s)
+  g12_held3: H: miss after 0 refreshes, 12 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: HIT after 1 refreshes, 6 gold left, fields Taric 1* + Ahri 2*, WINS (31.50 s)
+  g12_held6: H: miss after 0 refreshes, 12 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 1 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g14_held0: H: miss after 0 refreshes, 14 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 2 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g14_held3: H: miss after 0 refreshes, 14 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 2 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g14_held6: H: miss after 0 refreshes, 14 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 2 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g20_held0: H: miss after 0 refreshes, 20 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 5 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g20_held3: H: miss after 0 refreshes, 20 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: HIT after 2 refreshes, 12 gold left, fields Taric 1* + Ahri 2*, WINS (31.50 s)
+  g20_held6: H: miss after 0 refreshes, 20 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 5 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g30_held0: H: miss after 0 refreshes, 30 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: HIT after 1 refreshes, 24 gold left, fields Taric 1* + Ahri 2*, WINS (31.50 s)
+  g30_held3: H: miss after 0 refreshes, 30 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: HIT after 9 refreshes, 8 gold left, fields Taric 1* + Ahri 2*, WINS (31.50 s)
+  g30_held6: H: miss after 0 refreshes, 30 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 10 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g50_held0: H: miss after 0 refreshes, 50 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 20 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g50_held3: H: miss after 0 refreshes, 50 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 20 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g50_held6: H: miss after 0 refreshes, 50 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 20 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+  g50_held8: H: miss after 0 refreshes, 50 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s) | R: miss after 20 refreshes, 10 gold left, fields Taric 1* + Ahri 1*, loses (23.31 s)
+
+Markdown summary written to examples/advise_ahri_third_copy_vs_taric3_live_seed19_20k.md
+
+JSON result written to examples/advise_ahri_third_copy_vs_taric3_live_seed19_20k.json

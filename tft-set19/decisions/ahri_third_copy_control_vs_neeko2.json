@@ -1,0 +1,77 @@
+{
+  "schema": "tft-set19-decision/1",
+  "name": "ahri-third-copy-control-vs-neeko2",
+  "description": "CONTROL. The same shop decision, but the opponent is Neeko 2-star, which the Ahri 1-star board already beats. Rolling cannot raise the win chance, so the advisor should keep the gold.",
+  "objective": "Win the next fight, played immediately after this planning phase, against the specified opponent board. One fight only: no placement, later rounds, or the future value of saved gold.",
+  "scenario": "../scenarios/ahri_third_copy_roll_vs_hold.json",
+  "variants": [
+    "g10_held0",
+    "g12_held0",
+    "g14_held0",
+    "g20_held0",
+    "g30_held0",
+    "g50_held0"
+  ],
+  "fixture_note": "Fixture consistency: as in ahri_third_copy_vs_taric3.json; the opponent's Neeko 2-star is 3 copies in opponents_held (1-cost bag, no shared tier with Ahri).",
+  "scenario_patch": {
+    "player": {
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "board"
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ]
+    },
+    "lobby": {
+      "opponents_held": {
+        "DA_Neeko19": {
+          "two_star": 1
+        }
+      }
+    }
+  },
+  "opponent": {
+    "board": "../boards/red_neeko2.json"
+  },
+  "plans": [
+    {
+      "name": "H",
+      "branch": "H_hold",
+      "label": "Hold gold",
+      "on_hit": {
+        "board": "../boards/blue_taric1_ahri2_front.json"
+      },
+      "on_miss": {
+        "board": "../boards/blue_taric1_ahri1_front.json"
+      },
+      "disclosures": [
+        "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+      ]
+    },
+    {
+      "name": "R",
+      "branch": "R_roll_to_10",
+      "label": "Roll down to 10 gold for the third Ahri",
+      "on_hit": {
+        "board": "../boards/blue_taric1_ahri2_front.json"
+      },
+      "on_miss": {
+        "board": "../boards/blue_taric1_ahri1_front.json"
+      }
+    }
+  ]
+}

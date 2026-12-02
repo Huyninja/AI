@@ -1,0 +1,5234 @@
+{
+ "tool": "tft-set19 advise",
+ "decision": "ahri-third-copy-vs-taric3",
+ "decision_file": "/home/user/AI/tft-set19/decisions/ahri_third_copy_vs_taric3.json",
+ "decision_sha256": "7fe6440955850f85385914fb228895ac75d4f3ac8716a0ba7892ac0de38e78e2",
+ "description": "Level 8, an Ahri pair (one fielded beside Taric, one on the bench), no Ahri in the opening shop. Hold the gold, or roll down to 10 gold and buy the third Ahri if it appears, before fighting a known Taric 3-star?",
+ "objective": "Win the next fight, played immediately after this planning phase, against the specified opponent board. One fight only: no placement, later rounds, or the future value of saved gold.",
+ "fixture_note": "Fixture consistency: blue fields only held copies (Taric 1-star; Ahri 1-star, or 2-star after the third copy combines). The opponent's Taric 3-star is 9 copies in opponents_held, from the 1-cost bag; Taric shares no tier with the 4-cost Ahri, so it leaves the Ahri odds unchanged. Ahri copies held by opponents come from each lobby variant.",
+ "patch": "19.1",
+ "data_version": "16.23.1",
+ "scenario": "ahri-third-copy-roll-vs-hold",
+ "deadline": "end of planning in phase 0 ('this planning phase (the fight follows)'), before its combat",
+ "start": {
+  "level": 8,
+  "xp": 0,
+  "gold": 10,
+  "holdings": [
+   "Taric 1* (board)",
+   "Ahri 1* (board)",
+   "Ahri 1* (bench)"
+  ]
+ },
+ "opponent": "Taric 3*",
+ "opponent_hexes": "DA_Taric19 3* @r1c4",
+ "seed": 19,
+ "trials_per_plan": 20000,
+ "randomness": "Shop trial k draws from the shop stream (seed, chunk of 2,000 trials), identical to the compare command. Its fight draws basic-attack crits from the combat stream (seed, k, side, row, col), identical to the fight/upgrade commands with --trial k. The two streams use different seed material and are independent. Every plan and lobby uses combat stream k for trial k. Fights are cached per (board, k), so each trial is one independent sample and intervals use the number of trials.",
+ "combat_samples": [
+  {
+   "board": "Taric 1* + Ahri 1*",
+   "board_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+   "independent_fights": 20000,
+   "wins": 0,
+   "duration_mean": 22.37151888
+  },
+  {
+   "board": "Taric 1* + Ahri 2*",
+   "board_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+   "independent_fights": 19975,
+   "wins": 9479,
+   "duration_mean": 30.952112625782227
+  }
+ ],
+ "combat_cache_reuses": 720025,
+ "combat_rule_overrides": {},
+ "timing_profile": "live",
+ "variants": [
+  {
+   "name": "g10_held0",
+   "description": "10 gold; opponents hold 0 Ahri (uncontested)",
+   "opponents_held": {
+    "DA_Taric19": 9
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 10.0,
+     "gold_left_ci95": [
+      10.0,
+      10.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 10.0,
+     "gold_left_ci95": [
+      10.0,
+      10.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37151888
+     }
+    }
+   ],
+   "start_gold": 10,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "duration": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length.",
+    "Gold: H keeps the most (10.0 on average; R 10.0).",
+    "Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (10.0)",
+      "the shortest fights among plans tied on win chance (22.4 s)"
+     ],
+     "gives_up": [],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*"
+     ],
+     "gives_up": [
+      "0.0 gold vs H"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "H",
+    "R"
+   ],
+   "runtime_seconds": 14.392
+  },
+  {
+   "name": "g10_held3",
+   "description": "10 gold; opponents hold 3 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 3
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 10.0,
+     "gold_left_ci95": [
+      10.0,
+      10.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 10.0,
+     "gold_left_ci95": [
+      10.0,
+      10.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37151888
+     }
+    }
+   ],
+   "start_gold": 10,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "duration": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length.",
+    "Gold: H keeps the most (10.0 on average; R 10.0).",
+    "Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (10.0)",
+      "the shortest fights among plans tied on win chance (22.4 s)"
+     ],
+     "gives_up": [],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*"
+     ],
+     "gives_up": [
+      "0.0 gold vs H"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "H",
+    "R"
+   ],
+   "runtime_seconds": 0.516
+  },
+  {
+   "name": "g10_held6",
+   "description": "10 gold; opponents hold 6 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 6
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 10.0,
+     "gold_left_ci95": [
+      10.0,
+      10.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 10.0,
+     "gold_left_ci95": [
+      10.0,
+      10.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37151888
+     }
+    }
+   ],
+   "start_gold": 10,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "duration": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length.",
+    "Gold: H keeps the most (10.0 on average; R 10.0).",
+    "Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (10.0)",
+      "the shortest fights among plans tied on win chance (22.4 s)"
+     ],
+     "gives_up": [],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*"
+     ],
+     "gives_up": [
+      "0.0 gold vs H"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "H",
+    "R"
+   ],
+   "runtime_seconds": 0.514
+  },
+  {
+   "name": "g12_held0",
+   "description": "12 gold; opponents hold 0 Ahri (uncontested)",
+   "opponents_held": {
+    "DA_Taric19": 9
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 12.0,
+     "gold_left_ci95": [
+      12.0,
+      12.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 12.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 1829,
+      "n": 20000,
+      "p": 0.09145,
+      "ci95": [
+       0.08753322974068943,
+       0.09552368292075365
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 846,
+      "n": 20000,
+      "p": 0.0423,
+      "ci95": [
+       0.03959733178903444,
+       0.04517845801672373
+      ]
+     },
+     "gold_left_mean": 9.6342,
+     "gold_left_ci95": [
+      9.618220241432907,
+      9.650179758567093
+     ],
+     "rolls_mean": 1.0,
+     "duration_mean": 23.159874185000003,
+     "duration_ci95": [
+      23.12221686643767,
+      23.197531503562335
+     ],
+     "on_hit": {
+      "trials": 1829,
+      "win": {
+       "k": 846,
+       "n": 1829,
+       "p": 0.46254784034991797,
+       "ci95": [
+        0.4397999879446811,
+        0.48545268497982275
+       ]
+      },
+      "gold_mean": 6.0,
+      "duration_mean": 30.941466703116458
+     },
+     "on_miss": {
+      "trials": 18171,
+      "win": {
+       "k": 0,
+       "n": 18171,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0002113613386613489
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.376618848714987
+     }
+    }
+   ],
+   "start_gold": 12,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.0423,
+      "ci95": [
+       -0.045089516137812834,
+       -0.03951048386218716
+      ]
+     },
+     "gold_left": {
+      "mean": 2.3658,
+      "ci95": [
+       2.3498202414329072,
+       2.381779758567093
+      ]
+     },
+     "duration": {
+      "mean": -0.788355305,
+      "ci95": [
+       -0.8229830941685367,
+       -0.7537275158314632
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 4.23% [3.96, 4.52]. It leads H by +4.2 points [+4.0, +4.5] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (12.0)"
+     ],
+     "gives_up": [
+      "4.2 points of win chance vs R [4.0, 4.5]",
+      "9.1 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "9.1% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (4.23% [3.96, 4.52])"
+     ],
+     "gives_up": [
+      "2.4 gold vs H"
+     ],
+     "on_miss": "in 90.9% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 2.019
+  },
+  {
+   "name": "g12_held3",
+   "description": "12 gold; opponents hold 3 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 3
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 12.0,
+     "gold_left_ci95": [
+      12.0,
+      12.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 12.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 1167,
+      "n": 20000,
+      "p": 0.05835,
+      "ci95": [
+       0.055185402379076466,
+       0.06168422306928075
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 550,
+      "n": 20000,
+      "p": 0.0275,
+      "ci95": [
+       0.025322698790526222,
+       0.02985877528249264
+      ]
+     },
+     "gold_left_mean": 9.7666,
+     "gold_left_ci95": [
+      9.753605214124532,
+      9.779594785875469
+     ],
+     "rolls_mean": 1.0,
+     "duration_mean": 22.875226255,
+     "duration_ci95": [
+      22.843142222131977,
+      22.907310287868025
+     ],
+     "on_hit": {
+      "trials": 1167,
+      "win": {
+       "k": 550,
+       "n": 1167,
+       "p": 0.4712939160239931,
+       "ci95": [
+        0.4427954447320691,
+        0.499980753108171
+       ]
+      },
+      "gold_mean": 6.0,
+      "duration_mean": 30.955365038560412
+     },
+     "on_miss": {
+      "trials": 18833,
+      "win": {
+       "k": 0,
+       "n": 18833,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0002039332777255654
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.3745348112356
+     }
+    }
+   ],
+   "start_gold": 12,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.0275,
+      "ci95": [
+       -0.029766496760901123,
+       -0.025233503239098877
+      ]
+     },
+     "gold_left": {
+      "mean": 2.2334,
+      "ci95": [
+       2.220405214124531,
+       2.246394785875469
+      ]
+     },
+     "duration": {
+      "mean": -0.503707375,
+      "ci95": [
+       -0.5319018072600732,
+       -0.4755129427399268
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 2.75% [2.53, 2.99]. It leads H by +2.8 points [+2.5, +3.0] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (12.0)"
+     ],
+     "gives_up": [
+      "2.8 points of win chance vs R [2.5, 3.0]",
+      "5.8 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "5.8% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (2.75% [2.53, 2.99])"
+     ],
+     "gives_up": [
+      "2.2 gold vs H"
+     ],
+     "on_miss": "in 94.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 0.794
+  },
+  {
+   "name": "g12_held6",
+   "description": "12 gold; opponents hold 6 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 6
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 12.0,
+     "gold_left_ci95": [
+      12.0,
+      12.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 12.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 496,
+      "n": 20000,
+      "p": 0.0248,
+      "ci95": [
+       0.02273424095164123,
+       0.0270482701160806
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 232,
+      "n": 20000,
+      "p": 0.0116,
+      "ci95": [
+       0.010206990315614336,
+       0.013180590503988659
+      ]
+     },
+     "gold_left_mean": 9.9008,
+     "gold_left_ci95": [
+      9.892178623152708,
+      9.909421376847293
+     ],
+     "rolls_mean": 1.0,
+     "duration_mean": 22.585584115,
+     "duration_ci95": [
+      22.561088170933473,
+      22.610080059066526
+     ],
+     "on_hit": {
+      "trials": 496,
+      "win": {
+       "k": 232,
+       "n": 496,
+       "p": 0.46774193548387094,
+       "ci95": [
+        0.4242473896822276,
+        0.511732310610142
+       ]
+      },
+      "gold_mean": 6.0,
+      "duration_mean": 30.959976814516132
+     },
+     "on_miss": {
+      "trials": 19504,
+      "win": {
+       "k": 0,
+       "n": 19504,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019691870209234073
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37261760664479
+     }
+    }
+   ],
+   "start_gold": 12,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.0116,
+      "ci95": [
+       -0.013084018496044368,
+       -0.01011598150395563
+      ]
+     },
+     "gold_left": {
+      "mean": 2.0992,
+      "ci95": [
+       2.090578623152707,
+       2.1078213768472933
+      ]
+     },
+     "duration": {
+      "mean": -0.214065235,
+      "ci95": [
+       -0.23277241452483177,
+       -0.1953580554751682
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 1.16% [1.02, 1.32]. It leads H by +1.2 points [+1.0, +1.3] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (12.0)"
+     ],
+     "gives_up": [
+      "1.2 points of win chance vs R [1.0, 1.3]",
+      "2.5 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "2.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (1.16% [1.02, 1.32])"
+     ],
+     "gives_up": [
+      "2.1 gold vs H"
+     ],
+     "on_miss": "in 97.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 0.83
+  },
+  {
+   "name": "g14_held0",
+   "description": "14 gold; opponents hold 0 Ahri (uncontested)",
+   "opponents_held": {
+    "DA_Taric19": 9
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 14.0,
+     "gold_left_ci95": [
+      14.0,
+      14.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 14.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 3477,
+      "n": 20000,
+      "p": 0.17385,
+      "ci95": [
+       0.1686604589603192,
+       0.17916480615907784
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 1645,
+      "n": 20000,
+      "p": 0.08225,
+      "ci95": [
+       0.07852203905525647,
+       0.08613840706961896
+      ]
+     },
+     "gold_left_mean": 9.4821,
+     "gold_left_ci95": [
+      9.465420418530197,
+      9.498779581469805
+     ],
+     "rolls_mean": 1.91125,
+     "duration_mean": 23.8627525,
+     "duration_ci95": [
+      23.815168535052123,
+      23.910336464947875
+     ],
+     "on_hit": {
+      "trials": 3477,
+      "win": {
+       "k": 1645,
+       "n": 3477,
+       "p": 0.4731090020132298,
+       "ci95": [
+        0.4565524498366966,
+        0.48972490803430635
+       ]
+      },
+      "gold_mean": 7.020995110727639,
+      "duration_mean": 30.949858211101525
+     },
+     "on_miss": {
+      "trials": 16523,
+      "win": {
+       "k": 0,
+       "n": 16523,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00023243756710958615
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.3713849179931
+     }
+    }
+   ],
+   "start_gold": 14,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.08225,
+      "ci95": [
+       -0.08605779974741212,
+       -0.07844220025258788
+      ]
+     },
+     "gold_left": {
+      "mean": 4.5179,
+      "ci95": [
+       4.501220418530195,
+       4.534579581469805
+      ]
+     },
+     "duration": {
+      "mean": -1.49123362,
+      "ci95": [
+       -1.5365581131355475,
+       -1.4459091268644526
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 8.22% [7.85, 8.61]. It leads H by +8.2 points [+7.8, +8.6] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (14.0)"
+     ],
+     "gives_up": [
+      "8.2 points of win chance vs R [7.8, 8.6]",
+      "17.4 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "17.4% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (8.22% [7.85, 8.61])"
+     ],
+     "gives_up": [
+      "4.5 gold vs H"
+     ],
+     "on_miss": "in 82.6% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 3.691
+  },
+  {
+   "name": "g14_held3",
+   "description": "14 gold; opponents hold 3 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 3
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 14.0,
+     "gold_left_ci95": [
+      14.0,
+      14.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 14.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 2292,
+      "n": 20000,
+      "p": 0.1146,
+      "ci95": [
+       0.11025917555050202,
+       0.11908884584154342
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 1131,
+      "n": 20000,
+      "p": 0.05655,
+      "ci95": [
+       0.05343316239594655,
+       0.05983715438221265
+      ]
+     },
+     "gold_left_mean": 9.6576,
+     "gold_left_ci95": [
+      9.643600222285823,
+      9.671599777714178
+     ],
+     "rolls_mean": 1.942,
+     "duration_mean": 23.353729705,
+     "duration_ci95": [
+      23.31267229615875,
+      23.39478711384125
+     ],
+     "on_hit": {
+      "trials": 2292,
+      "win": {
+       "k": 1131,
+       "n": 2292,
+       "p": 0.49345549738219896,
+       "ci95": [
+        0.4730156617595142,
+        0.5139172338527943
+       ]
+      },
+      "gold_mean": 7.012216404886562,
+      "duration_mean": 30.97277159685864
+     },
+     "on_miss": {
+      "trials": 17708,
+      "win": {
+       "k": 0,
+       "n": 17708,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00021688647279422408
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.367574068217756
+     }
+    }
+   ],
+   "start_gold": 14,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.05655,
+      "ci95": [
+       -0.05975125079891115,
+       -0.053348749201088855
+      ]
+     },
+     "gold_left": {
+      "mean": 4.3424,
+      "ci95": [
+       4.328400222285823,
+       4.356399777714176
+      ]
+     },
+     "duration": {
+      "mean": -0.9822108249999999,
+      "ci95": [
+       -1.0202718558139108,
+       -0.9441497941860891
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 5.66% [5.34, 5.98]. It leads H by +5.7 points [+5.3, +6.0] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (14.0)"
+     ],
+     "gives_up": [
+      "5.7 points of win chance vs R [5.3, 6.0]",
+      "11.5 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "11.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (5.66% [5.34, 5.98])"
+     ],
+     "gives_up": [
+      "4.3 gold vs H"
+     ],
+     "on_miss": "in 88.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 2.361
+  },
+  {
+   "name": "g14_held6",
+   "description": "14 gold; opponents hold 6 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 6
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 14.0,
+     "gold_left_ci95": [
+      14.0,
+      14.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 14.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 966,
+      "n": 20000,
+      "p": 0.0483,
+      "ci95": [
+       0.04541439230198211,
+       0.05135909307110282
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 468,
+      "n": 20000,
+      "p": 0.0234,
+      "ci95": [
+       0.021394653104814584,
+       0.025588395663864342
+      ]
+     },
+     "gold_left_mean": 9.8525,
+     "gold_left_ci95": [
+      9.842929557944139,
+      9.86207044205586
+     ],
+     "rolls_mean": 1.97715,
+     "duration_mean": 22.783726305000002,
+     "duration_ci95": [
+      22.75359494712971,
+      22.813857662870294
+     ],
+     "on_hit": {
+      "trials": 966,
+      "win": {
+       "k": 468,
+       "n": 966,
+       "p": 0.484472049689441,
+       "ci95": [
+        0.4530807758052553,
+        0.5159863333318616
+       ]
+      },
+      "gold_mean": 6.946169772256729,
+      "duration_mean": 30.972437681159423
+     },
+     "on_miss": {
+      "trials": 19034,
+      "win": {
+       "k": 0,
+       "n": 19034,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00020178016657000178
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.368138662393612
+     }
+    }
+   ],
+   "start_gold": 14,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.0234,
+      "ci95": [
+       -0.02549512644925338,
+       -0.02130487355074662
+      ]
+     },
+     "gold_left": {
+      "mean": 4.1475,
+      "ci95": [
+       4.1379295579441395,
+       4.15707044205586
+      ]
+     },
+     "duration": {
+      "mean": -0.41220742499999996,
+      "ci95": [
+       -0.4376955559172449,
+       -0.386719294082755
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 2.34% [2.14, 2.56]. It leads H by +2.3 points [+2.1, +2.5] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (14.0)"
+     ],
+     "gives_up": [
+      "2.3 points of win chance vs R [2.1, 2.5]",
+      "4.8 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "4.8% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (2.34% [2.14, 2.56])"
+     ],
+     "gives_up": [
+      "4.1 gold vs H"
+     ],
+     "on_miss": "in 95.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 1.352
+  },
+  {
+   "name": "g20_held0",
+   "description": "20 gold; opponents hold 0 Ahri (uncontested)",
+   "opponents_held": {
+    "DA_Taric19": 9
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 20.0,
+     "gold_left_ci95": [
+      20.0,
+      20.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 20.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 7491,
+      "n": 20000,
+      "p": 0.37455,
+      "ci95": [
+       0.3678668270937404,
+       0.3812813547527363
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 3535,
+      "n": 20000,
+      "p": 0.17675,
+      "ci95": [
+       0.17152559176785656,
+       0.18209855954241502
+      ]
+     },
+     "gold_left_mean": 10.1677,
+     "gold_left_ci95": [
+      10.143581179248965,
+      10.191818820751035
+     ],
+     "rolls_mean": 4.16705,
+     "duration_mean": 25.587266605,
+     "duration_ci95": [
+      25.528040398975342,
+      25.646492811024657
+     ],
+     "on_hit": {
+      "trials": 7491,
+      "win": {
+       "k": 3535,
+       "n": 7491,
+       "p": 0.47189961286877585,
+       "ci95": [
+        0.46061214656612126,
+        0.48321588471204213
+       ]
+      },
+      "gold_mean": 10.44773728474169,
+      "duration_mean": 30.95044318515552
+     },
+     "on_miss": {
+      "trials": 12509,
+      "win": {
+       "k": 0,
+       "n": 12509,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0003070013180728156
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37553459109441
+     }
+    }
+   ],
+   "start_gold": 20,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.17675,
+      "ci95": [
+       -0.18203675922471277,
+       -0.1714632407752872
+      ]
+     },
+     "gold_left": {
+      "mean": 9.8323,
+      "ci95": [
+       9.808181179248965,
+       9.856418820751035
+      ]
+     },
+     "duration": {
+      "mean": -3.215747725,
+      "ci95": [
+       -3.273805006248138,
+       -3.157690443751862
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 17.68% [17.15, 18.21]. It leads H by +17.7 points [+17.1, +18.2] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (20.0)"
+     ],
+     "gives_up": [
+      "17.7 points of win chance vs R [17.1, 18.2]",
+      "37.5 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "37.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (17.68% [17.15, 18.21])"
+     ],
+     "gives_up": [
+      "9.8 gold vs H"
+     ],
+     "on_miss": "in 62.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 5.62
+  },
+  {
+   "name": "g20_held3",
+   "description": "20 gold; opponents hold 3 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 3
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 20.0,
+     "gold_left_ci95": [
+      20.0,
+      20.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 20.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 5186,
+      "n": 20000,
+      "p": 0.2593,
+      "ci95": [
+       0.25327289980762646,
+       0.26541954634978226
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 2422,
+      "n": 20000,
+      "p": 0.1211,
+      "ci95": [
+       0.11665119064648684,
+       0.12569433427682924
+      ]
+     },
+     "gold_left_mean": 10.0803,
+     "gold_left_ci95": [
+      10.060129228822067,
+      10.100470771177932
+     ],
+     "rolls_mean": 4.44125,
+     "duration_mean": 24.595701860000002,
+     "duration_ci95": [
+      24.541638667619544,
+      24.64976505238046
+     ],
+     "on_hit": {
+      "trials": 5186,
+      "win": {
+       "k": 2422,
+       "n": 5186,
+       "p": 0.4670266101041265,
+       "ci95": [
+        0.4534774079558456,
+        0.48062462527317834
+       ]
+      },
+      "gold_mean": 10.309679907443115,
+      "duration_mean": 30.937706710374087
+     },
+     "on_miss": {
+      "trials": 14814,
+      "win": {
+       "k": 0,
+       "n": 14814,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0002592455069363291
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.375529242608344
+     }
+    }
+   ],
+   "start_gold": 20,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.1211,
+      "ci95": [
+       -0.1256215335182855,
+       -0.11657846648171451
+      ]
+     },
+     "gold_left": {
+      "mean": 9.9197,
+      "ci95": [
+       9.899529228822068,
+       9.939870771177933
+      ]
+     },
+     "duration": {
+      "mean": -2.22418298,
+      "ci95": [
+       -2.276648762876043,
+       -2.1717171971239573
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 12.11% [11.67, 12.57]. It leads H by +12.1 points [+11.7, +12.6] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (20.0)"
+     ],
+     "gives_up": [
+      "12.1 points of win chance vs R [11.7, 12.6]",
+      "25.9 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "25.9% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (12.11% [11.67, 12.57])"
+     ],
+     "gives_up": [
+      "9.9 gold vs H"
+     ],
+     "on_miss": "in 74.1% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 2.862
+  },
+  {
+   "name": "g20_held6",
+   "description": "20 gold; opponents hold 6 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 6
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 20.0,
+     "gold_left_ci95": [
+      20.0,
+      20.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 20.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 2266,
+      "n": 20000,
+      "p": 0.1133,
+      "ci95": [
+       0.10898130529794788,
+       0.11776721538784345
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 1066,
+      "n": 20000,
+      "p": 0.0533,
+      "ci95": [
+       0.050271729340798946,
+       0.056499835671724924
+      ]
+     },
+     "gold_left_mean": 10.0156,
+     "gold_left_ci95": [
+      10.002213264552664,
+      10.028986735447335
+     ],
+     "rolls_mean": 4.7656,
+     "duration_mean": 23.344137375,
+     "duration_ci95": [
+      23.303414907847106,
+      23.384859842152892
+     ],
+     "on_hit": {
+      "trials": 2266,
+      "win": {
+       "k": 1066,
+       "n": 2266,
+       "p": 0.470432480141218,
+       "ci95": [
+        0.449949116587105,
+        0.49101592329298416
+       ]
+      },
+      "gold_mean": 10.137687555163284,
+      "duration_mean": 30.940244086496026
+     },
+     "on_miss": {
+      "trials": 17734,
+      "win": {
+       "k": 0,
+       "n": 17734,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00021656856216762722
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37352849892861
+     }
+    }
+   ],
+   "start_gold": 20,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.0533,
+      "ci95": [
+       -0.056413248187248737,
+       -0.050186751812751264
+      ]
+     },
+     "gold_left": {
+      "mean": 9.9844,
+      "ci95": [
+       9.971013264552665,
+       9.997786735447336
+      ]
+     },
+     "duration": {
+      "mean": -0.9726184949999999,
+      "ci95": [
+       -1.0105528896993323,
+       -0.9346841003006675
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 5.33% [5.03, 5.65]. It leads H by +5.3 points [+5.0, +5.6] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (20.0)"
+     ],
+     "gives_up": [
+      "5.3 points of win chance vs R [5.0, 5.6]",
+      "11.3 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "11.3% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (5.33% [5.03, 5.65])"
+     ],
+     "gives_up": [
+      "10.0 gold vs H"
+     ],
+     "on_miss": "in 88.7% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 1.792
+  },
+  {
+   "name": "g30_held0",
+   "description": "30 gold; opponents hold 0 Ahri (uncontested)",
+   "opponents_held": {
+    "DA_Taric19": 9
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 30.0,
+     "gold_left_ci95": [
+      30.0,
+      30.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 30.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 12238,
+      "n": 20000,
+      "p": 0.6119,
+      "ci95": [
+       0.6051253729914288,
+       0.618631649339215
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 5842,
+      "n": 20000,
+      "p": 0.2921,
+      "ci95": [
+       0.2858383096756803,
+       0.29844153891644803
+      ]
+     },
+     "gold_left_mean": 13.9901,
+     "gold_left_ci95": [
+      13.915019346966906,
+      14.065180653033094
+     ],
+     "rolls_mean": 6.78115,
+     "duration_mean": 27.617797805000002,
+     "duration_ci95": [
+      27.558405241594656,
+      27.67719036840535
+     ],
+     "on_hit": {
+      "trials": 12238,
+      "win": {
+       "k": 5842,
+       "n": 12238,
+       "p": 0.47736558261153783,
+       "ci95": [
+        0.4685245976980743,
+        0.4862207727706126
+       ]
+      },
+      "gold_mean": 16.52083673802909,
+      "duration_mean": 30.95182657296944
+     },
+     "on_miss": {
+      "trials": 7762,
+      "win": {
+       "k": 0,
+       "n": 7762,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0004946609895481284
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.36118300695697
+     }
+    }
+   ],
+   "start_gold": 30,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.2921,
+      "ci95": [
+       -0.298402250849471,
+       -0.2857977491505291
+      ]
+     },
+     "gold_left": {
+      "mean": 16.0099,
+      "ci95": [
+       15.934819346966904,
+       16.084980653033092
+      ]
+     },
+     "duration": {
+      "mean": -5.246278925,
+      "ci95": [
+       -5.304935308283983,
+       -5.187622541716018
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 29.21% [28.58, 29.84]. It leads H by +29.2 points [+28.6, +29.8] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (30.0)"
+     ],
+     "gives_up": [
+      "29.2 points of win chance vs R [28.6, 29.8]",
+      "61.2 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "61.2% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (29.21% [28.58, 29.84])"
+     ],
+     "gives_up": [
+      "16.0 gold vs H"
+     ],
+     "on_miss": "in 38.8% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 4.333
+  },
+  {
+   "name": "g30_held3",
+   "description": "30 gold; opponents hold 3 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 3
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 30.0,
+     "gold_left_ci95": [
+      30.0,
+      30.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 30.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 9043,
+      "n": 20000,
+      "p": 0.45215,
+      "ci95": [
+       0.44526213097369133,
+       0.4590562468768779
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 4366,
+      "n": 20000,
+      "p": 0.2183,
+      "ci95": [
+       0.21262933102858167,
+       0.2240788620854276
+      ]
+     },
+     "gold_left_mean": 12.749,
+     "gold_left_ci95": [
+      12.681482461395365,
+      12.816517538604636
+     ],
+     "rolls_mean": 7.7212,
+     "duration_mean": 26.249145059999996,
+     "duration_ci95": [
+      26.188281551408423,
+      26.31000856859157
+     ],
+     "on_hit": {
+      "trials": 9043,
+      "win": {
+       "k": 4366,
+       "n": 9043,
+       "p": 0.4828043790777397,
+       "ci95": [
+        0.47251463282778594,
+        0.4931087284949911
+       ]
+      },
+      "gold_mean": 16.079840760809464,
+      "duration_mean": 30.959869833020015
+     },
+     "on_miss": {
+      "trials": 10957,
+      "win": {
+       "k": 0,
+       "n": 10957,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00035047116000411866
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.361303121292323
+     }
+    }
+   ],
+   "start_gold": 30,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.2183,
+      "ci95": [
+       -0.22402520279538143,
+       -0.21257479720461855
+      ]
+     },
+     "gold_left": {
+      "mean": 17.251,
+      "ci95": [
+       17.183482461395368,
+       17.318517538604635
+      ]
+     },
+     "duration": {
+      "mean": -3.87762618,
+      "ci95": [
+       -3.9373260172136297,
+       -3.8179263427863703
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 21.83% [21.26, 22.41]. It leads H by +21.8 points [+21.3, +22.4] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (30.0)"
+     ],
+     "gives_up": [
+      "21.8 points of win chance vs R [21.3, 22.4]",
+      "45.2 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "45.2% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (21.83% [21.26, 22.41])"
+     ],
+     "gives_up": [
+      "17.3 gold vs H"
+     ],
+     "on_miss": "in 54.8% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 2.617
+  },
+  {
+   "name": "g30_held6",
+   "description": "30 gold; opponents hold 6 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 6
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 30.0,
+     "gold_left_ci95": [
+      30.0,
+      30.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 30.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 4308,
+      "n": 20000,
+      "p": 0.2154,
+      "ci95": [
+       0.20975749400575586,
+       0.22115181291737887
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 2079,
+      "n": 20000,
+      "p": 0.10395,
+      "ci95": [
+       0.09979605975224101,
+       0.10825605200779945
+      ]
+     },
+     "gold_left_mean": 11.1693,
+     "gold_left_ci95": [
+      11.121088187383519,
+      11.21751181261648
+     ],
+     "rolls_mean": 8.98455,
+     "duration_mean": 24.220154020000003,
+     "duration_ci95": [
+      24.168936970904404,
+      24.2713710690956
+     ],
+     "on_hit": {
+      "trials": 4308,
+      "win": {
+       "k": 2079,
+       "n": 4308,
+       "p": 0.48259052924791085,
+       "ci95": [
+        0.46769103055990485,
+        0.49752104844797557
+       ]
+      },
+      "gold_mean": 15.428505106778088,
+      "duration_mean": 30.96373331012071
+     },
+     "on_miss": {
+      "trials": 15692,
+      "win": {
+       "k": 0,
+       "n": 15692,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0002447437323301527
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.36880686336987
+     }
+    }
+   ],
+   "start_gold": 30,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.10395,
+      "ci95": [
+       -0.10817982422086045,
+       -0.09972017577913955
+      ]
+     },
+     "gold_left": {
+      "mean": 18.8307,
+      "ci95": [
+       18.782488187383517,
+       18.878911812616483
+      ]
+     },
+     "duration": {
+      "mean": -1.84863514,
+      "ci95": [
+       -1.8978567184828379,
+       -1.7994135615171623
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 10.39% [9.98, 10.83]. It leads H by +10.4 points [+10.0, +10.8] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (30.0)"
+     ],
+     "gives_up": [
+      "10.4 points of win chance vs R [10.0, 10.8]",
+      "21.5 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "21.5% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (10.39% [9.98, 10.83])"
+     ],
+     "gives_up": [
+      "18.8 gold vs H"
+     ],
+     "on_miss": "in 78.5% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 1.808
+  },
+  {
+   "name": "g50_held0",
+   "description": "50 gold; opponents hold 0 Ahri (uncontested)",
+   "opponents_held": {
+    "DA_Taric19": 9
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 50.0,
+     "gold_left_ci95": [
+      50.0,
+      50.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 50.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 16970,
+      "n": 20000,
+      "p": 0.8485,
+      "ci95": [
+       0.8434641437757711,
+       0.8534020070931241
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 8061,
+      "n": 20000,
+      "p": 0.40305,
+      "ci95": [
+       0.3962712393075394,
+       0.40986599648373934
+      ]
+     },
+     "gold_left_mean": 27.7968,
+     "gold_left_ci95": [
+      27.62620684386861,
+      27.967393156131394
+     ],
+     "rolls_mean": 9.4046,
+     "duration_mean": 29.64992725,
+     "duration_ci95": [
+      29.605812839546342,
+      29.69404166045366
+     ],
+     "on_hit": {
+      "trials": 16970,
+      "win": {
+       "k": 8061,
+       "n": 16970,
+       "p": 0.4750147318797879,
+       "ci95": [
+        0.4675078733775489,
+        0.4825328995342704
+       ]
+      },
+      "gold_mean": 30.974425456688273,
+      "duration_mean": 30.951612586918092
+     },
+     "on_miss": {
+      "trials": 3030,
+      "win": {
+       "k": 0,
+       "n": 3030,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0012662028892529427
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.359630165016505
+     }
+    }
+   ],
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.40305,
+      "ci95": [
+       -0.4098481758099908,
+       -0.39625182419000926
+      ]
+     },
+     "gold_left": {
+      "mean": 22.2032,
+      "ci95": [
+       22.032606843868606,
+       22.37379315613139
+      ]
+     },
+     "duration": {
+      "mean": -7.27840837,
+      "ci95": [
+       -7.32243229819587,
+       -7.2343844418041305
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 40.30% [39.63, 40.99]. It leads H by +40.3 points [+39.6, +41.0] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (50.0)"
+     ],
+     "gives_up": [
+      "40.3 points of win chance vs R [39.6, 41.0]",
+      "84.9 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "84.9% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (40.30% [39.63, 40.99])"
+     ],
+     "gives_up": [
+      "22.2 gold vs H"
+     ],
+     "on_miss": "in 15.2% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 2.731
+  },
+  {
+   "name": "g50_held3",
+   "description": "50 gold; opponents hold 3 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 3
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 50.0,
+     "gold_left_ci95": [
+      50.0,
+      50.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 50.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 13998,
+      "n": 20000,
+      "p": 0.6999,
+      "ci95": [
+       0.6935104920169013,
+       0.7062127319678679
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 6667,
+      "n": 20000,
+      "p": 0.33335,
+      "ci95": [
+       0.3268492568219718,
+       0.3399147487955278
+      ]
+     },
+     "gold_left_mean": 23.2197,
+     "gold_left_ci95": [
+      23.043615913233015,
+      23.395784086766984
+     ],
+     "rolls_mean": 11.99035,
+     "duration_mean": 28.377545410000003,
+     "duration_ci95": [
+      28.321629748667597,
+      28.43346107133241
+     ],
+     "on_hit": {
+      "trials": 13998,
+      "win": {
+       "k": 6667,
+       "n": 13998,
+       "p": 0.4762823260465781,
+       "ci95": [
+        0.4680163384196731,
+        0.48456132774282273
+       ]
+      },
+      "gold_mean": 28.88798399771396,
+      "duration_mean": 30.956752807543932
+     },
+     "on_miss": {
+      "trials": 6002,
+      "win": {
+       "k": 0,
+       "n": 6002,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.0006396204173941737
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.362259646784405
+     }
+    }
+   ],
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.33335,
+      "ci95": [
+       -0.33988345828087135,
+       -0.3268165417191286
+      ]
+     },
+     "gold_left": {
+      "mean": 26.7803,
+      "ci95": [
+       26.604215913233016,
+       26.956384086766985
+      ]
+     },
+     "duration": {
+      "mean": -6.00602653,
+      "ci95": [
+       -6.061440180208606,
+       -5.950612879791393
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 33.34% [32.68, 33.99]. It leads H by +33.3 points [+32.7, +34.0] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (50.0)"
+     ],
+     "gives_up": [
+      "33.3 points of win chance vs R [32.7, 34.0]",
+      "70.0 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "70.0% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (33.34% [32.68, 33.99])"
+     ],
+     "gives_up": [
+      "26.8 gold vs H"
+     ],
+     "on_miss": "in 30.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 2.342
+  },
+  {
+   "name": "g50_held6",
+   "description": "50 gold; opponents hold 6 Ahri",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 6
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 50.0,
+     "gold_left_ci95": [
+      50.0,
+      50.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 50.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 7785,
+      "n": 20000,
+      "p": 0.38925,
+      "ci95": [
+       0.38251449094307444,
+       0.39602804504335276
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 3689,
+      "n": 20000,
+      "p": 0.18445,
+      "ci95": [
+       0.17913553327848494,
+       0.18988566067652266
+      ]
+     },
+     "gold_left_mean": 16.4325,
+     "gold_left_ci95": [
+      16.283015665241496,
+      16.581984334758506
+     ],
+     "rolls_mean": 16.00525,
+     "duration_mean": 25.708756875,
+     "duration_ci95": [
+      25.649047347170335,
+      25.768466402829663
+     ],
+     "on_hit": {
+      "trials": 7785,
+      "win": {
+       "k": 3689,
+       "n": 7785,
+       "p": 0.47385998715478483,
+       "ci95": [
+        0.4627840006021694,
+        0.48496175823092613
+       ]
+      },
+      "gold_mean": 26.525369299935775,
+      "duration_mean": 30.953040359666026
+     },
+     "on_miss": {
+      "trials": 12215,
+      "win": {
+       "k": 0,
+       "n": 12215,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00031438813848599397
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.366411649611134
+     }
+    }
+   ],
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": -0.18445,
+      "ci95": [
+       -0.1898253726419595,
+       -0.1790746273580405
+      ]
+     },
+     "gold_left": {
+      "mean": 33.5675,
+      "ci95": [
+       33.4180156652415,
+       33.71698433475851
+      ]
+     },
+     "duration": {
+      "mean": -3.337237995,
+      "ci95": [
+       -3.395645306412495,
+       -3.2788306835875054
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "Plan R (Roll down to 10 gold for the third Ahri) gives the best chance to win the next fight against Taric 3*: 18.45% [17.91, 18.99]. It leads H by +18.4 points [+17.9, +19.0] (paired 95% intervals)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (50.0)"
+     ],
+     "gives_up": [
+      "18.4 points of win chance vs R [17.9, 19.0]",
+      "38.9 points of upgrade chance vs R"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "38.9% chance to field Taric 1* + Ahri 2* (the most likely upgrade)",
+      "the best win chance (18.45% [17.91, 18.99])"
+     ],
+     "gives_up": [
+      "33.6 gold vs H"
+     ],
+     "on_miss": "in 61.1% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "R"
+   ],
+   "runtime_seconds": 2.606
+  },
+  {
+   "name": "g50_held8",
+   "description": "50 gold; opponents hold 8 Ahri, so with the player's 2 the bag of 10 is empty",
+   "opponents_held": {
+    "DA_Taric19": 9,
+    "DA_19_Ahri": 8
+   },
+   "plans": [
+    {
+     "name": "H",
+     "label": "Hold gold",
+     "branch": "H_hold",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [
+      "Never refreshes; the opening shop has no Ahri, so it always fights with Ahri 1-star."
+     ],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 50.0,
+     "gold_left_ci95": [
+      50.0,
+      50.0
+     ],
+     "rolls_mean": 0.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 50.0,
+      "duration_mean": 22.37151888
+     }
+    },
+    {
+     "name": "R",
+     "label": "Roll down to 10 gold for the third Ahri",
+     "branch": "R_roll_to_10",
+     "target": {
+      "champion": "DA_19_Ahri",
+      "owned_copies_goal": 3
+     },
+     "board_on_hit": "Taric 1* + Ahri 2*",
+     "board_on_miss": "Taric 1* + Ahri 1*",
+     "board_on_hit_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "board_on_miss_hexes": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "spend_xp_mean": 0.0,
+     "end_level": {
+      "8": 20000
+     },
+     "disclosures": [],
+     "trials": 20000,
+     "upgrade": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "seen_but_not_bought": 0.0,
+     "win": {
+      "k": 0,
+      "n": 20000,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.00019203605610462553
+      ]
+     },
+     "gold_left_mean": 10.0,
+     "gold_left_ci95": [
+      10.0,
+      10.0
+     ],
+     "rolls_mean": 20.0,
+     "duration_mean": 22.37151888,
+     "duration_ci95": [
+      22.355341544067475,
+      22.387696215932525
+     ],
+     "on_hit": {
+      "trials": 0,
+      "win": {
+       "k": 0,
+       "n": 0,
+       "p": null,
+       "ci95": null
+      },
+      "gold_mean": null,
+      "duration_mean": null
+     },
+     "on_miss": {
+      "trials": 20000,
+      "win": {
+       "k": 0,
+       "n": 20000,
+       "p": 0.0,
+       "ci95": [
+        0.0,
+        0.00019203605610462553
+       ]
+      },
+      "gold_mean": 10.0,
+      "duration_mean": 22.37151888
+     }
+    }
+   ],
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 8
+   },
+   "paired": [
+    {
+     "a": "H",
+     "b": "R",
+     "win": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "gold_left": {
+      "mean": 40.0,
+      "ci95": [
+       40.0,
+       40.0
+      ]
+     },
+     "duration": {
+      "mean": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "verdict": [
+    "All 2 plans lost the next fight against Taric 3* in all 20,000 trials; none of these shop plans changes this fight's result. Compare gold and fight length.",
+    "Gold: H keeps the most (50.0 on average; R 10.0).",
+    "Fight length: H ends the fight fastest (22.4 s on average; R 22.4 s)."
+   ],
+   "explanations": {
+    "H": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*",
+      "the most gold left (50.0)",
+      "the shortest fights among plans tied on win chance (22.4 s)"
+     ],
+     "gives_up": [],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    },
+    "R": {
+     "gains": [
+      "0.0% chance to field Taric 1* + Ahri 2*"
+     ],
+     "gives_up": [
+      "40.0 gold vs H"
+     ],
+     "on_miss": "in 100.0% of trials it misses, fields Taric 1* + Ahri 1* and wins 0.0%"
+    }
+   },
+   "indistinguishable_on_win": [
+    "H",
+    "R"
+   ],
+   "runtime_seconds": 2.649
+  }
+ ],
+ "runtime_seconds": 55.882,
+ "summary": [
+  {
+   "lobby": "g10_held0",
+   "start_gold": 10,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 10.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 10.0,
+     "rolls_mean": 0.0
+    }
+   },
+   "recommended": "H",
+   "recommended_label": "Hold gold",
+   "decided_by": "gold (tied on win)",
+   "leader": "H",
+   "runner_up": "R",
+   "win_gain": 0.0,
+   "win_gain_ci95": [
+    0.0,
+    0.0
+   ],
+   "gold_cost": 0.0,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g10_held3",
+   "start_gold": 10,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 10.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 10.0,
+     "rolls_mean": 0.0
+    }
+   },
+   "recommended": "H",
+   "recommended_label": "Hold gold",
+   "decided_by": "gold (tied on win)",
+   "leader": "H",
+   "runner_up": "R",
+   "win_gain": 0.0,
+   "win_gain_ci95": [
+    0.0,
+    0.0
+   ],
+   "gold_cost": 0.0,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g10_held6",
+   "start_gold": 10,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 10.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 10.0,
+     "rolls_mean": 0.0
+    }
+   },
+   "recommended": "H",
+   "recommended_label": "Hold gold",
+   "decided_by": "gold (tied on win)",
+   "leader": "H",
+   "runner_up": "R",
+   "win_gain": 0.0,
+   "win_gain_ci95": [
+    0.0,
+    0.0
+   ],
+   "gold_cost": 0.0,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g12_held0",
+   "start_gold": 12,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 12.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.09145,
+     "win": 0.0423,
+     "win_ci95": [
+      0.03959733178903444,
+      0.04517845801672373
+     ],
+     "gold_left": 9.6342,
+     "rolls_mean": 1.0
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.0423,
+   "win_gain_ci95": [
+    0.03951048386218716,
+    0.045089516137812834
+   ],
+   "gold_cost": 2.3658,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g12_held3",
+   "start_gold": 12,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 12.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.05835,
+     "win": 0.0275,
+     "win_ci95": [
+      0.025322698790526222,
+      0.02985877528249264
+     ],
+     "gold_left": 9.7666,
+     "rolls_mean": 1.0
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.0275,
+   "win_gain_ci95": [
+    0.025233503239098877,
+    0.029766496760901123
+   ],
+   "gold_cost": 2.2333999999999996,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g12_held6",
+   "start_gold": 12,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 12.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.0248,
+     "win": 0.0116,
+     "win_ci95": [
+      0.010206990315614336,
+      0.013180590503988659
+     ],
+     "gold_left": 9.9008,
+     "rolls_mean": 1.0
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.0116,
+   "win_gain_ci95": [
+    0.01011598150395563,
+    0.013084018496044368
+   ],
+   "gold_cost": 2.0991999999999997,
+   "close": true,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g14_held0",
+   "start_gold": 14,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 14.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.17385,
+     "win": 0.08225,
+     "win_ci95": [
+      0.07852203905525647,
+      0.08613840706961896
+     ],
+     "gold_left": 9.4821,
+     "rolls_mean": 1.91125
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.08225,
+   "win_gain_ci95": [
+    0.07844220025258788,
+    0.08605779974741212
+   ],
+   "gold_cost": 4.517899999999999,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g14_held3",
+   "start_gold": 14,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 14.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.1146,
+     "win": 0.05655,
+     "win_ci95": [
+      0.05343316239594655,
+      0.05983715438221265
+     ],
+     "gold_left": 9.6576,
+     "rolls_mean": 1.942
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.05655,
+   "win_gain_ci95": [
+    0.053348749201088855,
+    0.05975125079891115
+   ],
+   "gold_cost": 4.3424,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g14_held6",
+   "start_gold": 14,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 14.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.0483,
+     "win": 0.0234,
+     "win_ci95": [
+      0.021394653104814584,
+      0.025588395663864342
+     ],
+     "gold_left": 9.8525,
+     "rolls_mean": 1.97715
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.0234,
+   "win_gain_ci95": [
+    0.02130487355074662,
+    0.02549512644925338
+   ],
+   "gold_cost": 4.147500000000001,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g20_held0",
+   "start_gold": 20,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 20.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.37455,
+     "win": 0.17675,
+     "win_ci95": [
+      0.17152559176785656,
+      0.18209855954241502
+     ],
+     "gold_left": 10.1677,
+     "rolls_mean": 4.16705
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.17675,
+   "win_gain_ci95": [
+    0.1714632407752872,
+    0.18203675922471277
+   ],
+   "gold_cost": 9.8323,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g20_held3",
+   "start_gold": 20,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 20.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.2593,
+     "win": 0.1211,
+     "win_ci95": [
+      0.11665119064648684,
+      0.12569433427682924
+     ],
+     "gold_left": 10.0803,
+     "rolls_mean": 4.44125
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.1211,
+   "win_gain_ci95": [
+    0.11657846648171451,
+    0.1256215335182855
+   ],
+   "gold_cost": 9.9197,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g20_held6",
+   "start_gold": 20,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 20.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.1133,
+     "win": 0.0533,
+     "win_ci95": [
+      0.050271729340798946,
+      0.056499835671724924
+     ],
+     "gold_left": 10.0156,
+     "rolls_mean": 4.7656
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.0533,
+   "win_gain_ci95": [
+    0.050186751812751264,
+    0.056413248187248737
+   ],
+   "gold_cost": 9.9844,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g30_held0",
+   "start_gold": 30,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 30.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.6119,
+     "win": 0.2921,
+     "win_ci95": [
+      0.2858383096756803,
+      0.29844153891644803
+     ],
+     "gold_left": 13.9901,
+     "rolls_mean": 6.78115
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.2921,
+   "win_gain_ci95": [
+    0.2857977491505291,
+    0.298402250849471
+   ],
+   "gold_cost": 16.009900000000002,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g30_held3",
+   "start_gold": 30,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 30.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.45215,
+     "win": 0.2183,
+     "win_ci95": [
+      0.21262933102858167,
+      0.2240788620854276
+     ],
+     "gold_left": 12.749,
+     "rolls_mean": 7.7212
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.2183,
+   "win_gain_ci95": [
+    0.21257479720461855,
+    0.22402520279538143
+   ],
+   "gold_cost": 17.250999999999998,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g30_held6",
+   "start_gold": 30,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 30.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.2154,
+     "win": 0.10395,
+     "win_ci95": [
+      0.09979605975224101,
+      0.10825605200779945
+     ],
+     "gold_left": 11.1693,
+     "rolls_mean": 8.98455
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.10395,
+   "win_gain_ci95": [
+    0.09972017577913955,
+    0.10817982422086045
+   ],
+   "gold_cost": 18.8307,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g50_held0",
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 0
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 50.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.8485,
+     "win": 0.40305,
+     "win_ci95": [
+      0.3962712393075394,
+      0.40986599648373934
+     ],
+     "gold_left": 27.7968,
+     "rolls_mean": 9.4046
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.40305,
+   "win_gain_ci95": [
+    0.39625182419000926,
+    0.4098481758099908
+   ],
+   "gold_cost": 22.2032,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g50_held3",
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 3
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 50.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.6999,
+     "win": 0.33335,
+     "win_ci95": [
+      0.3268492568219718,
+      0.3399147487955278
+     ],
+     "gold_left": 23.2197,
+     "rolls_mean": 11.99035
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.33335,
+   "win_gain_ci95": [
+    0.3268165417191286,
+    0.33988345828087135
+   ],
+   "gold_cost": 26.7803,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g50_held6",
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 6
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 50.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.38925,
+     "win": 0.18445,
+     "win_ci95": [
+      0.17913553327848494,
+      0.18988566067652266
+     ],
+     "gold_left": 16.4325,
+     "rolls_mean": 16.00525
+    }
+   },
+   "recommended": "R",
+   "recommended_label": "Roll down to 10 gold for the third Ahri",
+   "decided_by": "win probability",
+   "leader": "R",
+   "runner_up": "H",
+   "win_gain": 0.18445,
+   "win_gain_ci95": [
+    0.1790746273580405,
+    0.1898253726419595
+   ],
+   "gold_cost": 33.567499999999995,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  },
+  {
+   "lobby": "g50_held8",
+   "start_gold": 50,
+   "level": 8,
+   "target_held_by_opponents": {
+    "DA_19_Ahri": 8
+   },
+   "plans": {
+    "H": {
+     "label": "Hold gold",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 50.0,
+     "rolls_mean": 0.0
+    },
+    "R": {
+     "label": "Roll down to 10 gold for the third Ahri",
+     "upgrade": 0.0,
+     "win": 0.0,
+     "win_ci95": [
+      0.0,
+      0.00019203605610462553
+     ],
+     "gold_left": 10.0,
+     "rolls_mean": 20.0
+    }
+   },
+   "recommended": "H",
+   "recommended_label": "Hold gold",
+   "decided_by": "gold (tied on win)",
+   "leader": "H",
+   "runner_up": "R",
+   "win_gain": 0.0,
+   "win_gain_ci95": [
+    0.0,
+    0.0
+   ],
+   "gold_cost": -40.0,
+   "close": false,
+   "seed": 19,
+   "trials": 20000
+  }
+ ],
+ "confirmation": {
+  "seed": 2026,
+  "rows": [
+   {
+    "lobby": "g12_held6",
+    "start_gold": 12,
+    "level": 8,
+    "target_held_by_opponents": {
+     "DA_19_Ahri": 6
+    },
+    "plans": {
+     "H": {
+      "label": "Hold gold",
+      "upgrade": 0.0,
+      "win": 0.0,
+      "win_ci95": [
+       0.0,
+       0.00019203605610462553
+      ],
+      "gold_left": 12.0,
+      "rolls_mean": 0.0
+     },
+     "R": {
+      "label": "Roll down to 10 gold for the third Ahri",
+      "upgrade": 0.024,
+      "win": 0.01165,
+      "win_ci95": [
+       0.010253830714893856,
+       0.013233730901103533
+      ],
+      "gold_left": 9.904,
+      "rolls_mean": 1.0
+     }
+    },
+    "recommended": "R",
+    "recommended_label": "Roll down to 10 gold for the third Ahri",
+    "decided_by": "win probability",
+    "leader": "R",
+    "runner_up": "H",
+    "win_gain": 0.01165,
+    "win_gain_ci95": [
+     0.010162824244448176,
+     0.013137175755551825
+    ],
+    "gold_cost": 2.096,
+    "close": true,
+    "seed": 2026,
+    "trials": 20000
+   }
+  ]
+ }
+}

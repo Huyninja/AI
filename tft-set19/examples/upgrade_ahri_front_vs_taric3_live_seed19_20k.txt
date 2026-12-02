@@ -1,0 +1,26 @@
+Upgrade comparison: Ahri 1-star vs 2-star beside Taric, against Taric 3-star
+  Taric and Ahri share the front row against one melee Taric 3-star with no active traits. Every unit stays in range without moving. Basic-attack crits are the only random element.
+  blue (1-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3
+  blue (2-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3
+  red: DA_Taric19 3* @r1c4
+  seed 19 | 20000 trials per arm | runtime 221.41 s (measured)
+  varies across trials: Only basic-attack critical strikes (chance 25%, damage 140%). Trial k gives each board position its own crit stream seeded from (seed, k, side, row, col); the 1-star and 2-star fights in trial k read the same streams, so the n-th attack from a position crits in both fights or in neither.
+
+  arm       P(blue wins) [95% CI]          P(red wins)     duration s mean (min-max)
+  1-star    0.0% [0.0%, 0.0%]                   100.0%           22.37 (18.69-24.85)
+  2-star    47.5% [46.8%, 48.2%]                 52.5%           30.95 (25.50-31.50)
+  per unit at the end (P alive, mean HP left / max):
+    1-star: blue:Taric1* 0% alive, 0/700; blue:Ahri1* 0% alive, 0/850; red:Taric3* 100% alive, 903/2268
+    2-star: blue:Taric1* 0% alive, 0/700; blue:Ahri2* 47% alive, 29/1530; red:Taric3* 53% alive, 114/2268
+  paired trials: both win 0, only 2-star wins 9495, only 1-star wins 0, neither 10505
+  paired mean change from 1-star to 2-star: duration +8.58 s; HP lost (damage taken after shields): blue:frontline +0, blue:carry +651, red:opponent +789
+  trials where the upgrade flips the winner (inspect with fight --trial K --trace): [2, 4, 5, 7, 8]
+
+  Sensitivity (same seed and trials; one change at a time):
+  variant                                        1-star P(win)   1-star dur   2-star P(win)   2-star dur  winner flips
+  Ahri attack_speed 0.85 (conflicting source)             0.0%        22.14           89.9%        30.10         17982
+  crit damage 130%                                        0.0%        24.02           84.1%        31.36         16821
+  cast time 0 s                                           0.9%        23.94          100.0%        26.01         19820
+  cast time 1 s                                           0.0%        22.63           59.3%        30.45         11853
+  first attack immediately                                0.0%        21.03          100.0%        25.50         19994
+  no crits (deterministic reference)                      0.0%        24.85          100.0%        31.50         20000

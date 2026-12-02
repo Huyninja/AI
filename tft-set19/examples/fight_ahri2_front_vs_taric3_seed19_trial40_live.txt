@@ -1,0 +1,258 @@
+Fight: blue 'Taric 1-star and Ahri 2-star side by side in the front row' vs red 'Taric 3-star in the front row' | seed 19, trial 40 | Set 19 patch 19.1 data
+  blue: DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3
+  red:  DA_Taric19 3* @r1c4
+  Combat outcome only (simulated). Basic-attack crits are the only random element; crit chance 25%.
+Winner: blue | duration 31.5000 s | end: elimination
+Surviving units: blue:Ahri2* 130.2/1530 HP
+Per unit:
+  blue:Taric1*     died at 10.7692 s    attacks   7 (crits  3)  casts  1  dealt    380.7  taken    814.8  shield absorbed    0.0
+  blue:Ahri2*      alive                attacks  24 (crits 10)  casts  6  dealt   2900.0  taken   1399.8  shield absorbed    0.0
+  red:Taric3*      died at 31.5000 s    attacks  20 (crits  3)  casts  2  dealt   2214.6  taken   3280.7  shield absorbed  895.7
+Key events (target changes, ability resolutions, deaths):
+    0.0000  target        blue:Taric1*       target=red:Taric3* distance=1 previous=None
+    0.0000  target        blue:Ahri2*        target=red:Taric3* distance=1 previous=None
+    0.0000  target        red:Taric3*        target=blue:Taric1* distance=1 previous=None
+    5.0000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+    5.0000  ability_state blue:Ahri2*        foxfires=8 flow=False
+    9.7308  cast_resolve  red:Taric3*        ability=Good Reverberations target=None
+   10.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   10.5000  ability_state blue:Ahri2*        foxfires=10 flow=False
+   10.7692  death         blue:Taric1*       killed_by=red:Taric3* source=attack
+   12.3077  target        red:Taric3*        target=blue:Ahri2* distance=1 previous=blue:Taric1*
+   15.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   15.5000  ability_state blue:Ahri2*        foxfires=12 flow=False
+   20.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   20.5000  ability_state blue:Ahri2*        detail=enters flow state foxfires=14
+   23.0000  cast_resolve  red:Taric3*        ability=Good Reverberations target=None
+   25.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   25.5000  ability_state blue:Ahri2*        foxfires=14 flow=True
+   31.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   31.5000  death         red:Taric3*        killed_by=blue:Ahri2* source=heart
+   31.5000  ability_state blue:Ahri2*        foxfires=14 flow=True
+Last 12 events before the end:
+   29.2308  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=234.643
+   30.0000  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   30.0000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=133.0
+   30.7692  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   30.7692  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=130.179
+   31.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=31.5 mana_after=0
+   31.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   31.5000  ability       blue:Ahri2*        detail=flow: heart + split 14 fox-fires over 1 enemies heart=350.0 per_hit=42.0
+   31.5000  damage        blue:Ahri2*        target=red:Taric3* source=heart damage_type=magic raw=350.0 post=250.0 absorbed=0.0 hp_after=0.0
+   31.5000  death         red:Taric3*        killed_by=blue:Ahri2* source=heart
+   31.5000  ability_state blue:Ahri2*        foxfires=14 flow=True
+   31.5000  combat_end                       winner=blue reason=elimination
+Full event trace (mana gains omitted; --trace-mana to include):
+    0.0000  target        blue:Taric1*       target=red:Taric3* distance=1 previous=None
+    0.0000  target        blue:Ahri2*        target=red:Taric3* distance=1 previous=None
+    0.0000  target        red:Taric3*        target=blue:Taric1* distance=1 previous=None
+    0.0000  combat_start                     blue=['blue:Taric1*', 'blue:Ahri2*'] red=['red:Taric3*']
+    1.2500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+    1.2500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=2235.857
+    1.5385  attack        blue:Taric1*       target=red:Taric3* crit=False
+    1.5385  damage        blue:Taric1*       target=red:Taric3* source=attack damage_type=physical raw=65.0 post=46.429 absorbed=0.0 hp_after=2189.429
+    1.5385  attack        red:Taric3*        target=blue:Taric1* crit=True
+    1.5385  damage        red:Taric3*        target=blue:Taric1* source=attack damage_type=physical raw=204.75 post=146.25 absorbed=0.0 hp_after=553.75
+    2.5000  attack        blue:Ahri2*        target=red:Taric3* crit=False
+    2.5000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=2157.286
+    3.0769  attack        blue:Taric1*       target=red:Taric3* crit=False
+    3.0769  damage        blue:Taric1*       target=red:Taric3* source=attack damage_type=physical raw=65.0 post=46.429 absorbed=0.0 hp_after=2110.857
+    3.0769  attack        red:Taric3*        target=blue:Taric1* crit=False
+    3.0769  damage        red:Taric3*        target=blue:Taric1* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=449.286
+    3.7500  attack        blue:Ahri2*        target=red:Taric3* crit=True
+    3.7500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=2065.857
+    4.5000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=5.0 mana_after=0
+    4.6154  attack        blue:Taric1*       target=red:Taric3* crit=True
+    4.6154  damage        blue:Taric1*       target=red:Taric3* source=attack damage_type=physical raw=91.0 post=65.0 absorbed=0.0 hp_after=2000.857
+    4.6154  attack        red:Taric3*        target=blue:Taric1* crit=False
+    4.6154  damage        red:Taric3*        target=blue:Taric1* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=344.821
+    5.0000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+    5.0000  ability       blue:Ahri2*        detail=launch 6 fox-fires per_hit=42.0
+    5.0000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1970.857
+    5.0000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1940.857
+    5.0000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1910.857
+    5.0000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1880.857
+    5.0000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1850.857
+    5.0000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1820.857
+    5.0000  ability_state blue:Ahri2*        foxfires=8 flow=False
+    5.0000  attack        blue:Ahri2*        target=red:Taric3* crit=True
+    5.0000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=1775.857
+    6.1538  attack        blue:Taric1*       target=red:Taric3* crit=True
+    6.1538  damage        blue:Taric1*       target=red:Taric3* source=attack damage_type=physical raw=91.0 post=65.0 absorbed=0.0 hp_after=1710.857
+    6.1538  attack        red:Taric3*        target=blue:Taric1* crit=False
+    6.1538  damage        red:Taric3*        target=blue:Taric1* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=240.357
+    6.2500  attack        blue:Ahri2*        target=red:Taric3* crit=True
+    6.2500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=1665.857
+    7.5000  attack        blue:Ahri2*        target=red:Taric3* crit=True
+    7.5000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=1620.857
+    7.6923  attack        blue:Taric1*       target=red:Taric3* crit=True
+    7.6923  damage        blue:Taric1*       target=red:Taric3* source=attack damage_type=physical raw=91.0 post=65.0 absorbed=0.0 hp_after=1555.857
+    7.6923  attack        red:Taric3*        target=blue:Taric1* crit=False
+    7.6923  damage        red:Taric3*        target=blue:Taric1* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=135.893
+    8.7500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+    8.7500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=1523.714
+    9.2308  attack        blue:Taric1*       target=red:Taric3* crit=False
+    9.2308  damage        blue:Taric1*       target=red:Taric3* source=attack damage_type=physical raw=65.0 post=46.429 absorbed=0.0 hp_after=1477.286
+    9.2308  attack        red:Taric3*        target=blue:Taric1* crit=False
+    9.2308  damage        red:Taric3*        target=blue:Taric1* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=31.429
+    9.2308  cast_start    red:Taric3*        ability=Good Reverberations resolves_at=9.7308 mana_after=4.791
+    9.7308  cast_resolve  red:Taric3*        ability=Good Reverberations target=None
+    9.7308  shield        red:Taric3*        amount=500.0 expires=13.7308 source=Taric self
+   10.0000  attack        blue:Ahri2*        target=red:Taric3* crit=True
+   10.0000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=45.0 hp_after=1477.286
+   10.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=10.5 mana_after=6.0
+   10.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   10.5000  ability       blue:Ahri2*        detail=launch 8 fox-fires per_hit=42.0
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=1477.286
+   10.5000  ability_state blue:Ahri2*        foxfires=10 flow=False
+   10.7692  attack        blue:Taric1*       target=red:Taric3* crit=False
+   10.7692  damage        blue:Taric1*       target=red:Taric3* source=attack damage_type=physical raw=65.0 post=46.429 absorbed=46.429 hp_after=1477.286
+   10.7692  cast_start    blue:Taric1*       ability=Good Reverberations resolves_at=11.2692 mana_after=4.417
+   10.7692  attack        red:Taric3*        target=blue:Taric1* crit=True
+   10.7692  damage        red:Taric3*        target=blue:Taric1* source=attack damage_type=physical raw=204.75 post=146.25 absorbed=0.0 hp_after=0.0
+   10.7692  death         blue:Taric1*       killed_by=red:Taric3* source=attack
+   11.2500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   11.2500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=32.143 hp_after=1477.286
+   12.3077  target        red:Taric3*        target=blue:Ahri2* distance=1 previous=blue:Taric1*
+   12.3077  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   12.3077  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=1425.536
+   12.5000  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   12.5000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=32.143 hp_after=1477.286
+   13.7500  attack        blue:Ahri2*        target=red:Taric3* crit=True
+   13.7500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=1432.286
+   13.8462  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   13.8462  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=1321.071
+   15.0000  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   15.0000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=1400.143
+   15.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=15.5 mana_after=4.0
+   15.3846  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   15.3846  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=1216.607
+   15.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   15.5000  ability       blue:Ahri2*        detail=launch 10 fox-fires per_hit=42.0
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1370.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1340.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1310.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1280.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1250.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1220.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1190.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1160.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1130.143
+   15.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=1100.143
+   15.5000  ability_state blue:Ahri2*        foxfires=12 flow=False
+   16.2500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   16.2500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=1068.0
+   16.9231  attack        red:Taric3*        target=blue:Ahri2* crit=True
+   16.9231  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=204.75 post=146.25 absorbed=0.0 hp_after=1070.357
+   17.5000  attack        blue:Ahri2*        target=red:Taric3* crit=True
+   17.5000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=1023.0
+   18.4615  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   18.4615  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=965.893
+   18.7500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   18.7500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=990.857
+   20.0000  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   20.0000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=958.714
+   20.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=20.5 mana_after=2.0
+   20.0000  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   20.0000  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=861.429
+   20.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   20.5000  ability       blue:Ahri2*        detail=launch 12 fox-fires per_hit=42.0
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=928.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=898.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=868.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=838.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=808.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=778.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=748.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=718.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=688.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=658.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=628.714
+   20.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=598.714
+   20.5000  ability_state blue:Ahri2*        detail=enters flow state foxfires=14
+   21.2500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   21.2500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=566.571
+   21.5385  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   21.5385  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=756.964
+   22.5000  attack        blue:Ahri2*        target=red:Taric3* crit=True
+   22.5000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=521.571
+   22.5000  cast_start    red:Taric3*        ability=Good Reverberations resolves_at=23.0 mana_after=1.714
+   23.0000  cast_resolve  red:Taric3*        ability=Good Reverberations target=None
+   23.0000  shield        red:Taric3*        amount=500.0 expires=27.0 source=Taric self
+   23.0769  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   23.0769  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=652.5
+   23.7500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   23.7500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=32.143 hp_after=521.571
+   24.6154  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   24.6154  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=548.036
+   25.0000  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   25.0000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=32.143 hp_after=521.571
+   25.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=25.5 mana_after=0.0
+   25.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   25.5000  ability       blue:Ahri2*        detail=flow: heart + split 14 fox-fires over 1 enemies heart=350.0 per_hit=42.0
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=heart damage_type=magic raw=350.0 post=250.0 absorbed=250.0 hp_after=521.571
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=521.571
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=521.571
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=521.571
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=521.571
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=521.571
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=30.0 hp_after=521.571
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=5.714 hp_after=497.286
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=467.286
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=437.286
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=407.286
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=377.286
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=347.286
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=317.286
+   25.5000  damage        blue:Ahri2*        target=red:Taric3* source=fox-fire damage_type=magic raw=42.0 post=30.0 absorbed=0.0 hp_after=287.286
+   25.5000  ability_state blue:Ahri2*        foxfires=14 flow=True
+   26.1538  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   26.1538  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=443.571
+   26.2500  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   26.2500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=255.143
+   27.5000  attack        blue:Ahri2*        target=red:Taric3* crit=True
+   27.5000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=210.143
+   27.6923  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   27.6923  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=339.107
+   28.7500  attack        blue:Ahri2*        target=red:Taric3* crit=True
+   28.7500  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=63.0 post=45.0 absorbed=0.0 hp_after=165.143
+   29.2308  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   29.2308  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=234.643
+   30.0000  attack        blue:Ahri2*        target=red:Taric3* crit=False
+   30.0000  damage        blue:Ahri2*        target=red:Taric3* source=attack damage_type=physical raw=45.0 post=32.143 absorbed=0.0 hp_after=133.0
+   30.7692  attack        red:Taric3*        target=blue:Ahri2* crit=False
+   30.7692  damage        red:Taric3*        target=blue:Ahri2* source=attack damage_type=physical raw=146.25 post=104.464 absorbed=0.0 hp_after=130.179
+   31.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=31.5 mana_after=0
+   31.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Taric3*
+   31.5000  ability       blue:Ahri2*        detail=flow: heart + split 14 fox-fires over 1 enemies heart=350.0 per_hit=42.0
+   31.5000  damage        blue:Ahri2*        target=red:Taric3* source=heart damage_type=magic raw=350.0 post=250.0 absorbed=0.0 hp_after=0.0
+   31.5000  death         red:Taric3*        killed_by=blue:Ahri2* source=heart
+   31.5000  ability_state blue:Ahri2*        foxfires=14 flow=True
+   31.5000  combat_end                       winner=blue reason=elimination
+Rules not documented by Riot for 19.1 (status = value):
+  historical_carry_forward star_hp_multiplier = 1.8
+  historical_carry_forward star_ad_multiplier = 1.5
+  community                ability_power_base = 100
+  community                resist_multiplier = 100 / (100 + resist)
+  community                crit_chance = 0.25
+  community                crit_damage = 1.4
+  community                crit_applies_to = basic attacks only
+  historical_carry_forward mana_from_damage_taken = {'applies_to_roles': ['Tank'], 'pre_mitigation': 0.01, 'post_mitigation': 0.03, 'cap_per_instance': 42.5}
+  community                mana_gained_on_attack_not_on_hit = True
+  community                mana_lock_after_cast = 1.0
+  community                mana_overflow = carry over, at most one cast
+  assumption               cast_time = 0.5
+  assumption               first_attack_delay = one attack interval (1 / attack speed)
+  assumption               attack_timer_during_cast = keeps running; an attack that falls due during a cast happens when the cast ends
+  assumption               projectile_travel = instant
+  assumption               movement = not modelled
+  assumption               simultaneous_events = ability resolution, then attacks; within a kind, board order (blue first)
+  assumption               combat_time_limit = 60.0
+  community                hex_grid = 8 rows x 7 columns, odd rows offset right; each side places on 4 rows, row 1 is its front row

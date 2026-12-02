@@ -389,6 +389,28 @@ Result: 0 of 8 recommendations changed. See
 [research/combat-19.1/live-timing-19.1.md](research/combat-19.1/live-timing-19.1.md) for the evidence, the
 event-by-event trace and the closest case (Karthus 3-star).
 
+### Roll for the upgrade or hold gold (Taric 3-star opponent)
+
+With the shipped opponents, rolling never changes the next fight: every board wins every fight or loses every fight. Against a lone Taric 3★ (`boards/red_taric3.json`), Taric + Ahri 1★ never wins, and the same hexes with Ahri 2★ win 47.5% of fights.
+
+`decisions/ahri_third_copy_vs_taric3.json` compares holding gold with rolling down to 10 gold for the third Ahri:
+- across starting gold of 10, 12, 14, 20, 30 and 50
+- with 0, 3 or 6 Ahri held by opponents, plus a sold-out bag
+
+`decisions/ahri_third_copy_control_vs_neeko2.json` is the control, against an opponent the 1★ board already beats.
+
+New `advise` options:
+- `--markdown` writes one row per lobby.
+- `--confirm-seed` re-runs close lobbies at an independent seed.
+- `--show-trial K` prints one replayable trial.
+
+```bash
+python -m tft_set19 advise decisions/ahri_third_copy_vs_taric3.json --trials 20000 --seed 19 --timing-profile live --confirm-seed 2026 --show-trial 40
+```
+
+Rolling wins whenever a refresh is affordable and a copy is left. Holding wins only at the reserve, with an empty bag, or in the control.
+See [research/combat-19.1/roll-vs-hold-taric3.md](research/combat-19.1/roll-vs-hold-taric3.md).
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every
