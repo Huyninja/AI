@@ -7,6 +7,21 @@
     "community": "League of Legends Wiki statement; no Riot statement found",
     "assumption": "simulator choice where no source gives the rule; see the sensitivity runs"
   },
+  "timing_evidence": {
+    "status": "preview_observations",
+    "source": "https://www.huya.com/video/play/1134211402.html",
+    "quote": "影像包含测试前版本的未完成动画与视觉特效",
+    "method": "research/combat-19.1/timing-verification.md",
+    "note": "30 fps playback in an edited pre-test showcase with three-star units and items. The game clock is cropped. These intervals describe visible effects and do not set simulation parameters.",
+    "seconds_of_playback": {
+      "ahri_ring_to_first_damage_number": {"frames": [29843, 29864], "bounds": [0.67, 0.73]},
+      "neeko_visible_projectile_to_first_hit": {"frames": [40846, 40858], "bounds": [0.37, 0.43]},
+      "karthus_column_to_lethal_hit": {"start_frames": [37361, 37364], "end_frame": 37387, "bounds": [0.73, 0.87]},
+      "karthus_lethal_hit_to_recast_hit": {"frames": [37387, 37428], "bounds": [1.33, 1.40]}
+    },
+    "live_cast_durations": {"value": null, "status": "unresolved", "note": "The recording does not identify live cast-start and attack-unlock instants."},
+    "caster_regen_cadence": {"value": null, "status": "unresolved", "note": "The recording lacks an unmodified caster with timed, readable current mana between attacks."}
+  },
   "rules": {
     "star_hp_multiplier": {
       "value": 1.8, "status": "historical_carry_forward",
@@ -60,7 +75,7 @@
       "value": 2, "status": "documented",
       "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025/",
       "quote": "Caster: ... Generates 2 mana each second.",
-      "note": "Modelled as continuous regeneration (assumption: the tick size is not published)."
+      "note": "Riot gives the rate. The simulator assumes continuous regeneration. See the separate cadence observation in the timing evidence."
     },
     "mana_from_damage_taken": {
       "value": {"applies_to_roles": ["Tank"], "pre_mitigation": 0.01, "post_mitigation": 0.03, "cap_per_instance": 42.5},
@@ -86,11 +101,11 @@
       "quote": "Mana that is gained that would overflow will be carried over up to one cast (50/60 + 20 mana = 10/60 mana after casting)."
     },
     "cast_time": {
-      "value": 0.5, "status": "historical_carry_forward",
+      "value": 0.5, "status": "assumption",
       "source": "https://wiki.leagueoflegends.com/en-us/TFT:Champion?oldid=4098333",
       "quote": "On patch V9.15, it was indicated that most ability cast are 0.5 seconds.",
       "alternatives": [0.0, 1.0],
-      "note": "Per-unit Set 19 cast times are not published. No attacks during the cast; the ability resolves at the end of it (assumption)."
+      "note": "The older wiki statement describes most casts. For the model, one shared duration governs the attack lock and the time to ability impact, including Requiem. Visible effect intervals from preview footage are recorded separately."
     },
     "first_attack_delay": {
       "value": "one attack interval (1 / attack speed)", "status": "assumption",

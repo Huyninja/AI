@@ -1,6 +1,6 @@
 {
   "name": "Syndra 1-star vs 2-star behind Taric, against Neeko 2-star",
-  "description": "Same frontline, opponent and hexes as the Ahri matchup. Not simulated by default: no reachable source gives Syndra's Set 19 attack damage or role.",
+  "description": "Same frontline, opponent and hexes as the Ahri matchup. One enemy keeps Serve's Up single-target. Taric and Syndra field two of the three units required for Beach Pop.",
   "blue": "../boards/blue_taric1_syndra1.json",
   "red": "../boards/red_neeko2.json",
   "upgrade": {"side": "blue", "slot": "carry", "stars": [1, 2]}

@@ -1,27 +1,27 @@
 Upgrade comparison: Ahri 1-star vs 2-star behind Taric, against Karthus 2-star
-  Opponent ladder step. Same blue hexes; one ranged opponent; no movement, no active trait. Karthus adds one unsourced value: the length of his 'brief delay' (modelled as the cast time).
+  Taric and Ahri face one stationary opponent with no active traits. Requiem uses the shared cast-time assumption.
   blue (1-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4
   blue (2-star carry): DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r4c4
   red: DA_Karthus19 2* @r1c4
-  seed 19 | 2000 trials per arm | runtime 12.16 s (measured)
+  seed 19 | 2000 trials per arm | runtime 30.82 s (measured)
   varies across trials: Only basic-attack critical strikes (chance 25%, damage 140%). Trial k gives each board position its own crit stream seeded from (seed, k, side, row, col); the 1-star and 2-star fights in trial k read the same streams, so the n-th attack from a position crits in both fights or in neither.
 
   arm       P(blue wins) [95% CI]          P(red wins)     duration s mean (min-max)
-  1-star    100.0% [99.8%, 100.0%]                0.0%           14.66 (10.88-14.91)
-  2-star    100.0% [99.8%, 100.0%]                0.0%           10.21 (10.21-10.88)
+  1-star    100.0% [99.8%, 100.0%]                0.0%           15.21 (11.25-15.50)
+  2-star    100.0% [99.8%, 100.0%]                0.0%           10.50 (10.50-11.25)
   per unit at the end (P alive, mean HP left / max):
-    1-star: blue:Taric1* 12% alive, 0/700; blue:Ahri1* 100% alive, 720/850; red:Karthus2* 0% alive, 0/990
+    1-star: blue:Taric1* 12% alive, 0/700; blue:Ahri1* 100% alive, 312/850; red:Karthus2* 0% alive, 0/990
     2-star: blue:Taric1* 12% alive, 0/700; blue:Ahri2* 100% alive, 1524/1530; red:Karthus2* 0% alive, 0/990
   paired trials: both win 2000, only 2-star wins 0, only 1-star wins 0, neither 0
-  paired mean change from 1-star to 2-star: duration -4.45 s; HP lost (damage taken after shields): blue:frontline +0, blue:carry -124, red:opponent +0
+  paired mean change from 1-star to 2-star: duration -4.71 s; HP lost (damage taken after shields): blue:frontline +0, blue:carry -532, red:opponent +0
 
   Sensitivity (same seed and trials; one change at a time):
   variant                                        1-star P(win)   1-star dur   2-star P(win)   2-star dur  winner flips
-  Ahri attack_speed 0.8 (conflicting source)            100.0%        15.21          100.0%        10.50             0
-  crit damage 130%                                      100.0%        14.70          100.0%        10.21             0
-  cast time 0 s                                         100.0%        12.78          100.0%         9.42             0
-  cast time 1 s                                         100.0%        15.56          100.0%        11.21             0
-  first attack immediately                              100.0%        13.23          100.0%         8.74             0
-  no crits (deterministic reference)                    100.0%        13.85          100.0%        10.21             0
+  Ahri attack_speed 0.85 (conflicting source)           100.0%        14.66          100.0%        10.21             0
+  crit damage 130%                                      100.0%        15.25          100.0%        10.50             0
+  cast time 0 s                                         100.0%        14.21          100.0%        10.00             0
+  cast time 1 s                                         100.0%        16.10          100.0%        11.50             0
+  first attack immediately                              100.0%        13.94          100.0%         9.25             0
+  no crits (deterministic reference)                    100.0%        13.85          100.0%        10.50             0
 
 JSON result written to examples/combat_ahri_upgrade_vs_karthus2.json

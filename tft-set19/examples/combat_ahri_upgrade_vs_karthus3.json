@@ -1,6 +1,6 @@
 {
  "matchup": "Ahri 1-star vs 2-star behind Taric, against Karthus 3-star",
- "description": "Opponent ladder step. Same blue hexes; one ranged opponent; no movement, no active trait. Karthus adds one unsourced value: the length of his 'brief delay' (modelled as the cast time).",
+ "description": "Taric and Ahri face one stationary opponent with no active traits. Requiem uses the shared cast-time assumption.",
  "matchup_file": "matchups/ahri_upgrade_vs_karthus3.json",
  "blue_boards": {
   "1": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r4c4",
@@ -45,14 +45,14 @@
     "red:opponent": {
      "unit": "red:Karthus3*",
      "p_alive": 1.0,
-     "hp_left_mean": 751.188385,
+     "hp_left_mean": 928.389265,
      "max_hp": 1782.0
     }
    },
    "survivor_sets": {
     "red:Karthus3*": 2000
    },
-   "distinct_outcomes": 87
+   "distinct_outcomes": 86
   },
   "2": {
    "trials": 2000,
@@ -102,14 +102,14 @@
   "hp_lost_change_mean": {
    "blue:frontline": 0.0,
    "blue:carry": 680.0,
-   "red:opponent": 420.374905
+   "red:opponent": 597.575785
   }
  },
  "rules_overrides": {},
  "assumed_unit_values": [],
  "sensitivity": [
   {
-   "label": "Ahri attack_speed 0.8 (conflicting source)",
+   "label": "Ahri attack_speed 0.85 (conflicting source)",
    "arms": {
     "1": {
      "trials": 2000,
@@ -139,14 +139,14 @@
       "red:opponent": {
        "unit": "red:Karthus3*",
        "p_alive": 1.0,
-       "hp_left_mean": 928.389265,
+       "hp_left_mean": 751.188385,
        "max_hp": 1782.0
       }
      },
      "survivor_sets": {
       "red:Karthus3*": 2000
      },
-     "distinct_outcomes": 86
+     "distinct_outcomes": 87
     },
     "2": {
      "trials": 2000,
@@ -196,7 +196,7 @@
     "hp_lost_change_mean": {
      "blue:frontline": 0.0,
      "blue:carry": 680.0,
-     "red:opponent": 597.575785
+     "red:opponent": 420.374905
     }
    }
   },
@@ -231,7 +231,7 @@
       "red:opponent": {
        "unit": "red:Karthus3*",
        "p_alive": 1.0,
-       "hp_left_mean": 754.460275,
+       "hp_left_mean": 938.322045,
        "max_hp": 1782.0
       }
      },
@@ -288,7 +288,7 @@
     "hp_lost_change_mean": {
      "blue:frontline": 0.0,
      "blue:carry": 680.0,
-     "red:opponent": 408.54149000000007
+     "red:opponent": 592.40326
     }
    }
   },
@@ -323,14 +323,14 @@
       "red:opponent": {
        "unit": "red:Karthus3*",
        "p_alive": 1.0,
-       "hp_left_mean": 797.52548,
+       "hp_left_mean": 1038.06719,
        "max_hp": 1782.0
       }
      },
      "survivor_sets": {
       "red:Karthus3*": 2000
      },
-     "distinct_outcomes": 54
+     "distinct_outcomes": 50
     },
     "2": {
      "trials": 2000,
@@ -360,14 +360,14 @@
       "red:opponent": {
        "unit": "red:Karthus3*",
        "p_alive": 1.0,
-       "hp_left_mean": 385.87348,
+       "hp_left_mean": 746.69451,
        "max_hp": 1782.0
       }
      },
      "survivor_sets": {
       "red:Karthus3*": 2000
      },
-     "distinct_outcomes": 67
+     "distinct_outcomes": 63
     }
    },
    "paired": {
@@ -380,7 +380,7 @@
     "hp_lost_change_mean": {
      "blue:frontline": 0.0,
      "blue:carry": 680.0,
-     "red:opponent": 411.652
+     "red:opponent": 291.37268000000006
     }
    }
   },
@@ -415,7 +415,7 @@
       "red:opponent": {
        "unit": "red:Karthus3*",
        "p_alive": 1.0,
-       "hp_left_mean": 747.618465,
+       "hp_left_mean": 923.8061650000001,
        "max_hp": 1782.0
       }
      },
@@ -472,7 +472,7 @@
     "hp_lost_change_mean": {
      "blue:frontline": 0.0,
      "blue:carry": 680.0,
-     "red:opponent": 454.58422
+     "red:opponent": 630.77192
     }
    }
   },
@@ -507,14 +507,14 @@
       "red:opponent": {
        "unit": "red:Karthus3*",
        "p_alive": 1.0,
-       "hp_left_mean": 750.1709050000001,
+       "hp_left_mean": 957.8859,
        "max_hp": 1782.0
       }
      },
      "survivor_sets": {
       "red:Karthus3*": 2000
      },
-     "distinct_outcomes": 63
+     "distinct_outcomes": 62
     },
     "2": {
      "trials": 2000,
@@ -544,14 +544,14 @@
       "red:opponent": {
        "unit": "red:Karthus3*",
        "p_alive": 1.0,
-       "hp_left_mean": 310.97194,
+       "hp_left_mean": 484.27558500000004,
        "max_hp": 1782.0
       }
      },
      "survivor_sets": {
       "red:Karthus3*": 2000
      },
-     "distinct_outcomes": 78
+     "distinct_outcomes": 76
     }
    },
    "paired": {
@@ -564,7 +564,7 @@
     "hp_lost_change_mean": {
      "blue:frontline": 0.0,
      "blue:carry": 680.0,
-     "red:opponent": 439.19896500000004
+     "red:opponent": 473.610315
     }
    }
   },
@@ -661,5 +661,5 @@
    }
   }
  ],
- "runtime_seconds": 13.323
+ "runtime_seconds": 31.643
 }

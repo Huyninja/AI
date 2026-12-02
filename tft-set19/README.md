@@ -245,17 +245,15 @@ python -m tft_set19 fight boards/blue_taric1_ahri2.json boards/red_karthus3.json
 python -m tft_set19 upgrade matchups/ahri_upgrade_vs_neeko2.json --trials 2000 --seed 19
 python -m tft_set19 upgrade matchups/ahri_upgrade_vs_karthus2.json
 python -m tft_set19 upgrade matchups/ahri_upgrade_vs_karthus3.json
-# Syndra: refuses and names the missing data (exit code 3), unless you supply it as a labelled assumption
+# Syndra uses her launch-build 1-star AD of 30 and Magic Caster role
 python -m tft_set19 upgrade matchups/syndra_upgrade_vs_neeko2.json
-python -m tft_set19 upgrade matchups/syndra_upgrade_vs_neeko2.json --assume DA_Syndra19.ad=40 --assume "DA_Syndra19.role=Magic Caster"
 # What-ifs: --rule cast_time=0 | crit_damage=1.3 | first_attack=immediate ; --no-crit for a deterministic fight
 ```
 
-**Sources.** Riot publishes no Set 19 unit stats, and CommunityDragon has no Set 19 unit files. Unit values
-come from the League of Legends Wiki data module and OP.GG, captured on launch day, with a status on every
-value. Rules come from Riot patch notes where possible, otherwise from the wiki or explicit assumptions.
-[research/COMBAT_SOURCES_19_1.md](research/COMBAT_SOURCES_19_1.md) has every source, quote, gap and
-approximation.
+Unit data combines the launch-day wiki and OP.GG snapshots with champion cards transcribed from Windows build
+`19.1.0.6056524`. Riot's launch manifest identifies the build. The published cards supply Ahri's base attack
+speed of 0.80 and Syndra's one-star AD and role. Each disputed field records its sources. The timing audit
+includes frame measurements from pre-release footage. [Combat sources and assumptions](research/COMBAT_SOURCES_19_1.md)
 
 **Boards.** A board file lists one side's units by Riot ID, star, `row` (1 = front, 4 = back) and `col` (1-7
 from that side's left). The engine refuses three kinds of board rather than guessing:
@@ -272,36 +270,29 @@ its own crit stream seeded from (seed, k, side, row, col). The 1-star and 2-star
 same streams, so the n-th attack from a position crits in both fights or in neither. With `--no-crit` every
 fight is deterministic.
 
-**Results** (2,000 trials per arm, seed 19; full output in `examples/combat_ahri_upgrade_vs_*.txt`):
+Each row uses 2,000 paired trials at seed 19 with 1-star Taric in front. Times are mean simulated seconds.
+The saved reports include end-state HP, no-crit references and one-at-a-time sensitivity runs.
 
-| Opponent | Ahri | Blue wins | Mean duration | End state (mean HP left) | No-crit deterministic fight |
-|---|---|---|---|---|---|
-| Neeko 2-star | 1-star | 100% [99.8, 100] | 10.75 s | Taric 227/700, Ahri untouched | blue wins at 12.06 s, Taric 218 HP |
-| Neeko 2-star | 2-star | 100% [99.8, 100] | 10.15 s | Taric 230/700, Ahri untouched | blue wins at 10.21 s, Taric 250 HP |
-| Karthus 2-star | 1-star | 100% | 14.66 s | Taric alive in 12% of trials; Ahri 720/850 | blue wins at 13.85 s, Taric 3.6 HP |
-| Karthus 2-star | 2-star | 100% | 10.21 s | Taric alive in 12% of trials; Ahri 1524/1530 | blue wins at 10.21 s, Taric 3.6 HP + 275 shield |
-| Karthus 3-star | 1-star | 0% [0, 0.2] | 15.02 s | Karthus 751/1782 left | red wins at 15.50 s, Karthus 788 HP |
-| Karthus 3-star | 2-star | 0% [0, 0.2] | 15.50 s | Karthus 331/1782 left | red wins at 15.50 s, Karthus 391 HP |
+| Carry and opponent | Wins at 1★ / 2★ | Time at 1★ / 2★ | Effect of upgrading the carry |
+|---|---:|---:|---|
+| [Ahri vs Neeko 2★](examples/combat_ahri_upgrade_vs_neeko2.txt) | 2,000 / 2,000 | 10.84 / 10.44 s | Taric and Ahri survive every trial. |
+| [Ahri vs Karthus 2★](examples/combat_ahri_upgrade_vs_karthus2.txt) | 2,000 / 2,000 | 15.21 / 10.50 s | Ahri loses 532 less HP on average. |
+| [Ahri vs Karthus 3★](examples/combat_ahri_upgrade_vs_karthus3.txt) | 0 / 0 | 15.02 / 15.50 s | Karthus takes 598 more damage on average. |
+| [Syndra vs Neeko 2★](examples/combat_syndra_upgrade_vs_neeko2.txt) | 2,000 / 2,000 | 10.97 / 7.88 s | Taric finishes with 70 more HP on average. |
 
-In these three matchups the upgrade never changes the winner, under the default rules or any sensitivity
-variant. It changes how the fight goes:
-* against Neeko it ends the fight 0.6 s sooner
-* against Karthus 2-star it ends 4.5 s sooner, and Ahri takes 124 less damage
-* against Karthus 3-star it deals 420 more damage before losing
-
-In the close fight (`examples/fight_ahri2_vs_karthus3_seed19_trace.txt`), 2-star Ahri's third cast leaves
-Karthus at 302 HP at 14.91 s. Karthus's next Requiem resolves at 15.50 s for 714 damage and kills her at
-634.6 HP, before her fourth cast.
+In the seed-19 trace, Ahri 2★ and Karthus 3★ both resolve spells at 15.50 s. The simulator's tie rule
+applies Ahri's fox-fires first, leaving Karthus at 302 HP. Requiem then kills Ahri.
+[Full fight trace](examples/fight_ahri2_vs_karthus3_seed19_trace.txt)
 
 **Tests.** `tests/test_combat.py` covers:
 * a hand-calculated duel: 1-star Ahri against a test dummy, with exact cast times, HP after each hit, mana
-  lock, overflow and a 14.9118 s kill
+  lock, overflow and a 15.5 s kill
 * star scaling
 * tank mana from damage and Taric's shield
 * Ahri's fox-fire growth into the flow state
 * Neeko's three streams and Karthus's recast
 * targeting role priority, plus refusal of ties, movement and active traits
-* Syndra's missing data, and her assumption-labelled run
+* Syndra's default run, unresolved bounce targeting, missing-field errors and explicitly labelled overrides
 * shared crit streams, reproducibility and the CLI
 
 ## Statistics and reproducibility

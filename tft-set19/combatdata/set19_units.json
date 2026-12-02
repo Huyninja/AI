@@ -5,10 +5,13 @@
   "checked_on": "2026-12-02",
   "sources": {
     "wiki": "research/combat-19.1/wiki_unitdata_set19_extract.json (League of Legends Wiki Module:TFTUnitData/data, revision 4098926)",
-    "opgg": "research/combat-19.1/opgg_set19_extract.json (op.gg/tft/set/19, embedded champion records)"
+    "opgg": "research/combat-19.1/opgg_set19_extract.json (op.gg/tft/set/19, embedded champion records)",
+    "launch_build": "research/combat-19.1/launch-build.md",
+    "stat_conflicts": "research/combat-19.1/conflict-verification.md"
   },
   "status_legend": {
-    "agree": "both sources give this value",
+    "agree": "The cited sources agree on the field.",
+    "client_transcription": "A published transcription attributes this field to Windows build 19.1.0.6056524. The source and quote identify the field and star level.",
     "single_source": "only one source gives a value; the other is silent",
     "conflict": "the sources disagree; value is the default, alternatives are run as sensitivity",
     "missing": "no reachable source gives a value; the engine refuses to run the unit unless an explicit assumption supplies it",
@@ -27,9 +30,11 @@
       },
       "role": {
         "value": "Magic Caster",
-        "status": "single_source",
+        "status": "agree",
         "wiki": "Magic Caster",
-        "opgg": null
+        "opgg": null,
+        "source": "https://tft.ninja/sets/19/units/ahri",
+        "quote": "Magic Caster"
       },
       "stats": {
         "hp": {
@@ -40,17 +45,22 @@
         },
         "ad": {
           "value": 30,
-          "status": "single_source",
+          "status": "agree",
           "wiki": 30,
-          "opgg": null
+          "opgg": null,
+          "source": "https://tft.ninja/sets/19/units/ahri",
+          "quote": "AD (Attack Damage) 30"
         },
         "attack_speed": {
-          "value": 0.85,
-          "status": "conflict",
+          "value": 0.8,
+          "status": "client_transcription",
+          "source": "https://tft.ninja/sets/19/units/ahri",
+          "quote": "AS (Attack Speed) 0.8",
+          "note": "One-star base stat on the build-labelled card. OP.GG agrees. The historical wiki value remains a sensitivity case.",
           "wiki": 0.85,
           "opgg": 0.8,
           "alternatives": [
-            0.8
+            0.85
           ]
         },
         "armor": {
@@ -126,69 +136,92 @@
           "Beach Pop",
           "Choreographer"
         ],
-        "status": "single_source",
-        "wiki": null
+        "status": "agree",
+        "wiki": null,
+        "source": "https://tft.ninja/sets/19/units/syndra",
+        "quote": ["Beach Pop", "Choreographer"]
       },
       "role": {
-        "value": null,
-        "status": "missing",
+        "value": "Magic Caster",
+        "status": "client_transcription",
+        "source": "https://tft.ninja/sets/19/units/syndra",
+        "quote": "Magic Caster",
         "wiki": null,
-        "opgg": null
+        "opgg": null,
+        "corroboration": "research/combat-19.1/syndra-verification.md"
       },
       "stats": {
         "hp": {
           "value": 650,
-          "status": "single_source",
+          "status": "agree",
           "wiki": null,
-          "opgg": 650
+          "opgg": 650,
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "650"
         },
         "ad": {
-          "value": null,
-          "status": "missing",
+          "value": 30,
+          "status": "client_transcription",
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "AD (Attack Damage) 30",
+          "note": "The card labels these base stats as one star. At two stars the model gives 45 AD.",
           "wiki": null,
-          "opgg": null
+          "opgg": null,
+          "corroboration": "research/combat-19.1/syndra-verification.md"
         },
         "attack_speed": {
           "value": 0.75,
-          "status": "single_source",
+          "status": "agree",
           "wiki": null,
-          "opgg": 0.75
+          "opgg": 0.75,
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "0.75"
         },
         "armor": {
           "value": 35,
-          "status": "single_source",
+          "status": "agree",
           "wiki": null,
-          "opgg": 35
+          "opgg": 35,
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "35"
         },
         "mr": {
           "value": 35,
-          "status": "single_source",
+          "status": "agree",
           "wiki": null,
-          "opgg": 35
+          "opgg": 35,
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "35"
         },
         "range": {
           "value": 4,
-          "status": "single_source",
+          "status": "agree",
           "wiki": null,
-          "opgg": 4
+          "opgg": 4,
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "4"
         },
         "mana_start": {
           "value": 0,
-          "status": "single_source",
+          "status": "agree",
           "wiki": null,
-          "opgg": 0
+          "opgg": 0,
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "Mana: 0/30"
         },
         "mana_max": {
           "value": 30,
-          "status": "single_source",
+          "status": "agree",
           "wiki": null,
-          "opgg": 30
+          "opgg": 30,
+          "source": "https://tft.ninja/sets/19/units/syndra",
+          "quote": "Mana: 0/30"
         }
       },
       "ability": {
         "name": "Serve's Up",
         "kind": "syndra_serves_up",
-        "status": "single_source",
+        "status": "agree",
         "text": "Spike a volleyball at target, dealing 350/525/850 (AP) magic damage. It bounces to an enemy behind them with the least items, dealing 110/165/265 (AP) magic damage.",
         "params": {
           "primary_damage": [
@@ -202,10 +235,12 @@
             265
           ]
         },
-        "source_notes": "OP.GG only. The wiki's Syndra page and data module stop at Set 15.",
+        "source_notes": "The launch-build card and OP.GG agree on both damage series. The wiki snapshot stops at Set 15 for Syndra.",
         "interpretation": [
           "'Behind them' has no published geometry. The engine handles only boards where no second enemy exists."
-        ]
+        ],
+        "source": "https://tft.ninja/sets/19/units/syndra",
+        "quote": "350/525/850"
       }
     },
     "DA_Taric19": {
@@ -460,7 +495,7 @@
           "recast_effectiveness": 0.7
         },
         "interpretation": [
-          "The 'brief delay' is the cast time (0.5 s default; 0 s and 1 s in the sensitivity runs). No source gives its length.",
+          "The model applies the global cast time to Requiem (0.5 s default, 0 s and 1 s in sensitivity runs). The effect timing observed in preview footage is recorded separately in the combat rules.",
           "A kill recasts immediately on the new current target, again after the cast time, at 70% of the previous cast's damage and with no mana cost. Each further kill recasts again at 70% of the last."
         ]
       }

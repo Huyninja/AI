@@ -1,0 +1,26 @@
+Upgrade comparison: Syndra 1-star vs 2-star behind Taric, against Neeko 2-star
+  Same frontline, opponent and hexes as the Ahri matchup. One enemy keeps Serve's Up single-target. Taric and Syndra field two of the three units required for Beach Pop.
+  blue (1-star carry): DA_Taric19 1* @r1c4, DA_Syndra19 1* @r4c4
+  blue (2-star carry): DA_Taric19 1* @r1c4, DA_Syndra19 2* @r4c4
+  red: DA_Neeko19 2* @r1c4
+  seed 19 | 2000 trials per arm | runtime 26.31 s (measured)
+  varies across trials: Only basic-attack critical strikes (chance 25%, damage 140%). Trial k gives each board position its own crit stream seeded from (seed, k, side, row, col); the 1-star and 2-star fights in trial k read the same streams, so the n-th attack from a position crits in both fights or in neither.
+
+  arm       P(blue wins) [95% CI]          P(red wins)     duration s mean (min-max)
+  1-star    100.0% [99.8%, 100.0%]                0.0%            10.97 (9.33-11.00)
+  2-star    100.0% [99.8%, 100.0%]                0.0%              7.88 (6.15-9.23)
+  per unit at the end (P alive, mean HP left / max):
+    1-star: blue:Taric1* 100% alive, 227/700; blue:Syndra1* 100% alive, 650/650; red:Neeko2* 0% alive, 0/900
+    2-star: blue:Taric1* 100% alive, 297/700; blue:Syndra2* 100% alive, 1170/1170; red:Neeko2* 0% alive, 0/900
+  paired trials: both win 2000, only 2-star wins 0, only 1-star wins 0, neither 0
+  paired mean change from 1-star to 2-star: duration -3.09 s; HP lost (damage taken after shields): blue:frontline -70, blue:carry +0, red:opponent +0
+
+  Sensitivity (same seed and trials; one change at a time):
+  variant                                        1-star P(win)   1-star dur   2-star P(win)   2-star dur  winner flips
+  crit damage 130%                                      100.0%        11.00          100.0%         7.95             0
+  cast time 0 s                                         100.0%        10.00          100.0%         7.88             0
+  cast time 1 s                                         100.0%        11.51          100.0%         7.96             0
+  first attack immediately                              100.0%         9.66          100.0%         6.44             0
+  no crits (deterministic reference)                    100.0%        11.00          100.0%         9.23             0
+
+JSON result written to examples/combat_syndra_upgrade_vs_neeko2.json

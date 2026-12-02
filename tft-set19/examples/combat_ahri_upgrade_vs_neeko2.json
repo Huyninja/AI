@@ -26,9 +26,9 @@
    ],
    "p_red_win": 0.0,
    "p_timeout_or_draw": 0.0,
-   "duration_mean": 10.7494046,
-   "duration_min": 10.2059,
-   "duration_max": 12.0588,
+   "duration_mean": 10.8365253,
+   "duration_min": 10.5,
+   "duration_max": 12.3077,
    "units": {
     "blue:frontline": {
      "unit": "blue:Taric1*",
@@ -63,9 +63,9 @@
    ],
    "p_red_win": 0.0,
    "p_timeout_or_draw": 0.0,
-   "duration_mean": 10.150374099999999,
+   "duration_mean": 10.4418272,
    "duration_min": 9.2308,
-   "duration_max": 10.2059,
+   "duration_max": 10.5,
    "units": {
     "blue:frontline": {
      "unit": "blue:Taric1*",
@@ -98,7 +98,7 @@
   "only_base_wins": 0,
   "neither_wins": 0,
   "example_flip_trials": [],
-  "duration_change_mean": -0.5990305,
+  "duration_change_mean": -0.3946980999999997,
   "hp_lost_change_mean": {
    "blue:frontline": -3.9439850000000023,
    "blue:carry": 0.0,
@@ -109,7 +109,7 @@
  "assumed_unit_values": [],
  "sensitivity": [
   {
-   "label": "Ahri attack_speed 0.8 (conflicting source)",
+   "label": "Ahri attack_speed 0.85 (conflicting source)",
    "arms": {
     "1": {
      "trials": 2000,
@@ -120,9 +120,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 10.8365253,
-     "duration_min": 10.5,
-     "duration_max": 12.3077,
+     "duration_mean": 10.7494046,
+     "duration_min": 10.2059,
+     "duration_max": 12.0588,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -157,9 +157,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 10.4418272,
+     "duration_mean": 10.150374099999999,
      "duration_min": 9.2308,
-     "duration_max": 10.5,
+     "duration_max": 10.2059,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -192,7 +192,7 @@
     "only_base_wins": 0,
     "neither_wins": 0,
     "example_flip_trials": [],
-    "duration_change_mean": -0.3946980999999997,
+    "duration_change_mean": -0.5990305,
     "hp_lost_change_mean": {
      "blue:frontline": -3.9439850000000023,
      "blue:carry": 0.0,
@@ -212,9 +212,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 10.808431350000001,
-     "duration_min": 10.2059,
-     "duration_max": 12.0588,
+     "duration_mean": 10.9481543,
+     "duration_min": 10.5,
+     "duration_max": 12.3077,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -249,9 +249,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 10.19866245,
+     "duration_mean": 10.4926154,
      "duration_min": 9.2308,
-     "duration_max": 10.2059,
+     "duration_max": 10.5,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -284,7 +284,7 @@
     "only_base_wins": 0,
     "neither_wins": 0,
     "example_flip_trials": [],
-    "duration_change_mean": -0.6097689000000003,
+    "duration_change_mean": -0.4555388999999998,
     "hp_lost_change_mean": {
      "blue:frontline": -0.782685,
      "blue:carry": 0.0,
@@ -304,9 +304,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 10.6001548,
-     "duration_min": 9.4118,
-     "duration_max": 11.7647,
+     "duration_mean": 10.7925253,
+     "duration_min": 10.0,
+     "duration_max": 12.3077,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -341,9 +341,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 9.410171,
+     "duration_mean": 9.9930772,
      "duration_min": 9.2308,
-     "duration_max": 9.4118,
+     "duration_max": 10.0,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -376,7 +376,7 @@
     "only_base_wins": 0,
     "neither_wins": 0,
     "example_flip_trials": [],
-    "duration_change_mean": -1.1899838000000005,
+    "duration_change_mean": -0.7994480999999998,
     "hp_lost_change_mean": {
      "blue:frontline": -32.56761000000002,
      "blue:carry": 0.0,
@@ -396,9 +396,101 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 11.24414445,
-     "duration_min": 11.2059,
+     "duration_mean": 11.5473943,
+     "duration_min": 11.5,
      "duration_max": 12.3077,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 191.275355,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 850.0,
+       "max_hp": 850.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Ahri1*": 2000
+     },
+     "distinct_outcomes": 19
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 10.936808,
+     "duration_min": 9.25,
+     "duration_max": 11.5,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 217.10229999999999,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Ahri2*",
+       "p_alive": 1.0,
+       "hp_left_mean": 1530.0,
+       "max_hp": 1530.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Ahri2*": 2000
+     },
+     "distinct_outcomes": 26
+    }
+   },
+   "paired": {
+    "both_win": 2000,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 0,
+    "example_flip_trials": [],
+    "duration_change_mean": -0.6105863000000001,
+    "hp_lost_change_mean": {
+     "blue:frontline": -25.826944999999995,
+     "blue:carry": 0.0,
+     "red:opponent": 0.0
+    }
+   }
+  },
+  {
+   "label": "first attack immediately",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 9.384047800000001,
+     "duration_min": 9.25,
+     "duration_max": 10.7692,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -433,9 +525,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 10.8260536,
-     "duration_min": 9.2308,
-     "duration_max": 11.2059,
+     "duration_mean": 9.177422700000001,
+     "duration_min": 7.6923,
+     "duration_max": 9.25,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -468,101 +560,9 @@
     "only_base_wins": 0,
     "neither_wins": 0,
     "example_flip_trials": [],
-    "duration_change_mean": -0.4180908500000002,
+    "duration_change_mean": -0.20662509999999978,
     "hp_lost_change_mean": {
      "blue:frontline": -0.6171400000000001,
-     "blue:carry": 0.0,
-     "red:opponent": 0.0
-    }
-   }
-  },
-  {
-   "label": "first attack immediately",
-   "arms": {
-    "1": {
-     "trials": 2000,
-     "p_blue_win": 1.0,
-     "p_blue_win_ci95": [
-      0.9980829527187469,
-      1.0
-     ],
-     "p_red_win": 0.0,
-     "p_timeout_or_draw": 0.0,
-     "duration_mean": 9.2284631,
-     "duration_min": 8.7353,
-     "duration_max": 10.5882,
-     "units": {
-      "blue:frontline": {
-       "unit": "blue:Taric1*",
-       "p_alive": 1.0,
-       "hp_left_mean": 226.55568,
-       "max_hp": 700.0
-      },
-      "blue:carry": {
-       "unit": "blue:Ahri1*",
-       "p_alive": 1.0,
-       "hp_left_mean": 850.0,
-       "max_hp": 850.0
-      },
-      "red:opponent": {
-       "unit": "red:Neeko2*",
-       "p_alive": 0.0,
-       "hp_left_mean": 0.0,
-       "max_hp": 900.0
-      }
-     },
-     "survivor_sets": {
-      "blue:Taric1*, blue:Ahri1*": 2000
-     },
-     "distinct_outcomes": 24
-    },
-    "2": {
-     "trials": 2000,
-     "p_blue_win": 1.0,
-     "p_blue_win_ci95": [
-      0.9980829527187469,
-      1.0
-     ],
-     "p_red_win": 0.0,
-     "p_timeout_or_draw": 0.0,
-     "duration_mean": 8.679163,
-     "duration_min": 7.6923,
-     "duration_max": 8.7353,
-     "units": {
-      "blue:frontline": {
-       "unit": "blue:Taric1*",
-       "p_alive": 1.0,
-       "hp_left_mean": 230.49966500000002,
-       "max_hp": 700.0
-      },
-      "blue:carry": {
-       "unit": "blue:Ahri2*",
-       "p_alive": 1.0,
-       "hp_left_mean": 1530.0,
-       "max_hp": 1530.0
-      },
-      "red:opponent": {
-       "unit": "red:Neeko2*",
-       "p_alive": 0.0,
-       "hp_left_mean": 0.0,
-       "max_hp": 900.0
-      }
-     },
-     "survivor_sets": {
-      "blue:Taric1*, blue:Ahri2*": 2000
-     },
-     "distinct_outcomes": 18
-    }
-   },
-   "paired": {
-    "both_win": 2000,
-    "only_upgrade_wins": 0,
-    "only_base_wins": 0,
-    "neither_wins": 0,
-    "example_flip_trials": [],
-    "duration_change_mean": -0.5493000999999997,
-    "hp_lost_change_mean": {
-     "blue:frontline": -3.9439850000000023,
      "blue:carry": 0.0,
      "red:opponent": 0.0
     }
@@ -580,9 +580,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 12.0588,
-     "duration_min": 12.0588,
-     "duration_max": 12.0588,
+     "duration_mean": 12.3077,
+     "duration_min": 12.3077,
+     "duration_max": 12.3077,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -617,9 +617,9 @@
      ],
      "p_red_win": 0.0,
      "p_timeout_or_draw": 0.0,
-     "duration_mean": 10.2059,
-     "duration_min": 10.2059,
-     "duration_max": 10.2059,
+     "duration_mean": 10.5,
+     "duration_min": 10.5,
+     "duration_max": 10.5,
      "units": {
       "blue:frontline": {
        "unit": "blue:Taric1*",
@@ -652,7 +652,7 @@
     "only_base_wins": 0,
     "neither_wins": 0,
     "example_flip_trials": [],
-    "duration_change_mean": -1.8529,
+    "duration_change_mean": -1.8077000000000005,
     "hp_lost_change_mean": {
      "blue:frontline": -32.139999999999986,
      "blue:carry": 0.0,
@@ -661,5 +661,5 @@
    }
   }
  ],
- "runtime_seconds": 11.21
+ "runtime_seconds": 30.029
 }

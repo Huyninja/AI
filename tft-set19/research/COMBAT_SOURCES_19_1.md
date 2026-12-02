@@ -1,6 +1,6 @@
 # Set 19 combat data: sources, gaps and approximations
 
-Checked on December 2, 2026, launch day of TFT patch 19.1. The machine-readable files the engine reads are `combatdata/set19_units.json` and `combatdata/set19_rules.json`. Each value in them carries its status: *agree*, *single source*, *conflict* or *missing* for unit values; *documented*, *historical carry-forward*, *community* or *assumption* for rules. Extracts of the pages used are in `research/combat-19.1/`.
+Checked on December 2, 2026, the launch day of TFT patch 19.1. The engine reads [unit stats](../combatdata/set19_units.json) and [combat rules](../combatdata/set19_rules.json). Each file defines its evidence labels. The three revised unit fields are labelled `client_transcription`. Their numerical source is a community publication that identifies the game build.
 
 ## What Riot publishes for 19.1
 
@@ -11,12 +11,13 @@ Checked on December 2, 2026, launch day of TFT patch 19.1. The machine-readable 
 | Data Dragon 16.23.1 `tft-champion.json` (bundled, sha256 `5e9aa4d7…`, identical to the live file) | ID, tier and cost only. |
 | CommunityDragon 16.23 (live) and PBE 16.24 | No Set 19 unit data. The newest unit files are Set 18 (`da_18_*`). A search of both `files.exported.txt` indexes for `da_19`, `syndra19` and `19_ahri` found only cosmetic particle paths. The 19.1 notes mention "the transition to Unreal", which is consistent with the legacy extraction missing the new set. |
 
-No Riot or CommunityDragon file gives Set 19 unit stats. The unit values below come from two community and third-party sources. They were captured on launch day and may be revised.
+CommunityDragon also has a separate TFT Unreal export. Its public registry identifies champion assets in an earlier preview build. Riot published the Windows launch build separately. A comparison of the live and preview content indexes for revision `6056524` found matching client assets in all four indexes checked. The index hashes establish build provenance. The build-labelled cards supply the field values. [Launch manifest comparison](combat-19.1/launch-build.md) · [Syndra asset paths](combat-19.1/syndra-verification.md)
 
 | Key | Source | Snapshot |
 |---|---|---|
 | wiki | League of Legends Wiki `Module:TFTUnitData/data`, [revision 4098926](https://wiki.leagueoflegends.com/en-us/Module:TFTUnitData/data?oldid=4098926) (2026-12-02 06:28 UTC) | raw sha256 `facd8577…`; extract `research/combat-19.1/wiki_unitdata_set19_extract.json` |
 | opgg | [op.gg/tft/set/19](https://op.gg/tft/set/19), embedded champion records, retrieved 08:17 UTC | page sha256 `bf30334c…`; extract `research/combat-19.1/opgg_set19_extract.json` |
+| client transcription | [TFT Ninja launch cards](https://tft.ninja/sets/19/units/ahri), Windows build `19.1.0.6056524` | [Disputed champs and source links](combat-19.1/conflict-verification.md) · [Syndra and star-level check](combat-19.1/syndra-verification.md) |
 
 Mobalytics also has Set 19 champion pages. It answered with a Cloudflare bot challenge, which I did not try to bypass, so it was not used.
 
@@ -26,13 +27,16 @@ Across the 86 units that both sources list, 8 disagree on at least one value:
 - starting or maximum mana: Akali, Alune and Aphelios
 - range: Sona
 
+The [launch-build recheck](combat-19.1/conflict-verification.md) gives values and sources for all eight names, including both Akali forms. Its table distinguishes the fields preserved in the historical wiki snapshot from those only listed as discrepant in the original audit.
+
 The wiki also contradicts OP.GG on some ability values (for example, Annie's damage repeats her shield values). OP.GG publishes no attack damage for any unit. Single-source values therefore carry real risk.
 
 ## Units in the shipped matchups
 
 | Unit (Riot ID) | HP | AD | AS | Armor/MR | Range | Mana | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| Ahri (`DA_19_Ahri`) | 850 | 30 | **0.85 (wiki) / 0.8 (OP.GG)** | 40/40 | 4 | 0/30 | Magic Caster | AS conflicts; AD and role are wiki-only; everything else agrees |
+| Ahri (`DA_19_Ahri`) | 850 | 30 | **0.80** | 40/40 | 4 | 0/30 | Magic Caster | AS from launch-build card, corroborated by OP.GG. The simulator retains the wiki's 0.85 for sensitivity. |
+| Syndra (`DA_Syndra19`) | 650 | **30** | 0.75 | 35/35 | 4 | 0/30 | **Magic Caster** | One-star AD and role from the build-labelled card. See the Syndra verification. |
 | Taric (`DA_Taric19`) | 700 | 65 | 0.65 | 40/40 | 1 | 30/90 | Magic Tank | AD, range and role are wiki-only; everything else agrees |
 | Neeko (`DA_Neeko19`) | 500 | 30 | 0.7 | 25/25 | 4 | 0/40 | Magic Caster | AD and role are wiki-only; everything else agrees |
 | Karthus (`DA_Karthus19`) | 550 | 30 | 0.75 | 30/30 | 4 | 10/50 | Magic Caster | AD and role are wiki-only; everything else agrees |
@@ -43,16 +47,9 @@ Both sources agree on the ability values at 1 and 2 stars:
 - **Neeko:** 3 × 70/105.
 - **Karthus:** 440/660/1000, recast at 70% on a kill.
 
-## Syndra: what is missing
+## Syndra and the single-target matchup
 
-The Syndra comparison (`matchups/syndra_upgrade_vs_neeko2.json`) refuses to run (exit code 3) and names these values:
-
-1. **Base attack damage (`DA_Syndra19.ad`).** No reachable source gives it. OP.GG omits AD for every unit, and the wiki's Syndra entries stop at Set 15. It sets her basic-attack damage.
-2. **Role (`DA_Syndra19.role`).** No reachable source gives it. It sets her mana per attack (7 as a Caster, 10 as a Marksman or Fighter) and whether she regenerates 2 mana per second, so it sets how often she casts.
-3. Everything else is single-sourced from OP.GG: HP 650, AS 0.75, armor/MR 35, range 4, mana 0/30, damage 350/525/850 plus a 110/165/265 bounce. OP.GG's Ahri attack speed already disagrees with the wiki.
-4. **Bounce target.** "An enemy behind them with the least items" has no published geometry. The engine therefore only runs Syndra against a single enemy, where no bounce happens.
-
-The comparison can be run with explicit values, for example `--assume DA_Syndra19.ad=40 --assume "DA_Syndra19.role=Magic Caster"`. The report then lists those values as **ASSUMED**.
+The default matchup now runs. One-star Syndra starts with 30 AD and uses the Magic Caster mana rules. Her two-star AD is 45. Both the launch card and OP.GG give 350/525/850 primary damage and 110/165/265 bounce damage. How the game selects an enemy “behind” the first target is still unresolved. The shipped matchup has one enemy and therefore no secondary target. [Syndra evidence](combat-19.1/syndra-verification.md) · [Launch unit card](https://tft.ninja/sets/19/units/syndra)
 
 ## Global rules (`combatdata/set19_rules.json`)
 
@@ -65,7 +62,7 @@ The comparison can be run with explicit values, for example `--assume DA_Syndra1
 | Resists | ×100/(100+resist) | Community ([TFT:Champion](https://wiki.leagueoflegends.com/en-us/TFT:Champion?oldid=4098333)) |
 | Crits | 25% chance, basic attacks only; 140% damage | Community. The Set 19 page says 140%; TFT:Champion says "30% bonus" (130%), which is run as a sensitivity |
 | Mana lock, overflow, mana on attack | 1 s with no mana after a cast; overflow carried up to one cast; mana granted on attack | Community (TFT:Mana) |
-| Cast time | 0.5 s | Historical (V9.15, cited on TFT:Champion). Set 19 per-unit values are unknown; 0 s and 1 s are run as sensitivities |
+| Cast time | 0.5 s | Simulator assumption informed by the historical V9.15 wiki note. The engine uses one duration for cast lock and impact. It tests 0 s and 1 s as alternatives. |
 | First attack timing, attack timer during a cast, instant projectiles, event order at equal times, 60 s time limit | See file | Assumptions |
 
 ## Approximations that could change the comparison
@@ -74,10 +71,10 @@ All sensitivity runs use 2,000 trials per arm, seed 19 and one change at a time.
 
 | Approximation | Tested? | Effect in the shipped matchups |
 |---|---|---|
-| Ahri attack speed 0.85 vs 0.8 | Yes | No winner changes; durations 0 to +0.6 s longer |
+| Ahri attack speed 0.80 vs wiki 0.85 | Yes | Against Karthus 2-star, using 0.85 brings mean durations from 15.21/10.50 s to 14.66/10.21 s for the two arms. |
 | Crit damage 140% vs 130% | Yes | No winner changes |
-| Cast time 0.5 s (also Karthus's unpublished "brief delay") | Yes, 0 s and 1 s | Largest effect on durations (up to −1.9 s and +1.5 s); no winner changes |
-| First attack after one interval vs immediately | Yes | Durations shorter by 1.2 to 1.5 s; no winner changes |
+| Cast time 0.5 s (also used for Requiem) | Yes, 0 s and 1 s | See the fight durations and paired winner changes in each saved sensitivity table. |
+| First attack after one interval vs immediately | Yes | See the immediate-attack row for each opponent. |
 | No crits (deterministic reference) | Yes | Same winners |
 | Tank damage-mana rate and 42.5 cap | No | Decides when Taric casts. He casts only in some Karthus 2-star fights (the deterministic 2-star run ends with Taric holding a 275 shield) |
 | Caster regeneration continuous vs once per second | No | Shifts cast times by up to 1 s |
@@ -87,4 +84,4 @@ All sensitivity runs use 2,000 trials per arm, seed 19 and one change at a time.
 
 ## Recorded fights
 
-I found no recorded Set 19 fight with event-level detail (attack and cast times, damage per hit) to compare against. Riot's TFT match API records placements and final units, not combat events. Set 19 went live the day these checks were made.
+We measured visible effect intervals in pre-test footage for Ahri, Neeko and Karthus. The original frames, timecodes and measurement bounds are recorded in the [timing audit](combat-19.1/timing-verification.md). The cropped video lacks a round clock and a readable continuous mana counter. The live per-unit cast locks, Requiem cast-start delay and caster mana tick schedule remain unresolved.

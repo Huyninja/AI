@@ -1,0 +1,573 @@
+{
+ "matchup": "Syndra 1-star vs 2-star behind Taric, against Neeko 2-star",
+ "description": "Same frontline, opponent and hexes as the Ahri matchup. One enemy keeps Serve's Up single-target. Taric and Syndra field two of the three units required for Beach Pop.",
+ "matchup_file": "matchups/syndra_upgrade_vs_neeko2.json",
+ "blue_boards": {
+  "1": "DA_Taric19 1* @r1c4, DA_Syndra19 1* @r4c4",
+  "2": "DA_Taric19 1* @r1c4, DA_Syndra19 2* @r4c4"
+ },
+ "red_board": "DA_Neeko19 2* @r1c4",
+ "board_sha256": {
+  "blue": "90969fad7ec80b8a6f900fc696c51cc360e2d7785a092bbdebdb27309c86ac99",
+  "red": "6fa24e527bb27996bd52480a878afa59988c50e165fe4eb2f9a86f13ded7a72a"
+ },
+ "slot": "carry",
+ "seed": 19,
+ "trials": 2000,
+ "what_varies": "Only basic-attack critical strikes (chance 25%, damage 140%). Trial k gives each board position its own crit stream seeded from (seed, k, side, row, col); the 1-star and 2-star fights in trial k read the same streams, so the n-th attack from a position crits in both fights or in neither.",
+ "deterministic": false,
+ "arms": {
+  "1": {
+   "trials": 2000,
+   "p_blue_win": 1.0,
+   "p_blue_win_ci95": [
+    0.9980829527187469,
+    1.0
+   ],
+   "p_red_win": 0.0,
+   "p_timeout_or_draw": 0.0,
+   "duration_mean": 10.97377865,
+   "duration_min": 9.3333,
+   "duration_max": 11.0,
+   "units": {
+    "blue:frontline": {
+     "unit": "blue:Taric1*",
+     "p_alive": 1.0,
+     "hp_left_mean": 226.88032499999997,
+     "max_hp": 700.0
+    },
+    "blue:carry": {
+     "unit": "blue:Syndra1*",
+     "p_alive": 1.0,
+     "hp_left_mean": 650.0,
+     "max_hp": 650.0
+    },
+    "red:opponent": {
+     "unit": "red:Neeko2*",
+     "p_alive": 0.0,
+     "hp_left_mean": 0.0,
+     "max_hp": 900.0
+    }
+   },
+   "survivor_sets": {
+    "blue:Taric1*, blue:Syndra1*": 2000
+   },
+   "distinct_outcomes": 14
+  },
+  "2": {
+   "trials": 2000,
+   "p_blue_win": 1.0,
+   "p_blue_win_ci95": [
+    0.9980829527187469,
+    1.0
+   ],
+   "p_red_win": 0.0,
+   "p_timeout_or_draw": 0.0,
+   "duration_mean": 7.8824596,
+   "duration_min": 6.1538,
+   "duration_max": 9.2308,
+   "units": {
+    "blue:frontline": {
+     "unit": "blue:Taric1*",
+     "p_alive": 1.0,
+     "hp_left_mean": 296.678615,
+     "max_hp": 700.0
+    },
+    "blue:carry": {
+     "unit": "blue:Syndra2*",
+     "p_alive": 1.0,
+     "hp_left_mean": 1170.0,
+     "max_hp": 1170.0
+    },
+    "red:opponent": {
+     "unit": "red:Neeko2*",
+     "p_alive": 0.0,
+     "hp_left_mean": 0.0,
+     "max_hp": 900.0
+    }
+   },
+   "survivor_sets": {
+    "blue:Taric1*, blue:Syndra2*": 2000
+   },
+   "distinct_outcomes": 22
+  }
+ },
+ "paired": {
+  "both_win": 2000,
+  "only_upgrade_wins": 0,
+  "only_base_wins": 0,
+  "neither_wins": 0,
+  "example_flip_trials": [],
+  "duration_change_mean": -3.0913190499999996,
+  "hp_lost_change_mean": {
+   "blue:frontline": -69.79829000000002,
+   "blue:carry": 0.0,
+   "red:opponent": 0.0
+  }
+ },
+ "rules_overrides": {},
+ "assumed_unit_values": [],
+ "sensitivity": [
+  {
+   "label": "crit damage 130%",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 10.9975766,
+     "duration_min": 10.7692,
+     "duration_max": 11.0,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 232.647,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 650.0,
+       "max_hp": 650.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra1*": 2000
+     },
+     "distinct_outcomes": 12
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 7.95225525,
+     "duration_min": 6.6667,
+     "duration_max": 9.2308,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 300.252205,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra2*",
+       "p_alive": 1.0,
+       "hp_left_mean": 1170.0,
+       "max_hp": 1170.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra2*": 2000
+     },
+     "distinct_outcomes": 18
+    }
+   },
+   "paired": {
+    "both_win": 2000,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 0,
+    "example_flip_trials": [],
+    "duration_change_mean": -3.0453213499999996,
+    "hp_lost_change_mean": {
+     "blue:frontline": -67.60520499999998,
+     "blue:carry": 0.0,
+     "red:opponent": 0.0
+    }
+   }
+  },
+  {
+   "label": "cast time 0 s",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 9.99966665,
+     "duration_min": 9.3333,
+     "duration_max": 10.0,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 226.88032499999997,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 650.0,
+       "max_hp": 650.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra1*": 2000
+     },
+     "distinct_outcomes": 8
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 7.8824596,
+     "duration_min": 6.1538,
+     "duration_max": 9.2308,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 296.56611499999997,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra2*",
+       "p_alive": 1.0,
+       "hp_left_mean": 1170.0,
+       "max_hp": 1170.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra2*": 2000
+     },
+     "distinct_outcomes": 22
+    }
+   },
+   "paired": {
+    "both_win": 2000,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 0,
+    "example_flip_trials": [],
+    "duration_change_mean": -2.11720705,
+    "hp_lost_change_mean": {
+     "blue:frontline": -69.68579000000003,
+     "blue:carry": 0.0,
+     "red:opponent": 0.0
+    }
+   }
+  },
+  {
+   "label": "cast time 1 s",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 11.512582349999999,
+     "duration_min": 9.5,
+     "duration_max": 11.8333,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 202.464395,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 650.0,
+       "max_hp": 650.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra1*": 2000
+     },
+     "distinct_outcomes": 21
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 7.9592234500000005,
+     "duration_min": 6.1538,
+     "duration_max": 9.2308,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 300.053615,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra2*",
+       "p_alive": 1.0,
+       "hp_left_mean": 1170.0,
+       "max_hp": 1170.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra2*": 2000
+     },
+     "distinct_outcomes": 22
+    }
+   },
+   "paired": {
+    "both_win": 2000,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 0,
+    "example_flip_trials": [],
+    "duration_change_mean": -3.553358899999999,
+    "hp_lost_change_mean": {
+     "blue:frontline": -97.58922000000001,
+     "blue:carry": 0.0,
+     "red:opponent": 0.0
+    }
+   }
+  },
+  {
+   "label": "first attack immediately",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 9.664858350000001,
+     "duration_min": 8.0,
+     "duration_max": 9.8333,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 226.88032499999997,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 650.0,
+       "max_hp": 650.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra1*": 2000
+     },
+     "distinct_outcomes": 20
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 6.438452750000001,
+     "duration_min": 4.6154,
+     "duration_max": 7.6923,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 411.203615,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra2*",
+       "p_alive": 1.0,
+       "hp_left_mean": 1170.0,
+       "max_hp": 1170.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra2*": 2000
+     },
+     "distinct_outcomes": 22
+    }
+   },
+   "paired": {
+    "both_win": 2000,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 0,
+    "example_flip_trials": [],
+    "duration_change_mean": -3.2264055999999997,
+    "hp_lost_change_mean": {
+     "blue:frontline": -184.32329000000001,
+     "blue:carry": 0.0,
+     "red:opponent": 0.0
+    }
+   }
+  },
+  {
+   "label": "no crits (deterministic reference)",
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 11.0,
+     "duration_min": 11.0,
+     "duration_max": 11.0,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 250.0,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 650.0,
+       "max_hp": 650.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra1*": 2000
+     },
+     "distinct_outcomes": 1
+    },
+    "2": {
+     "trials": 2000,
+     "p_blue_win": 1.0,
+     "p_blue_win_ci95": [
+      0.9980829527187469,
+      1.0
+     ],
+     "p_red_win": 0.0,
+     "p_timeout_or_draw": 0.0,
+     "duration_mean": 9.2308,
+     "duration_min": 9.2308,
+     "duration_max": 9.2308,
+     "units": {
+      "blue:frontline": {
+       "unit": "blue:Taric1*",
+       "p_alive": 1.0,
+       "hp_left_mean": 282.14,
+       "max_hp": 700.0
+      },
+      "blue:carry": {
+       "unit": "blue:Syndra2*",
+       "p_alive": 1.0,
+       "hp_left_mean": 1170.0,
+       "max_hp": 1170.0
+      },
+      "red:opponent": {
+       "unit": "red:Neeko2*",
+       "p_alive": 0.0,
+       "hp_left_mean": 0.0,
+       "max_hp": 900.0
+      }
+     },
+     "survivor_sets": {
+      "blue:Taric1*, blue:Syndra2*": 2000
+     },
+     "distinct_outcomes": 1
+    }
+   },
+   "paired": {
+    "both_win": 2000,
+    "only_upgrade_wins": 0,
+    "only_base_wins": 0,
+    "neither_wins": 0,
+    "example_flip_trials": [],
+    "duration_change_mean": -1.7691999999999997,
+    "hp_lost_change_mean": {
+     "blue:frontline": -32.139999999999986,
+     "blue:carry": 0.0,
+     "red:opponent": 0.0
+    }
+   }
+  }
+ ],
+ "runtime_seconds": 26.311
+}

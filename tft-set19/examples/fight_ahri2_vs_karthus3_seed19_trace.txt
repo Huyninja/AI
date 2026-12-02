@@ -18,21 +18,21 @@ Key events (target changes, ability resolutions, deaths):
     6.5000  death         blue:Taric1*       killed_by=red:Karthus3* source=requiem
     7.0000  target        red:Karthus3*      target=blue:Ahri2* distance=4 previous=blue:Taric1*
     7.0000  cast_resolve  red:Karthus3*      ability=Requiem target=blue:Ahri2*
-   10.2059  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
-   10.2059  ability_state blue:Ahri2*        foxfires=10 flow=False
-   14.9118  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
-   14.9118  ability_state blue:Ahri2*        foxfires=12 flow=False
+   10.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
+   10.5000  ability_state blue:Ahri2*        foxfires=10 flow=False
+   15.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
+   15.5000  ability_state blue:Ahri2*        foxfires=12 flow=False
    15.5000  cast_resolve  red:Karthus3*      ability=Requiem target=blue:Ahri2*
    15.5000  death         blue:Ahri2*        killed_by=red:Karthus3* source=requiem
 Last 12 events before the end:
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=398.923
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=366.615
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=334.308
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=302.0
-   14.9118  ability_state blue:Ahri2*        foxfires=12 flow=False
-   15.0000  attack        red:Karthus3*      target=blue:Ahri2* crit=False
-   15.0000  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=634.643
-   15.0000  cast_start    red:Karthus3*      ability=Requiem resolves_at=15.5 mana_after=6.0
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=495.846
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=463.538
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=431.231
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=398.923
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=366.615
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=334.308
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=302.0
+   15.5000  ability_state blue:Ahri2*        foxfires=12 flow=False
    15.5000  cast_resolve  red:Karthus3*      ability=Requiem target=blue:Ahri2*
    15.5000  damage        red:Karthus3*      target=blue:Ahri2* source=requiem damage_type=magic raw=1000.0 post=714.286 absorbed=0.0 hp_after=0.0
    15.5000  death         blue:Ahri2*        killed_by=red:Karthus3* source=requiem
@@ -42,20 +42,20 @@ Full event trace (mana gains omitted; --trace-mana to include):
     0.0000  target        blue:Ahri2*        target=red:Karthus3* distance=4 previous=None
     0.0000  target        red:Karthus3*      target=blue:Taric1* distance=1 previous=None
     0.0000  combat_start                     blue=['blue:Taric1*', 'blue:Ahri2*'] red=['red:Karthus3*']
-    1.1765  attack        blue:Ahri2*        target=red:Karthus3* crit=False
-    1.1765  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1747.385
+    1.2500  attack        blue:Ahri2*        target=red:Karthus3* crit=False
+    1.2500  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1747.385
     1.3333  attack        red:Karthus3*      target=blue:Taric1* crit=False
     1.3333  damage        red:Karthus3*      target=blue:Taric1* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=651.786
     1.5385  attack        blue:Taric1*       target=red:Karthus3* crit=True
     1.5385  damage        blue:Taric1*       target=red:Karthus3* source=attack damage_type=physical raw=91.0 post=70.0 absorbed=0.0 hp_after=1677.385
-    2.3529  attack        blue:Ahri2*        target=red:Karthus3* crit=False
-    2.3529  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1642.769
+    2.5000  attack        blue:Ahri2*        target=red:Karthus3* crit=False
+    2.5000  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1642.769
     2.6667  attack        red:Karthus3*      target=blue:Taric1* crit=False
     2.6667  damage        red:Karthus3*      target=blue:Taric1* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=603.571
     3.0769  attack        blue:Taric1*       target=red:Karthus3* crit=False
     3.0769  damage        blue:Taric1*       target=red:Karthus3* source=attack damage_type=physical raw=65.0 post=50.0 absorbed=0.0 hp_after=1592.769
-    3.5294  attack        blue:Ahri2*        target=red:Karthus3* crit=True
-    3.5294  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=1544.308
+    3.7500  attack        blue:Ahri2*        target=red:Karthus3* crit=True
+    3.7500  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=1544.308
     4.0000  attack        red:Karthus3*      target=blue:Taric1* crit=False
     4.0000  damage        red:Karthus3*      target=blue:Taric1* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=555.357
     4.5000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=5.0 mana_after=0
@@ -77,8 +77,8 @@ Full event trace (mana gains omitted; --trace-mana to include):
     6.0000  cast_start    red:Karthus3*      ability=Requiem resolves_at=6.5 mana_after=0
     6.1538  attack        blue:Taric1*       target=red:Karthus3* crit=False
     6.1538  damage        blue:Taric1*       target=red:Karthus3* source=attack damage_type=physical raw=65.0 post=50.0 absorbed=0.0 hp_after=1202.0
-    6.1765  attack        blue:Ahri2*        target=red:Karthus3* crit=True
-    6.1765  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=1153.538
+    6.2500  attack        blue:Ahri2*        target=red:Karthus3* crit=True
+    6.2500  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=1153.538
     6.5000  cast_resolve  red:Karthus3*      ability=Requiem target=blue:Taric1*
     6.5000  damage        red:Karthus3*      target=blue:Taric1* source=requiem damage_type=magic raw=1000.0 post=714.286 absorbed=0.0 hp_after=0.0
     6.5000  death         blue:Taric1*       killed_by=red:Karthus3* source=requiem
@@ -88,59 +88,59 @@ Full event trace (mana gains omitted; --trace-mana to include):
     7.0000  damage        red:Karthus3*      target=blue:Ahri2* source=requiem recast x0.7 damage_type=magic raw=700.0 post=500.0 absorbed=0.0 hp_after=1030.0
     7.0000  attack        red:Karthus3*      target=blue:Ahri2* crit=False
     7.0000  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=981.786
-    7.3529  attack        blue:Ahri2*        target=red:Karthus3* crit=False
-    7.3529  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1118.923
+    7.5000  attack        blue:Ahri2*        target=red:Karthus3* crit=False
+    7.5000  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1118.923
     8.3333  attack        red:Karthus3*      target=blue:Ahri2* crit=False
     8.3333  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=933.571
-    8.5294  attack        blue:Ahri2*        target=red:Karthus3* crit=False
-    8.5294  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1084.308
+    8.7500  attack        blue:Ahri2*        target=red:Karthus3* crit=False
+    8.7500  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=1084.308
     9.6667  attack        red:Karthus3*      target=blue:Ahri2* crit=True
     9.6667  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=94.5 post=67.5 absorbed=0.0 hp_after=866.071
-    9.7059  attack        blue:Ahri2*        target=red:Karthus3* crit=True
-    9.7059  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=1035.846
-    9.7059  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=10.2059 mana_after=5.412
-   10.2059  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
-   10.2059  ability       blue:Ahri2*        detail=launch 8 fox-fires per_hit=42.0
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=1003.538
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=971.231
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=938.923
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=906.615
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=874.308
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=842.0
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=809.692
-   10.2059  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=777.385
-   10.2059  ability_state blue:Ahri2*        foxfires=10 flow=False
-   10.8824  attack        blue:Ahri2*        target=red:Karthus3* crit=False
-   10.8824  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=742.769
+   10.0000  attack        blue:Ahri2*        target=red:Karthus3* crit=True
+   10.0000  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=1035.846
+   10.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=10.5 mana_after=6.0
+   10.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
+   10.5000  ability       blue:Ahri2*        detail=launch 8 fox-fires per_hit=42.0
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=1003.538
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=971.231
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=938.923
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=906.615
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=874.308
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=842.0
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=809.692
+   10.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=777.385
+   10.5000  ability_state blue:Ahri2*        foxfires=10 flow=False
    11.0000  attack        red:Karthus3*      target=blue:Ahri2* crit=False
    11.0000  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=817.857
-   12.0588  attack        blue:Ahri2*        target=red:Karthus3* crit=True
-   12.0588  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=694.308
+   11.2500  attack        blue:Ahri2*        target=red:Karthus3* crit=False
+   11.2500  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=742.769
    12.3333  attack        red:Karthus3*      target=blue:Ahri2* crit=True
    12.3333  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=94.5 post=67.5 absorbed=0.0 hp_after=750.357
-   13.2353  attack        blue:Ahri2*        target=red:Karthus3* crit=False
-   13.2353  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=659.692
+   12.5000  attack        blue:Ahri2*        target=red:Karthus3* crit=True
+   12.5000  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=63.0 post=48.462 absorbed=0.0 hp_after=694.308
    13.6667  attack        red:Karthus3*      target=blue:Ahri2* crit=True
    13.6667  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=94.5 post=67.5 absorbed=0.0 hp_after=682.857
-   14.4118  attack        blue:Ahri2*        target=red:Karthus3* crit=False
-   14.4118  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=625.077
-   14.4118  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=14.9118 mana_after=2.824
-   14.9118  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
-   14.9118  ability       blue:Ahri2*        detail=launch 10 fox-fires per_hit=42.0
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=592.769
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=560.462
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=528.154
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=495.846
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=463.538
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=431.231
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=398.923
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=366.615
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=334.308
-   14.9118  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=302.0
-   14.9118  ability_state blue:Ahri2*        foxfires=12 flow=False
+   13.7500  attack        blue:Ahri2*        target=red:Karthus3* crit=False
+   13.7500  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=659.692
+   15.0000  attack        blue:Ahri2*        target=red:Karthus3* crit=False
+   15.0000  damage        blue:Ahri2*        target=red:Karthus3* source=attack damage_type=physical raw=45.0 post=34.615 absorbed=0.0 hp_after=625.077
+   15.0000  cast_start    blue:Ahri2*        ability=Burn it Down resolves_at=15.5 mana_after=4.0
    15.0000  attack        red:Karthus3*      target=blue:Ahri2* crit=False
    15.0000  damage        red:Karthus3*      target=blue:Ahri2* source=attack damage_type=physical raw=67.5 post=48.214 absorbed=0.0 hp_after=634.643
    15.0000  cast_start    red:Karthus3*      ability=Requiem resolves_at=15.5 mana_after=6.0
+   15.5000  cast_resolve  blue:Ahri2*        ability=Burn it Down target=red:Karthus3*
+   15.5000  ability       blue:Ahri2*        detail=launch 10 fox-fires per_hit=42.0
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=592.769
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=560.462
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=528.154
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=495.846
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=463.538
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=431.231
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=398.923
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=366.615
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=334.308
+   15.5000  damage        blue:Ahri2*        target=red:Karthus3* source=fox-fire damage_type=magic raw=42.0 post=32.308 absorbed=0.0 hp_after=302.0
+   15.5000  ability_state blue:Ahri2*        foxfires=12 flow=False
    15.5000  cast_resolve  red:Karthus3*      ability=Requiem target=blue:Ahri2*
    15.5000  damage        red:Karthus3*      target=blue:Ahri2* source=requiem damage_type=magic raw=1000.0 post=714.286 absorbed=0.0 hp_after=0.0
    15.5000  death         blue:Ahri2*        killed_by=red:Karthus3* source=requiem
@@ -157,7 +157,7 @@ Rules not documented by Riot for 19.1 (status = value):
   community                mana_gained_on_attack_not_on_hit = True
   community                mana_lock_after_cast = 1.0
   community                mana_overflow = carry over, at most one cast
-  historical_carry_forward cast_time = 0.5
+  assumption               cast_time = 0.5
   assumption               first_attack_delay = one attack interval (1 / attack speed)
   assumption               attack_timer_during_cast = keeps running; an attack that falls due during a cast happens when the cast ends
   assumption               projectile_travel = instant

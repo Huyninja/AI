@@ -2,6 +2,7 @@
 
 import json
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -53,11 +54,12 @@ def test_unit_records_carry_sources_and_match_data_dragon():
         assert uid in rs.champions and rs.champions[uid].price == tpl.cost  # keyed by Riot ID
     a = u[AHRI]
     assert (a.stats["hp"], a.stat_status["hp"]) == (850, "agree")
-    assert (a.stats["ad"], a.stat_status["ad"]) == (30, "single_source")
-    assert (a.stats["attack_speed"], a.stat_status["attack_speed"], a.stat_alternatives["attack_speed"]) == (0.85, "conflict", (0.8,))
+    assert (a.stats["ad"], a.stat_status["ad"]) == (30, "agree")
+    assert (a.stats["attack_speed"], a.stat_status["attack_speed"], a.stat_alternatives["attack_speed"]) == (
+        0.8, "client_transcription", (0.85,))
     s = u[SYNDRA]
-    assert s.stats["ad"] is None and s.stat_status["ad"] == "missing" and s.role is None
-    assert [m.split(" ")[0] for m in s.missing_fields()] == ["DA_Syndra19.ad", "DA_Syndra19.role"]
+    assert (s.stats["ad"], s.stat_status["ad"], s.role) == (30, "client_transcription", "Magic Caster")
+    assert not s.missing_fields()
 
 
 def test_rules_carry_status_and_sources():
@@ -65,6 +67,7 @@ def test_rules_carry_status_and_sources():
     assert doc["mana_per_attack"]["status"] == "documented" and doc["mana_per_attack"]["value"]["Caster"] == 7
     assert doc["star_hp_multiplier"]["status"] == "historical_carry_forward"
     assert doc["first_attack_delay"]["status"] == "assumption"
+    assert doc["cast_time"]["status"] == "assumption"
     assert all(r["status"] in ("documented", "historical_carry_forward", "community", "assumption") for r in doc.values())
 
 
@@ -97,19 +100,19 @@ def test_star_scaling_hp_x1_8_ad_x1_5_abilities_per_star():
 # ---------------------------------------------------------------------------
 
 def test_hand_calculated_duel_ahri_1star_vs_dummy():
-    """Ahri 1-star (AD 30, AS 0.85, mana 0/30, Caster: 7 per attack + 2/s) vs a dummy (650 HP, armor 20, MR 30)
+    """Ahri 1-star (AD 30, AS 0.8, mana 0/30, Caster: 7 per attack + 2/s) vs a dummy (650 HP, armor 20, MR 30)
     that never acts. Crits off, cast time 0.5 s, mana lock 1 s after the cast, overflow carried.
 
-    P = 1/0.85. Attack: 30 * 100/120 = 25. Fox-fire: 28 * 100/130 = 21.538...
-    Attacks 1-3 at P, 2P, 3P: mana 2*3P + 21 = 28.06 at 3P, regen fills 30 at 3P + 0.97 = 4.5 s.
-    Cast 1 starts 4.5, resolves 5.0 (6 fox-fires); attack 4 (due 4P = 4.71) waits to 5.0. Lock until 6.0.
-    Attacks 5-8 at 5 + kP; at 5 + 4P = 9.706 mana = 2*(9.706 - 6) + 28 = 35.41 -> cast 2, overflow 5.41.
-    Cast 2 resolves 10.206 (8 fox-fires), lock until 11.206. Attacks 9-12 at 5 + 5P .. 5 + 8P = 14.412; mana then
-    5.41 + 2*(14.412 - 11.206) + 21 = 32.82 -> cast 3 resolves at 14.912 with 10 fox-fires; the 3rd kills.
+    P = 1.25 s. One attack deals 25 damage and one fox-fire deals 28 * 100/130.
+    The first three attacks grant 21 mana. Passive regeneration fills the remaining 9 by 4.5 s.
+    Cast 1 resolves at 5 s with six fox-fires before attack 4 at that same instant. Mana locks until 6 s.
+    By 10 s four more attacks and four seconds of regeneration yield 36 mana. Cast 2 retains 6 overflow.
+    Cast 2 resolves at 10.5 s with eight fox-fires. Mana locks until 11.5 s, covering the attack at 11.25.
+    At 15 s, 6 overflow + 7 regeneration + 21 from three attacks gives 34. Cast 3 kills at 15.5 s.
     """
     u = units()
     res = run_fight(board((AHRI, 1, 4, 4, "carry")), board(("TEST_Dummy", 1, 1, 4, "dummy")), u, nocrit(), trace=True)
-    P = 1 / 0.85
+    P = 1.25
     ff = 28 * 100 / 130
     casts = events(res, "cast_start", "blue:Ahri1*")
     assert [round(e["t"], 4) for e in casts] == [4.5, round(5 + 4 * P, 4), round(5 + 8 * P, 4)]
@@ -119,10 +122,10 @@ def test_hand_calculated_duel_ahri_1star_vs_dummy():
     hp = [e["hp_after"] for e in events(res, "damage", "blue:Ahri1*")]
     assert hp[:3] == [625.0, 600.0, 575.0]
     assert math.isclose(hp[8], 575 - 6 * ff, abs_tol=1e-3)           # after cast 1
-    assert math.isclose(hp[9], 575 - 6 * ff - 25, abs_tol=1e-3)      # delayed attack 4
+    assert math.isclose(hp[9], 575 - 6 * ff - 25, abs_tol=1e-3)      # simultaneous attack 4
     assert math.isclose(hp[-1], 0.0)
     assert res.winner == "blue" and res.end_reason == "elimination"
-    assert math.isclose(res.duration, 5 + 8 * P + 0.5, abs_tol=1e-4)  # 14.9118 s
+    assert math.isclose(res.duration, 5 + 8 * P + 0.5, abs_tol=1e-4)
     mana_gain_in_lock = [e for e in events(res, "mana", "blue:Ahri1*") if 5.0 <= e["t"] < 6.0]
     assert mana_gain_in_lock == []  # the attack at 5.0 s grants nothing: mana lock
 
@@ -196,7 +199,7 @@ def test_active_trait_boards_are_refused():
         Fight(board((AHRI, 3, 4, 4, "c")), board(("TEST_Dummy", 1, 1, 4, "d")), u, nocrit())
     with pytest.raises(NotModeled, match="Choreographer"):
         Fight(board((AHRI, 1, 4, 4, "c"), (SYNDRA, 1, 4, 3, "s")), board(("TEST_Dummy", 1, 1, 4, "d")),
-              units(**{"DA_Syndra19.ad": 40, "DA_Syndra19.role": "Magic Caster"}), nocrit())
+              u, nocrit())
 
 
 def test_timeout_has_no_winner():
@@ -206,21 +209,26 @@ def test_timeout_has_no_winner():
 
 
 # ---------------------------------------------------------------------------
-# Syndra: named missing data
+# Missing values, overrides and Syndra's bounce target
 # ---------------------------------------------------------------------------
 
-def test_syndra_refuses_without_data_and_runs_only_with_labelled_assumptions():
+def test_missing_fields_are_named_and_explicit_replacements_are_reported():
     m = load_matchup(MATCHUPS / "syndra_upgrade_vs_neeko2.json")
+    incomplete = load_units()
+    s = incomplete[SYNDRA]
+    incomplete[SYNDRA] = replace(s, role=None, stats={**s.stats, "ad": None})
     with pytest.raises(MissingData) as e:
-        compare(m, load_units(), load_rules(), rules_document(), trials=2, seed=1, sensitivity=False)
+        compare(m, incomplete, load_rules(), rules_document(), trials=2, seed=1, sensitivity=False)
     assert [x.split(" ")[0] for x in e.value.missing] == ["DA_Syndra19.ad", "DA_Syndra19.role"]
-    assumed = apply_unit_assumptions(load_units(), {"DA_Syndra19.ad": 40, "DA_Syndra19.role": "Magic Caster"})
+    assumed = apply_unit_assumptions(incomplete, {"DA_Syndra19.ad": 40, "DA_Syndra19.role": "Magic Caster"})
     res = compare(m, assumed, load_rules(), rules_document(), trials=5, seed=1, sensitivity=False)
     assert res["assumed_unit_values"] == ["DA_Syndra19.ad=40", "DA_Syndra19.role=Magic Caster"]
-    assumed.update(load_units(TEST_UNITS))
+
+
+def test_syndra_still_refuses_ambiguous_bounce_targets():
     with pytest.raises(UnresolvedRule, match="behind"):  # a second enemy makes the bounce target undefined
         run_fight(board((SYNDRA, 1, 4, 4, "s")), board((NEEKO, 1, 1, 4, "n"), ("TEST_Hitter", 1, 2, 4, "h")),
-                  assumed, nocrit())
+                  units(), nocrit())
 
 
 # ---------------------------------------------------------------------------
@@ -260,9 +268,9 @@ def test_shipped_matchup_regression():
     one = run_fight(blue, red, u, r, seed=19, trial=0)
     two = run_fight(blue.replace_slot("carry", blue.slot("carry").with_star(2)), red, u, r, seed=19, trial=0)
     assert (one.winner, one.duration) == ("blue", 10.7692)
-    assert (two.winner, two.duration) == ("blue", 10.2059)
+    assert (two.winner, two.duration) == ("blue", 10.5)
     det1 = run_fight(blue, red, u, nocrit())
-    assert (det1.winner, det1.duration) == ("blue", 12.0588)
+    assert (det1.winner, det1.duration) == ("blue", 12.3077)
 
 
 def test_cli_fight_and_upgrade(tmp_path, capsys):
@@ -276,9 +284,9 @@ def test_cli_fight_and_upgrade(tmp_path, capsys):
     assert main(["upgrade", str(MATCHUPS / "ahri_upgrade_vs_neeko2.json"), "--trials", "40"]) == 0
     out = capsys.readouterr().out
     assert "1-star" in out and "2-star" in out and "Sensitivity" in out and "varies across trials" in out
-    assert main(["upgrade", str(MATCHUPS / "syndra_upgrade_vs_neeko2.json"), "--trials", "5"]) == 3
-    err = capsys.readouterr().err
-    assert "DA_Syndra19.ad" in err and "DA_Syndra19.role" in err
+    assert main(["upgrade", str(MATCHUPS / "syndra_upgrade_vs_neeko2.json"), "--trials", "5"]) == 0
+    out = capsys.readouterr().out
+    assert "blue:Syndra2*" in out and "ASSUMED unit values" not in out
     assert main(["upgrade", str(MATCHUPS / "syndra_upgrade_vs_neeko2.json"), "--trials", "5", "--no-sensitivity",
                  "--assume", "DA_Syndra19.ad=40", "--assume", "DA_Syndra19.role=Magic Caster"]) == 0
     assert "ASSUMED unit values" in capsys.readouterr().out
