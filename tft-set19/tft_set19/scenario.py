@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
@@ -152,6 +153,12 @@ class Scenario:
             - self.own_shop_copies(champion)
         )
 
+    def stock_at_refresh(self, champion: str) -> int:
+        stock = self.pool_remaining(champion)
+        if self.ruleset.value("refresh_release_order") == "release_then_draw":
+            stock += self.own_shop_copies(champion)
+        return stock
+
     def unlockers(self, champion: str) -> int:
         mine = 1 if champion in self.unlocked else 0
         return mine + self.other_unlockers.get(champion, 0)
@@ -187,6 +194,22 @@ def deep_merge(base: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _add_opponent_copies(held: dict, deltas: dict) -> None:
+    issues = []
+    if not isinstance(held, dict) or not isinstance(deltas, dict):
+        raise ScenarioError(["opponents_held and its deltas must be maps of champion IDs to counts"])
+    for cid, delta in deltas.items():
+        base = _copies_from_spec(held.get(cid, 0), cid, issues)
+        if isinstance(delta, bool) or not isinstance(delta, int):
+            issues.append(f"add_opponents_held[{cid}] must be an integer delta")
+        elif base + delta < 0:
+            issues.append(f"add_opponents_held[{cid}] would yield a negative copy count")
+        else:
+            held[cid] = base + delta
+    if issues:
+        raise ScenarioError(issues)
+
+
 def apply_variant(raw: dict[str, Any], variant: dict[str, Any]) -> dict[str, Any]:
     """Apply one variant: ``set`` (deep merge) then ``add_opponents_held`` (copy deltas)."""
     out = copy.deepcopy(raw)
@@ -196,8 +219,7 @@ def apply_variant(raw: dict[str, Any], variant: dict[str, Any]) -> dict[str, Any
     if adds:
         lobby = out.setdefault("lobby", {})
         held = lobby.setdefault("opponents_held", {})
-        for cid, delta in adds.items():
-            held[cid] = _copies_from_spec(held.get(cid, 0), cid, []) + int(delta)
+        _add_opponent_copies(held, adds)
     out.pop("variants", None)
     return out
 
@@ -209,16 +231,17 @@ def apply_edits(raw: dict[str, Any], edits: dict[str, Any]) -> tuple[dict[str, A
     lobby = out.setdefault("lobby", {})
     held = lobby.setdefault("opponents_held", {})
     for cid, n in (edits.get("set_opponents_held") or {}).items():
-        held[cid] = int(n)
+        held[cid] = n
         described.append(f"opponents_held[{cid}] = {n}")
-    for cid, n in (edits.get("add_opponents_held") or {}).items():
-        held[cid] = _copies_from_spec(held.get(cid, 0), cid, []) + int(n)
+    adds = edits.get("add_opponents_held") or {}
+    _add_opponent_copies(held, adds)
+    for cid, n in adds.items():
         described.append(f"opponents_held[{cid}] += {n}")
     if edits.get("gold") is not None:
-        out.setdefault("player", {})["gold"] = int(edits["gold"])
+        out.setdefault("player", {})["gold"] = edits["gold"]
         described.append(f"player.gold = {edits['gold']}")
     if edits.get("min_gold_reserve") is not None:
-        out.setdefault("defaults", {})["min_gold_reserve"] = int(edits["min_gold_reserve"])
+        out.setdefault("defaults", {})["min_gold_reserve"] = edits["min_gold_reserve"]
         for b in out.get("branches", []):
             b.pop("min_gold_reserve", None)
         described.append(f"min_gold_reserve = {edits['min_gold_reserve']} (all branches)")
@@ -283,12 +306,15 @@ def _copies_from_spec(spec: Any, cid: str, issues: list[str]) -> int:
         issues.append(f"{cid}: copy count must be a number")
         return 0
     if isinstance(spec, int):
+        if spec < 0:
+            issues.append(f"{cid}: negative copy count {spec}")
+            return 0
         return spec
     if isinstance(spec, dict):
         total = 0
         for key, mult in (("one_star", 1), ("two_star", 3), ("three_star", 9), ("copies", 1)):
             n = spec.get(key, 0)
-            if not isinstance(n, int) or n < 0:
+            if isinstance(n, bool) or not isinstance(n, int) or n < 0:
                 issues.append(f"{cid}: {key} must be a non-negative integer")
                 continue
             total += n * mult
@@ -387,9 +413,6 @@ def _parse(raw: dict[str, Any], rs: Ruleset, path: Path | None, sha: str, varian
             if not check_id(cid, f"lobby.{key}"):
                 continue
             n = _copies_from_spec(spec, cid, issues)
-            if n < 0:
-                issues.append(f"lobby.{key}[{cid}]: negative copy count {n}")
-                n = 0
             if n:
                 out[cid] = n
         return out
@@ -436,6 +459,8 @@ def _parse(raw: dict[str, Any], rs: Ruleset, path: Path | None, sha: str, varian
         current_shop = tuple(clean)
         guaranteed_in_shop = shop_spec.get("guaranteed")
         if guaranteed_in_shop is not None and check_id(guaranteed_in_shop, "current_shop.guaranteed"):
+            if not known[guaranteed_in_shop].is_unlockable:
+                issues.append(f"current_shop.guaranteed: {guaranteed_in_shop} has no unlock quest")
             if current_shop[-1] != guaranteed_in_shop:
                 issues.append(
                     f"current_shop.guaranteed is {guaranteed_in_shop} but the rightmost offer is {current_shop[-1]}"
@@ -583,6 +608,8 @@ def _parse(raw: dict[str, Any], rs: Ruleset, path: Path | None, sha: str, varian
             )
             if do == "buy_xp_to_level" and step.level is None:
                 issues.append(f"{sw}: buy_xp_to_level needs a level")
+            if do == "roll" and rs.value("refresh_cost") == 0 and step.max_rolls is None:
+                issues.append(f"{sw}: zero-cost rolls require a finite max_rolls")
             plan.append(step)
         plan.sort(key=lambda s: s.phase)  # stable: keeps listed order within a phase
 
@@ -680,7 +707,8 @@ def can_unlock_before_deadline(sc: Scenario, champion: str) -> str | None:
     return None
 
 
-def _planned_xp_cost(sc: Scenario, branch: Branch) -> int:
+def _planned_xp_costs(sc: Scenario, branch: Branch) -> Iterator[tuple[int, int]]:
+    """Cumulative XP spending at each planned purchase, using only XP available by that phase."""
     rs = sc.ruleset
     level, xp, cost = sc.level, sc.xp, 0
     step_cost, step_xp = rs.value("xp_purchase_cost"), rs.value("xp_purchase_amount")
@@ -704,15 +732,21 @@ def _planned_xp_cost(sc: Scenario, branch: Branch) -> int:
         for s in by_phase.get(i, []):
             if s.do == "buy_xp":
                 for _ in range(s.times or 1):
+                    if level == rs.max_level:
+                        break
                     cost += step_cost
                     gain(step_xp)
             elif s.do == "buy_xp_to_level":
-                guard = 0
-                while level < (s.level or 0) and guard < 1000:
-                    cost += step_cost
-                    gain(step_xp)
-                    guard += 1
-    return cost
+                while level < min(s.level or 0, rs.max_level):
+                    threshold = rs.xp_to_next(level)
+                    if threshold is None:
+                        return  # The engine reports the unresolved threshold if the path reaches it.
+                    purchases = max(0, (threshold - xp + step_xp - 1) // step_xp)
+                    cost += purchases * step_cost
+                    gain(purchases * step_xp)
+            else:
+                continue
+            yield i, cost
 
 
 def _bench_shortfall(sc: Scenario, champion: str, to_buy: int) -> int | None:
@@ -786,7 +820,7 @@ def validate_scenario(sc: Scenario) -> tuple[list[str], list[str]]:
             "explanation unless assumptions.simultaneous_guarantees is set"
         )
     for cid in sc.pending_guarantees:
-        if sc.pool_remaining(cid) <= 0 and sc.assumptions.get("sold_out_guarantee") is None:
+        if sc.stock_at_refresh(cid) <= 0 and sc.assumptions.get("sold_out_guarantee") is None:
             warnings.append(
                 f"pending guarantee for {cid} has no stock: Riot does not document this case; branches will return "
                 "an explanation unless assumptions.sold_out_guarantee is set"
@@ -822,18 +856,20 @@ def validate_scenario(sc: Scenario) -> tuple[list[str], list[str]]:
                 f"branch {b.name}: target {cid} is exhausted for this goal ({avail} copies left in pool and shop, "
                 f"{need_copies} needed); it cannot be purchased"
             )
-        xp_cost = _planned_xp_cost(sc, b)
         unit_cost = need_copies * champ.price
         if gold_cap and unit_cost > gold_cap[-1]:
             errors.append(
                 f"branch {b.name}: insufficient gold: {need_copies} x {cid} costs {unit_cost} but at most "
                 f"{gold_cap[-1]} gold is available by the deadline"
             )
-        if gold_cap and xp_cost and xp_cost > gold_cap[-1] - b.min_gold_reserve:
-            errors.append(
-                f"branch {b.name}: insufficient gold for the XP plan ({xp_cost} gold) above the "
-                f"{b.min_gold_reserve}-gold reserve"
-            )
+        for i, xp_cost in _planned_xp_costs(sc, b):
+            if xp_cost and xp_cost > gold_cap[i] - b.min_gold_reserve:
+                errors.append(
+                    f"branch {b.name}: insufficient gold for the XP plan in phase {i} "
+                    f"({xp_cost} gold spent by then, {gold_cap[i]} available before the "
+                    f"{b.min_gold_reserve}-gold reserve)"
+                )
+                break
         blocked_at = _bench_shortfall(sc, cid, need_copies)
         if blocked_at is not None:
             errors.append(

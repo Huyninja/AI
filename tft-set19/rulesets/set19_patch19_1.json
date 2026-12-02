@@ -68,41 +68,41 @@
       "note": "Each unlockable has as many copies as a regular champion of its tier; all unlockers share one stock."
     },
     "shop_slots": {
-      "value": 5, "status": "assumption",
-      "source": "long-standing TFT convention",
-      "note": "Not stated in the bundled 19.1 evidence."
+      "value": 5, "status": "historical_carry_forward",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b3978fe413bddf76d9cd16ab8c396b170e2a75af-1600x253.jpg",
+      "note": "The historical Riot HUD shows five champion slots. Carried forward to 19.1."
     },
     "refresh_cost": {
-      "value": 2, "status": "assumption",
-      "source": "long-standing TFT convention",
-      "note": "Not stated in the bundled 19.1 evidence. Override with mechanics_overrides.refresh_cost."
+      "value": 2, "status": "historical_carry_forward",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b3978fe413bddf76d9cd16ab8c396b170e2a75af-1600x253.jpg",
+      "note": "The historical Riot HUD prices a refresh at 2 gold. Carried forward to 19.1."
     },
     "xp_purchase_cost": {
-      "value": 4, "status": "assumption",
-      "source": "long-standing TFT convention",
-      "note": "Gold per XP purchase. Not stated in the bundled 19.1 evidence."
+      "value": 4, "status": "historical_carry_forward",
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-hyper-roll/",
+      "note": "Riot gives a 4-gold XP purchase in standard TFT. Carried forward to 19.1."
     },
     "xp_purchase_amount": {
       "value": 4, "status": "assumption",
       "source": "long-standing TFT convention",
-      "note": "XP per purchase. Not stated in the bundled 19.1 evidence."
+      "note": "XP per ordinary purchase. The 19.1 Level Up! augment describes only the additional XP. See research/SOURCE_AUDIT_19_1.md."
     },
-    "xp_to_next_level.2": {"value": 2, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
-    "xp_to_next_level.3": {"value": 6, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
-    "xp_to_next_level.4": {"value": 10, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
-    "xp_to_next_level.5": {"value": 20, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
-    "xp_to_next_level.6": {"value": 36, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.2": {"value": 2, "status": "historical_carry_forward", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/", "note": "Patch 14.15 level-up table, 2 to 3. Carried forward to 19.1."},
+    "xp_to_next_level.3": {"value": 6, "status": "historical_carry_forward", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/", "note": "Patch 14.15 level-up table, 3 to 4. Carried forward to 19.1."},
+    "xp_to_next_level.4": {"value": 10, "status": "historical_carry_forward", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/", "note": "Patch 14.15 level-up table, 4 to 5. Carried forward to 19.1."},
+    "xp_to_next_level.5": {"value": 20, "status": "historical_carry_forward", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/", "note": "Patch 14.15 level-up table, 5 to 6. Carried forward to 19.1."},
+    "xp_to_next_level.6": {"value": 36, "status": "historical_carry_forward", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/", "note": "Patch 14.15 level-up table, 6 to 7. Carried forward to 19.1."},
     "xp_to_next_level.7": {
       "value": 60, "status": "documented",
       "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
       "note": "Level 7 to 8 takes 60 XP in 19.1 (research/SET_19.md)."
     },
-    "xp_to_next_level.8": {"value": 84, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
-    "xp_to_next_level.9": {"value": 100, "status": "assumption", "source": "pre-19.1 community tables", "note": "Unverified for 19.1."},
+    "xp_to_next_level.8": {"value": 68, "status": "historical_carry_forward", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-2/", "note": "Patch 18.2 September 14 update, 8 to 9. Carried forward to 19.1."},
+    "xp_to_next_level.9": {"value": 68, "status": "historical_carry_forward", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-2/", "note": "Patch 18.2 September 14 update, 9 to 10. Carried forward to 19.1."},
     "bench_capacity": {
       "value": 9, "status": "assumption",
       "source": "long-standing TFT convention",
-      "note": "Used only to validate scenario bench space."
+      "note": "Used for scenario bench validation. The 19.1 Cluttered Mind augment refers to a full bench and leaves its capacity unspecified."
     },
     "board_slots_equal_level": {
       "value": true, "status": "assumption",

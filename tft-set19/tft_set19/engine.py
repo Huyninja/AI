@@ -115,6 +115,7 @@ class CompiledBranch:
     level0: int
     xp0: int
     odds: dict[int, tuple[int, ...]]
+    tier_by_percentile: dict[int, tuple[int, ...]]
     slots: int
     refresh_cost: int
     xp_cost: int
@@ -278,6 +279,10 @@ def compile_branch(
         level0=sc.level,
         xp0=sc.xp,
         odds=dict(rs.shop_odds),
+        tier_by_percentile={
+            level: tuple(t for t, rate in enumerate(odds) for _ in range(rate))
+            for level, odds in rs.shop_odds.items()
+        },
         slots=int(rs.value("shop_slots")),
         refresh_cost=int(rs.value("refresh_cost")),
         xp_cost=int(rs.value("xp_purchase_cost")),
@@ -436,24 +441,18 @@ class Session:
         ts[t] -= 1
         return c
 
-    def _draw_slot_fast(self, rnd) -> int | None:
+    def _draw_slot_fast(self, rnd, stocked_tiers=None) -> int | None:
         """Same draw as the generic path with RandomChooser, without building weight lists."""
-        odds = self.cp.odds[self.level]
         ts = self.tier_stock
-        tw = [odds[0] if ts[0] > 0 else 0, odds[1] if ts[1] > 0 else 0, odds[2] if ts[2] > 0 else 0,
-              odds[3] if ts[3] > 0 else 0, odds[4] if ts[4] > 0 else 0]
-        tot = tw[0] + tw[1] + tw[2] + tw[3] + tw[4]
-        if not tot:
-            return None
-        r = rnd() * tot
-        t = -1
-        for i in range(5):
-            r -= tw[i]
-            if r < 0:
-                t = i
-                break
-        if t < 0:
-            t = max(i for i in range(5) if tw[i] > 0)
+        if stocked_tiers is None:
+            odds = self.cp.odds[self.level]
+            weights = [rate if stock else 0 for rate, stock in zip(odds, ts)]
+            total = sum(weights)
+            if not total:
+                return None
+            t = self.chooser.pick(weights, total)
+        else:
+            t = stocked_tiers[int(rnd() * 100)]
         elig = self.eligible[t]
         pool = self.pool
         if self._plain[t]:
@@ -534,8 +533,11 @@ class Session:
         rnd = self._rnd
         if rnd is not None:
             draw = self._draw_slot_fast
+            # No tier can run out before the final draw. Reuse the ordinary
+            # level odds for the whole shop instead of rebuilding each row.
+            stocked_tiers = cp.tier_by_percentile[self.level] if min(self.tier_stock) >= last else None
             for i in range(last):
-                new[i] = draw(rnd)
+                new[i] = draw(rnd, stocked_tiers)
         else:
             for i in range(last):
                 new[i] = self._draw_slot()
@@ -583,20 +585,20 @@ class Session:
             self.owned += 1
             if self.owned >= cp.goal and self.hit_phase < 0:
                 self.hit_phase = self.phase
-            self._update_competition(c)
-        if self.mult[c] != 1 and cp.pass_decay == "floor" and c not in cp.explicit_mult:
-            # Riot: buying the champion restores its normal weight (pass-decay reset).
-            self._set_mult(c, 1)
-            self._update_competition(c)
+        if c in self.unlocked:
+            self._update_owned_weight(c)
         return True
 
-    def _update_competition(self, c: int) -> None:
+    def _update_owned_weight(self, c: int) -> None:
+        """A purchase resets pass decay. Competition depends on current ownership."""
         cp = self.cp
-        if cp.competition_mult is None or cp.tier[c] < 4 or c not in self.unlocked:
-            return
-        if H.copies_of(self.units, c) >= cp.competition_min_held and self.unlockers.get(c, 0) < cp.competition_threshold:
-            base = cp.explicit_mult.get(c, 1)
-            self._set_mult(c, base * cp.competition_mult)
+        copies = self.owned if c == cp.target else H.copies_of(self.units, c)
+        weight = cp.floor_mult if copies == 0 and cp.pass_decay == "floor" else 1
+        if (cp.competition_mult is not None and cp.tier[c] >= 4
+                and copies >= cp.competition_min_held and self.unlockers[c] < cp.competition_threshold):
+            weight *= cp.competition_mult
+        if self.mult[c] != weight:
+            self._set_mult(c, weight)
 
     def try_buy_target(self) -> None:
         cp = self.cp
@@ -620,13 +622,15 @@ class Session:
         self.gold += refund
         if champ == self.cp.target:
             self.owned -= copies
+        if champ in self.unlocked:
+            self._update_owned_weight(champ)
         return refund
 
     # ---- XP ------------------------------------------------------------
     def add_xp(self, amount: int) -> None:
         cp = self.cp
         self.xp += amount
-        while self.level < cp.max_level:
+        while self.xp > 0 and self.level < cp.max_level:
             need = cp.xp_next.get(self.level)
             if need is None:
                 raise UnresolvedRule(
@@ -654,6 +658,8 @@ class Session:
     def roll(self, max_rolls: int | None = None) -> int:
         """Roll until the goal is met, the reserve would be broken, or ``max_rolls``."""
         cp = self.cp
+        if cp.refresh_cost == 0 and max_rolls is None:
+            raise ValueError("zero-cost rolls require a finite max_rolls")
         n = 0
         while self.owned < cp.goal:
             if max_rolls is not None and n >= max_rolls:

@@ -51,8 +51,8 @@ def full_pool(rs: Ruleset) -> dict[str, int]:
 
 
 def scenario_pool(sc) -> dict[str, int]:
-    """Copies available at the scenario's next refresh (its current shop's offers released)."""
-    return {cid: sc.ruleset.bag_size(cid) - sc.owned_copies(cid) - sc.outside_copies(cid) for cid in sc.ruleset.champions}
+    """Ordinary stock at the next refresh, using the configured release order."""
+    return {cid: sc.stock_at_refresh(cid) for cid in sc.ruleset.champions}
 
 
 def shop_probability_at_least_one(p_slot: Fraction, slots: int) -> float:

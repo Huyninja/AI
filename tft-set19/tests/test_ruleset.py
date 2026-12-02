@@ -50,7 +50,11 @@ def test_rules_carry_source_and_status(rs):
         assert r.status in EVIDENCE_STATUSES and r.source
     assert rs.rule("bag_size.tier_5").status == "documented"
     assert rs.rule("bag_size.tier_4").status == "historical_carry_forward"
-    assert rs.rule("refresh_cost").status == "assumption"
+    assert rs.rule("refresh_cost").status == "historical_carry_forward"
+    assert rs.rule("xp_purchase_amount").status == "assumption"
+    for level in (8, 9):
+        rule = rs.rule(f"xp_to_next_level.{level}")
+        assert (rule.value, rule.status) == (68, "historical_carry_forward")
     assert rs.rule("xp_to_next_level.7").value == 60 and rs.rule("xp_to_next_level.7").status == "documented"
 
 

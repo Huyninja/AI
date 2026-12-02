@@ -1,0 +1,4 @@
+# Scenario and snapshot hashes are computed from their on-disk bytes.
+scenarios/*.json text eol=lf
+tests/fixtures/tiny-data/*.json text eol=lf
+research/riot-16.23.1/*.json -text

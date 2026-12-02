@@ -18,8 +18,9 @@ COVERAGE: list[tuple[str, str, str]] = [
     ("bag sizes", "partly documented",
      "Nine per legendary (incl. the seven-gold champions) is documented for 19.1; tiers 1-4 (30/25/18/10) are "
      "carried forward from patch 14.15."),
-    ("refresh cost, XP purchase, shop slots, XP table except 7->8", "assumption",
-     "Long-standing conventions not restated in the bundled 19.1 evidence; listed with status in every report."),
+    ("refresh cost, XP purchases, shop slots and XP thresholds", "mixed evidence",
+     "The launch notes document 7->8. Refresh price, XP purchase price, shop width, and levels 2-6, 8-9 use "
+     "historical Riot evidence. The base XP amount per purchase remains an assumption."),
     ("Tibbers quest", "end-to-end",
      "2-star Annie holding an item must be fielded in a combat; the unlock fires after that combat, once, and "
      "reserves Tibbers in the rightmost slot of the next roll when stock exists."),
@@ -93,7 +94,7 @@ def plan_branch(sc: Scenario, branch: Branch) -> BranchPlan:
             "their order, slots or timing. Set assumptions.simultaneous_guarantees to run an assumption-based result."
         )
     for cid in sc.pending_guarantees:
-        if sc.pool_remaining(cid) <= 0 and sc.assumptions.get("sold_out_guarantee") is None:
+        if sc.stock_at_refresh(cid) <= 0 and sc.assumptions.get("sold_out_guarantee") is None:
             blocked.append(
                 f"The pending guarantee for {cid} has no stock left. Riot does not document what happens. Set "
                 "assumptions.sold_out_guarantee to 'drop' or 'keep_pending'."

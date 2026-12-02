@@ -158,6 +158,8 @@ simulation, which belongs to a later milestone.
 
 ## Evidence status and approximations
 
+See the [rule-by-rule source audit](research/SOURCE_AUDIT_19_1.md) for primary-source quotes and the [engineering audit](research/ENGINE_AUDIT.md) for reproduced defects and benchmark results.
+
 | Rule | Value | Status |
 |---|---|---|
 | Tier odds, levels 1-11 | Riot table | **verified** from the snapshot |
@@ -168,9 +170,10 @@ simulation, which belongs to a later milestone.
 | Pass-decay floor / reset on purchase | 20% / yes | documented endpoint only |
 | Competition reduction thresholds | 3 held, < 4 unlockers | documented; **multipliers undisclosed** |
 | Bag sizes, tiers 1-4 | 30 / 25 / 18 / 10 | historical carry-forward (patch 14.15) |
-| Refresh cost, XP purchase | 2 gold; 4 gold for 4 XP | assumption |
-| Shop slots, bench capacity, item cap | 5, 9, 3 | assumption |
-| XP to next level, other levels | 2, 6, 10, 20, 36, -, 84, 100 | assumption (8 to 9 only matters if a branch earns 84 XP at level 8) |
+| Refresh, XP purchase price, shop slots | 2 gold, 4 gold, 5 slots | historical Riot evidence |
+| XP per purchase, bench capacity, item cap | 4 XP, 9, 3 | assumption |
+| XP to leave levels 2, 3, 4, 5, 6 | 2, 6, 10, 20, 36 | historical carry-forward from 14.15 |
+| XP to leave levels 8 and 9 | 68 each | historical carry-forward from the 18.2 mid-patch update |
 | Release unbought offers before drawing | release-then-draw | assumption (override: `draw_then_release`) |
 | Empty tier | redraw among stocked tiers | assumption |
 | Guaranteed copy reserved before ordinary slots | yes | assumption |
@@ -210,7 +213,7 @@ See `scenarios/midgame_ahri_syndra.json`. Every field below is editable.
 * `defaults` / per-branch settings: `min_gold_reserve`, `unit_purchases_respect_reserve`,
   `stop_rolling_when_target_unaffordable`, `lock_shop_when_target_unaffordable`.
 * `branches`: each is `{name, description, target: {champion, owned_copies_goal}, plan: [{phase, do, max_rolls?,
-  times?, level?}]}`.
+  times?, level?}]}`. A zero-cost refresh override requires an explicit `max_rolls` on every roll action.
 * `variants`: each is `{name, description, set: {deep merge}, add_opponents_held: {id: n}}`.
 * `assumptions`: free-text statements about unseen holdings and opponent purchases before the deadline, plus the
   choices above.
