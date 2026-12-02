@@ -449,6 +449,28 @@ python -m tft_set19 lobby-choice lobbies/ahri_lobby_4-5_to_6-1_uncontested.json 
 
 The second command compares rolling with holding at 4-5. Rolling survives to 6-1, while holding loses at 5-1 and 5-2 and places 4th. See [research/LOBBY_CALENDAR_4-5_TO_6-1.md](research/LOBBY_CALENDAR_4-5_TO_6-1.md).
 
+## Generated 4-5 starts and the coach corpus
+
+`starts-build` generates 48 development and 24 held-out eight-seat starts for the calendar lobby, with the
+manifests (`tft-coach-starts/v1`), fixtures and support files in one movable folder. Each start has four axes:
+- **Decision situation:** finish a pair, roll for a copy, save toward an interest or level threshold, or keep the
+  carry versus pivot.
+- **Carry:** Ahri, Karthus or Neeko.
+- **Economy band:** low-HP, mid or healthy.
+- **Opponent pressure:** contest, passive or pressure on the alternative carry.
+
+A start seed builds the fixture; a separate gameplay seed drives play. The allocation and all 72 state hashes are
+frozen in `starts/frozen_v1.json`.
+
+```bash
+python -m tft_set19 starts-build --out corpus/coach-starts-v1
+python -m tft_set19 starts-validate corpus/coach-starts-v1 --play-seeds 1
+python -m tft_set19 starts-replay starts/examples/replays/carry_switch_dev-020_seed0.json
+python -m tft_set19 starts-replay starts/examples/replays/contested_upgrade_dev-041_seed0.json
+```
+
+See [research/TRAINING_STARTS.md](research/TRAINING_STARTS.md).
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every

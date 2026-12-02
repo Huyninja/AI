@@ -1,0 +1,730 @@
+[
+ {
+  "split": "development",
+  "starts": 48,
+  "gameplay_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "fixed_coach_plan": "hold",
+  "fraction_with_executable_pivot": 0.3542,
+  "fraction_with_two_distinct_spending_plans": 0.5625,
+  "fraction_with_two_distinct_legal_spending_actions": 1.0,
+  "fraction_with_two_distinct_spending_or_fielding_choices": 1.0,
+  "fraction_of_starts_eliminated_before_5_1_on_some_seed": 0.2917,
+  "fraction_of_runs_eliminated_before_5_1": 0.1536,
+  "fraction_of_runs_coach_alive_at_6_1": 0.2161,
+  "fraction_of_runs_lobby_ended_before_6_1": 0.1406,
+  "runs": 384,
+  "per_start": [
+   {
+    "id": "dev-001",
+    "family": "low-hp-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now"
+    ],
+    "eliminated_before_5_1": 7,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-002",
+    "family": "low-hp-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 3,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-003",
+    "family": "low-hp-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 7
+   },
+   {
+    "id": "dev-004",
+    "family": "low-hp-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 1,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 4
+   },
+   {
+    "id": "dev-005",
+    "family": "low-hp-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now",
+     "buy XP to level 8"
+    ],
+    "eliminated_before_5_1": 2,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-006",
+    "family": "low-hp-roll-for-copy",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 3,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-007",
+    "family": "low-hp-save-threshold",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 8",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 2,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-008",
+    "family": "low-hp-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 8,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-009",
+    "family": "low-hp-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 4,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 8
+   },
+   {
+    "id": "dev-010",
+    "family": "low-hp-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 8"
+    ],
+    "eliminated_before_5_1": 5,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-011",
+    "family": "low-hp-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 4,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 1
+   },
+   {
+    "id": "dev-012",
+    "family": "low-hp-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now"
+    ],
+    "eliminated_before_5_1": 5,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-013",
+    "family": "low-hp-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 8,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 8
+   },
+   {
+    "id": "dev-014",
+    "family": "low-hp-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 8"
+    ],
+    "eliminated_before_5_1": 4,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-015",
+    "family": "low-hp-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [],
+    "eliminated_before_5_1": 3,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-016",
+    "family": "low-hp-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 2
+   },
+   {
+    "id": "dev-017",
+    "family": "mid-finish-pair",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 3,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-018",
+    "family": "mid-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 3
+   },
+   {
+    "id": "dev-019",
+    "family": "mid-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-020",
+    "family": "mid-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-021",
+    "family": "mid-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 2,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-022",
+    "family": "mid-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 1,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-023",
+    "family": "mid-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 3
+   },
+   {
+    "id": "dev-024",
+    "family": "mid-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 8
+   },
+   {
+    "id": "dev-025",
+    "family": "mid-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 1
+   },
+   {
+    "id": "dev-026",
+    "family": "mid-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 5
+   },
+   {
+    "id": "dev-027",
+    "family": "mid-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-028",
+    "family": "mid-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-029",
+    "family": "mid-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-030",
+    "family": "mid-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-031",
+    "family": "mid-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-032",
+    "family": "mid-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "buy XP to level 8"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-033",
+    "family": "healthy-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now",
+     "buy XP to level 10"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-034",
+    "family": "healthy-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-035",
+    "family": "healthy-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-036",
+    "family": "healthy-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 10",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 1,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-037",
+    "family": "healthy-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 3,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-038",
+    "family": "healthy-roll-for-copy",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-039",
+    "family": "healthy-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-040",
+    "family": "healthy-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 10",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-041",
+    "family": "healthy-roll-for-copy",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 2,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-042",
+    "family": "healthy-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 10"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 6,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-043",
+    "family": "healthy-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 1,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-044",
+    "family": "healthy-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": false,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-045",
+    "family": "healthy-roll-for-copy",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 9",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 8,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-046",
+    "family": "healthy-save-threshold",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 10"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-047",
+    "family": "healthy-keep-or-pivot",
+    "executable_pivot": true,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "roll for the missing carry copy",
+     "buy XP to level 10",
+     "buy into the alternative carry"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 0
+   },
+   {
+    "id": "dev-048",
+    "family": "healthy-finish-pair",
+    "executable_pivot": false,
+    "two_distinct_spending_plans": true,
+    "two_distinct_spending_choices": true,
+    "two_distinct_spending_or_fielding_choices": true,
+    "spending_plans": [
+     "complete the carry upgrade now",
+     "buy XP to level 9"
+    ],
+    "eliminated_before_5_1": 0,
+    "alive_at_cutoff": 0,
+    "lobby_ended_early": 4
+   }
+  ],
+  "runtime_seconds": 17.1
+ }
+]

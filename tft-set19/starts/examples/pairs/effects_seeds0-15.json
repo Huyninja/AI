@@ -1,0 +1,576 @@
+{
+ "policy": {
+  "coach_opening_observation_identical": true,
+  "seeds": [
+   0,
+   15
+  ],
+  "coach_plan": "roll-4-5",
+  "coach_shops_differ": 10,
+  "coach_actions_differ": 1,
+  "any_fight_lineup_differs": 4,
+  "coach_rounds_differ": 1,
+  "coach_survival_differs": 0,
+  "per_seed": [
+   {
+    "seed": 0,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": true,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -5
+     ],
+     [
+      false,
+      -5
+     ]
+    ]
+   },
+   {
+    "seed": 1,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -6
+     ],
+     [
+      false,
+      -6
+     ]
+    ]
+   },
+   {
+    "seed": 2,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -9
+     ],
+     [
+      false,
+      -9
+     ]
+    ]
+   },
+   {
+    "seed": 3,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -3
+     ],
+     [
+      false,
+      -3
+     ]
+    ]
+   },
+   {
+    "seed": 4,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -6
+     ],
+     [
+      false,
+      -6
+     ]
+    ]
+   },
+   {
+    "seed": 5,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": true,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   },
+   {
+    "seed": 6,
+    "coach_shops_differ": true,
+    "coach_actions_differ": true,
+    "any_fight_lineup_differs": true,
+    "coach_rounds_differ": true,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -13
+     ]
+    ]
+   },
+   {
+    "seed": 7,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -3
+     ],
+     [
+      false,
+      -3
+     ]
+    ]
+   },
+   {
+    "seed": 8,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -4
+     ],
+     [
+      false,
+      -4
+     ]
+    ]
+   },
+   {
+    "seed": 9,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": true,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -7
+     ],
+     [
+      false,
+      -7
+     ]
+    ]
+   },
+   {
+    "seed": 10,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   },
+   {
+    "seed": 11,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   },
+   {
+    "seed": 12,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -9
+     ],
+     [
+      false,
+      -9
+     ]
+    ]
+   },
+   {
+    "seed": 13,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -3
+     ],
+     [
+      false,
+      -3
+     ]
+    ]
+   },
+   {
+    "seed": 14,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -9
+     ],
+     [
+      false,
+      -9
+     ]
+    ]
+   },
+   {
+    "seed": 15,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   }
+  ]
+ },
+ "reserved": {
+  "coach_opening_observation_identical": true,
+  "seeds": [
+   0,
+   15
+  ],
+  "coach_plan": "roll-4-5",
+  "coach_shops_differ": 6,
+  "coach_actions_differ": 0,
+  "any_fight_lineup_differs": 0,
+  "coach_rounds_differ": 0,
+  "coach_survival_differs": 0,
+  "per_seed": [
+   {
+    "seed": 0,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -5
+     ],
+     [
+      false,
+      -5
+     ]
+    ]
+   },
+   {
+    "seed": 1,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -6
+     ],
+     [
+      false,
+      -6
+     ]
+    ]
+   },
+   {
+    "seed": 2,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -9
+     ],
+     [
+      false,
+      -9
+     ]
+    ]
+   },
+   {
+    "seed": 3,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -3
+     ],
+     [
+      false,
+      -3
+     ]
+    ]
+   },
+   {
+    "seed": 4,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -6
+     ],
+     [
+      false,
+      -6
+     ]
+    ]
+   },
+   {
+    "seed": 5,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   },
+   {
+    "seed": 6,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   },
+   {
+    "seed": 7,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -3
+     ],
+     [
+      false,
+      -3
+     ]
+    ]
+   },
+   {
+    "seed": 8,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -4
+     ],
+     [
+      false,
+      -4
+     ]
+    ]
+   },
+   {
+    "seed": 9,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -7
+     ],
+     [
+      false,
+      -7
+     ]
+    ]
+   },
+   {
+    "seed": 10,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   },
+   {
+    "seed": 11,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   },
+   {
+    "seed": 12,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -9
+     ],
+     [
+      false,
+      -9
+     ]
+    ]
+   },
+   {
+    "seed": 13,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -3
+     ],
+     [
+      false,
+      -3
+     ]
+    ]
+   },
+   {
+    "seed": 14,
+    "coach_shops_differ": false,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -9
+     ],
+     [
+      false,
+      -9
+     ]
+    ]
+   },
+   {
+    "seed": 15,
+    "coach_shops_differ": true,
+    "coach_actions_differ": false,
+    "any_fight_lineup_differs": false,
+    "coach_rounds_differ": false,
+    "coach_outcome": [
+     [
+      false,
+      -10
+     ],
+     [
+      false,
+      -10
+     ]
+    ]
+   }
+  ]
+ }
+}
