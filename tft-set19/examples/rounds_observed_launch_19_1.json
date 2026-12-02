@@ -1,0 +1,1152 @@
+{
+ "record": "launch-round-transitions.json",
+ "seed": 19,
+ "rows": [
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6",
+   "field": "button price",
+   "observed": 4,
+   "model": 4,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 1",
+   "field": "gold change",
+   "observed": -4,
+   "model": -4,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 1",
+   "field": "gold",
+   "observed": 54,
+   "model": 54,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 1",
+   "field": "xp",
+   "observed": 44,
+   "model": 44,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 1",
+   "field": "level",
+   "observed": 8,
+   "model": 8,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 1",
+   "field": "shop unchanged (same five positions)",
+   "observed": [
+    "DA_Swain19",
+    null,
+    "DA_Xayah19",
+    "DA_Lux19",
+    "DA_Syndra19"
+   ],
+   "model": [
+    "DA_Swain19",
+    null,
+    "DA_Xayah19",
+    "DA_Lux19",
+    "DA_Syndra19"
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 2",
+   "field": "gold change",
+   "observed": -4,
+   "model": -4,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 2",
+   "field": "gold",
+   "observed": 50,
+   "model": 50,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 2",
+   "field": "xp",
+   "observed": 48,
+   "model": 48,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 2",
+   "field": "level",
+   "observed": 8,
+   "model": 8,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "buy_xp",
+   "where": "match B 4-6, purchase 2",
+   "field": "shop unchanged (same five positions)",
+   "observed": [
+    "DA_Swain19",
+    null,
+    "DA_Xayah19",
+    "DA_Lux19",
+    "DA_Syndra19"
+   ],
+   "model": [
+    "DA_Swain19",
+    null,
+    "DA_Xayah19",
+    "DA_Lux19",
+    "DA_Syndra19"
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6",
+   "field": "button price",
+   "observed": 2,
+   "model": 2,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 0",
+   "field": "occupied slots",
+   "observed": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "model": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 0 -> 1 (refresh)",
+   "field": "gold change",
+   "observed": -2,
+   "model": -2,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 0 -> 1 (refresh)",
+   "field": "gold",
+   "observed": 5,
+   "model": 5,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 0 -> 1 (refresh)",
+   "field": "occupied slots",
+   "observed": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "model": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 0 -> 1 (refresh)",
+   "field": "offer identities changed",
+   "observed": true,
+   "model": true,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 0 -> 1 (refresh)",
+   "field": "level / xp",
+   "observed": [
+    9,
+    2
+   ],
+   "model": [
+    9,
+    2
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 1 -> 2 (no action)",
+   "field": "gold change",
+   "observed": 0,
+   "model": 0,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 1 -> 2 (no action)",
+   "field": "gold",
+   "observed": 5,
+   "model": 5,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 1 -> 2 (no action)",
+   "field": "occupied slots",
+   "observed": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "model": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 1 -> 2 (no action)",
+   "field": "offer identities changed",
+   "observed": false,
+   "model": false,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 1 -> 2 (no action)",
+   "field": "level / xp",
+   "observed": [
+    9,
+    2
+   ],
+   "model": [
+    9,
+    2
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 2 -> 3 (refresh)",
+   "field": "gold change",
+   "observed": -2,
+   "model": -2,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 2 -> 3 (refresh)",
+   "field": "gold",
+   "observed": 3,
+   "model": 3,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 2 -> 3 (refresh)",
+   "field": "occupied slots",
+   "observed": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "model": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 2 -> 3 (refresh)",
+   "field": "offer identities changed",
+   "observed": true,
+   "model": true,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, sample 2 -> 3 (refresh)",
+   "field": "level / xp",
+   "observed": [
+    9,
+    2
+   ],
+   "model": [
+    9,
+    2
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6, final",
+   "field": "Buy XP available at 3 gold",
+   "observed": false,
+   "model": false,
+   "status": "match",
+   "kind": "direct",
+   "note": "paid-actions.png shows the 4-gold button greyed at 3 gold"
+  },
+  {
+   "check": "paid_refresh",
+   "where": "match A 4-6",
+   "field": "pool and shop copy accounting errors",
+   "observed": [],
+   "model": [],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-5",
+   "field": "HP before the fight",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-5",
+   "field": "HP after settlement",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-5",
+   "field": "streak on the before side",
+   "observed": {
+    "type": "win",
+    "length": 2
+   },
+   "model": {
+    "type": "win",
+    "length": 2
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-5",
+   "field": "HP after a second settle call",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": "settle_combat is idempotent"
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-5",
+   "field": "HP after restore + round start",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-5",
+   "field": "streak after restore + round start",
+   "observed": {
+    "type": "win",
+    "length": 2
+   },
+   "model": {
+    "type": "win",
+    "length": 2
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-6",
+   "field": "HP before the fight",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-6",
+   "field": "HP after settlement",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-6",
+   "field": "streak on the before side",
+   "observed": {
+    "type": "win",
+    "length": 3
+   },
+   "model": {
+    "type": "win",
+    "length": 3
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-6",
+   "field": "HP after a second settle call",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": "settle_combat is idempotent"
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-6",
+   "field": "HP after restore + round start",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match A 4-6",
+   "field": "streak after restore + round start",
+   "observed": {
+    "type": "win",
+    "length": 3
+   },
+   "model": {
+    "type": "win",
+    "length": 3
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "checkpoint reproduces the before HUD (gold, HP, streak, level, XP)",
+   "observed": [
+    11,
+    66,
+    {
+     "type": "win",
+     "length": 2
+    },
+    9,
+    0
+   ],
+   "model": [
+    11,
+    66,
+    {
+     "type": "win",
+     "length": 2
+    },
+    9,
+    0
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "round label",
+   "observed": "4-6",
+   "model": "4-6",
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "level",
+   "observed": 9,
+   "model": 9,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "XP change (auto XP)",
+   "observed": 2,
+   "model": 2,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "HP unchanged at the boundary",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "streak unchanged at the boundary",
+   "observed": {
+    "type": "win",
+    "length": 2
+   },
+   "model": {
+    "type": "win",
+    "length": 2
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "shop cards changed",
+   "observed": true,
+   "model": true,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "net visible gold change",
+   "observed": 7,
+   "model": 7,
+   "status": "match",
+   "kind": "assumed decomposition",
+   "note": "model = interest 1 + passive_income 5 + streak_gold 1; record income_breakdown is null"
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-5 -> 4-6",
+   "field": "net visible gold change, previous streak table",
+   "observed": 7,
+   "model": 6,
+   "status": "mismatch",
+   "kind": "assumed decomposition (previous table)",
+   "note": "streak win 2: previous table pays 0, current 1"
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "checkpoint reproduces the before HUD (gold, HP, streak, level, XP)",
+   "observed": [
+    8,
+    66,
+    {
+     "type": "win",
+     "length": 3
+    },
+    9,
+    2
+   ],
+   "model": [
+    8,
+    66,
+    {
+     "type": "win",
+     "length": 3
+    },
+    9,
+    2
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "round label",
+   "observed": "4-7",
+   "model": "4-7",
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "level",
+   "observed": 9,
+   "model": 9,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "XP change (auto XP)",
+   "observed": 2,
+   "model": 2,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "HP unchanged at the boundary",
+   "observed": 66,
+   "model": 66,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "streak unchanged at the boundary",
+   "observed": {
+    "type": "win",
+    "length": 3
+   },
+   "model": {
+    "type": "win",
+    "length": 3
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "shop cards changed",
+   "observed": true,
+   "model": true,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "net visible gold change",
+   "observed": 6,
+   "model": 6,
+   "status": "match",
+   "kind": "assumed decomposition",
+   "note": "model = passive_income 5 + streak_gold 1; record income_breakdown is null"
+  },
+  {
+   "check": "boundary",
+   "where": "match A 4-6 -> 4-7",
+   "field": "net visible gold change, previous streak table",
+   "observed": 6,
+   "model": 6,
+   "status": "match",
+   "kind": "assumed decomposition (previous table)",
+   "note": "streak win 3: previous table pays 1, current 1"
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-5",
+   "field": "HP before the fight",
+   "observed": 88,
+   "model": 88,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-5",
+   "field": "HP after settlement",
+   "observed": 79,
+   "model": 79,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-5",
+   "field": "streak on the before side",
+   "observed": {
+    "type": "loss",
+    "length": 1
+   },
+   "model": {
+    "type": "loss",
+    "length": 1
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-5",
+   "field": "HP after a second settle call",
+   "observed": 79,
+   "model": 79,
+   "status": "match",
+   "kind": "direct",
+   "note": "settle_combat is idempotent"
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-5",
+   "field": "HP after restore + round start",
+   "observed": 79,
+   "model": 79,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-5",
+   "field": "streak after restore + round start",
+   "observed": {
+    "type": "loss",
+    "length": 1
+   },
+   "model": {
+    "type": "loss",
+    "length": 1
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-6",
+   "field": "HP before the fight",
+   "observed": 79,
+   "model": 79,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-6",
+   "field": "HP after settlement",
+   "observed": 71,
+   "model": 71,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-6",
+   "field": "streak on the before side",
+   "observed": {
+    "type": "loss",
+    "length": 2
+   },
+   "model": {
+    "type": "loss",
+    "length": 2
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-6",
+   "field": "HP after a second settle call",
+   "observed": 71,
+   "model": 71,
+   "status": "match",
+   "kind": "direct",
+   "note": "settle_combat is idempotent"
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-6",
+   "field": "HP after restore + round start",
+   "observed": 71,
+   "model": 71,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "hp_path",
+   "where": "match B 4-6",
+   "field": "streak after restore + round start",
+   "observed": {
+    "type": "loss",
+    "length": 2
+   },
+   "model": {
+    "type": "loss",
+    "length": 2
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "checkpoint reproduces the before HUD (gold, HP, streak, level, XP)",
+   "observed": [
+    77,
+    79,
+    {
+     "type": "loss",
+     "length": 1
+    },
+    8,
+    6
+   ],
+   "model": [
+    77,
+    79,
+    {
+     "type": "loss",
+     "length": 1
+    },
+    8,
+    6
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "round label",
+   "observed": "4-6",
+   "model": "4-6",
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "level",
+   "observed": 8,
+   "model": 8,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "XP change (auto XP)",
+   "observed": 2,
+   "model": 2,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "HP unchanged at the boundary",
+   "observed": 79,
+   "model": 79,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "streak unchanged at the boundary",
+   "observed": {
+    "type": "loss",
+    "length": 1
+   },
+   "model": {
+    "type": "loss",
+    "length": 1
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "shop cards changed",
+   "observed": true,
+   "model": true,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "net visible gold change",
+   "observed": 10,
+   "model": 10,
+   "status": "match",
+   "kind": "assumed decomposition",
+   "note": "model = interest 5 + passive_income 5; record income_breakdown is null"
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-5 -> 4-6",
+   "field": "net visible gold change, previous streak table",
+   "observed": 10,
+   "model": 10,
+   "status": "match",
+   "kind": "assumed decomposition (previous table)",
+   "note": "streak loss 1: previous table pays 0, current 0"
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "checkpoint reproduces the before HUD (gold, HP, streak, level, XP)",
+   "observed": [
+    51,
+    71,
+    {
+     "type": "loss",
+     "length": 2
+    },
+    8,
+    48
+   ],
+   "model": [
+    51,
+    71,
+    {
+     "type": "loss",
+     "length": 2
+    },
+    8,
+    48
+   ],
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "round label",
+   "observed": "4-7",
+   "model": "4-7",
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "level",
+   "observed": 8,
+   "model": 8,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "XP change (auto XP)",
+   "observed": 2,
+   "model": 2,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "HP unchanged at the boundary",
+   "observed": 71,
+   "model": 71,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "streak unchanged at the boundary",
+   "observed": {
+    "type": "loss",
+    "length": 2
+   },
+   "model": {
+    "type": "loss",
+    "length": 2
+   },
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "shop cards changed",
+   "observed": true,
+   "model": true,
+   "status": "match",
+   "kind": "direct",
+   "note": ""
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "net visible gold change",
+   "observed": 11,
+   "model": 11,
+   "status": "match",
+   "kind": "assumed decomposition",
+   "note": "model = interest 5 + passive_income 5 + streak_gold 1; record income_breakdown is null"
+  },
+  {
+   "check": "boundary",
+   "where": "match B 4-6 -> 4-7",
+   "field": "net visible gold change, previous streak table",
+   "observed": 11,
+   "model": 10,
+   "status": "mismatch",
+   "kind": "assumed decomposition (previous table)",
+   "note": "streak loss 2: previous table pays 0, current 1"
+  }
+ ],
+ "direct": {
+  "match": 82,
+  "total": 82
+ },
+ "decomposition": {
+  "assumed decomposition": {
+   "match": 4,
+   "total": 4
+  },
+  "assumed decomposition (previous table)": {
+   "match": 2,
+   "total": 4
+  }
+ }
+}

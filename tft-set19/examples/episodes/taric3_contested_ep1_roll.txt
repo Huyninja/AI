@@ -9,34 +9,36 @@ Status  : done at 4-7
     [  1] planning   refresh            -2 ->  26 gold  shop=['DA_Taric19', 'DA_Zoe19', 'DA_Qiyana19', 'DA_Senna19', 'DA_Draven19'] sightings=[{'slot': 0, 'champion': 'DA_Taric19', 'buyable': True, 'why_not': None}]
     [  2] planning   refresh            -2 ->  24 gold  shop=['DA_Zoe19', 'DA_Yunara19', 'DA_19_Ahri', 'DA_Amumu19', 'DA_Yunara19'] sightings=[{'slot': 2, 'champion': 'DA_19_Ahri', 'buyable': True, 'why_not': None}]
     [  3] planning   buy                -4 ->  20 gold  champion=DA_19_Ahri slot=2 copies_after=3 stars_before=[1, 1] stars_after=[2] bench_free_after=2
-    [  4] settlement combat_result      +0 ->  20 gold  result=win counted_as=win hp_change=0 hp_after=40
-    [  5] settlement pvp_win_gold       +1 ->  21 gold  
-    [  6] settlement interest           +2 ->  23 gold  basis_gold=21
-    [  7] settlement passive_income     +5 ->  28 gold  
-    [  8] settlement streak_gold        +0 ->  28 gold  streak={'type': 'win', 'length': 1}
-    [  9] settlement auto_xp            +0 ->  28 gold  level=[8, 8] xp=[10, 12]
-    [ 10] settlement free_shop          +0 ->  28 gold  shop=['DA_Annie19', 'DA_Lillia19', 'DA_Katarina19', 'DA_Draven19', 'DA_Malzahar19']
+    [  4] combat     combat_result      +0 ->  20 gold  result=win counted_as=win hp_change=0 hp_after=40 source=simulated
+    [  5] combat     pvp_win_gold       +1 ->  21 gold  
+    [  6] round_start interest           +2 ->  23 gold  basis_gold=21
+    [  7] round_start passive_income     +5 ->  28 gold  
+    [  8] round_start streak_gold        +0 ->  28 gold  streak={'type': 'win', 'length': 1}
+    [  9] round_start auto_xp            +0 ->  28 gold  level=[8, 8] xp=[10, 12]
+    [ 10] round_start free_shop          +0 ->  28 gold  shop=['DA_Annie19', 'DA_Lillia19', 'DA_Katarina19', 'DA_Draven19', 'DA_Malzahar19']
     combat: DA_19_Ahri 2* @r1c3, DA_Taric19 1* @r1c4 vs DA_Taric19 3* @r1c4 -> win (elimination, 31.50 s; replay: fight --seed 19 --trial 10 --timing-profile live)
+    checkpoint after combat (boundary 'before'): 21 gold, 40 HP, streak win 1, level 8 (10 XP)
     settlement: HP 40 -> 40 (+0); streak loss 2 -> win 1; gold 20 -> 28; level/XP [8, 10] -> [8, 12]; shop: free refresh
     rules used: auto_xp_per_round (assumption), eliminated_at_hp (assumption), interest_basis (assumption), interest_cap (assumption), interest_per_gold (assumption), passive_income (assumption), pvp_win_gold (assumption), shop_lock (assumption), streak_gold (assumption), transition_order (assumption)
 
 --- 4-6 planning: 28 gold, level 8 (12/68 XP), 40 HP, streak win 1
     board DA_19_Ahri 2*, DA_Taric19 1* | bench none (2 free) | shop ['DA_Annie19', 'DA_Lillia19', 'DA_Katarina19', 'DA_Draven19', 'DA_Malzahar19']
     copies: Ahri mine 3, opponents 3, my shop 0, pool 4; Taric mine 1, opponents 9, my shop 0, pool 20; Karthus mine 0, opponents 3, my shop 0, pool 22; Neeko mine 0, opponents 0, my shop 0, pool 30
-    [ 11] settlement combat_result      +0 ->  28 gold  result=win counted_as=win hp_change=0 hp_after=40
-    [ 12] settlement pvp_win_gold       +1 ->  29 gold  
-    [ 13] settlement interest           +2 ->  31 gold  basis_gold=29
-    [ 14] settlement passive_income     +5 ->  36 gold  
-    [ 15] settlement streak_gold        +0 ->  36 gold  streak={'type': 'win', 'length': 2}
-    [ 16] settlement auto_xp            +0 ->  36 gold  level=[8, 8] xp=[12, 14]
-    [ 17] settlement free_shop          +0 ->  36 gold  shop=['DA_Xayah19', 'DA_Kaisa19', 'DA_Kaisa19', 'DA_Viego19', 'DA_Varus19']
+    [ 11] combat     combat_result      +0 ->  28 gold  result=win counted_as=win hp_change=0 hp_after=40 source=simulated
+    [ 12] combat     pvp_win_gold       +1 ->  29 gold  
+    [ 13] round_start interest           +2 ->  31 gold  basis_gold=29
+    [ 14] round_start passive_income     +5 ->  36 gold  
+    [ 15] round_start streak_gold        +1 ->  37 gold  streak={'type': 'win', 'length': 2}
+    [ 16] round_start auto_xp            +0 ->  37 gold  level=[8, 8] xp=[12, 14]
+    [ 17] round_start free_shop          +0 ->  37 gold  shop=['DA_Xayah19', 'DA_Kaisa19', 'DA_Kaisa19', 'DA_Viego19', 'DA_Varus19']
     combat: DA_19_Ahri 2* @r1c3, DA_Taric19 1* @r1c4 vs DA_Karthus19 2* @r1c4 -> win (elimination, 10.50 s; replay: fight --seed 19 --trial 11 --timing-profile live)
-    settlement: HP 40 -> 40 (+0); streak win 1 -> win 2; gold 28 -> 36; level/XP [8, 12] -> [8, 14]; shop: free refresh
+    checkpoint after combat (boundary 'before'): 29 gold, 40 HP, streak win 2, level 8 (12 XP)
+    settlement: HP 40 -> 40 (+0); streak win 1 -> win 2; gold 28 -> 37; level/XP [8, 12] -> [8, 14]; shop: free refresh
     rules used: auto_xp_per_round (assumption), eliminated_at_hp (assumption), interest_basis (assumption), interest_cap (assumption), interest_per_gold (assumption), passive_income (assumption), pvp_win_gold (assumption), shop_lock (assumption), streak_gold (assumption), transition_order (assumption)
 
 Round ledgers (opening gold + entries = closing gold):
   4-5: 30 -2 refresh -2 refresh -2 refresh -4 buy +1 pvp_win_gold +2 interest +5 passive_income = 28 (balanced)
-  4-6: 28 +1 pvp_win_gold +2 interest +5 passive_income = 36 (balanced)
-Final state at 4-7 (done): 36 gold, level 8 (14/68 XP), 40 HP, streak win 2; board DA_19_Ahri 2*, DA_Taric19 1*; bench none (2 free); shop ['DA_Xayah19', 'DA_Kaisa19', 'DA_Kaisa19', 'DA_Viego19', 'DA_Varus19']
+  4-6: 28 +1 pvp_win_gold +2 interest +5 passive_income +1 streak_gold = 37 (balanced)
+Final state at 4-7 (done): 37 gold, level 8 (14/68 XP), 40 HP, streak win 2; board DA_19_Ahri 2*, DA_Taric19 1*; bench none (2 free); shop ['DA_Xayah19', 'DA_Kaisa19', 'DA_Kaisa19', 'DA_Viego19', 'DA_Varus19']
 Settlement values are assumptions (rulesets/episode_rules_19_1.json); fixture overrides: none.
 JSON written to examples/episodes/taric3_contested_ep1_roll.json

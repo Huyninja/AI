@@ -47,9 +47,15 @@ def render_episode(ep: Episode) -> str:
         rec = ep.settlements.get(stage)
         if rec:
             c = rec["combat"]
-            L.append(f"    combat: {c['board']} vs {c['opponent']} -> {rec['result']} ({c['end_reason']}, "
-                     f"{c['duration']:.2f} s; replay: fight --seed {c['combat_seed']} --trial {c['combat_trial']} "
-                     f"--timing-profile {c['timing_profile']})")
+            if c["source"] == "simulated":
+                L.append(f"    combat: {c['board']} vs {c['opponent']} -> {rec['result']} ({c['end_reason']}, "
+                         f"{c['duration']:.2f} s; replay: fight --seed {c['combat_seed']} --trial {c['combat_trial']} "
+                         f"--timing-profile {c['timing_profile']})")
+            else:
+                L.append(f"    combat: {c['source']}: {rec['result']} {c['outcome']}")
+            b = rec["boundary_before"]
+            L.append(f"    checkpoint after combat (boundary 'before'): {b['gold']} gold, {b['hp']} HP, streak "
+                     f"{b['streak']['type']} {b['streak']['length']}, level {b['level']} ({b['xp']} XP)")
             L.append(f"    settlement: HP {rec['hp_before']} -> {rec['hp_after']} ({rec['hp_change']:+d}); streak "
                      f"{rec['streak_before']['type']} {rec['streak_before']['length']} -> {rec['streak_after']['type']} "
                      f"{rec['streak_after']['length']}; gold {rec['gold_before']} -> {rec['gold_after']}; level/XP "
@@ -90,7 +96,10 @@ def cmd_episode(args) -> int:
         pol = POLICIES[args.policy]
         kw = _policy_kw(args)
         while not ep.done and (args.stop_after is None or len(ep.actions) < args.stop_after):
-            ep.step(pol(ep.observation(), ep.spec.target, ep.spec.goal, **kw))
+            if ep.phase == "combat_settled":
+                ep.step({"type": "continue"})
+            else:
+                ep.step(pol(ep.observation(), ep.spec.target, ep.spec.goal, **kw))
     print(render_episode(ep))
     if args.save:
         Path(args.save).write_text(json.dumps(ep.save(), indent=1) + "\n", encoding="utf-8")

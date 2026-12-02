@@ -20,7 +20,7 @@ from .report import render
 from .ruleset import RulesetError, load_ruleset
 from .scenario import ScenarioError, load_scenario
 from .combat import cli as combat_cli
-from . import advisor, episode_cli, observed
+from . import advisor, episode_cli, launch_rounds, observed
 from .episode import EpisodeError
 
 
@@ -173,6 +173,7 @@ def build_parser() -> argparse.ArgumentParser:
     advisor.add_parser(sub)
     episode_cli.add_parsers(sub)
     observed.add_parser(sub)
+    launch_rounds.add_parser(sub)
     return p
 
 

@@ -415,7 +415,7 @@ See [research/combat-19.1/roll-vs-hold-taric3.md](research/combat-19.1/roll-vs-h
 
 `episode` plays one scripted two-round episode from the Ahri pair vs Taric 3★ fixture. The player chooses one legal action at a time (hold, refresh, buy, buy XP, lock or unlock). The fielded board is derived from the holdings, both rounds are fought with the combat engine, and each round is settled with a traceable, idempotent record. Every settlement value is a labelled assumption.
 
-`episode-compare` runs hold and roll paired by episode. `economy-observed` checks a recorded economy transition separately from the episode.
+`episode-compare` runs hold and roll paired by episode. `rounds-observed` replays Codex's 19.1 launch observations through the episode code (XP purchases, paid refreshes, HP paths and four round boundaries). `economy-observed` checks a generic recorded economy transition separately from the episode.
 
 ```bash
 python -m tft_set19 episode episodes/ahri_pair_vs_taric3_4-5_to_4-6.json --policy roll --episode 1

@@ -313,7 +313,7 @@ class Episode:
                           "fits": place, "buyable": s.gold >= price and place,
                           "combines_on_buy": cp.combine_free and sum(1 for u in s.units if u[0] == c and u[1] == 1) >= 2})
         obs["shop_slots"] = slots
-        if not self.done:
+        if self.phase == "planning":
             r = self.spec.rounds[self.round]
             obs["next_opponent"] = {"stage": r.stage, "board": r.opponent.describe(), "source": "scripted fixture"}
             obs["fielded_board"] = self.fielded_board().describe()
@@ -325,6 +325,8 @@ class Episode:
     def legal_actions(self) -> list[dict[str, Any]]:
         if self.done:
             return []
+        if self.phase == "combat_settled":
+            return [{"type": "continue"}]
         s, cp = self.shop, self.spec.cp
         acts: list[dict[str, Any]] = [{"type": "hold"}]
         if s.gold >= cp.refresh_cost:
@@ -402,7 +404,9 @@ class Episode:
             s.locked = t == "lock"
             self._log("planning", t, 0)
         elif t == "hold":
-            self.settle(self.stage)
+            self.settle_combat(self.stage)
+        elif t == "continue":
+            self.start_next_round(self.stage)
         return self.observation()
 
     # ---- combat and settlement ---------------------------------------------
@@ -410,129 +414,184 @@ class Episode:
         return 10 * self.episode + r
 
     def settle(self, stage: str | None = None) -> dict[str, Any]:
-        """Fight and settle ``stage`` (default: the current round). Settling a round twice returns the first record."""
+        """Both settlement parts for ``stage`` (default: the current round). Idempotent."""
+        stage = stage or self.stage
+        rec = self.settle_combat(stage) if stage not in self.settlements else self.settlements[stage]
+        if not rec["eliminated"]:
+            self.start_next_round(stage)
+        return self.settlements[stage]
+
+    def _rule(self, rec: dict[str, Any], name: str) -> Any:
+        rec["rules_used"][name] = self.spec.rule_status[name]
+        if name in self.spec.overrides:
+            rec["fixture_overrides"][name] = self.spec.overrides[name]
+        return self.spec.rules[name]
+
+    def settle_combat(self, stage: str | None = None, outcome: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Part 1, at the end of the round's combat: result, HP, PvP win gold, streak, elimination.
+
+        Afterwards the episode is at the ``combat_settled`` checkpoint: the HUD state the launch footage shows
+        on the *before* side of a round boundary (damage taken, new streak already displayed).
+
+        ``outcome`` feeds a known result instead of simulating the fight:
+        ``{"result": "win"|"loss"|"draw", "hp_loss": n}`` applies that loss and the usual streak and win-gold
+        rules; ``{"result": ..., "already_applied": true}`` marks a checkpoint whose HP, streak and gold
+        already include the fight (an observed boundary), so nothing is applied again.
+        A second call for the same stage returns the first record and changes nothing.
+        """
         stage = stage or self.stage
         if stage in self.settlements:
             return self.settlements[stage]
-        if self.done or stage != self.stage:
+        if self.phase != "planning" or stage != self.stage:
             raise EpisodeError(f"cannot settle {stage}: the episode is at {self.stage} ({self.phase})")
+        self._settling = stage
+        try:
+            return self._settle_combat(stage, outcome)
+        finally:
+            self._settling = None
+
+    def _settle_combat(self, stage: str, outcome: dict[str, Any] | None) -> dict[str, Any]:
+        s = self.shop
         r = self.round
         rnd = self.spec.rounds[r]
         before = self.snapshot()
         first_seq = len(self.ledger)
-        used: dict[str, str] = {}
-        self._settling = stage
-        try:
-            return self._settle(stage, r, rnd, before, first_seq, used)
-        finally:
-            self._settling = None
-
-    def _settle(self, stage, r, rnd, before, first_seq, used) -> dict[str, Any]:
-        R = self.spec.rules
-        s = self.shop
-
-        def rule(name: str) -> Any:
-            used[name] = self.spec.rule_status[name]
-            return R[name]
-
-        board = self.fielded_board()
-        trial = self.combat_trial(r)
-        res = run_fight(board, rnd.opponent, self.units_db, self.combat_rules, seed=self.seed, trial=trial)
-        if res.winner == "blue":
-            result = "win"
-        elif res.winner == "red":
-            result = "loss"
+        rec: dict[str, Any] = {"stage": stage, "rules_used": {}, "fixture_overrides": {},
+                               "planning_opening": self.openings.get(stage), "planning_close": before}
+        rule = lambda name: self._rule(rec, name)  # noqa: E731
+        applied = True
+        if outcome is None:
+            board = self.fielded_board()
+            trial = self.combat_trial(r)
+            res = run_fight(board, rnd.opponent, self.units_db, self.combat_rules, seed=self.seed, trial=trial)
+            result = {"blue": "win", "red": "loss"}.get(res.winner, "draw")
+            enemy_left = [u for u in res.units if u["unit"].startswith("red:") and u["alive"]]
+            combat = {"source": "simulated", "opponent": rnd.opponent.describe(), "opponent_file": rnd.opponent_file,
+                      "board": board.describe(), "board_units": [dataclasses.asdict(p) for p in board.units],
+                      "winner": res.winner, "end_reason": res.end_reason, "duration": res.duration,
+                      "survivors": res.survivors, "combat_seed": self.seed, "combat_trial": trial,
+                      "timing_profile": self.combat_rules.timing_profile}
         else:
-            result = "draw"
+            result = outcome["result"]
+            if result not in ("win", "loss", "draw"):
+                raise EpisodeError(f"fed outcome result must be win, loss or draw, got {result!r}")
+            applied = not outcome.get("already_applied", False)
+            enemy_left = []
+            combat = {"source": "fed outcome" if applied else "observed checkpoint (already applied)",
+                      "outcome": dict(outcome), "board": self.fielded_board().describe(),
+                      "board_units": [dataclasses.asdict(p) for p in self.fielded_board().units],
+                      "opponent": rnd.opponent.describe()}
         as_result = rule("draw_counts_as") if result == "draw" else result
-        enemy_left = [u for u in res.units if u["unit"].startswith("red:") and u["alive"]]
-        combat = {"opponent": rnd.opponent.describe(), "opponent_file": rnd.opponent_file,
-                  "board": board.describe(), "board_units": [dataclasses.asdict(p) for p in board.units],
-                  "winner": res.winner, "end_reason": res.end_reason, "duration": res.duration,
-                  "survivors": res.survivors, "combat_seed": self.seed, "combat_trial": trial,
-                  "timing_profile": self.combat_rules.timing_profile}
-        # damage
-        dmg = 0
-        parts = []
-        if as_result == "loss":
-            stage_major = stage.split("-")[0]
-            base = int(rule("stage_damage")[stage_major])
-            per = rule("unit_damage_by_star")
-            units_dmg = [int(per[str(u["star"])]) for u in enemy_left]
-            dmg = base + sum(units_dmg)
-            parts = [{"stage_damage": base}] + [{"unit": u["unit"], "damage": d} for u, d in zip(enemy_left, units_dmg)]
+        dmg, parts = 0, []
+        if applied and as_result == "loss":
+            if outcome is not None and "hp_loss" in outcome:
+                dmg = int(outcome["hp_loss"])
+                parts = [{"fed_hp_loss": dmg}]
+            else:
+                base = int(rule("stage_damage")[stage.split("-")[0]])
+                per = rule("unit_damage_by_star")
+                units_dmg = [int(per[str(u["star"])]) for u in enemy_left]
+                dmg = base + sum(units_dmg)
+                parts = [{"stage_damage": base}] + [{"unit": u["unit"], "damage": d} for u, d in zip(enemy_left, units_dmg)]
         hp_before = self.hp
         self.hp -= dmg
-        self._log("settlement", "combat_result", 0, result=result, counted_as=as_result, hp_change=-dmg,
-                  hp_after=self.hp, damage_parts=parts)
-        if as_result == "win":
+        self._log("combat", "combat_result", 0, result=result, counted_as=as_result, hp_change=-dmg, hp_after=self.hp,
+                  damage_parts=parts, source=combat["source"])
+        if applied and as_result == "win":
             g = int(rule("pvp_win_gold"))
             s.gold += g
-            self._log("settlement", "pvp_win_gold", g)
-        # streak
+            self._log("combat", "pvp_win_gold", g)
         streak_before = dict(self.streak)
-        kind = "win" if as_result == "win" else "loss"
-        if self.streak["type"] == kind:
-            self.streak["length"] += 1
-        else:
-            self.streak = {"type": kind, "length": 1}
+        if applied:
+            kind = "win" if as_result == "win" else "loss"
+            self.streak = ({"type": kind, "length": self.streak["length"] + 1} if self.streak["type"] == kind
+                           else {"type": kind, "length": 1})
         rule("transition_order")
-        shop_transition: dict[str, Any]
         if self.hp <= int(rule("eliminated_at_hp")):
             self.phase = "eliminated"
-            self._log("settlement", "eliminated", 0, hp_after=self.hp)
-            shop_transition = {"behavior": "none: eliminated", "shop_after": [self._ids(c) for c in s.shop]}
+            self._log("combat", "eliminated", 0, hp_after=self.hp)
         else:
+            self.phase = "combat_settled"
+        checkpoint = self.snapshot()
+        rec.update({
+            "result": result, "counted_as": as_result, "combat": combat,
+            "hp_before": hp_before, "hp_change": -dmg, "hp_after": self.hp, "damage_parts": parts,
+            "streak_before": streak_before, "streak_after": dict(self.streak),
+            "gold_before": before["gold"], "level_xp_before": [before["level"], before["xp"]],
+            "boundary_before": checkpoint, "eliminated": self.phase == "eliminated",
+            "transition": None, "ledger_seq": [first_seq, len(self.ledger)],
+            # filled by start_next_round; for an elimination they stay at the checkpoint
+            "gold_after": checkpoint["gold"], "level_xp_after": [checkpoint["level"], checkpoint["xp"]],
+            "shop_transition": {"behavior": "none: eliminated" if self.phase == "eliminated" else "pending",
+                                "shop_after": checkpoint["shop"]},
+            "state_after": checkpoint,
+        })
+        rec["gold_entries"] = [{"kind": e["kind"], "gold_delta": e["gold_delta"]}
+                               for e in self.ledger[first_seq:] if e["gold_delta"]]
+        self.settlements[stage] = rec
+        return rec
+
+    def start_next_round(self, stage: str | None = None) -> dict[str, Any]:
+        """Part 2, the round boundary: interest, base income, streak gold, auto XP, then the new shop
+        (free refresh, or the locked shop kept once). HP and streak are not touched here. Idempotent."""
+        stage = stage or self.stage
+        rec = self.settlements.get(stage)
+        if rec is None:
+            raise EpisodeError(f"{stage} has no combat settlement yet")
+        if rec["transition"] is not None or rec["eliminated"]:
+            return rec
+        if self.phase != "combat_settled" or stage != self.stage:
+            raise EpisodeError(f"cannot start the round after {stage}: the episode is at {self.stage} ({self.phase})")
+        self._settling = stage
+        try:
+            s = self.shop
+            rule = lambda name: self._rule(rec, name)  # noqa: E731
+            first_seq = len(self.ledger)
             basis = s.gold
             interest = min(basis // int(rule("interest_per_gold")), int(rule("interest_cap")))
             rule("interest_basis")
             s.gold += interest
-            self._log("settlement", "interest", interest, basis_gold=basis)
+            self._log("round_start", "interest", interest, basis_gold=basis)
             base = int(rule("passive_income"))
             s.gold += base
-            self._log("settlement", "passive_income", base)
+            self._log("round_start", "passive_income", base)
             table = rule("streak_gold")
             n = self.streak["length"]
             sg = int(table.get(str(n), table.get("6+", 0) if n >= 6 else 0))
             s.gold += sg
-            self._log("settlement", "streak_gold", sg, streak=dict(self.streak))
+            self._log("round_start", "streak_gold", sg, streak=dict(self.streak))
             lv, xp = s.level, s.xp
             s.add_xp(int(rule("auto_xp_per_round")))
-            self._log("settlement", "auto_xp", 0, level=[lv, s.level], xp=[xp, s.xp])
+            self._log("round_start", "auto_xp", 0, level=[lv, s.level], xp=[xp, s.xp])
             self.round += 1
-            if self.round >= len(self.spec.rounds):
-                self.phase = "done"
+            self.phase = "done" if self.round >= len(self.spec.rounds) else "planning"
             rule("shop_lock")
             if s.locked:
                 s.locked = False
                 shop_transition = {"behavior": "kept: shop was locked; lock released",
                                    "shop_after": [self._ids(c) for c in s.shop]}
-                self._log("settlement", "shop_kept_locked", 0, shop=shop_transition["shop_after"],
+                self._log("round_start", "shop_kept_locked", 0, shop=shop_transition["shop_after"],
                           sightings=self._sightings())
             else:
                 old = self._draw_shop(self.stage, paid=False)
                 shop_transition = {"behavior": "free refresh", "released": old,
                                    "shop_after": [self._ids(c) for c in s.shop]}
-                self._log("settlement", "free_shop", 0, released=old, shop=shop_transition["shop_after"],
+                self._log("round_start", "free_shop", 0, released=old, shop=shop_transition["shop_after"],
                           sightings=self._sightings())
+        finally:
+            self._settling = None
         after = self.snapshot()
         entries = self.ledger[first_seq:]
-        rec = {
-            "stage": stage, "result": result, "counted_as": as_result,
-            "hp_before": hp_before, "hp_change": -dmg, "hp_after": self.hp, "damage_parts": parts,
-            "streak_before": streak_before, "streak_after": dict(self.streak),
-            "gold_before": before["gold"], "gold_after": after["gold"],
-            "gold_entries": [{"kind": e["kind"], "gold_delta": e["gold_delta"]} for e in entries if e["gold_delta"]],
-            "level_xp_before": [before["level"], before["xp"]], "level_xp_after": [after["level"], after["xp"]],
-            "shop_transition": shop_transition, "combat": combat, "ledger_seq": [first_seq, len(self.ledger)],
-            "rules_used": dict(sorted(used.items())),
-            "fixture_overrides": {k: v for k, v in self.spec.overrides.items() if k in used},
-            "eliminated": self.phase == "eliminated", "state_after": after,
-            "planning_opening": self.openings.get(stage),
-        }
-        self.settlements[stage] = rec
+        rec["transition"] = {"entries": [{"kind": e["kind"], "gold_delta": e["gold_delta"]} for e in entries],
+                             "ledger_seq": [first_seq, len(self.ledger)], "boundary_after": after}
+        rec.update({"gold_after": after["gold"], "level_xp_after": [after["level"], after["xp"]],
+                    "shop_transition": shop_transition, "state_after": after,
+                    "ledger_seq": [rec["ledger_seq"][0], len(self.ledger)]})
+        rec["gold_entries"] = rec["gold_entries"] + [{"kind": e["kind"], "gold_delta": e["gold_delta"]}
+                                                     for e in entries if e["gold_delta"]]
+        rec["rules_used"] = dict(sorted(rec["rules_used"].items()))
         if not self.done:
-            self.openings[self.stage] = self.snapshot()
+            self.openings[self.stage] = after
         return rec
 
     # ---- summaries -------------------------------------------------------
@@ -622,9 +681,13 @@ POLICIES = {"hold": policy_hold, "roll": policy_roll}
 
 
 def play(ep: Episode, policy, max_steps: int = 500, **kw: Any) -> Episode:
+    """Run a scripted player; at each round boundary checkpoint it continues to the next round."""
     for _ in range(max_steps):
         if ep.done:
             return ep
+        if ep.phase == "combat_settled":
+            ep.step({"type": "continue"})
+            continue
         ep.step(policy(ep.observation(), ep.spec.target, ep.spec.goal, **kw))
     raise EpisodeError("policy did not finish the episode")
 

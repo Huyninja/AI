@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "set": 19,
+  "patch_context": "19.1 launch day (Korean PC broadcasts); executable build not visible",
+  "mode": "observed_round_transition",
+  "source_quality": "720p original replay rendition, reported times are seconds from start",
+  "boundary_definition": "Last sampled second in prior round after combat settlement, then first next-round HUD sample. HP loss compares a separate before-fight reading to the settled reading.",
+  "uses": "Field-level validation only. Match-specific total gold changes include any coincident effects. Unknown income components are null. Synthetic scenario boards, RNG and offers will differ.",
+  "sources": [
+    {
+      "vod_id": "16468804",
+      "replay": "https://chzzk.naver.com/video/16468804",
+      "published_kst": "2026-12-02",
+      "boundaries": [
+        {
+          "before": {
+            "vod_seconds": 10228,
+            "round": "4-5",
+            "level": 9,
+            "xp": 0,
+            "xp_hud_denominator": 68,
+            "gold": 11,
+            "player_hp": 66,
+            "streak": {
+              "kind": "win",
+              "length": 2
+            }
+          },
+          "after": {
+            "vod_seconds": 10229,
+            "round": "4-6",
+            "level": 9,
+            "xp": 2,
+            "xp_hud_denominator": 68,
+            "gold": 18,
+            "player_hp": 66,
+            "streak": {
+              "kind": "win",
+              "length": 2
+            }
+          },
+          "derived": {
+            "xp_delta": 2,
+            "net_visible_gold": 7,
+            "shop_cards_changed": true
+          },
+          "income_breakdown": null
+        },
+        {
+          "before": {
+            "vod_seconds": 10298,
+            "round": "4-6",
+            "level": 9,
+            "xp": 2,
+            "xp_hud_denominator": 68,
+            "gold": 8,
+            "player_hp": 66,
+            "streak": {
+              "kind": "win",
+              "length": 3
+            }
+          },
+          "after": {
+            "vod_seconds": 10299,
+            "round": "4-7",
+            "level": 9,
+            "xp": 4,
+            "xp_hud_denominator": 68,
+            "gold": 14,
+            "player_hp": 66,
+            "streak": {
+              "kind": "win",
+              "length": 3
+            }
+          },
+          "derived": {
+            "xp_delta": 2,
+            "net_visible_gold": 6,
+            "shop_cards_changed": true
+          },
+          "income_breakdown": null
+        }
+      ],
+      "round_results": [
+        {
+          "round": "4-5",
+          "result": "win",
+          "precombat": {
+            "vod_seconds": 10160,
+            "hp": 66
+          },
+          "settled": {
+            "vod_seconds": 10228,
+            "hp": 66
+          },
+          "hp_loss": 0
+        },
+        {
+          "round": "4-6",
+          "result": "win",
+          "precombat": {
+            "vod_seconds": 10229,
+            "hp": 66
+          },
+          "settled": {
+            "vod_seconds": 10298,
+            "hp": 66
+          },
+          "hp_loss": 0
+        }
+      ]
+    },
+    {
+      "vod_id": "16468609",
+      "replay": "https://chzzk.naver.com/video/16468609",
+      "published_kst": "2026-12-02",
+      "boundaries": [
+        {
+          "before": {
+            "vod_seconds": 2051,
+            "round": "4-5",
+            "level": 8,
+            "xp": 6,
+            "xp_hud_denominator": 68,
+            "gold": 77,
+            "player_hp": 79,
+            "streak": {
+              "kind": "loss",
+              "length": 1
+            }
+          },
+          "after": {
+            "vod_seconds": 2052,
+            "round": "4-6",
+            "level": 8,
+            "xp": 8,
+            "xp_hud_denominator": 68,
+            "gold": 87,
+            "player_hp": 79,
+            "streak": {
+              "kind": "loss",
+              "length": 1
+            }
+          },
+          "derived": {
+            "xp_delta": 2,
+            "net_visible_gold": 10,
+            "shop_cards_changed": true
+          },
+          "income_breakdown": null
+        },
+        {
+          "before": {
+            "vod_seconds": 2117,
+            "round": "4-6",
+            "level": 8,
+            "xp": 48,
+            "xp_hud_denominator": 68,
+            "gold": 51,
+            "player_hp": 71,
+            "streak": {
+              "kind": "loss",
+              "length": 2
+            }
+          },
+          "after": {
+            "vod_seconds": 2118,
+            "round": "4-7",
+            "level": 8,
+            "xp": 50,
+            "xp_hud_denominator": 68,
+            "gold": 62,
+            "player_hp": 71,
+            "streak": {
+              "kind": "loss",
+              "length": 2
+            }
+          },
+          "derived": {
+            "xp_delta": 2,
+            "net_visible_gold": 11,
+            "shop_cards_changed": true
+          },
+          "income_breakdown": null
+        }
+      ],
+      "round_results": [
+        {
+          "round": "4-5",
+          "result": "loss",
+          "precombat": {
+            "vod_seconds": 1989,
+            "hp": 88
+          },
+          "settled": {
+            "vod_seconds": 2051,
+            "hp": 79
+          },
+          "hp_loss": 9
+        },
+        {
+          "round": "4-6",
+          "result": "loss",
+          "precombat": {
+            "vod_seconds": 2052,
+            "hp": 79
+          },
+          "settled": {
+            "vod_seconds": 2117,
+            "hp": 71
+          },
+          "hp_loss": 8
+        }
+      ]
+    }
+  ],
+  "planning_actions": [
+    {
+      "source": "16468609",
+      "round": "4-6",
+      "kind": "buy_xp",
+      "level": 8,
+      "shop_before_and_after": [
+        "Swain",
+        null,
+        "Xayah",
+        "Lux",
+        "Syndra"
+      ],
+      "button_displayed_price": 4,
+      "samples": [
+        {
+          "vod_seconds": 2061.6,
+          "gold": 58,
+          "xp": 40
+        },
+        {
+          "vod_seconds": 2061.8,
+          "gold": 54,
+          "xp": 44
+        },
+        {
+          "vod_seconds": 2062,
+          "gold": 50,
+          "xp": 48
+        }
+      ]
+    },
+    {
+      "source": "16468804",
+      "round": "4-6",
+      "kind": "paid_refresh",
+      "level": 9,
+      "xp": 2,
+      "button_displayed_price": 2,
+      "samples": [
+        {
+          "vod_seconds": 10245,
+          "gold": 7,
+          "occupied_slots": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "vod_seconds": 10245.2,
+          "gold": 5,
+          "occupied_slots": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "vod_seconds": 10246,
+          "gold": 5,
+          "occupied_slots": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "vod_seconds": 10246.2,
+          "gold": 3,
+          "occupied_slots": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "offer_identities_changed_between_sample_indices": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  ]
+}

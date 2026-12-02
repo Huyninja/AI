@@ -64,16 +64,17 @@ def test_hand_checked_ledger_hold_episode_0():
 
 def test_hand_checked_ledger_roll_episode_1_hits_and_changes_the_winner():
     """Roll, seed 19, episode 1: three refreshes (-6) find Ahri; buy (-4) -> 20; Ahri 2* beats Taric 3*: +1 -> 21;
-    interest 2, base 5, win streak 1 pays 0 -> 28. 4-6: +1 -> 29, interest 2, base 5, win streak 2 pays 0 -> 36."""
+    interest 2, base 5, win streak 1 pays 0 -> 28. 4-6: +1 -> 29, interest 2, base 5, win streak 2 pays 1 -> 37."""
     hold, roll = run("hold", episode=1), run("roll", episode=1)
-    assert [a["type"] for a in roll.actions] == ["refresh"] * 3 + ["buy", "hold", "hold"]
+    assert [a["type"] for a in roll.actions] == ["refresh"] * 3 + ["buy", "hold", "continue", "hold", "continue"]
     assert hold.settlements["4-5"]["result"] == "loss" and roll.settlements["4-5"]["result"] == "win"
     assert roll.settlements["4-5"]["combat"]["board"] == "DA_19_Ahri 2* @r1c3, DA_Taric19 1* @r1c4"
     assert hold.settlements["4-5"]["combat"]["combat_trial"] == roll.settlements["4-5"]["combat"]["combat_trial"] == 10
     led = roll.round_ledgers()
     assert led[0]["entries"] == [("refresh", -2)] * 3 + [("buy", -4), ("pvp_win_gold", 1), ("interest", 2),
                                                          ("passive_income", 5)]
-    assert (led[0]["closing_gold"], led[1]["closing_gold"], roll.hp) == (28, 36, 40)
+    assert (led[0]["closing_gold"], led[1]["closing_gold"], roll.hp) == (28, 37, 40)
+    assert led[1]["entries"] == [("pvp_win_gold", 1), ("interest", 2), ("passive_income", 5), ("streak_gold", 1)]
     u = load_units()
     live = load_rules().with_timing_profile("live")
     blue2 = load_board(ROOT / "boards" / "blue_taric1_ahri2_front.json")
@@ -119,8 +120,9 @@ def test_cli_run_save_restore_and_replay(tmp_path, capsys):
     out_replay = tmp_path / "replay.json"
     assert main(["episode", str(MAIN), "--episode", "1", "--actions", str(out_full), "--json", str(out_replay)]) == 0
     assert json.loads(out_replay.read_text()) == a
-    assert "4-5: 30 -2 refresh -2 refresh -2 refresh -4 buy +1 pvp_win_gold +2 interest +5 passive_income = 28 (balanced)" \
-        in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "4-5: 30 -2 refresh -2 refresh -2 refresh -4 buy +1 pvp_win_gold +2 interest +5 passive_income = 28 (balanced)" in out
+    assert "4-6: 28 +1 pvp_win_gold +2 interest +5 passive_income +1 streak_gold = 37 (balanced)" in out
 
 
 def test_locked_shop_is_kept_once_and_a_refresh_clears_the_lock():
@@ -129,6 +131,8 @@ def test_locked_shop_is_kept_once_and_a_refresh_clears_the_lock():
     ep.step({"type": "lock"})
     assert {"type": "unlock"} in ep.legal_actions()
     ep.step({"type": "hold"})
+    assert ep.legal_actions() == [{"type": "continue"}] and ep.snapshot()["shop"] == shop
+    ep.step({"type": "continue"})
     rec = ep.settlements["4-5"]
     assert rec["shop_transition"]["behavior"].startswith("kept") and ep.snapshot()["shop"] == shop
     assert not ep.snapshot()["shop_locked"] and "free_shops" in ep.snapshot()
@@ -218,3 +222,34 @@ def test_paired_policies_share_streams_and_the_control_keeps_gold():
     m = res["metrics"]
     assert m["win_4_5"]["hold"] == 0 and m["win_4_5"]["roll"] > 0 and m["gold"]["roll_minus_hold"][0] < 0
     assert res["example_episode"] == 1
+
+
+def test_boundary_checkpoint_save_restore_does_not_double_count():
+    """The launch HUD shows damage and the new streak before the round boundary. Restoring that checkpoint and
+    continuing must not apply the fight again."""
+    full = run("hold")
+    ep = Episode(load_episode(MAIN), 19, 0)
+    ep.step({"type": "hold"})
+    cp = ep.snapshot()
+    assert ep.phase == "combat_settled" and ep.legal_actions() == [{"type": "continue"}]
+    assert (cp["hp"], cp["streak"], cp["gold"], cp["xp"]) == (30, {"type": "loss", "length": 3}, 30, 10)
+    assert ep.settle_combat("4-5")["hp_after"] == 30 and ep.hp == 30  # second call: no second loss
+    back = Episode.restore(json.loads(json.dumps(ep.save())))
+    assert back.settle_combat("4-5") == ep.settlements["4-5"] and back.hp == 30
+    back.step({"type": "continue"})
+    after = back.snapshot()
+    assert (after["hp"], after["streak"], after["gold"], after["xp"]) == (30, {"type": "loss", "length": 3}, 39, 12)
+    assert back.start_next_round("4-5") is back.settlements["4-5"] and back.snapshot() == after
+    play(back, POLICIES["hold"])
+    assert back.result() == full.result()
+
+
+def test_fed_outcomes_drive_settlement_without_combat():
+    ep = Episode(load_episode(MAIN), 19, 0)
+    rec = ep.settle_combat(outcome={"result": "loss", "hp_loss": 9})
+    assert (rec["hp_before"], rec["hp_after"], rec["combat"]["source"]) == (40, 31, "fed outcome")
+    assert rec["damage_parts"] == [{"fed_hp_loss": 9}] and "stage_damage" not in rec["rules_used"]
+    with pytest.raises(EpisodeError):
+        ep.start_next_round("4-6")  # 4-6 has not been fought
+    with pytest.raises(EpisodeError):
+        Episode(load_episode(MAIN), 19, 0).settle_combat(outcome={"result": "tie"})
