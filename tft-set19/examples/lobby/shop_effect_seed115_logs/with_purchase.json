@@ -1,0 +1,478 @@
+{
+ "seed": 115,
+ "actions": [
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 6,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_19_Ahri"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "sell",
+   "location": "bench",
+   "index": 0
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "buy",
+   "slot": 2,
+   "champion": "DA_Elise19"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 7,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "buy",
+   "slot": 4,
+   "champion": "DA_Elise19"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_19_Ahri"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "buy",
+   "slot": 1,
+   "champion": "DA_Taric19"
+  },
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "buy",
+   "slot": 0,
+   "champion": "DA_Karthus19"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 4,
+   "type": "hold"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_Neeko19"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-5",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 2,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 5,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 6,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 0,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 1,
+   "type": "buy_xp"
+  },
+  {
+   "stage": "4-6",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 1,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 3,
+   "type": "buy",
+   "slot": 3,
+   "champion": "DA_Lux19"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 3,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "refresh"
+  },
+  {
+   "stage": "4-6",
+   "seat": 3,
+   "type": "hold"
+  },
+  {
+   "stage": "4-6",
+   "seat": 4,
+   "type": "hold"
+  }
+ ]
+}

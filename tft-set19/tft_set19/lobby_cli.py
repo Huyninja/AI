@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .lobby import COMBAT_ROSTER, Lobby, LobbyError, coach_from_actions, load_lobby, replay
+from .lobby import (COMBAT_ROSTER, Lobby, LobbyError, coach_from_actions, load_lobby, replay, replay_log,
+                    shop_effect)
 from .opponent_policies import SEATS, make_policy
 
 COACH_POLICIES = ["hold", *sorted(SEATS)]
@@ -62,10 +63,71 @@ def render(lb: Lobby) -> str:
     return "\n".join(L)
 
 
+def _overrides(items: list[str] | None) -> dict[int, str]:
+    out = {}
+    for it in items or []:
+        seat, _, name = it.partition("=")
+        out[int(seat)] = name
+    return out
+
+
+def render_shop_effect(r: dict[str, Any]) -> str:
+    rp = r["removed_purchase"]
+    L = [f"Shop effect | seed {r['seed']} | coach seat {r['coach_seat']} | counterfactual: seat {rp['seat']} does not buy "
+         f"{rp['champion']} (log action {rp['action_index']}, {rp['stage']}); every other action is identical.",
+         f"Coach shop draws compared (same random stream in both runs): {r['coach_draws_compared']}"]
+    back = r["unbought_copy_returned_to_pool"]
+    if back is None:
+        L.append("The unbought copy stays in that seat's shop to the end.")
+    elif back["when"] == "round_start":
+        L.append(f"The unbought copy returns to the pool when that seat's shop is redrawn at the round start after "
+                 f"{back['stage']} (ledger #{back['ledger_seq']}).")
+    else:
+        L.append(f"The unbought copy returns to the pool at that seat's next refresh during {back['stage']} "
+                 f"(ledger #{back['ledger_seq']}).")
+    f = r["first_difference"]
+    if f is None:
+        L.append("No coach shop changed.")
+    else:
+        d = f["draw"]
+        L.append(f"First coach shop that changes: {d['stage']} {d['kind']} draw #{d['number']} (after log action {d['action_index']})")
+        L.append(f"  with the purchase   : {f['coach_offers']['with_purchase']}")
+        L.append(f"  without the purchase: {f['coach_offers']['without']}")
+        L.append(f"  slots changed (0-based): {f['slots_changed']}")
+        L.append(f"  pool just before that draw differs only in: {f['pool_before_draw_differs']}")
+    L.append(f"Pool difference at the end: {r['pool_difference_at_end']} (the coach's changed slot now reserves a "
+             "different copy)")
+    return "\n".join(L)
+
+
+def cmd_shop_effect(args) -> int:
+    from .lobby_cli import _coach as coach_of
+    r = shop_effect(load_lobby(args.fixture), args.seed, coach_of(args.coach_policy), args.seat, args.champion)
+    print(render_shop_effect(r))
+    if args.json:
+        Path(args.json).write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")
+    if args.markdown:
+        Path(args.markdown).write_text("```\n" + render_shop_effect(r) + "\n```\n", encoding="utf-8")
+    if args.logs:
+        out = Path(args.logs)
+        out.mkdir(parents=True, exist_ok=True)
+        for name, log in r["logs"].items():
+            (out / f"{name}.json").write_text(json.dumps({"seed": r["seed"], "actions": log}, indent=1) + "\n",
+                                              encoding="utf-8")
+    return 0
+
+
 def cmd_lobby(args) -> int:
+    if args.replay_log:
+        rec = json.loads(Path(args.replay_log).read_text(encoding="utf-8"))
+        lb = replay_log(load_lobby(args.fixture), rec["seed"], rec["actions"])
+        print(render(lb))
+        if args.json:
+            Path(args.json).write_text(json.dumps(lb.result(), indent=1) + "\n", encoding="utf-8")
+        return 0
     if args.replay:
         rec = json.loads(Path(args.replay).read_text(encoding="utf-8"))
-        lb = replay(load_lobby(args.fixture), rec["seed"], rec["actions"])
+        lb = replay(load_lobby(args.fixture), rec["seed"], rec["actions"], rec.get("policy_overrides"))
         same = json.loads(json.dumps(lb.result())) == rec
         print(render(lb))
         print(f"\nReplay of {args.replay}: {len(rec['actions'])} actions; result identical: {same}")
@@ -74,7 +136,7 @@ def cmd_lobby(args) -> int:
         lb = Lobby.restore(json.loads(Path(args.restore).read_text(encoding="utf-8")))
         print(f"Restored {args.restore}: {lb.phase} at {lb.stage}, {len(lb.actions)} actions so far")
     else:
-        lb = Lobby(load_lobby(args.fixture), args.seed)
+        lb = Lobby(load_lobby(args.fixture), args.seed, overrides=_overrides(args.override_seat))
     if args.coach_actions:
         acts = json.loads(Path(args.coach_actions).read_text(encoding="utf-8"))
         acts = [a for a in (acts["actions"] if isinstance(acts, dict) else acts) if a.get("seat", lb.spec.coach_seat) == lb.spec.coach_seat]
@@ -114,12 +176,26 @@ def add_parser(sub) -> None:
     p.add_argument("--replay", help="replay a saved --json result action by action and check it is identical")
     p.add_argument("--json", help="write the full result")
     p.add_argument("--coach-log", help="write only the coach seat's actions")
+    p.add_argument("--replay-log", help="apply a logged action list as given (accepts counterfactual 'skip' turns)")
+    p.add_argument("--override-seat", action="append", metavar="SEAT=POLICY",
+                   help="replace a scripted seat's policy ('hold' or a seat configuration name)")
 
     def run(args) -> int:
         if not args.fixture and not args.restore:
             raise LobbyError("give a lobby fixture or --restore")
         return cmd_lobby(args)
     p.set_defaults(func=run)
+
+    e = sub.add_parser("lobby-shop-effect", help="replay a lobby without one opponent purchase and compare the coach's shops")
+    e.add_argument("fixture")
+    e.add_argument("--seed", type=int, default=19)
+    e.add_argument("--coach-policy", choices=COACH_POLICIES, default="seat6_ahri_contest")
+    e.add_argument("--seat", type=int, required=True, help="the opponent seat whose purchase is removed")
+    e.add_argument("--champion", help="remove that seat's first purchase of this champion (default: its first purchase)")
+    e.add_argument("--json")
+    e.add_argument("--markdown")
+    e.add_argument("--logs", help="directory for the two action logs (replay with lobby --replay-log)")
+    e.set_defaults(func=cmd_shop_effect)
 
 
 __all__ = ["add_parser", "render", "COMBAT_ROSTER"]

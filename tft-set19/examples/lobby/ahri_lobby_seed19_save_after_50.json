@@ -4,6 +4,7 @@
  "fixture_sha256": "75a9678ef3adcbe3bac41afa42ebb1bcdd610ce1bd031895552829be41b90a32",
  "patch": {},
  "seed": 19,
+ "overrides": {},
  "pool": [
   6,
   9,
@@ -530,7 +531,8 @@
    "stage": "4-5",
    "seat": 2,
    "type": "buy",
-   "slot": 1
+   "slot": 1,
+   "champion": "DA_Swain19"
   },
   {
    "stage": "4-5",
@@ -578,7 +580,8 @@
    "stage": "4-5",
    "seat": 3,
    "type": "buy",
-   "slot": 1
+   "slot": 1,
+   "champion": "DA_Elise19"
   },
   {
    "stage": "4-5",
@@ -629,7 +632,8 @@
    "stage": "4-5",
    "seat": 5,
    "type": "buy",
-   "slot": 0
+   "slot": 0,
+   "champion": "DA_Neeko19"
   },
   {
    "stage": "4-5",
@@ -720,7 +724,8 @@
    "stage": "4-5",
    "seat": 4,
    "type": "buy",
-   "slot": 0
+   "slot": 0,
+   "champion": "DA_Karthus19"
   },
   {
    "stage": "4-5",
@@ -1792,6 +1797,14 @@
       "type": "loss",
       "length": 2
      },
+     "shop": [
+      "DA_Elise19",
+      "DA_Camille19",
+      "DA_Amumu19",
+      "DA_Braum19",
+      "DA_Garen19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_19_Ahri",
@@ -1815,14 +1828,7 @@
       }
      ],
      "bench_free": 1,
-     "shop": [
-      "DA_Elise19",
-      "DA_Camille19",
-      "DA_Amumu19",
-      "DA_Braum19",
-      "DA_Garen19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Taric19",
@@ -1851,6 +1857,14 @@
       "type": "win",
       "length": 3
      },
+     "shop": [
+      "DA_Karthus19",
+      "DA_Camille19",
+      "DA_Elise19",
+      "DA_Illaoi19",
+      "DA_Ezreal19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_Taric19",
@@ -1868,14 +1882,7 @@
       }
      ],
      "bench_free": 5,
-     "shop": [
-      "DA_Karthus19",
-      "DA_Camille19",
-      "DA_Elise19",
-      "DA_Illaoi19",
-      "DA_Ezreal19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Taric19",
@@ -1898,6 +1905,14 @@
       "type": "win",
       "length": 1
      },
+     "shop": [
+      "DA_Ziggs19",
+      "DA_Swain19",
+      "DA_Neeko19",
+      "DA_Braum19",
+      "DA_Gragas19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_Karthus19",
@@ -1921,14 +1936,7 @@
       }
      ],
      "bench_free": 4,
-     "shop": [
-      "DA_Ziggs19",
-      "DA_Swain19",
-      "DA_Neeko19",
-      "DA_Braum19",
-      "DA_Gragas19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Taric19",
@@ -1957,6 +1965,14 @@
       "type": "loss",
       "length": 1
      },
+     "shop": [
+      "DA_Nasus19",
+      "DA_Elise19",
+      "DA_KSante19",
+      "DA_Syndra19",
+      "DA_Jax19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_Neeko19",
@@ -2022,14 +2038,7 @@
       }
      ],
      "bench_free": 0,
-     "shop": [
-      "DA_Nasus19",
-      "DA_Elise19",
-      "DA_KSante19",
-      "DA_Syndra19",
-      "DA_Jax19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Taric19",
@@ -2058,6 +2067,14 @@
       "type": "win",
       "length": 2
      },
+     "shop": [
+      "DA_Ekko19",
+      "DA_Kaisa19",
+      "DA_Galio19",
+      "DA_Draven19",
+      "DA_Galio19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_Karthus19",
@@ -2074,14 +2091,7 @@
      ],
      "bench": [],
      "bench_free": 6,
-     "shop": [
-      "DA_Ekko19",
-      "DA_Kaisa19",
-      "DA_Galio19",
-      "DA_Draven19",
-      "DA_Galio19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Taric19",
@@ -2110,6 +2120,14 @@
       "type": "loss",
       "length": 3
      },
+     "shop": [
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_Karthus19",
+      "DA_Briar19",
+      "DA_Annie19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_Neeko19",
@@ -2133,14 +2151,7 @@
       }
      ],
      "bench_free": 6,
-     "shop": [
-      "DA_Leona19",
-      "DA_Yone19",
-      "DA_Karthus19",
-      "DA_Briar19",
-      "DA_Annie19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Taric19",
@@ -2169,6 +2180,14 @@
       "type": "loss",
       "length": 1
      },
+     "shop": [
+      "DA_Yone19",
+      "DA_Ezreal19",
+      "DA_Amumu19",
+      "DA_Lucian19",
+      "DA_Braum19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_19_Ahri",
@@ -2192,14 +2211,7 @@
       }
      ],
      "bench_free": 6,
-     "shop": [
-      "DA_Yone19",
-      "DA_Ezreal19",
-      "DA_Amumu19",
-      "DA_Lucian19",
-      "DA_Braum19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Taric19",
@@ -2228,6 +2240,14 @@
       "type": "loss",
       "length": 4
      },
+     "shop": [
+      "DA_RenataGlasc19",
+      "DA_Amumu19",
+      "DA_Yorick19",
+      "DA_Yone19",
+      "DA_Kayn19"
+     ],
+     "shop_locked": false,
      "board": [
       {
        "champion": "DA_Karthus19",
@@ -2244,14 +2264,7 @@
      ],
      "bench": [],
      "bench_free": 7,
-     "shop": [
-      "DA_RenataGlasc19",
-      "DA_Amumu19",
-      "DA_Yorick19",
-      "DA_Yone19",
-      "DA_Kayn19"
-     ],
-     "shop_locked": false,
+     "item_bench": [],
      "combat_lineup": [
       {
        "champion": "DA_Karthus19",

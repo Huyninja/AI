@@ -1,5 +1,7 @@
 # Eight-seat lobby from 4-5
 
+This branch includes `codex/coach-observation` (`a90b4a0`), merged at `e31adba`. The lobby's seat observation now follows that player-view contract.
+
 The lobby has one coach seat (seat 0) and seven scripted seats running `tft_set19/opponent_policies.py`. All eight seats share one champion pool. It plays 4-5 and 4-6 and stops at entry to 4-7.
 
 Code is in `tft_set19/lobby.py` and `tft_set19/lobby_cli.py`; the fixture is `lobbies/ahri_lobby_4-5.json`; tests are in `tests/test_lobby.py`. The lobby does not modify `episode.py`: it only imports `load_rules_doc` (the settlement rules file).
@@ -18,7 +20,12 @@ At the start, each seat's scenario is validated with the other seats' copies cou
 
 **Planning is interleaved.** Seats act one action at a time, in seat order rotated by the round index, and a seat leaves the rotation when it holds. A contested copy goes to whichever seat reaches it first in that order. Real TFT planning is simultaneous, so this ordering is an assumption.
 
-**Observations.** `observation(seat)` works only for the acting seat and contains only that seat's own state: the policy keys plus `seat`, `xp`, `xp_to_next`, `streak`, `bench_free`, `shop`, `shop_locked` and `combat_lineup`. There is no pool, and nothing about other seats. Legal actions are:
+**Observations.** `observation(seat)` works only for the acting seat. It returns a detached player view with exactly the keys of `Episode.observation()` from `a90b4a0`:
+- the seat's own state
+- `owned_copies`, `refresh_cost`, `xp_purchase_cost` and `xp_purchase_amount`
+- `shop_slots`, `fielded_board` (the roster lineup as placements) and `legal_actions`
+
+There is no pool and nothing about other seats. A test checks that the key set equals the episode's. Actions are matched the way the episode matches them: the identifying keys pick the legal entry, and any extra key, such as `champion` on a buy, must agree with it. Legal actions are:
 - `hold`, `refresh`
 - `buy` for a slot
 - `sell`, which names a location and index in the observation's own board or bench list
@@ -72,6 +79,45 @@ python -m tft_set19 lobby --restore examples/lobby/ahri_lobby_seed19_save_after_
 
 Replay re-derives every scripted action from its policy, applies the coach's actions from the log, and fails on the first divergence.
 
+## How an opponent's purchase changes the coach's shop
+
+Command:
+
+```bash
+python -m tft_set19 lobby-shop-effect lobbies/ahri_lobby_4-5.json --seed 115 --coach-policy seat6_ahri_contest --seat 6 --champion DA_19_Ahri
+```
+
+Saved as `examples/lobby/shop_effect_seed115.{md,json}`, with both action logs in `shop_effect_seed115_logs/`.
+
+The experiment has three steps:
+1. Play the lobby and keep the full action log.
+2. Replay the identical log with one change: seat 6's 4-5 Ahri purchase becomes a skipped turn. Every other action keeps its place and stays legal, including all of the coach's.
+3. Compare the coach's shop draws.
+
+Every shop draw comes from a random stream keyed by (seed, seat, stage, draw kind, draw number), never by other seats' actions. So the coach's draws use the same random numbers in both runs, and any change in its offers comes from the shared pool.
+
+**Seed 115 result:**
+- **Where the copy goes:** without the purchase, the Ahri stays in seat 6's shop until its shop is redrawn at the round start after 4-5, and then it returns to the pool.
+- **When the coach notices:** the coach's 4-6 draws are unchanged.
+- **The first change:** the coach's opening shop at 4-7, where the pool differs only by that one Ahri (4 with the purchase, 5 without):
+
+| | Slot 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Seat 6 bought the Ahri | Kayn | Graves | Jax | Lux | **Aurora** |
+| Seat 6 did not | Kayn | Graves | Jax | Lux | **Ahri** |
+
+The opponent's purchase removed the Ahri the coach would otherwise have been offered.
+
+**Seed 44** shows the other side of the mechanism. The same one-copy difference changes a different 4-cost in the coach's 4-6 shop (Xayah becomes Shyvana), because one extra copy shifts the weighted draw within the tier for the same random number.
+
+To replay either log as given:
+
+```bash
+python -m tft_set19 lobby lobbies/ahri_lobby_4-5.json --replay-log examples/lobby/shop_effect_seed115_logs/without_purchase.json
+```
+
+`skip` exists only for this counterfactual replay. It is never a legal player action.
+
 ## Tests (`tests/test_lobby.py`)
 
 - **Shared pool:** a single pool object and exact accounting at start.
@@ -84,6 +130,10 @@ Replay re-derives every scripted action from its policy, applies the coach's act
 - **Elimination:** it returns every held copy and every shop offer.
 - **Roster:** the roster is explicit, all lineup pairs resolve, K/DA 3★ is skipped, and empty boards lose or draw.
 - **CLI:** run, replay, save/restore and coach-action playback.
+- **Observation contract:** the key set equals the episode's player view, the view is detached (editing it changes nothing), and a buy naming the wrong champion is rejected.
+- **Opponent purchase (seed 115):** removing seat 6's Ahri purchase changes exactly one coach slot, Aurora to Ahri, with the pool differing only by that Ahri. The two logs differ in that one action only.
+- **Opponent purchase (seed 44):** the same one-copy difference changes a different 4-cost.
+- **Log replay and overrides:** a log replays as given, policy overrides (such as `6=hold`) apply, and save/restore and `--replay` keep the overrides.
 
 ## Not done here
 

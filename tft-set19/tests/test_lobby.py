@@ -9,6 +9,7 @@ from tft_set19.cli import main
 from tft_set19.combat.board import board_from_dict
 from tft_set19.combat.data import load_rules, load_units
 from tft_set19.combat.sim import run_fight
+from tft_set19.episode import Episode, load_episode
 from tft_set19.lobby import COMBAT_ROSTER, EXCLUDED_FROM_COMBAT, Lobby, LobbyError, load_lobby, replay
 from tft_set19.opponent_policies import OBSERVATION_KEYS, make_policy
 
@@ -77,13 +78,23 @@ def test_every_seat_sees_only_its_own_observation():
             assert lb.legal_actions(other) == []
     obs = lb.observation(seat)
     assert set(OBSERVATION_KEYS) <= set(obs)
-    assert set(obs) == {"seat", "stage", "phase", "gold", "level", "xp", "xp_to_next", "hp", "streak", "board",
-                        "bench", "bench_free", "shop", "shop_locked", "combat_lineup", "shop_slots", "legal_actions"}
-    assert obs["seat"] == seat and "pool" not in json.dumps(obs)
+    # the same player-view contract as the episode (codex/coach-observation)
+    ep_obs = Episode(load_episode(ROOT / "episodes" / "ahri_pair_vs_taric3_4-5_to_4-6.json"), 19, 0).observation()
+    assert set(obs) == set(ep_obs)
+    assert set(obs["shop_slots"][0]) <= set(ep_obs["shop_slots"][0]) | {"slot", "champion"}
+    assert "pool" not in json.dumps(obs) and "seat" not in obs
+    assert obs["owned_copies"] == {u["champion"]: sum(3 ** (v["star"] - 1) for v in obs["board"] + obs["bench"]
+                                                      if v["champion"] == u["champion"]) for u in obs["board"] + obs["bench"]}
+    obs["gold"] = 999                                           # detached: editing the view changes nothing
+    obs["board"].clear()
+    assert lb.sessions[seat].gold != 999 and lb.observation(seat)["board"]
     with pytest.raises(LobbyError):
         lb.step(HOLD, seat=(seat + 1) % 8)
     with pytest.raises(LobbyError):
         lb.step({"type": "buy", "slot": 9})
+    buy = next(a for a in lb.legal_actions(seat) if a["type"] == "buy")
+    with pytest.raises(LobbyError):
+        lb.step({**buy, "champion": "DA_Lux19" if buy["champion"] != "DA_Lux19" else AHRI})  # wrong champion
 
 
 def test_runs_are_deterministic_and_seed_dependent():
@@ -251,3 +262,51 @@ def test_cli_run_replay_save_restore(tmp_path, capsys):
     again = tmp_path / "again.json"
     assert main(["lobby", str(FIXTURE), "--coach-actions", str(coach), "--json", str(again)]) == 0
     assert json.loads(again.read_text()) == json.loads(run.read_text())
+
+
+# ---- an opponent's purchase and the coach's shop -----------------------------------------------
+
+def test_opponent_purchase_changes_the_coachs_later_shop_seed_115():
+    """Seed 115: seat 6 buys an Ahri at 4-5. Replaying the identical log with that purchase replaced by a skipped
+    turn leaves exactly one extra Ahri in the pool once seat 6's shop is redrawn, and the coach's 4-7 opening shop
+    (same random numbers) offers Ahri in slot 4 instead of Aurora."""
+    from tft_set19.lobby import shop_effect
+    r = shop_effect(load_lobby(FIXTURE), 115, COACH, 6, AHRI)
+    rp = r["removed_purchase"]
+    assert (rp["seat"], rp["champion"], rp["stage"]) == (6, AHRI, "4-5")
+    f = r["first_difference"]
+    assert (f["draw"]["stage"], f["draw"]["kind"], f["draw"]["number"]) == ("4-7", "free", 0)
+    assert f["slots_changed"] == [4]
+    assert f["coach_offers"]["with_purchase"][4] == "DA_Aurora19" and f["coach_offers"]["without"][4] == AHRI
+    assert f["pool_before_draw_differs"] == {AHRI: {"with_purchase": 4, "without": 5}}
+    assert r["unbought_copy_returned_to_pool"]["when"] == "round_start"
+    w, wo = r["logs"]["with_purchase"], r["logs"]["without_purchase"]
+    assert len(w) == len(wo) and [a for a in wo if a["type"] == "skip"] == [wo[rp["action_index"]]]
+    assert all(x == y for k, (x, y) in enumerate(zip(w, wo)) if k != rp["action_index"])
+    for res in r["results"].values():
+        assert res["conservation_errors"] == []
+
+
+def test_one_extra_copy_can_change_a_different_champion_in_the_coachs_shop_seed_44():
+    from tft_set19.lobby import shop_effect
+    r = shop_effect(load_lobby(FIXTURE), 44, COACH, 6, AHRI)
+    f = r["first_difference"]
+    assert f["pool_before_draw_differs"] == {AHRI: {"with_purchase": 4, "without": 5}}
+    assert AHRI not in f["coach_offers"]["with_purchase"] + f["coach_offers"]["without"]
+    assert len(f["slots_changed"]) == 1  # another 4-cost is picked from the same random number
+
+
+def test_log_replay_with_a_skip_and_policy_overrides(tmp_path):
+    from tft_set19.lobby import replay_log
+    base = play(lobby())
+    again = replay_log(load_lobby(FIXTURE), 19, base.actions)
+    assert norm(again.result()) == norm(base.result())
+    lb = Lobby(load_lobby(FIXTURE), 19, overrides={6: "hold"})
+    play(lb)
+    assert {a["type"] for a in lb.actions if a["seat"] == 6} == {"hold"}
+    back = Lobby.restore(norm(lb.save()))
+    assert back.overrides == {6: "hold"} and norm(back.result()) == norm(lb.result())
+    with pytest.raises(LobbyError):
+        Lobby(load_lobby(FIXTURE), 19, overrides={0: "hold"})  # the coach seat has no scripted policy
+    assert main(["lobby", str(FIXTURE), "--override-seat", "6=hold", "--json", str(tmp_path / "o.json")]) == 0
+    assert main(["lobby", str(FIXTURE), "--replay", str(tmp_path / "o.json")]) == 0

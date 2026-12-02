@@ -68,6 +68,19 @@ def _seed_int(material: str) -> int:
     return int.from_bytes(hashlib.sha256(material.encode()).digest()[:8], "big")
 
 
+def _hold_policy(obs: dict[str, Any]) -> dict[str, Any]:
+    return next(a for a in obs["legal_actions"] if a["type"] == "hold")
+
+
+def policy_by_name(name: str) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """'hold' (never acts) or a seat configuration name from opponent_policies.SEATS."""
+    if name == "hold":
+        return _hold_policy
+    if name not in SEATS:
+        raise LobbyError(f"unknown policy {name!r}; use 'hold' or one of {', '.join(sorted(SEATS))}")
+    return make_policy(name)
+
+
 class LobbyShop(Session):
     """A seat's session: shops never auto-buy; purchases are the seat's actions."""
 
@@ -187,12 +200,20 @@ _SEAT_FIELDS = ("shop", "units", "bench_free", "gold", "level", "xp", "locked", 
 
 
 class Lobby:
-    def __init__(self, spec: LobbySpec, seed: int = 19, *, _fresh: bool = True):
+    def __init__(self, spec: LobbySpec, seed: int = 19, *, overrides: dict[int, str] | None = None,
+                 capture_draws: bool = False, _fresh: bool = True):
         self.spec = spec
         self.seed = seed
+        self.overrides = {int(k): v for k, v in (overrides or {}).items()}
+        self.capture_draws = capture_draws
+        self.draw_log: list[dict[str, Any]] = []  # diagnostics only (pool vector at every draw); not saved
         self.units_db = load_units()
         self.combat_rules = load_rules().with_timing_profile(spec.timing_profile)
         self.policies: dict[int, Callable] = {s.seat: make_policy(s.policy) for s in spec.seats if s.policy}
+        for seat, name in self.overrides.items():
+            if seat == spec.coach_seat or seat not in self.policies:
+                raise LobbyError(f"override: seat {seat} is not a scripted seat")
+            self.policies[seat] = policy_by_name(name)
         cp0 = spec.cps[0]
         self.ids, self.index, self.bag = cp0.ids, cp0.index, cp0.bag
         self.pool = list(cp0.pool0)  # seat 0's pool already excludes every seat's holdings and fixed shops
@@ -258,8 +279,13 @@ class Lobby:
         s = self.sessions[seat]
         s.chooser, s._rnd = ch, ch._random
         old = [self._id(c) for c in s.shop]
+        pool_before = list(self.pool) if self.capture_draws else None
         s.generate_shop(paid=paid)
         self.shop_draws[key] = k + 1
+        if self.capture_draws:
+            self.draw_log.append({"seat": seat, "stage": self.stage, "label": label, "k": k, "released": old,
+                                  "pool_before": pool_before, "offers": [self._id(c) for c in s.shop],
+                                  "action_index": len(self.actions)})
         return old
 
     def _id(self, c: int | None) -> str | None:
@@ -308,15 +334,21 @@ class Lobby:
     def _board(self, lineup: list[dict[str, Any]], name: str) -> Board:
         return Board(name, [Placement(u["champion"], u["star"], u["row"], u["col"], f"{u['champion']}") for u in lineup])
 
-    def snapshot(self, seat: int) -> dict[str, Any]:
+    def _player_state(self, seat: int) -> dict[str, Any]:
+        """The seat's own visible state, with the same keys as the episode's player state."""
         s = self.sessions[seat]
         units = self._units(seat)
-        return {"seat": seat, "stage": self.stage, "phase": self.phase if self.alive[seat] else "eliminated",
+        return {"stage": self.stage, "phase": self.phase if self.alive[seat] else "eliminated",
                 "gold": s.gold, "level": s.level, "xp": s.xp, "xp_to_next": s.cp.xp_next.get(s.level),
                 "hp": self.hp[seat], "streak": dict(self.streak[seat]),
+                "shop": [self._id(c) for c in s.shop], "shop_locked": s.locked,
                 "board": [u for u in units if u["location"] == "board"],
                 "bench": [u for u in units if u["location"] == "bench"], "bench_free": s.bench_free,
-                "shop": [self._id(c) for c in s.shop], "shop_locked": s.locked, "combat_lineup": self.lineup(seat)}
+                "item_bench": []}
+
+    def snapshot(self, seat: int) -> dict[str, Any]:
+        """Diagnostic state for logs, saves and results (not given to policies)."""
+        return {"seat": seat, **self._player_state(seat), "combat_lineup": self.lineup(seat)}
 
     def acting_seat(self) -> int | None:
         if self.phase != "planning" or not self.turn_order:
@@ -324,11 +356,17 @@ class Lobby:
         return self.turn_order[self.turn_idx]
 
     def observation(self, seat: int) -> dict[str, Any]:
-        """The acting seat's own observation. Nothing about other seats or the pool is included."""
+        """The acting seat's detached player view, in the episode's observation contract (same keys):
+        its own state, owned copies, costs, shop offers, fielded board and legal actions. Nothing about
+        other seats or the pool is included."""
         if seat != self.acting_seat():
             raise LobbyError(f"seat {seat} is not acting (acting: {self.acting_seat()})")
         s, cp = self.sessions[seat], self.sessions[seat].cp
-        obs = self.snapshot(seat)
+        obs = self._player_state(seat)
+        obs["owned_copies"] = {self.ids[c]: H.copies_of(s.units, c) for c in sorted({u[0] for u in s.units})}
+        obs["refresh_cost"] = cp.refresh_cost
+        obs["xp_purchase_cost"] = cp.xp_cost
+        obs["xp_purchase_amount"] = cp.xp_amount
         slots = []
         for i, c in enumerate(s.shop):
             if c is None:
@@ -339,6 +377,7 @@ class Lobby:
                           "fits": place, "buyable": s.gold >= cp.price[c] and place,
                           "combines_on_buy": cp.combine_free and sum(1 for u in s.units if u[0] == c and u[1] == 1) >= 2})
         obs["shop_slots"] = slots
+        obs["fielded_board"] = [dataclasses.asdict(p) for p in self._board(self.lineup(seat), "fielded").units]
         obs["legal_actions"] = self.legal_actions(seat)
         return obs
 
@@ -360,6 +399,18 @@ class Lobby:
             acts.append({"type": "buy_xp"})
         acts.append({"type": "unlock"} if s.locked else {"type": "lock"})
         return acts
+
+    IDENTIFYING = {"buy": ("slot",), "sell": ("location", "index")}
+
+    def _match(self, seat: int, action: dict[str, Any]) -> dict[str, Any]:
+        """The logged form of a legal action. Identifying keys select it; extra keys (champion, star) must agree."""
+        t = action.get("type")
+        ident = self.IDENTIFYING.get(t, ())
+        for e in self.legal_actions(seat):
+            if e["type"] == t and all(action.get(k) == e[k] for k in ident) and all(
+                    e.get(k) == v for k, v in action.items() if k in e):
+                return {"type": t, **{k: e[k] for k in ident}}
+        raise LobbyError(f"seat {seat}: illegal action {action!r} at {self.stage}")
 
     def _unit_pos(self, seat: int, loc: str, index: int) -> int:
         snap = self.snapshot(seat)[loc][index]
@@ -390,15 +441,12 @@ class Lobby:
         seat = self.acting_seat() if seat is None else seat
         if self.phase != "planning" or seat != self.acting_seat():
             raise LobbyError(f"seat {seat} cannot act now (acting: {self.acting_seat()}, phase {self.phase})")
-        keys = ("type", "slot", "location", "index")
-        a = {k: action[k] for k in keys if k in action}
-        legal = [{k: x[k] for k in keys if k in x} for x in self.legal_actions(seat)]
-        if a not in legal:
-            raise LobbyError(f"seat {seat}: illegal action {action!r} at {self.stage}")
+        a = self._match(seat, action)
         self.planning_actions[seat] += 1
         if self.planning_actions[seat] > MAX_ACTIONS_PER_PLANNING:
             raise LobbyError(f"seat {seat} exceeded {MAX_ACTIONS_PER_PLANNING} actions in one planning phase")
-        self.actions.append({"stage": self.stage, "seat": seat, **a})
+        self.actions.append({"stage": self.stage, "seat": seat, **a, **(
+            {"champion": self._id(self.sessions[seat].shop[a["slot"]])} if a["type"] == "buy" else {})})
         s, cp = self.sessions[seat], self.sessions[seat].cp
         t = a["type"]
         if t == "refresh":
@@ -431,6 +479,13 @@ class Lobby:
                 self._resolve_round()
         else:
             self.turn_idx = (self.turn_idx + 1) % len(self.turn_order)
+
+    def _skip_turn(self, seat: int, note: str) -> None:
+        """Counterfactual analysis only: the seat uses its turn without acting (not a player action)."""
+        if self.phase != "planning" or seat != self.acting_seat():
+            raise LobbyError(f"seat {seat} cannot skip now")
+        self.actions.append({"stage": self.stage, "seat": seat, "type": "skip", "note": note})
+        self.turn_idx = (self.turn_idx + 1) % len(self.turn_order)
 
     def advance(self) -> int | None:
         """Run scripted seats until the coach must act (returns the coach seat) or the lobby ends (None)."""
@@ -612,6 +667,7 @@ class Lobby:
     def result(self) -> dict[str, Any]:
         return {
             "lobby": self.spec.name, "fixture_sha256": self.spec.sha256, "seed": self.seed, "phase": self.phase,
+            "policy_overrides": {str(k): v for k, v in sorted(self.overrides.items())},
             "stopped_at": self.stage, "coach_seat": self.spec.coach_seat,
             "seats": {s.seat: {"label": s.label, "policy": s.policy or "coach", "alive": self.alive[s.seat],
                                "placement": self.placement.get(s.seat), **self.snapshot(s.seat)} for s in self.spec.seats},
@@ -625,7 +681,7 @@ class Lobby:
     def save(self) -> dict[str, Any]:
         return {
             "schema": SAVE_SCHEMA, "fixture": _portable(self.spec.path), "fixture_sha256": self.spec.sha256,
-            "patch": self.spec.patch, "seed": self.seed, "pool": list(self.pool),
+            "patch": self.spec.patch, "seed": self.seed, "overrides": self.overrides, "pool": list(self.pool),
             "seats": [{k: copy.deepcopy(getattr(s, k)) for k in _SEAT_FIELDS} for s in self.sessions],
             "hp": self.hp, "streak": self.streak, "alive": self.alive, "placement": self.placement,
             "round": self.round, "phase": self.phase, "shop_draws": self.shop_draws, "actions": self.actions,
@@ -641,7 +697,7 @@ class Lobby:
         spec = load_lobby(fx if fx.is_absolute() else ROOT / fx, saved.get("patch") or None)
         if spec.sha256 != saved["fixture_sha256"]:
             raise LobbyError("the lobby fixture changed since this save was written")
-        lb = cls(spec, saved["seed"], _fresh=False)
+        lb = cls(spec, saved["seed"], overrides=saved.get("overrides"), _fresh=False)
         saved = json.loads(json.dumps(saved))
         intkeys = lambda d: {int(k): v for k, v in d.items()}  # noqa: E731
         lb.pool[:] = saved["pool"]
@@ -667,9 +723,10 @@ def _portable(p: Path) -> str:
         return str(p)
 
 
-def replay(spec: LobbySpec, seed: int, actions: list[dict[str, Any]]) -> Lobby:
+def replay(spec: LobbySpec, seed: int, actions: list[dict[str, Any]],
+           overrides: dict[int, str] | None = None) -> Lobby:
     """Rebuild a lobby from its full action log. Scripted actions are re-derived and must match the log."""
-    lb = Lobby(spec, seed)
+    lb = Lobby(spec, seed, overrides=overrides)
     for k, a in enumerate(actions):
         seat = lb.acting_seat()
         if seat is None or a["seat"] != seat or a["stage"] != lb.stage:
@@ -692,3 +749,92 @@ def coach_from_actions(actions: list[dict[str, Any]]) -> Callable[[dict[str, Any
         a = next(it, {"type": "hold"})
         return {k: a[k] for k in ("type", "slot", "location", "index") if k in a}
     return coach
+
+
+# ---------------------------------------------------------------------------
+# Counterfactual: how one opponent's purchases change the coach's shop
+# ---------------------------------------------------------------------------
+
+def _purchases(lb: Lobby, upto: int) -> list[tuple[int, str]]:
+    return [(a["seat"], a["champion"]) for a in lb.actions[:upto] if a["type"] == "buy"]
+
+
+def replay_log(spec: LobbySpec, seed: int, actions: list[dict[str, Any]], *, capture_draws: bool = False,
+               overrides: dict[int, str] | None = None) -> Lobby:
+    """Apply a logged action sequence as given (no policy re-derivation). Each action must still be legal."""
+    lb = Lobby(spec, seed, overrides=overrides, capture_draws=capture_draws)
+    for k, a in enumerate(actions):
+        if lb.acting_seat() != a["seat"] or lb.stage != a["stage"]:
+            raise LobbyError(f"log action {k} is for seat {a['seat']} at {a['stage']}, but seat {lb.acting_seat()} "
+                             f"acts at {lb.stage}")
+        if a["type"] == "skip":
+            lb._skip_turn(a["seat"], a.get("note", ""))
+        else:
+            lb.step({x: a[x] for x in ("type", "slot", "location", "index") if x in a}, a["seat"])
+    return lb
+
+
+def shop_effect(spec: LobbySpec, seed: int, coach: Callable[[dict[str, Any]], dict[str, Any]], seat: int,
+                champion: str | None = None) -> dict[str, Any]:
+    """How one opponent purchase changes the coach's later shops.
+
+    1. Play the lobby (coach + scripted seats) and keep the full action log.
+    2. Replay that exact log with one action changed: ``seat``'s first purchase (of ``champion``, if given)
+       becomes a skipped turn, so the copy stays in that seat's shop and every other action, including the
+       coach's, keeps its place in the turn order. Each later action must still be legal.
+    3. Every shop draw uses a random stream keyed by (seed, seat, stage, draw kind, draw number), never by other
+       seats' actions, so the coach's n-th draw uses the same random numbers in both runs. Any difference in its
+       offers comes only from the shared pool, and the pool differs only through the skipped purchase: the
+       copy that was bought stays out of the pool; unbought, it returns at that seat's next refresh.
+    """
+    base = Lobby(spec, seed, capture_draws=True)
+    base.run(coach)
+    log = base.actions
+    idx = next((k for k, a in enumerate(log) if a["seat"] == seat and a["type"] == "buy"
+                and (champion is None or a["champion"] == champion)), None)
+    if idx is None:
+        raise LobbyError(f"seat {seat} made no purchase" + (f" of {champion}" if champion else "") + f" with seed {seed}")
+    alt_log = log[:idx] + [{"stage": log[idx]["stage"], "seat": seat, "type": "skip",
+                            "note": f"counterfactual: does not buy {log[idx]['champion']}"}] + log[idx + 1:]
+    alt = replay_log(spec, seed, alt_log, capture_draws=True)
+    same = replay_log(spec, seed, log, capture_draws=True)
+    assert norm_result(same) == norm_result(base), "log replay must reproduce the scripted run"
+    c = spec.coach_seat
+    da = [d for d in base.draw_log if d["seat"] == c]
+    db = {(d["stage"], d["label"], d["k"]): d for d in alt.draw_log if d["seat"] == c}
+    first = None
+    for d in da:
+        key = (d["stage"], d["label"], d["k"])
+        if key in db and d["offers"] != db[key]["offers"]:
+            first = (d, db[key])
+            break
+    removed = log[idx]
+    out: dict[str, Any] = {
+        "seed": seed, "coach_seat": c, "removed_purchase": {"action_index": idx, **removed},
+        "coach_draws_compared": sum(1 for d in da if (d["stage"], d["label"], d["k"]) in db), "first_difference": None,
+        "pool_difference_at_end": {base.ids[i]: {"with_purchase": base.pool[i], "without": alt.pool[i]}
+                                   for i in range(len(base.ids)) if base.pool[i] != alt.pool[i]},
+        "logs": {"with_purchase": log, "without_purchase": alt_log},
+    }
+    if first is not None:
+        x, y = first
+        pool_diff = {base.ids[i]: {"with_purchase": x["pool_before"][i], "without": y["pool_before"][i]}
+                     for i in range(len(base.ids)) if x["pool_before"][i] != y["pool_before"][i]}
+        slots = [i for i, (p, q) in enumerate(zip(x["offers"], y["offers"])) if p != q]
+        out["first_difference"] = {
+            "draw": {"stage": x["stage"], "kind": x["label"], "number": x["k"], "action_index": x["action_index"]},
+            "coach_offers": {"with_purchase": x["offers"], "without": y["offers"]}, "slots_changed": slots,
+            "pool_before_draw_differs": pool_diff,
+        }
+    champ = removed["champion"]
+    back = next((e for e in alt.ledger if e["seat"] == seat and e["seq"] > 0 and champ in (e.get("released") or [])
+                 and e["kind"] in ("refresh", "free_shop")), None)
+    out["unbought_copy_returned_to_pool"] = (None if back is None else
+                                             {"stage": back["stage"], "when": back["when"], "kind": back["kind"],
+                                              "ledger_seq": back["seq"]})
+    out["results"] = {"with_purchase": norm_result(base), "without_purchase": norm_result(alt)}
+    return out
+
+
+def norm_result(lb: Lobby) -> dict[str, Any]:
+    return json.loads(json.dumps(lb.result()))

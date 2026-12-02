@@ -431,7 +431,10 @@ See [research/EPISODE_4-5_TO_4-6.md](research/EPISODE_4-5_TO_4-6.md).
 ```bash
 python -m tft_set19 lobby lobbies/ahri_lobby_4-5.json --seed 19 --coach-policy seat6_ahri_contest --json run.json
 python -m tft_set19 lobby lobbies/ahri_lobby_4-5.json --replay examples/lobby/ahri_lobby_seed19.json
+python -m tft_set19 lobby-shop-effect lobbies/ahri_lobby_4-5.json --seed 115 --coach-policy seat6_ahri_contest --seat 6 --champion DA_19_Ahri
 ```
+
+The last command replays the same game without one opponent purchase. It shows the coach's 4-7 shop offering the Ahri that the opponent would otherwise have bought.
 
 See [research/LOBBY_4-5.md](research/LOBBY_4-5.md).
 
