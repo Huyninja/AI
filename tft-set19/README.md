@@ -1,5 +1,7 @@
 # tft-set19: shop, economy and combat experiments for TFT Set 19 (patch 19.1)
 
+The headless coach can choose an opening at 4-5 and reconsider at 5-1. See the [paired evaluation on 48 fresh starts, training commands and replay examples](research/TWO_STAGE_COACH.md).
+
 A TFT strategy research app, used offline. It answers three kinds of question:
 
 * **Shop and economy (milestone 1):** from this exact spot, what is the chance I can actually buy the
