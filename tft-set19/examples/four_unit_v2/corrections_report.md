@@ -240,6 +240,11 @@ Red Karthus 1★ starts with full mana, so Requiem (440 magic, 314.3 after Taric
 
 Burn tick (10 true) on a 1,000-HP unit with 18% Durability: `{"exempt (default)": {"hp_lost": 10.0}, "reduced": {"hp_lost": 8.2}, "strict": {"unsupported": {"entity": "DA_Juggernaut19", "field": "durability.true_damage", "errors": [{"entity": "DA_Juggernaut19", "field": "durability.true_damage", "reason": "true damage on red:DA_Taric19: no 19.1 record says whether Durability reduces it"}]}}}`
 
+Settlement after elimination (`mutual_burn`, blue at full mana, both ticks at the 0.5 s cast end, `flex-v2-experimental-simultaneous`):
+
+- as written: `{"blue": 9, "red": 0, "draw": 7}`; seed 0 (blue:DA_Taric19 first): `[{"kind": "damage", "unit": "blue:DA_Taric19", "target_unit": "red:DA_Taric19", "source": "burn", "post": 7.0, "absorbed": 0.0}, {"kind": "death", "unit": "red:DA_Taric19", "source": "burn"}, {"kind": "shield", "unit": "blue:DA_Taric19", "source": "Taric self", "amount": 275.0}, {"kind": "damage", "unit": "red:DA_Taric19", "target_unit": "blue:DA_Taric19", "source": "burn", "post": 7.0, "absorbed": 7.0}, {"kind": "combat_end", "winner": "blue"}]`
+- sides swapped: `{"blue": 9, "red": 0, "draw": 7}`; seed 0 (blue:DA_Taric19 first): `[{"kind": "damage", "unit": "blue:DA_Taric19", "target_unit": "red:DA_Taric19", "source": "burn", "post": 7.0, "absorbed": 0.0}, {"kind": "death", "unit": "red:DA_Taric19", "source": "burn"}, {"kind": "shield", "unit": "blue:DA_Taric19", "source": "Taric self", "amount": 275.0}, {"kind": "damage", "unit": "red:DA_Taric19", "target_unit": "blue:DA_Taric19", "source": "burn", "post": 7.0, "absorbed": 7.0}, {"kind": "combat_end", "winner": "blue"}]`
+
 Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 
 `flex-v2-x-none` → `flex-v2-x-order` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
@@ -264,7 +269,7 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 
 ## 5. Board allowance
 
-`flex-v2-experimental` (`3c37ac22c2b7d3d2…`, comparison fixture on):
+`flex-v2-experimental` (`330e36aaf734992f…`, comparison fixture on):
 
 - taric_front (14 gold): accepted, 14 gold
 - annie_front (17 gold, at the ceiling): accepted, 17 gold
@@ -273,7 +278,7 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 - second Belt: rejected: 2 Belts; at most 1
 - fifth unit: rejected: 5 units; the comparison fixture fields exactly 4 (level 4)
 
-`flex-v2-open` (`e88c5eeaf3e6a72f…`, comparison fixture none):
+`flex-v2-open` (`743b09fac7566823…`, comparison fixture none):
 
 - taric_front (14 gold): accepted, 14 gold
 - annie_front (17 gold, at the ceiling): accepted, 17 gold
@@ -352,11 +357,13 @@ Direct fight Annie + Yunara vs Taric + Neeko, seed 0: `{"flex-v1-experimental": 
 
 Census over every smoke record (three paired matchups × 64 seeds × 2 orientations, then two mirrors × 64 seeds); categories sum to the fights attempted:
 
-| Profile | Fights | Outcomes | Unsupported fields | Assumption-dependent by assumption | Cone casts |
+| Profile | Fights | Outcomes | Unsupported fields | Assumption-dependent by sensitivity | Cone casts |
 |---|---:|---|---|---|---:|
 | `flex-v2-x-none` | 512 | `{"blue": 256, "red": 256}` | `{}` | `{}` | 768 |
 | `flex-v2-experimental` | 512 | `{"blue": 242, "red": 270}` | `{}` | `{}` | 768 |
-| `flex-v2-strict` | 512 | `{"blue": 17, "red": 14, "unsupported": 448, "assumption_dependent": 33}` | `{"ability.burn_tick_schedule": 303, "ability.cone_shape": 145}` | `{"rules.step_seconds.value": 22, "rules.order_mode.value": 4, "rules.order_mode.value+rules.step_seconds.value": 7}` | 448 |
+| `flex-v2-strict` | 512 | `{"blue": 17, "red": 14, "unsupported": 448, "assumption_dependent": 33}` | `{"ability.burn_tick_schedule": 303, "ability.cone_shape": 145}` | `{"each_alone": 4, "joint_only": 3, "rules.order_mode.value_only": 4, "rules.step_seconds.value_only": 22}` | 448 |
+
+Sensitivity: `<path>_only` means changing that assumption alone changes the result and changing the other alone does not; `each_alone` means changing either alone does; `joint_only` means only changing both together does (seeds [940027, 940044, 940046]).
 
 Strict by matchup: `{"pair": {"unsupported": 128}, "formation": {"unsupported": 128}, "trait_one_sided": {"unsupported": 128}, "mirror:taric_front": {"blue": 17, "red": 14, "assumption_dependent": 33}, "mirror:annie_front": {"unsupported": 64}}`
 
@@ -365,23 +372,23 @@ Strict by matchup: `{"pair": {"unsupported": 128}, "formation": {"unsupported": 
 - v1 `flex-v1`: `09fabf3ec9eb0ebf7b63ecaa2fd66d96cc9bec8e9d4441ef278e303d0ef7eb8d`
 - v1 `flex-v1-experimental`: `d7f2b4702d663d73492d5fa13f2d61b70e6d3731d3d94fe1bff56f740f440649`
 - v1 `flex-v1-experimental-arcanist-off`: `295eba896d2e62f65354a9cfbb2cc526ea58005a6cb10aa9c2f5309c532d7cc7`
-- v2 `flex-v2-x-none`: `92d2dfb82132b251ce135f5dc8df46eb106dd40cf348bff41cbd5dd4ba17f60f`
-- v2 `flex-v2-x-movement`: `85bcd43515968672534698d1095bfb54afc004d6714116fa57d608ba28a812bf`
-- v2 `flex-v2-x-annie`: `0ed305888c4117915af42803b57237eb19f89d96ea4bccc63cecd8fed15e6f21`
-- v2 `flex-v2-x-arcanist`: `45011cb94a6cf7226fd7978af276bfb5c2e1c69b92763f14c2ace17526d8ba8a`
-- v2 `flex-v2-x-arcanist-off`: `1767935b68ba7661fae457bad2c6c06af44c126cf3bcfdc5b826e14ac6327b86`
-- v2 `flex-v2-x-order`: `c569ae1ce284bbc73d45d8bc923c2c03b7e79de7596a28cc3e509aa41d60a082`
-- v2 `flex-v2-x-cone-sample`: `d91219686801d9a86bac2383714ea5d3b91a3cd6723f868a04575229b346c25b`
-- v2 `flex-v2-x-cone-sector60_d2_inclusive`: `39547dec99ccbf043f9e8ca6d531dd431cd21ad5cf36a3b62e50d161b2c800ee`
-- v2 `flex-v2-x-cone-sector60_d2_exclusive`: `ac8332b43072529e76f1f1e0f0bbab288bace8e3df2311cafcfbb4c9c1186ef6`
-- v2 `flex-v2-x-cone-sector120_d2_inclusive`: `cd52c9b6f140065f9de1cefa70c5e061138fa049f52512034ce0dd39fe620e6b`
-- v2 `flex-v2-x-cone-sector60_d3_inclusive`: `d8ec197a6bb0ec33f18d2968c6b213ad99ae274e56f8cab128a8c747cddf1775`
-- v2 `flex-v2-experimental`: `3c37ac22c2b7d3d22d6b510f760bcb6813a4c648e0a81f9a017f6662cd44cdc2`
-- v2 `flex-v2-experimental-arcanist-off`: `8def16c94c995b2b1232eb347e761204b2d9af55736bfb5f513d37cf94a9b9ba`
-- v2 `flex-v2-experimental-step050`: `5ce81f6f8f0be38d10e730f8a47b8bf6b65c758f7352f03376a4bc5d85332753`
-- v2 `flex-v2-experimental-simultaneous`: `0b1d9d1bbeceff0ea9fc0c5ddc86b9f0289ddfd36f1c75ed71f8cb7e3bcdb81c`
-- v2 `flex-v2-strict`: `4763445cf81bc4849934c4c32c4d98577238fcabbf380fb70bfb6c179492821d`
-- v2 `flex-v2-open`: `e88c5eeaf3e6a72f7b565126aa2f5e1c9bca19b750baa4b7af33273df95b079a`
+- v2 `flex-v2-x-none`: `ea74ab3e245eb4eb92e6654b9f377a96318bc3e7e04638c33c91895cfb001385`
+- v2 `flex-v2-x-movement`: `279ceceff1a41ec633138f66324bfee6f168d34e29b914fc0cb8ff970d25ac35`
+- v2 `flex-v2-x-annie`: `70d94362d4b29250c44f12a742aedd6debc48a0197da5a04feed261e48289906`
+- v2 `flex-v2-x-arcanist`: `2cf14410a17b8a4ac390503171b0e4e8fe68c29bdff0fdef45531df2402c98c5`
+- v2 `flex-v2-x-arcanist-off`: `1a0f6f11d0e8943859bf4e5e49f1a3ddafd4fd006258803ab2ba3a1ecf7984c5`
+- v2 `flex-v2-x-order`: `cb3d65038a025acbd2ff56bf74e0b5d3a8eee7731f99b03d39d6e2343e0a1f10`
+- v2 `flex-v2-x-cone-sample`: `f1f7aec41d2ba5a7bb88c21832dbc6bb7f9c9b1a9f71851f5b63bbbaa5290ac0`
+- v2 `flex-v2-x-cone-sector60_d2_inclusive`: `018c3bdf167af8a56eaf8217018bb6f2ac84c81015efe8940463d6a534b969bc`
+- v2 `flex-v2-x-cone-sector60_d2_exclusive`: `4aa6fab5ef20ced421782a201395e832308e47b259295fd0c311bde585f3f274`
+- v2 `flex-v2-x-cone-sector120_d2_inclusive`: `811caaa9ebfea5416e3dcc2a93593492e6113170b4eac4662108620d9e51dbb8`
+- v2 `flex-v2-x-cone-sector60_d3_inclusive`: `c77c1d6846539e199276eea821ab9c1d2e0e757c6d07346cd4a008fcdb085755`
+- v2 `flex-v2-experimental`: `330e36aaf734992f94820a0dbaf545b6108261873ea57a1293bd9a5437d64ae6`
+- v2 `flex-v2-experimental-arcanist-off`: `6cf9fe97d935dbaf0f19a846285fb6c1f8f9b6fb3b9adca25fe4ea362818d3d4`
+- v2 `flex-v2-experimental-step050`: `7b58afb0c21006e93a1a019b69432924ac470253a776cf9023735df5fb39f0ec`
+- v2 `flex-v2-experimental-simultaneous`: `1803c492ede9bdce23f2b0ef97add47e993dfb5d406da1b79fbab60f8e93e093`
+- v2 `flex-v2-strict`: `7d1db63a382f20eaa60d8ddf405816ce791df6805ca938bed58c2496e317058f`
+- v2 `flex-v2-open`: `743b09fac7566823fca956e280ae93f1467f720e53089162ba3586b8e415756c`
 - boards `taric_front`: `b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387`
 - boards `annie_front`: `0d3502debd31e82d525b3111f1314f62b9aa97e145804df25a5de20828fc91f5`
 

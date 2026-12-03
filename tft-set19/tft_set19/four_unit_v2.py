@@ -10,9 +10,17 @@ Boards use the v1 JSON format (``four_unit``). The API for other callers:
   the result; ``profile_outcome`` and ``assumption_check`` give both sides). ``guarantee`` says which kind of label
   it is: ``frozen_assumptions`` (development replays) or ``assumption_checked``. Malformed boards, boards over a
   comparison budget (``validate=True``) and unknown profiles raise ``BoardError`` before anything runs.
+  ``OUTCOMES`` lists all six outcome classes.
 * ``comp(doc, profile_name)`` validates a board against the profile's comparison fixture, when it has one, and
   returns its spend, Belt holders, coordinates and active traits.
-* ``paired(a, b, seeds=..., profile_name=...)`` plays every seed in both orientations.
+* ``paired(a, b, seeds=..., profile_name=...)`` plays every seed in both orientations and returns summary rows;
+  ``records=[]`` also collects each fight's full record. ``corrections_v2.records(profile)`` returns full records
+  for the whole smoke set; ``corrections_v2.runs(profile)`` returns outcome summaries only.
+
+Every public record is detached JSON-native data: ``json.loads(json.dumps(r)) == r``, and editing it never reaches
+a later fight. Fights use one input snapshot pinned per process (``profile()`` reports its hash, ``stale_inputs()``
+lists files edited on disk since, ``reload()`` pins a new snapshot with a new hash), and every fight gets private
+copies of the mutable rules and unit templates (``fight_inputs``).
 
 ``python -m tft_set19.four_unit_v2 corrections`` writes the paired correction replays to ``examples/four_unit_v2/``.
 """
@@ -108,9 +116,66 @@ def _freeze(x: Any) -> Any:
     return x
 
 
+class InputsChanged(RuntimeError):
+    """An input file changed while the snapshot was being loaded, three times in a row."""
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(_lf(path)).hexdigest()
+
+
+def _profile_from(doc: dict[str, Any], name: str) -> dict[str, Any]:
+    if name not in doc["profiles"]:
+        raise ProfileError(f"unknown profile {name!r}; known: {', '.join(doc['profiles'])}")
+    rec = copy.deepcopy(doc["defaults"])
+    for path, value in doc["profiles"][name]["set"].items():
+        _set_path(rec, path, value)
+    rec["purpose"] = doc["profiles"][name]["purpose"]
+    return rec
+
+
 @cache
+def _snapshot() -> dict[str, Any]:
+    """Every input a v2 fight reads, loaded once per process and pinned: the profile document, unit files, rules,
+    the Belt item profile, the trait catalog and the bundled breakpoints. Each file is hashed before and after
+    loading; a file that changes during the load is retried, so the data and the fingerprint always describe the
+    same bytes. Later edits on disk do not reach this process's fights (``stale_inputs()`` lists them);
+    ``reload()`` pins a new snapshot with a new fingerprint."""
+    for _ in range(3):
+        doc_bytes = _lf(PROFILES_PATH)
+        doc = json.loads(doc_bytes)
+        resolved = {n: _profile_from(doc, n) for n in doc["profiles"]}
+        unit_files = sorted({f for r in resolved.values() for f in r["unit_files"]})
+        files = sorted(set(unit_files) | set(INPUTS) | set(SOURCES))
+        before = {f: _sha(ROOT / f) for f in files}
+        units = {f: load_units(ROOT / f) for f in unit_files}
+        rules = {tp: load_rules().with_timing_profile(tp) for tp in sorted({r["timing_profile"] for r in resolved.values()})}
+        belt = _freeze(item_profile("belt-v3"))
+        cat = _freeze(json.loads((ROOT / "combatdata" / "set19_traits_v2.json").read_text(encoding="utf-8")))
+        bps = _freeze(load_trait_breakpoints())
+        if {f: _sha(ROOT / f) for f in files} == before and _lf(PROFILES_PATH) == doc_bytes:
+            return {"doc": doc, "doc_sha256": hashlib.sha256(doc_bytes).hexdigest(), "resolved": resolved,
+                    "files": before, "units": units, "rules": rules, "belt": belt, "catalog": cat, "breakpoints": bps}
+    raise InputsChanged("input files kept changing while the v2 snapshot was loading")
+
+
+def stale_inputs() -> list[str]:
+    """Input files whose bytes on disk differ from the snapshot this process's fights use."""
+    snap = _snapshot()
+    out = [f for f, h in snap["files"].items() if _sha(ROOT / f) != h]
+    if hashlib.sha256(_lf(PROFILES_PATH)).hexdigest() != snap["doc_sha256"]:
+        out.append(str(PROFILES_PATH.relative_to(ROOT)))
+    return out
+
+
+def reload() -> None:
+    """Drop the pinned snapshot; the next call loads the files on disk with a new fingerprint."""
+    for f in (_snapshot, _engine):
+        f.cache_clear()
+
+
 def _doc() -> dict[str, Any]:
-    return json.loads(PROFILES_PATH.read_text(encoding="utf-8"))
+    return _snapshot()["doc"]
 
 
 def profile_names() -> list[str]:
@@ -135,19 +200,10 @@ def _set_path(d: dict[str, Any], path: str, value: Any) -> None:
 
 
 def _resolved(name: str) -> dict[str, Any]:
-    return copy.deepcopy(_resolved_cached(name))
-
-
-@cache
-def _resolved_cached(name: str) -> dict[str, Any]:
-    doc = _doc()
-    if name not in doc["profiles"]:
-        raise ProfileError(f"unknown profile {name!r}; known: {', '.join(doc['profiles'])}")
-    rec = copy.deepcopy(doc["defaults"])
-    for path, value in doc["profiles"][name]["set"].items():
-        _set_path(rec, path, value)
-    rec["purpose"] = doc["profiles"][name]["purpose"]
-    return rec
+    snap = _snapshot()
+    if name not in snap["resolved"]:
+        raise ProfileError(f"unknown profile {name!r}; known: {', '.join(snap['resolved'])}")
+    return copy.deepcopy(snap["resolved"][name])
 
 
 def guarantee(rec: dict[str, Any]) -> str:
@@ -155,33 +211,40 @@ def guarantee(rec: dict[str, Any]) -> str:
 
 
 def profile(name: str = DEFAULT_PROFILE) -> dict[str, Any]:
-    """The resolved profile with its hash over the resolved entry, its data files and the engine sources."""
+    """The resolved profile with its hash over the resolved entry, its data files and the engine sources, as pinned
+    in this process's snapshot (the hash every fight record carries)."""
     rec = _resolved(name)
     files = list(rec["unit_files"]) + list(INPUTS) + list(SOURCES)
     rec["id"] = name
     rec["guarantee"] = guarantee(rec)
-    rec["input_sha256"] = {f: hashlib.sha256(_lf(ROOT / f)).hexdigest() for f in files}
+    rec["input_sha256"] = {f: _snapshot()["files"][f] for f in files}
     rec["sha256"] = hashlib.sha256(_canon({"profile": _resolved(name), "inputs": rec["input_sha256"]})).hexdigest()
     return rec
 
 
-@cache
-def _catalog_doc() -> MappingProxyType:
-    return _freeze(json.loads((ROOT / "combatdata" / "set19_traits_v2.json").read_text(encoding="utf-8")))
-
-
 def _thaw(x: Any) -> Any:
-    if isinstance(x, MappingProxyType):
+    if isinstance(x, (MappingProxyType, dict)):
         return {k: _thaw(v) for k, v in x.items()}
-    if isinstance(x, tuple):
+    if isinstance(x, (tuple, list)):
         return [_thaw(v) for v in x]
     return x
 
 
+def _plain(x: Any) -> Any:
+    """A detached, JSON-native copy (dict, list, str, int, float, bool, None) of public output."""
+    if isinstance(x, (MappingProxyType, dict)):
+        return {str(k): _plain(v) for k, v in x.items()}
+    if isinstance(x, (tuple, list)):
+        return [_plain(v) for v in x]
+    if x is None or isinstance(x, (str, bool, int, float)):
+        return x
+    raise TypeError(f"public output holds a {type(x).__name__}")
+
+
 def catalog() -> dict[str, Any]:
-    """A fresh, editable copy of the trait catalog. Editing it never reaches a fight: the engine holds its own
-    read-only copy, fingerprinted by the profile hash."""
-    return _thaw(_catalog_doc())
+    """A fresh, editable copy of the pinned trait catalog. Editing it never reaches a fight: the engine holds its
+    own read-only copy, fingerprinted by the profile hash."""
+    return _thaw(_snapshot()["catalog"])
 
 
 def trait_impls(rec: dict[str, Any]) -> tuple[TraitImpl, ...]:
@@ -227,24 +290,33 @@ def engine_settings(name: str, rec: dict[str, Any] | None = None) -> dict[str, A
 
 @cache
 def _engine(name: str):
+    """The pinned, shared engine inputs for a profile. Callers that run a fight use ``fight_inputs``."""
+    snap = _snapshot()
     rec = profile(name)
     units: dict = {}
     for f in rec["unit_files"]:
-        units.update(load_units(ROOT / f))
-    rules = load_rules().with_timing_profile(rec["timing_profile"])
+        units.update(snap["units"][f])
+    rules = snap["rules"][rec["timing_profile"]]
     tr = rec["traits"]
     legacy = tuple(TraitEffect(trait=t, **{k: v for k, v in e.items() if k in (
         "breakpoint", "counts", "recipients", "stat", "amount", "enabled")}) for t, e in tr["legacy_effects"].items())
-    flex = V2Rules(trait_effects=legacy, breakpoints=_freeze(load_trait_breakpoints()),
-                   catalog=_catalog_doc()["traits"], trait_impls=trait_impls(rec),
-                   cone_geometries=_freeze(rec["cone_geometries"]), **engine_settings(name, rec))
+    flex = V2Rules(trait_effects=legacy, breakpoints=snap["breakpoints"], catalog=snap["catalog"]["traits"],
+                   trait_impls=trait_impls(rec), cone_geometries=_freeze(rec["cone_geometries"]),
+                   **engine_settings(name, rec))
     return rec, units, rules, flex
+
+
+def fight_inputs(name: str):
+    """``(profile record, units, rules, flex)`` for one fight: private copies of the mutable rules and unit
+    templates, so a caller or fixture that edits them cannot change any other fight under the same hash."""
+    rec, units, rules, flex = _engine(name)
+    return copy.deepcopy(rec), copy.deepcopy(units), copy.deepcopy(rules), flex
 
 
 def board(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> Board:
     """A Board from a JSON board, checked against the profile's roster, the hex grid and item names."""
     rec, units, _, _ = _engine(profile_name)
-    belt = item_profile("belt-v3")
+    belt = _snapshot()["belt"]
     problems, seen, slots, placements = [], set(), set(), []
     for i, u in enumerate(doc.get("units", [])):
         where = f"{doc.get('name', 'board')} units[{i}]"
@@ -284,7 +356,7 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
     limit is named in a ``BoardError``. A legal board whose traits need an effect the profile cannot resolve is not
     an error: ``unsupported`` names it (``None`` when every active trait is supported). A profile without a fixture
     accepts any legal formation."""
-    rec, units, rules, flex = _engine(profile_name)
+    rec, units, rules, flex = fight_inputs(profile_name)
     fx = rec["comparison_fixture"]
     b = board(doc, profile_name)
     problems = []
@@ -305,7 +377,7 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
     probe, unsupported = _construct(b, b, units, rules, flex, seed=0, trial=0, trace=False, quests=None)
     if problems:
         raise BoardError(f"{doc.get('name', 'board')} is not a legal {profile_name} comp:\n  - " + "\n  - ".join(problems))
-    return {"name": b.name, "profile": profile_name, "profile_sha256": rec["sha256"], "sha256": board_sha256(doc),
+    return _plain({"name": b.name, "profile": profile_name, "profile_sha256": rec["sha256"], "sha256": board_sha256(doc),
             "unit_gold": spend, "comparison_fixture": None if fx is None else {
                 k: fx[k] for k in ("units", "level", "unit_gold_ceiling")},
             "belt_holders": holders,
@@ -316,7 +388,7 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
                               for t in getattr(probe, "trait_log", []) if t["team"] == "blue"],
             "trait_counts": (getattr(probe, "trait_state", {}).get("blue") or {}).get("counts"),
             "unsupported": None if unsupported is None else {
-                **unsupported, "errors": [e for e in unsupported["errors"] if e.get("team") in (None, "blue")]}}
+                **unsupported, "errors": [e for e in unsupported["errors"] if e.get("team") in (None, "blue")]}})
 
 
 def _unsupported(exc: Exception, stage: str) -> dict[str, Any]:
@@ -377,7 +449,7 @@ def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name:
     violated limit). ``prismatic_quests``: ``{"blue": [trait ids], "red": [...]}`` whose Prismatic Quest is
     complete. Under a profile with an ``assumption_check`` the fight is replayed under every combination of the
     listed alternative values; any different result makes the outcome ``assumption_dependent``."""
-    rec, units, rules, flex = _engine(profile_name)
+    rec, units, rules, flex = fight_inputs(profile_name)
     if validate:
         comp(blue, profile_name)
         comp(red, profile_name)
@@ -408,10 +480,12 @@ def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name:
                              "unsupported": None if r["unsupported"] is None else
                              {k: r["unsupported"][k] for k in ("entity", "field", "stage")}})
         differ = [v for v in variants if v["outcome"] != out["outcome"]]
-        single = [v for v in differ if len(v["changed"]) == 1]
-        deciding = sorted({p for v in (single or differ) for p in v["changed"]})
+        single = sorted({p for v in differ if len(v["changed"]) == 1 for p in v["changed"]})
+        deciding = single or sorted({p for v in differ for p in v["changed"]})
+        sensitivity = (None if not differ else "joint_only" if not single else
+                       f"{single[0]}_only" if len(single) == 1 else "each_alone")
         out["assumption_check"] = {"paths": paths, "profile_values": current, "variants": variants,
-                                   "deciding_assumptions": deciding}
+                                   "deciding_assumptions": deciding, "sensitivity": sensitivity}
         if differ:
             out["profile_outcome"] = out["outcome"]
             out["winner"] = None
@@ -419,7 +493,7 @@ def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name:
     ordered = {k: out[k] for k in RECORD_KEYS}
     if trace:
         ordered["trace"] = out["trace"]
-    return ordered
+    return _plain(ordered)
 
 
 def safe_fight(blue: dict[str, Any], red: dict[str, Any], **kw: Any) -> dict[str, Any]:
@@ -429,9 +503,11 @@ def safe_fight(blue: dict[str, Any], red: dict[str, Any], **kw: Any) -> dict[str
 
 def paired(a: dict[str, Any], b: dict[str, Any], *, seeds, profile_name: str, trait_teams_a: bool | None = None,
            records: list | None = None) -> list[dict]:
-    """Every seed in both orientations; ``a_result`` is a's result (win/loss/draw/unresolved/unsupported/
-    assumption_dependent). ``trait_teams_a``: True applies implemented trait effects to ``a`` only (matched one-sided
-    comparison). Each row carries the identifying fields of the full record; ``records`` collects the records."""
+    """Every seed in both orientations. Returns **summary rows**: ``a_result`` is a's result (win, loss, draw,
+    unresolved, unsupported, assumption_dependent) with the seed, trial, side, end reason, duration, profile and
+    board hashes, the unsupported reason and the deciding assumptions. Pass a list as ``records`` to also collect the
+    **full** ``fight`` record of every fight (``RECORD_KEYS`` plus ``a_side``). ``trait_teams_a``: True applies
+    implemented trait effects to ``a`` only (matched one-sided comparison)."""
     rows = []
     for sd in seeds:
         for a_side in ("blue", "red"):

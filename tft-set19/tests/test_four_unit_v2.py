@@ -600,7 +600,15 @@ def test_fingerprint_lists_every_loaded_module_and_changes_with_a_gameplay_depen
     before = V.profile(EXP)["sha256"]
     real = V._lf
     monkeypatch.setattr(V, "_lf", lambda p: real(p) + (b"#" if p.name == "lobby.py" else b""))
-    assert V.profile(EXP)["sha256"] != before
+    try:
+        assert V.profile(EXP)["sha256"] == before  # pinned: this process's fights still use the loaded snapshot
+        assert V.stale_inputs() == ["tft_set19/lobby.py"]
+        V.reload()
+        assert V.profile(EXP)["sha256"] != before
+    finally:
+        monkeypatch.undo()
+        V.reload()
+    assert V.profile(EXP)["sha256"] == before and V.stale_inputs() == []
 
 
 def test_report_counts_come_from_the_same_records_including_mirrors_and_trait_settings():
@@ -611,5 +619,185 @@ def test_report_counts_come_from_the_same_records_including_mirrors_and_trait_se
     strict = C.census("flex-v2-strict")
     assert strict["fights"] == 512 and sum(strict["outcomes"].values()) == 512
     assert strict["unsupported_fields"] == {"ability.burn_tick_schedule": 303, "ability.cone_shape": 145}
+    assert strict["assumption_dependent_by_sensitivity"] == {
+        "each_alone": 4, "joint_only": 3, "rules.order_mode.value_only": 4, "rules.step_seconds.value_only": 22}
+    assert strict["joint_only_seeds"] == [940027, 940044, 940046]
     one_sided = C.records(C.CONTROL)["trait_one_sided"]
     assert all(r["trait_teams"] == [r["a_side"]] for r in one_sided)
+
+
+# ---- second review of PR #10 (at 5158a75) ------------------------------------------------------------------
+
+BOARDS = ROOT / "examples" / "four_unit" / "boards"
+
+
+def _cli(*args):
+    import subprocess
+    import sys
+    out = subprocess.run([sys.executable, "-m", "tft_set19.four_unit_v2", "fight", *args], cwd=ROOT,
+                         capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr[-2000:]
+    return json.loads(out.stdout)
+
+
+@pytest.mark.parametrize("trace", [True, False])
+def test_public_fight_command_prints_json_for_a_confirmed_outcome_and_a_refusal(trace):
+    """Catches (review 2.1): mappingproxy trait rows making the documented command raise TypeError."""
+    extra = ["--trace"] if trace else []
+    ok = _cli(str(BOARDS / "annie_front.json"), str(BOARDS / "taric_front.json"), "--seed", "940000",
+              "--profile", EXP, "--comp", *extra)
+    assert ok["outcome"] in ("blue", "red") and ok["guarantee"] == "frozen_assumptions"
+    arc = next(t for t in ok["traits"] if t["trait"] == "Arcanist")
+    assert type(arc["team_amounts"]) is dict and arc["team_amounts"] == {"ap": 12}
+    assert ok == V.fight(F1.load_board("annie_front"), F1.load_board("taric_front"), seed=940000, profile_name=EXP,
+                         validate=True, trace=trace)
+    assert ("trace" in ok) is trace
+    no = _cli(str(BOARDS / "annie_front.json"), str(BOARDS / "taric_front.json"), "--seed", "940000",
+              "--profile", "flex-v2-strict", *extra)
+    assert no["outcome"] == "unsupported" and no["unsupported"]["stage"] == "combat"
+    assert type(no["unsupported"]["errors"]) is list and no["unsupported"]["errors"][0]["field"] == no["unsupported"]["field"]
+    assert ("trace" in no) is trace
+
+
+def _json_native(x):
+    if isinstance(x, dict):
+        return all(type(k) is str and _json_native(v) for k, v in x.items())
+    if isinstance(x, list):
+        return all(_json_native(v) for v in x)
+    return x is None or type(x) in (str, int, float, bool)
+
+
+@pytest.mark.parametrize("profile", [EXP, "flex-v2-strict"])
+def test_every_smoke_record_round_trips_through_json(profile):
+    """Catches: any public record (confirmed, refused or assumption-dependent) that json cannot carry unchanged."""
+    recs = [r for rs in C.records(profile).values() for r in rs]
+    assert len(recs) == 512
+    kinds = set()
+    for r in recs:
+        back = json.loads(json.dumps(r))
+        assert back == r and _json_native(r)
+        kinds.add(r["outcome"])
+    expect = {"blue", "red"} if profile == EXP else {"blue", "red", "unsupported", "assumption_dependent"}
+    assert kinds == expect
+
+
+def test_editing_a_public_record_cannot_change_a_later_fight():
+    """Catches: public output sharing objects with engine state (trait rows, catalog, rules)."""
+    A, B = F1.load_board("annie_front"), F1.load_board("taric_front")
+    first = V.fight(A, B, seed=940000, profile_name=EXP, trace=True)
+    keep = json.loads(json.dumps(first))
+    for t in first["traits"]:
+        for k in ("team_amounts", "member_amounts"):
+            if k in t:
+                t[k]["ap"] = 9999
+        t["values"].clear()
+    first["trace"].clear()
+    first["units"][0]["hp"] = -1
+    assert V.fight(A, B, seed=940000, profile_name=EXP, trace=True) == keep
+
+
+def _shield_case(swap, seed):
+    fx = fixture("mutual_burn")
+    if swap:
+        fx = C.swap_fixture(fx)
+    f = C.build(fx, "flex-v2-experimental-simultaneous", seed=seed)
+    blue, red = f.fighters
+    blue.mana = blue.mana_max
+    for d in f.dots:
+        d["next"] = f.rules.cast_time
+    return f, f.run()
+
+
+@pytest.mark.parametrize("swap", [False, True])
+def test_an_already_due_shield_settles_in_declared_order_after_elimination(swap):
+    """Catches (review 2.2): the terminal filter deferring a living unit's due cast until after it is killed."""
+    seen = set()
+    for seed in range(16):
+        f, res = _shield_case(swap, seed)
+        first = sorted(f.rank, key=f.rank.get)[0]
+        at = [(e["kind"], e.get("unit"), e.get("source"), e.get("target_unit")) for e in res.trace
+              if abs(e["t"] - 0.5) < 1e-9 and e["kind"] in ("damage", "death", "shield", "combat_end")]
+        if first.startswith("blue"):  # blue's cast end (blue's rank) precedes red's tick (red's rank)
+            assert res.winner == "blue" and res.end_reason == "elimination" and res.duration == 0.5
+            assert [k for k, *_ in at] == ["damage", "death", "shield", "damage", "combat_end"]
+            assert at[2][1] == "blue:DA_Taric19" and at[3][2] == "burn" and at[3][3] == "blue:DA_Taric19"
+            hit = [e for e in res.trace if e["kind"] == "damage" and e.get("target_unit") == "blue:DA_Taric19"][0]
+            assert hit["absorbed"] == hit["post"] == 7.0
+        else:  # red's tick resolves first: both lethal ticks land, blue's shield comes too late
+            assert res.winner is None and res.end_reason == "mutual_elimination"
+            assert [k for k, *_ in at][:4] == ["damage", "death", "damage", "death"]
+        assert not [e for e in res.trace if e["t"] >= 0.5 and e["kind"] in ("cast_start", "move_start", "move")]
+        seen.add(first.split(":")[0])
+    assert seen == {"blue", "red"}
+
+
+def _copy_repo(tmp_path):
+    import shutil
+    dst = tmp_path / "pkg"
+    shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "corpus", "coach_data_v3",
+                                                             "tests", ".git"))
+    return dst
+
+
+_REPRO_A = r"""
+import copy, json, sys
+sys.path.insert(0, '.')
+from tft_set19 import four_unit_v2 as v, four_unit as f
+blue = f.load_board('taric_front')
+red = copy.deepcopy(blue); red['name'] = 'taric_front (no Belt)'
+for u in red['units']:
+    u.pop('item', None)
+a = v.fight(blue, red, seed=1)
+p = 'rulesets/item_profiles_v3.json'
+doc = json.load(open(p, encoding='utf-8'))
+doc['profiles']['belt-v3']['bonus']['hp'] = 10000
+open(p, 'w', encoding='utf-8').write(json.dumps(doc, indent=1))
+b = v.fight(blue, red, seed=1)
+stale = v.stale_inputs()
+v.reload()
+c = v.fight(blue, red, seed=1)
+print(json.dumps({k: [r['outcome'], r['profile_sha256'], r['duration']] for k, r in (('a', a), ('b', b), ('c', c))}
+                 | {'stale': stale, 'fresh_profile': v.profile()['sha256']}))
+"""
+
+
+def test_item_data_edited_mid_process_cannot_change_a_fight_under_the_old_fingerprint(tmp_path):
+    """Catches (review 2.3 A): the Belt read per fight while the fingerprint stayed cached."""
+    import subprocess
+    import sys
+    pkg = _copy_repo(tmp_path)
+    out = subprocess.run([sys.executable, "-I", "-c", _REPRO_A], cwd=pkg, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr[-2000:]
+    d = json.loads(out.stdout)
+    assert d["a"] == d["b"]  # pinned: same data, same fingerprint
+    assert d["a"][0] == "red" and d["c"][0] == "blue"  # the 10,000-HP Belt flips it once reloaded
+    assert d["c"][1] != d["a"][1] and d["c"][1] == d["fresh_profile"]
+    assert d["stale"] == ["rulesets/item_profiles_v3.json"]
+    assert V.stale_inputs() == []  # the checked-in inputs were never touched
+
+
+def test_fixture_edits_to_rules_or_units_stay_inside_that_fixture():
+    """Catches (review 2.3 B): a fixture's rules.time_limit edit turning a later 22.5 s win into a timeout."""
+    X = F1.load_board("taric_front")
+    before = V.fight(X, X, seed=5)
+    f = C.build(fixture("mutual_lethal"), V.DEFAULT_PROFILE)
+    f.rules.time_limit = 0.1
+    f.fighters[0].template.stats["hp"] = 1.0
+    f.fighters[0].template.ability_params.clear()
+    after = V.fight(X, X, seed=5)
+    assert after == before and before["outcome"] == "red" and before["duration"] == 22.5
+    assert V._engine(V.DEFAULT_PROFILE)[2].time_limit == 60.0
+
+
+def test_a_joint_only_assumption_change_is_labelled_joint_only():
+    """Catches: a result that only flips when both assumptions change reported as depending on each alone."""
+    X = F1.load_board("taric_front")
+    o = V.fight(X, X, seed=940027, profile_name="flex-v2-strict")
+    ac = o["assumption_check"]
+    assert o["outcome"] == "assumption_dependent" and ac["sensitivity"] == "joint_only"
+    singles = [v for v in ac["variants"] if len(v["changed"]) == 1]
+    joint = [v for v in ac["variants"] if len(v["changed"]) == 2]
+    assert all(v["outcome"] == o["profile_outcome"] for v in singles)
+    assert joint[0]["outcome"] != o["profile_outcome"]
+    assert ac["deciding_assumptions"] == ["rules.order_mode.value", "rules.step_seconds.value"]
+    assert "assumption_dependent" in V.OUTCOMES

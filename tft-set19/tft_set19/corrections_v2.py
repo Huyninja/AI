@@ -44,7 +44,7 @@ def swap_fixture(fx: dict[str, Any]) -> dict[str, Any]:
 
 def build(fx: dict[str, Any], profile_name: str, seed: int = 0, trace: bool = True) -> FlexFight2:
     """A fight from a fixture, with the fixture's explicit starting-state ``setup`` applied before the first event."""
-    rec, units, rules, flex = V._engine(profile_name)
+    rec, units, rules, flex = V.fight_inputs(profile_name)
     f = FlexFight2(V.board(fx["blue"], profile_name), V.board(fx["red"], profile_name), units, rules, flex=flex,
                    seed=seed, trace=trace)
     by = {u.uid: u for u in f.fighters}
@@ -141,12 +141,16 @@ def census(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
     by_matchup = {k: {c: sum(r["outcome"] == c for r in rs) for c in V.OUTCOMES if any(r["outcome"] == c for r in rs)}
                   for k, rs in records(profile_name, seeds).items()}
     deciding: dict[str, int] = {}
+    joint_only: list[int] = []
     for r in recs:
         if r["outcome"] == "assumption_dependent":
-            key = "+".join(r["assumption_check"]["deciding_assumptions"])
+            key = r["assumption_check"]["sensitivity"]
             deciding[key] = deciding.get(key, 0) + 1
+            if key == "joint_only":
+                joint_only.append(r["seed"])
     return {"profile": profile_name, "fights": len(recs), "outcomes": cats, "by_matchup": by_matchup,
-            "unsupported_fields": fields, "assumption_dependent_by_assumption": deciding,
+            "unsupported_fields": fields, "assumption_dependent_by_sensitivity": dict(sorted(deciding.items())),
+            "joint_only_seeds": sorted(joint_only),
             "cone_casts": sum(len(r["cone_audit"] or []) for r in recs)}
 
 
@@ -400,7 +404,7 @@ def arcanist_tiers(profile_name: str = "flex-v2-x-arcanist", start_ap: float = 1
     """Tiers 2, 4 and 6 with membership-only test champions (TEST_ARC_k; not real Set 19 units), one non-member
     ally and one enemy, through the real resolver. A duplicate of TEST_ARC_1 is always fielded."""
     from .combat.board import Board, Placement
-    rec, units, rules, flex = V._engine(profile_name)
+    rec, units, rules, flex = V.fight_inputs(profile_name)
     if formula:
         flex = dataclasses.replace(flex, trait_impls=tuple(dataclasses.replace(i, formula=formula)
                                                            for i in flex.trait_impls))
@@ -498,6 +502,30 @@ def order_fixture(name: str) -> dict[str, Any]:
     return out
 
 
+def shield_settlement(profile_name: str = "flex-v2-experimental-simultaneous") -> dict[str, Any]:
+    """``mutual_burn`` with blue at full mana and both Burn ticks moved to the cast end (0.5 s): blue's Burn kills
+    red, and blue's self-shield resolves at the same instant as red's lethal tick. The declared order (time, kind,
+    initiative) decides which comes first once red is eliminated."""
+    out = {}
+    for label, fx in (("as written", load_fixture("mutual_burn")), ("sides swapped", swap_fixture(load_fixture("mutual_burn")))):
+        rows = []
+        for sd in FIXTURE_SEEDS:
+            f = build(fx, profile_name, seed=sd)
+            blue, red = f.fighters
+            blue.mana = blue.mana_max
+            for d in f.dots:
+                d["next"] = f.rules.cast_time
+            r = run(f)
+            rows.append({"seed": sd, "first_in_initiative": r["initiative"][0], "outcome": r["outcome"],
+                         "duration": r["duration"],
+                         "at_0_5": [{k: e[k] for k in ("kind", "unit", "target_unit", "source", "post", "absorbed",
+                                                         "amount", "winner") if k in e}
+                                    for e in r["trace"] if abs(e["t"] - 0.5) < 1e-9 and e["kind"] in
+                                    ("damage", "death", "shield", "combat_end")]})
+        out[label] = rows
+    return out
+
+
 def burn_x_juggernaut() -> dict[str, Any]:
     """A 10-point true Burn tick on a 1,000-HP, unshielded unit with 18% Durability (Juggernaut 2 at full HP),
     under each declared value of ``rules.durability.value.true_damage`` and under strict."""
@@ -523,7 +551,7 @@ def order() -> dict[str, Any]:
     b = V.fight(B, A, seed=F1.TRAIT_SEED, profile_name="flex-v2-x-order", trace=True)
     return {"fixtures": [order_fixture(n) for n in ("hex_claim", "lethal_impact_vs_shield", "mutual_lethal",
                                                     "mutual_burn", "burn_vs_impact")],
-            "burn_x_juggernaut": burn_x_juggernaut(),
+            "burn_x_juggernaut": burn_x_juggernaut(), "shield_settlement": shield_settlement(),
             "pair_seed": {"seed": F1.TRAIT_SEED, "first_divergent_event": first_divergence(a["trace"], b["trace"]),
                           "sequential": a["outcome"], "simultaneous": b["outcome"]},
             "paired": [compare(CONTROL, "flex-v2-x-order"), compare(COMBINED, "flex-v2-experimental-simultaneous")]}
@@ -778,6 +806,12 @@ def render(d: dict[str, Any]) -> str:
                      f"(seed {ex['seed'] if ex else '-'}): {_j(ex['first_divergent_event']) if ex else 'none'}")
         L.append("")
     L += [f"Burn tick (10 true) on a 1,000-HP unit with 18% Durability: {_j(od['burn_x_juggernaut'])}", ""]
+    L += ["Settlement after elimination (`mutual_burn`, blue at full mana, both ticks at the 0.5 s cast end, "
+          "`flex-v2-experimental-simultaneous`):", ""]
+    for label, rows in od["shield_settlement"].items():
+        L.append(f"- {label}: {_j({k: sum(r['outcome'] == k for r in rows) for k in ('blue', 'red', 'draw')})}; "
+                 f"seed {rows[0]['seed']} ({rows[0]['first_in_initiative']} first): {_j(rows[0]['at_0_5'])}")
+    L.append("")
     ps = od["pair_seed"]
     L += [f"Pair at seed {ps['seed']}: sequential {ps['sequential']}, simultaneous {ps['simultaneous']}; first divergence "
           f"{_j(ps['first_divergent_event'])}", ""]
@@ -807,12 +841,15 @@ def render(d: dict[str, Any]) -> str:
         L += render_paired(c)
     L += ["Census over every smoke record (three paired matchups × 64 seeds × 2 orientations, then two mirrors × 64 "
           "seeds); categories sum to the fights attempted:", "",
-          "| Profile | Fights | Outcomes | Unsupported fields | Assumption-dependent by assumption | Cone casts |",
+          "| Profile | Fights | Outcomes | Unsupported fields | Assumption-dependent by sensitivity | Cone casts |",
           "|---|---:|---|---|---|---:|"]
     for p, c in cb["census"].items():
         L.append(f"| `{p}` | {c['fights']} | {_j({k: v for k, v in c['outcomes'].items() if v})} | "
-                 f"{_j(c['unsupported_fields'])} | {_j(c['assumption_dependent_by_assumption'])} | {c['cone_casts']} |")
-    L += ["", f"Strict by matchup: {_j(cb['census']['flex-v2-strict']['by_matchup'])}", "", "## Hashes", ""]
+                 f"{_j(c['unsupported_fields'])} | {_j(c['assumption_dependent_by_sensitivity'])} | {c['cone_casts']} |")
+    L += ["", "Sensitivity: `<path>_only` means changing that assumption alone changes the result and changing the other "
+          "alone does not; `each_alone` means changing either alone does; `joint_only` means only changing both together "
+          f"does (seeds {cb['census']['flex-v2-strict']['joint_only_seeds']}).", "",
+          f"Strict by matchup: {_j(cb['census']['flex-v2-strict']['by_matchup'])}", "", "## Hashes", ""]
     for grp, hs in d["hashes"].items():
         for n, h in hs.items():
             L.append(f"- {grp} `{n}`: `{h}`")

@@ -12,7 +12,8 @@ and hash is unchanged. Each correction is a separate switch in ``V2Rules`` so it
   An implemented effect applies at its tier; any other active trait is refused with a structured ``Unsupported``
   error naming the trait id and the missing field. ``trait_mode="legacy"`` keeps the v1 resolver.
 * **Event order.** ``order_mode="sequential"`` keeps v1 (time, kind, initiative). ``"simultaneous_damage"`` is a
-  declared alternative: a unit killed at time t still resolves its own attacks, impacts and cast ends at t.
+  declared alternative: a unit killed at time t still resolves its own attacks, impacts and cast ends at t, and once
+  a side is eliminated every resolution already due at t settles in the ordinary order before victory is evaluated.
 * **Durability and true damage.** ``durability_true_damage="exempt"`` (default) lets true damage such as Burn
   bypass Durability; ``"reduced"`` is the declared alternative. Neither is documented for 19.1.
 * **Strict.** ``strict=True`` raises ``Unsupported`` when a fight reaches a field whose value is missing or only
@@ -37,6 +38,10 @@ from .sim import EPS, FightResult, Fighter, NotModeled
 
 KIND_PRIORITY = {**V1_PRIORITY, "dot": 0}
 DYING_KINDS = ("impact", "finish_cast", "attack")
+# Under simultaneous damage, once a side is eliminated at time t the instant is settled: every resolution already due
+# at t (an impact in flight, a cast ending, a periodic tick, the attack of a unit killed at t) still runs, in the
+# ordinary (time, kind, initiative) order. Nothing new starts: no cast start, step or arrival.
+SETTLE_KINDS = ("impact", "finish_cast", "dot", "attack")
 
 
 class Unsupported(NotModeled):
@@ -259,7 +264,7 @@ class FlexFight2(FlexFight):
                 rec = {"team": team, "trait": a["name"], "trait_id": a["trait_id"], "count": a["count"],
                        "breakpoint": a["tier"], "enabled": on, "effect_kind": impl.kind, "values": {}}
                 if impl.kind == "stat_tiers":
-                    rec.update(formula=impl.formula, team_amounts=row["team"], member_amounts=row["members"],
+                    rec.update(formula=impl.formula, team_amounts=dict(row["team"]), member_amounts=dict(row["members"]),
                                recipients=[f.uid for f in side], members=[f.uid for f in members])
                     for f in side:
                         amounts = row["members"] if f in members else row["team"]
@@ -497,10 +502,8 @@ class FlexFight2(FlexFight):
         while True:
             cands = self._candidates()
             if self.winner() is not None:
-                # simultaneous damage: every effect due at this instant resolves before victory is evaluated:
-                # the own events of units killed now, and periodic damage due now on a unit still standing
-                cands = [c for c in cands if c[0] <= self.t + EPS and (
-                    (c[3] in DYING_KINDS and not c[4].alive) or (c[3] == "dot" and c[4]["target"].alive))] \
+                # simultaneous damage: settle the instant (SETTLE_KINDS) before victory is evaluated
+                cands = [c for c in cands if c[0] <= self.t + EPS and c[3] in SETTLE_KINDS] \
                     if self.flex.order_mode == "simultaneous_damage" else []
                 if not cands:
                     break

@@ -81,7 +81,7 @@ There are five candidate shapes: `near_target_v1`, `sector60_d2_inclusive`, `sec
 | annie mirror | 24/64 |
 
 - **The pair stays saturated.** annie_front wins all 128 fights in every profile except the two with Arcanist disabled. In those, it still wins 120/128 (`flex-v2-x-arcanist-off`) or 128/128 (`flex-v2-experimental-arcanist-off`).
-- **Strict mode.** `flex-v2-strict` returns `unsupported` for every one of the 448 fights with Annie: 303 reach `ability.burn_tick_schedule` and 145 reach `ability.cone_shape`. (The first version reported 270 and 114: it dropped the annie_front mirror's records.) In the taric_front mirror, which has no Annie, 31 of 64 results are confirmed (17 blue, 14 red) and 33 are `assumption_dependent` (22 on movement speed, 4 on event order, 7 on either).
+- **Strict mode.** `flex-v2-strict` returns `unsupported` for every one of the 448 fights with Annie: 303 reach `ability.burn_tick_schedule` and 145 reach `ability.cone_shape`. (The first version reported 270 and 114: it dropped the annie_front mirror's records.) In the taric_front mirror, which has no Annie, 31 of 64 results are confirmed (17 blue, 14 red) and 33 are `assumption_dependent`: 22 change when movement speed alone changes, 4 when event order alone changes, 4 when either changes alone, and 3 only when both change together (seeds 940027, 940044, 940046). (The previous note said "7 on either", which merged the last two groups.)
 - **Mirror results under the combined profile.** taric_front 29/35 and annie_front 25/39, blue/red. 25/39 is the largest side gap observed here. It is not treated as a rule. Mirroring is a bias check, not proof of a Riot rule.
 
 ## Remaining evidence limits
@@ -108,14 +108,24 @@ python -m tft_set19.four_unit_v2 fight examples/four_unit/boards/annie_front.jso
 python -m pytest -q tests/test_four_unit_v2.py
 ```
 
-For Codex, `four_unit_v2.fight(blue, red, seed=…, profile_name=…, trace=False)` returns:
+For Codex, `four_unit_v2.fight(blue, red, seed=…, profile_name=…, trace=False)` returns one **full record** with the keys in `RECORD_KEYS` (plus `trace` when asked):
 
-- `outcome`: one of `blue`, `red`, `draw`, `unresolved` or `unsupported`
+- `outcome`: one of `blue`, `red`, `draw`, `unresolved`, `unsupported` or `assumption_dependent` (`OUTCOMES`)
+- `guarantee`: `frozen_assumptions` (fast development replays) or `assumption_checked` (strict); with `assumption_dependent`, `profile_outcome` and `assumption_check` (variants, `deciding_assumptions`, `sensitivity`: `<path>_only`, `each_alone` or `joint_only`)
 - `end_reason`, `duration` and `survivors`
-- the profile hash and both board hashes
-- on `unsupported`, a structured `{entity, field}`
+- seed, trial, the profile hash and both board hashes
+- on `unsupported`, a structured `{entity, field, errors, stage}`
 
-`four_unit_v2.paired(a, b, seeds=…, profile_name=…)` plays every seed in both orientations.
+Every record is detached, JSON-native data: `json.loads(json.dumps(r)) == r`, and editing it cannot reach a later fight.
+
+- `four_unit_v2.paired(a, b, seeds=…, profile_name=…)` plays every seed in both orientations and returns **summary rows** (`a_result`, seed, trial, side, end reason, duration, hashes, unsupported reason, deciding assumptions). Pass `records=[]` to collect the full record of each fight as well.
+- `corrections_v2.records(profile)` returns full records for the whole smoke set. `corrections_v2.runs(profile)` returns outcome summaries only.
+
+**Pinned inputs.** Each process loads one snapshot of every input (profile document, unit files, rules, the Belt item profile, trait catalog, breakpoints). Every file is hashed before and after loading, so the data always matches the fingerprint. Edits on disk do not reach that process's fights:
+
+- `stale_inputs()` lists the files edited on disk since the snapshot was loaded.
+- `reload()` loads a new snapshot with a new fingerprint.
+- Every fight gets private copies of the mutable rules and unit templates (`fight_inputs`), so a fixture that edits them changes nothing else.
 
 ## Review of PR #10 (Codex, at `4493a0b`): fixes
 
@@ -131,3 +141,15 @@ Each finding has a regression in `tests/test_four_unit_v2.py`. Replaying all 8,7
 | 6 | One digest, two outcomes | Setting K/DA breakpoints to `[99]` on the returned `catalog()` turned `unsupported` into `blue` under the same `c26e328b…` digest. The Burn schedule and Durability sampling in the profile were not read by the engine. The Belt loader was outside the hash. | `catalog()` returns a fresh copy; the engine holds a read-only catalog, breakpoints, cone geometries and trait tiers. Every engine setting comes from the profile through `ENGINE_FIELDS`, and values the engine cannot honour raise `ProfileError`. `SOURCES` lists every `tft_set19` module a fight loads (checked against a fresh interpreter), including `lobby.py` (Belt loader), `four_unit.py` and `experimental.py`. | `test_editing_the_returned_catalog_cannot_change_a_fight`, `test_every_profile_setting_reaches_the_engine`, `test_profile_values_the_engine_cannot_honour_are_rejected` (7 cases), `test_declared_durability_sampling_changes_the_engine`, `test_fingerprint_lists_every_loaded_module_and_changes_with_a_gameplay_dependency` |
 
 All v2 profile hashes changed, because the hashed engine sources and data files changed. `flex-v2-experimental` was `c26e328b…` and is now listed in the report. The v1 hashes and the seven PR #9 replay files are unchanged.
+
+## Second review of PR #10 (Codex, at `5158a75`): fixes
+
+| # | Defect | Reproduction at `5158a75` | After | Regression |
+|---|---|---|---|---|
+| 1 | Public fight records were not JSON | `python -m tft_set19.four_unit_v2 fight examples/four_unit/boards/annie_front.json examples/four_unit/boards/taric_front.json --seed 940000 --profile flex-v2-experimental --comp --trace` raised `TypeError: Object of type mappingproxy is not JSON serializable` (Arcanist `team_amounts`). `json.dumps` failed on 448/512 experimental and 448/512 strict records. | The command prints the record: blue wins in 16.8 s, with 475 trace events and `team_amounts {"ap": 12}`. Internal data stays read-only; `fight()` and `comp()` return detached JSON-native copies. All 512 experimental and 512 strict records serialize and parse back equal, with only `dict`, `list`, `str`, `int`, `float`, `bool` and `None` types. | `test_public_fight_command_prints_json_for_a_confirmed_outcome_and_a_refusal` (trace on and off, real command), `test_every_smoke_record_round_trips_through_json` (both profiles), `test_editing_a_public_record_cannot_change_a_later_fight` |
+| 2 | A due event deferred past elimination | `mutual_burn`, blue at full mana, ticks moved to 0.5 s, `flex-v2-experimental-simultaneous`, seed 0: blue's Burn kills red; the terminal filter skipped blue's already-due shield, red's tick killed blue, and the shield resolved afterwards: draw. | Once a side is eliminated at t, every resolution already due at t (impact, cast end, tick, the attack of a unit killed at t) settles in the ordinary (time, kind, initiative) order, and nothing new starts. Seed 0 trace at t=0.5: blue's burn hits red, red dies, blue's 275 shield, red's 7 burn tick fully absorbed, blue wins. When red is first in initiative (seed 2), red's tick resolves first and both die, as the declared order says. Both seatings are checked over 16 seeds. The reciprocal-Burn, Burn-versus-impact and mutual-lethal fixtures still give 16/16 draws. | `test_an_already_due_shield_settles_in_declared_order_after_elimination` (both seatings), the earlier Burn regressions |
+| 3A | Item data read outside the fingerprint | In a copy, taric_front against itself without the red Belt, seed 1: `red`. Setting the copied Belt bonus to 10,000 HP gave `blue` under the same `3c37ac22` hash; a fresh `profile()` gave `b7f1ab4d`. | The Belt profile is part of the pinned snapshot. After the edit the fight is unchanged under the unchanged hash, and `stale_inputs()` names `rulesets/item_profiles_v3.json`. `reload()` gives `blue` under a new hash equal to the fresh `profile()`. | `test_item_data_edited_mid_process_cannot_change_a_fight_under_the_old_fingerprint` (temporary copy, subprocess) |
+| 3B | Fixture edits leaked into later fights | Seed-5 Taric mirror `red` at 22.5 s. After `build(load_fixture("mutual_lethal"), DEFAULT_PROFILE).rules.time_limit = 0.1` the same mirror gave a 0.1 s `timeout` under the same hash. | Every fight, fixtures included, gets private copies of the rules and unit templates. The mirror stays `red` at 22.5 s; editing a fixture's rules or templates touches only that fixture. | `test_fixture_edits_to_rules_or_units_stay_inside_that_fixture` |
+| - | Sensitivity explanation | "7 on either" merged two groups | 22 speed only, 4 order only, 4 either alone, 3 joint only (940027, 940044, 940046); `sensitivity` is in each record and in the census | `test_a_joint_only_assumption_change_is_labelled_joint_only`, `test_report_counts_come_from_the_same_records_including_mirrors_and_trait_settings` |
+
+All 8,704 smoke fights (17 profiles × 512) give the same outcome, profile outcome, end reason and duration at `5158a75` and after these fixes. The settlement change only acts when an already-due cast end or impact of a surviving unit coincides with a terminal tick, which none of the smoke fights contain. All v2 profile hashes changed again, because the hashed engine sources changed.
