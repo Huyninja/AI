@@ -1,0 +1,6319 @@
+{
+ "schema": "tft-full-board-m2/v1",
+ "profile": "flex-v2-board",
+ "profile_sha256": "0fa638369dde5157b6177cbc0536f448c46e59a7441a8397deda276d7dd03732",
+ "checked_profile": "flex-v2-board-checked",
+ "checked_profile_sha256": "7b92a391c31e65b39ab3a379b979280650e6d832970b0eac69ae85b894cb0bbb",
+ "seeds": [
+  950000,
+  950063
+ ],
+ "boards": {
+  "six_front_wall": {
+   "name": "six_front_wall",
+   "profile": "flex-v2-board",
+   "profile_sha256": "0fa638369dde5157b6177cbc0536f448c46e59a7441a8397deda276d7dd03732",
+   "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a",
+   "unit_gold": 23,
+   "level": 6,
+   "comparison_fixture": null,
+   "belt_holders": [
+    "DA_Taric19"
+   ],
+   "frontline": [
+    "DA_Taric19",
+    "DA_Annie19"
+   ],
+   "coordinates": {
+    "DA_Taric19": {
+     "row": 1,
+     "col": 3,
+     "global": [
+      3,
+      2
+     ]
+    },
+    "DA_Annie19": {
+     "row": 1,
+     "col": 5,
+     "global": [
+      3,
+      4
+     ]
+    },
+    "DA_Neeko19": {
+     "row": 2,
+     "col": 4,
+     "global": [
+      2,
+      3
+     ]
+    },
+    "DA_Karthus19": {
+     "row": 4,
+     "col": 2,
+     "global": [
+      0,
+      1
+     ]
+    },
+    "DA_19_Ahri": {
+     "row": 4,
+     "col": 4,
+     "global": [
+      0,
+      3
+     ]
+    },
+    "DA_Yunara19": {
+     "row": 4,
+     "col": 6,
+     "global": [
+      0,
+      5
+     ]
+    }
+   },
+   "active_traits": [
+    {
+     "trait": "Arcanist",
+     "trait_id": "DA_Arcanist19",
+     "count": 2,
+     "breakpoint": 2,
+     "enabled": true
+    },
+    {
+     "trait": "Juggernaut",
+     "trait_id": "DA_Juggernaut19",
+     "count": 2,
+     "breakpoint": 2,
+     "enabled": true
+    }
+   ],
+   "trait_counts": {
+    "DA_Arcanist19": 2,
+    "DA_OceanSong19": 1,
+    "DA_Choreographer19": 1,
+    "DA_Encore19": 1,
+    "DA_IonicSpark19": 2,
+    "DA_Juggernaut19": 2,
+    "DA_KDA19": 2,
+    "DA_Pentakill19": 1,
+    "DA_Prodigy19": 1,
+    "DA_Swiftstriker19": 1
+   },
+   "unsupported": null
+  },
+  "seven_corner_stack": {
+   "name": "seven_corner_stack",
+   "profile": "flex-v2-board",
+   "profile_sha256": "0fa638369dde5157b6177cbc0536f448c46e59a7441a8397deda276d7dd03732",
+   "sha256": "737d1135343078386f5f7d509cf39055b7aae3f7459386b93e9567328dc72bc6",
+   "unit_gold": 13,
+   "level": 7,
+   "comparison_fixture": null,
+   "belt_holders": [
+    "DA_Annie19"
+   ],
+   "frontline": [
+    "Taric_a",
+    "Taric_b",
+    "DA_Annie19"
+   ],
+   "coordinates": {
+    "Taric_a": {
+     "row": 1,
+     "col": 1,
+     "global": [
+      3,
+      0
+     ]
+    },
+    "Taric_b": {
+     "row": 1,
+     "col": 2,
+     "global": [
+      3,
+      1
+     ]
+    },
+    "DA_Annie19": {
+     "row": 2,
+     "col": 1,
+     "global": [
+      2,
+      0
+     ]
+    },
+    "DA_Neeko19": {
+     "row": 3,
+     "col": 2,
+     "global": [
+      1,
+      1
+     ]
+    },
+    "DA_Karthus19": {
+     "row": 4,
+     "col": 1,
+     "global": [
+      0,
+      0
+     ]
+    },
+    "Yunara_a": {
+     "row": 4,
+     "col": 2,
+     "global": [
+      0,
+      1
+     ]
+    },
+    "Yunara_b": {
+     "row": 4,
+     "col": 3,
+     "global": [
+      0,
+      2
+     ]
+    }
+   },
+   "active_traits": [
+    {
+     "trait": "Arcanist",
+     "trait_id": "DA_Arcanist19",
+     "count": 2,
+     "breakpoint": 2,
+     "enabled": true
+    },
+    {
+     "trait": "Juggernaut",
+     "trait_id": "DA_Juggernaut19",
+     "count": 2,
+     "breakpoint": 2,
+     "enabled": true
+    }
+   ],
+   "trait_counts": {
+    "DA_Arcanist19": 2,
+    "DA_OceanSong19": 1,
+    "DA_Encore19": 1,
+    "DA_IonicSpark19": 2,
+    "DA_Juggernaut19": 2,
+    "DA_KDA19": 2,
+    "DA_Pentakill19": 1,
+    "DA_Prodigy19": 1,
+    "DA_Swiftstriker19": 1
+   },
+   "unsupported": null
+  },
+  "kda_three": {
+   "name": "kda_three",
+   "profile": "flex-v2-board",
+   "profile_sha256": "0fa638369dde5157b6177cbc0536f448c46e59a7441a8397deda276d7dd03732",
+   "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8",
+   "unit_gold": 17,
+   "level": 5,
+   "comparison_fixture": null,
+   "belt_holders": [],
+   "frontline": [
+    "DA_Taric19"
+   ],
+   "coordinates": {
+    "DA_Taric19": {
+     "row": 1,
+     "col": 4,
+     "global": [
+      3,
+      3
+     ]
+    },
+    "DA_Neeko19": {
+     "row": 2,
+     "col": 3,
+     "global": [
+      2,
+      2
+     ]
+    },
+    "DA_Karthus19": {
+     "row": 4,
+     "col": 2,
+     "global": [
+      0,
+      1
+     ]
+    },
+    "DA_19_Ahri": {
+     "row": 4,
+     "col": 4,
+     "global": [
+      0,
+      3
+     ]
+    },
+    "DA_Yunara19": {
+     "row": 4,
+     "col": 6,
+     "global": [
+      0,
+      5
+     ]
+    }
+   },
+   "active_traits": [],
+   "trait_counts": {
+    "DA_Arcanist19": 1,
+    "DA_OceanSong19": 1,
+    "DA_Choreographer19": 1,
+    "DA_Encore19": 1,
+    "DA_IonicSpark19": 1,
+    "DA_Juggernaut19": 1,
+    "DA_KDA19": 3,
+    "DA_Pentakill19": 1,
+    "DA_Prodigy19": 1,
+    "DA_Swiftstriker19": 1
+   },
+   "unsupported": {
+    "entity": "DA_KDA19",
+    "field": "tier3.effect",
+    "errors": [
+     {
+      "entity": "DA_KDA19",
+      "field": "tier3.effect",
+      "reason": "K/DA active at 3 (tier 3); effect not implemented",
+      "team": "blue"
+     }
+    ],
+    "stage": "construction"
+   }
+  }
+ },
+ "board_sha256": {
+  "six_front_wall": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a",
+  "seven_corner_stack": "737d1135343078386f5f7d509cf39055b7aae3f7459386b93e9567328dc72bc6",
+  "kda_three": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"
+ },
+ "results": {
+  "flex-v2-board": {
+   "A_blue": [
+    {
+     "seed": 950000,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.281,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e1f04a4720961526a71c392caa7476515ee4dbbdef6370b9ce9c7af17fcacd40"
+    },
+    {
+     "seed": 950001,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "40fdc96cfaae7377e3d884732d58b69552199cd4b2a4fd4ca8341171c8b3be9b"
+    },
+    {
+     "seed": 950002,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5513,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "010c52c309ec1ea2d96d312fd486022fdd326f88dace7c316f59f47bc629af92"
+    },
+    {
+     "seed": 950003,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2af597d7c0fffbbc584b868d21a616b53f6ca05417628685f1258c1beb66a301"
+    },
+    {
+     "seed": 950004,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.3214,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2c463fed5a46e6501b995d4f15aa909f16bddcaf35c6b020f18759c0824d24ec"
+    },
+    {
+     "seed": 950005,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "29912e277495450bf898b102b8c0d3f0889be930a282305da733ebc9a996385d"
+    },
+    {
+     "seed": 950006,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6333,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "040a3f688a31feebcb5ecdbc77b08667252e9720752bddd4a780d48442d01072"
+    },
+    {
+     "seed": 950007,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c526f98249f0b11cf96829600a4e0fc8e6c439c99eaa0be5a967a960baae2452"
+    },
+    {
+     "seed": 950008,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "466adf0238c646af0d9deefd4faa62b7e2da4503db132496fb3187b122e545dc"
+    },
+    {
+     "seed": 950009,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "50df6f4f306d155c0ec798937a5cca90df345bae678dd77c13d7b62e2f33988d"
+    },
+    {
+     "seed": 950010,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8782,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "34655bc38b301a55149fe5f9fd9f479d26ebbf31e129f8d9117dbc805a89c050"
+    },
+    {
+     "seed": 950011,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "fa6cbddad834ec87aae94549dccb7359aa11af93cee66412e755ccfeb3a49dec"
+    },
+    {
+     "seed": 950012,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6154,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7ae6da21b16326e25b5a2cdce0c8a9bf30e723dfd6f9bf91e5cf828120ba52fe"
+    },
+    {
+     "seed": 950013,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4d88d8850f029371493b5ab89d8b91d692cff47c49b3507b3e67ed7574471687"
+    },
+    {
+     "seed": 950014,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.1612,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "511d5db0e81e6968fbaaee1faa0984de67fadb0676f019680e9fda19463e1f64"
+    },
+    {
+     "seed": 950015,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8782,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "43d07c5236c409dcc109dad4eec878854668ddabd8c415f239f96605f6fe883c"
+    },
+    {
+     "seed": 950016,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.9231,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "dc8f20ff6d5c80db1d98401b308bb37aba82a9f131602645c8f7dfcb5c8bb8e0"
+    },
+    {
+     "seed": 950017,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.1619,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "09e94f4ae45087f0de76ace8fac5e445b0f4eb43f9b3a8caea8f1fe738054963"
+    },
+    {
+     "seed": 950018,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.1143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "678bbda36918a037ecc620bd64ae16a829d8097e08e9d103205023d2e2d6df0a"
+    },
+    {
+     "seed": 950019,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8476,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9afa90bd5bb2bfecea5322c55755dd6b5715d19cd833a0497410bfed43dab648"
+    },
+    {
+     "seed": 950020,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f2fa84aec365d23b90b4cfc0946e23a26515bab31b743c5a7c36cc1047812c99"
+    },
+    {
+     "seed": 950021,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "58e46edf969efa9716999218dada8f2ef40af98525431ba232fe40ac8245cdd7"
+    },
+    {
+     "seed": 950022,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cd5f6dfbbfc4bf6bb98b6218017fda9759df2f0043058d94336428dc2d2498eb"
+    },
+    {
+     "seed": 950023,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.5667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "177efea7f366b9d3305c1bff801093c037464287ec0a58355c2be50c2b7ecb29"
+    },
+    {
+     "seed": 950024,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6692,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1500a29b909fa4a17f8504cf52a3e47b7c6034903967a541edb2872053b84209"
+    },
+    {
+     "seed": 950025,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3d26b7f2e85242c71c6d5fdce84e9f679a63da1d537d63e566acbb8477d763fd"
+    },
+    {
+     "seed": 950026,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ac631b727ec35b65cacd19df604c3bc75d0892d22dac22f913ffc434560d07ba"
+    },
+    {
+     "seed": 950027,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 28.5714,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "bba8bd927510c3f2789399a742b6ac3b8bbab6b3249305ee0bb1a7ec10e9811b"
+    },
+    {
+     "seed": 950028,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.1429,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6e28a341d940f68a3bc4d86ab90d99eb49b16414be0f137e70addf32b1b1b9d1"
+    },
+    {
+     "seed": 950029,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.5667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "fb381ce744cc868bb6ff1e5f79d33c727b833bc7b077bc85b74bf9d4af775329"
+    },
+    {
+     "seed": 950030,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.1143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a5dbe0239f5978cd547e3b649953ba0c9f3611ed8e0a66417ce967a636ac8bfd"
+    },
+    {
+     "seed": 950031,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.75,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "482f3008a33835f8ada2716cfd6bfd463617e69ef0aff9d9a41425d06f626653"
+    },
+    {
+     "seed": 950032,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a27299791f9092fac9e175016b5bb659d8f9e475ef2374f2f25a72f2596c43b4"
+    },
+    {
+     "seed": 950033,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "89f73bd4eaaaa5a83b2011aeaf69f82289736af68302eb40d13398d08676625f"
+    },
+    {
+     "seed": 950034,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.2846,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "bdbf2396de2b4a97f7d9f2e1fced33a4e13e1f3703c19110fdd85d62c0470020"
+    },
+    {
+     "seed": 950035,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.5667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f257d88635e71a4c06fd737ddec9602ff8aeef56359d4f39c62d1f4aaefe3d97"
+    },
+    {
+     "seed": 950036,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a03815a1316f2680b294037421b4ae8235a182c332ab6c4fc6cf95a99cda33bc"
+    },
+    {
+     "seed": 950037,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4449,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "220d1711f1624e0aae42d961a73dd431124799e567c18d490c50c0fe2e4e1ab5"
+    },
+    {
+     "seed": 950038,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5ced7ef6db40d7af49390993341bf366d7aa7b763614b45f651f61f097cbc245"
+    },
+    {
+     "seed": 950039,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e5bc2a6707537536419f81c62717a2013e049525088a79abdf74f386e6fc4c03"
+    },
+    {
+     "seed": 950040,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4501fdd5617344048517cef26aaf4a3943194cf1f0ca4ef4647d7a8b24156556"
+    },
+    {
+     "seed": 950041,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.1143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b25f68b7b1d1a28b4003206ccda5925990b2386405c6f8ef6f9a0247d70a1afc"
+    },
+    {
+     "seed": 950042,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1b6b7b8ebc29ac7c6ec5bc60a5d68d415e8e23fb3c07383fa355612e25d81c1e"
+    },
+    {
+     "seed": 950043,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c53d848adac28a03af6efe9065f0dd4cc28dff802255c8aed43dd322fadf0c77"
+    },
+    {
+     "seed": 950044,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2ba5dcca56b2ec4e5a16986e9a0a39a3ccebd7a7de2b26c9c3be35dcecf79b1c"
+    },
+    {
+     "seed": 950045,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "dede17f391b61bd134fcb91568bf5a8d2622cf31a0069c9012b35d00566d7d16"
+    },
+    {
+     "seed": 950046,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8864,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "00cbcda659dc72018da252000fe7d7ac6badf83ce10750ff4bc0903f88c6f532"
+    },
+    {
+     "seed": 950047,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d4d952733c92057caad80ab5f60532fe5adc19c4332a8f06bcf9db15a68dde0e"
+    },
+    {
+     "seed": 950048,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "43ba0142432dd2d08e124cd7cf8065849877b426a0ee6c448ea6e195378bf7b6"
+    },
+    {
+     "seed": 950049,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4603,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d36f1d6c6906de2176d0cf8a395ffe73400e1c6b6226ba98a949f5b6f5fe51e2"
+    },
+    {
+     "seed": 950050,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2fa93d00b3e6fb78bc85c26de407483f511d2573d7b0be64adda03d44b3da791"
+    },
+    {
+     "seed": 950051,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 30.6667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1510461acde8e6faa598beefd3f7bb0d854c19391b7e44acf4ce95fcd6d4640b"
+    },
+    {
+     "seed": 950052,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5897,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ec00a00cc744a99cf638ad35cf989f37557dd4773179451f72cedc5650757952"
+    },
+    {
+     "seed": 950053,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d10e934c1b0e6d7ccfbb7731c026e70bb687de697ac2ffc755f5d7f620e65e9d"
+    },
+    {
+     "seed": 950054,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0e8cdf789aa03dfd7ac9e0aadb61a00f88780a31f803fa519c3475397f964f35"
+    },
+    {
+     "seed": 950055,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "54ce7e3319d7e9e1226e812801064606f2edd159f09e501c647d48143295e5ce"
+    },
+    {
+     "seed": 950056,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "efafa3d035d548bb4d8532991a91ad71794382c742546baaa2d7fde1b65ed0fd"
+    },
+    {
+     "seed": 950057,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.1436,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4af1bcc505ff8be190efe5e14f99d923e3f07c987e00cda2fbb8ca86a5062f66"
+    },
+    {
+     "seed": 950058,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.1667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e04c25b6f510a62bb68601dc7637a98002b861732d3af3dcfb90d908fa756c3e"
+    },
+    {
+     "seed": 950059,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8048,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "dd3992a16af927c7417e7ad3477ea7f297fd19cab2c44f2133daa390bd4853be"
+    },
+    {
+     "seed": 950060,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7b85b048a7be7cadb8068077192342f757ec33d31b38f0daa95e5f494f1d7ef8"
+    },
+    {
+     "seed": 950061,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2369d50db7034188f5b678792a77b769c4246cd13152313935cc81198cef5acc"
+    },
+    {
+     "seed": 950062,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "aaa28f75ad1767eb0adf0175d099d4625c780d91166bc0246100485b65b00747"
+    },
+    {
+     "seed": 950063,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5833,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "57ab26d218b93bd45de519dc7131009d54203a89da22027dd584970bf5efc9f7"
+    }
+   ],
+   "B_blue": [
+    {
+     "seed": 950000,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.5143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d90b6df60ebacd9c79c5ec34b91519b40c971f25d5979154737032fa4809c4b8"
+    },
+    {
+     "seed": 950001,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.3095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f3f74b9c9de701e3702573f44b6ee9ba8cb53afea2d47f19d891a1058911465f"
+    },
+    {
+     "seed": 950002,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.3333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "29a043043074832c98333372390ef54cfd9671d199e4eaffcb361922cc5d9670"
+    },
+    {
+     "seed": 950003,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "dfc28f03ae42c2afd3ee9e1c5bbb24ad5732d8a6c37acfb1d9a76d44839bcde3"
+    },
+    {
+     "seed": 950004,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7df7f5dfd4aae96f1f00ffcdfe13c0ebaec52837a5f02c4ab067dd222b53d294"
+    },
+    {
+     "seed": 950005,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.9167,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "32f767716e040dad6ac4cd74f9da04cc98ed26e18a6036a65b27799c0efabd01"
+    },
+    {
+     "seed": 950006,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2361,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "44f18d03fbbd9dbe43b5cfaadc3fa26148fc833d3529e4e987bece883901261b"
+    },
+    {
+     "seed": 950007,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.8231,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "97d80cd31d942e8261f3d6bdd5a33e63f20d3866b09e2277fe7f6480814fa986"
+    },
+    {
+     "seed": 950008,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.2333,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4c6ffad40772d57a5dd47c1db60a5258bba171e5b129b6751e5f1a7484684e97"
+    },
+    {
+     "seed": 950009,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 26.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3cf350e37f3d7a25035d75c64b7f1442d173d94364d86ca2afcfdc3877ab0fed"
+    },
+    {
+     "seed": 950010,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8719248563fe09554207bf5b0534ceb25b85681beb2f088bf54f60ebe1b803cd"
+    },
+    {
+     "seed": 950011,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.8,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d6c16644999ec8e8b2cf6d1d8184d58b321b46ea4ae625077a009ae9d29628f5"
+    },
+    {
+     "seed": 950012,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4952,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8ea4f9f25b63caf409fb99377d6625b0bbfbcd2d41a62d7e94e41e763553372c"
+    },
+    {
+     "seed": 950013,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.7326,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4d8537713d4076b95aa1b812a374032147af978e83c4a45e6802b9d45357e768"
+    },
+    {
+     "seed": 950014,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "21aec81b58e86008db6c82348d4d2c024aee61387fffbd716a52ed40e5a5f05e"
+    },
+    {
+     "seed": 950015,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8782,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d3e9890f1d95ccce77879f0c8ae70842b8f28aff671268397866450ce037270a"
+    },
+    {
+     "seed": 950016,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6733aad50f4bbe4769de261a7ea344e3533fce6e4b512668394ce0a3da284452"
+    },
+    {
+     "seed": 950017,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a558453fd132dda4c00ebfef34c8a46e34ff8dd16ce89f27096afbb2a59d95f5"
+    },
+    {
+     "seed": 950018,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "91e70151a5ce7ddcb1c255262ee277e6a44aee7e80659073a24fa6014f5bed4d"
+    },
+    {
+     "seed": 950019,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "74bac8ec97b2a08312335907544897dd08ea671bcd369b98506a2489574039e9"
+    },
+    {
+     "seed": 950020,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.1143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "bdd801327f855084380a2ad8c09021b509577a796b0357f61fbc9e8ba424d386"
+    },
+    {
+     "seed": 950021,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ff253a4752414125883bdb4623c835775669264ad02da252041e20ea89cad72c"
+    },
+    {
+     "seed": 950022,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 26.1667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "eb28a5b56d687b5b1c466ec77f15b3027fce840dafe8224cff641b81ab4fcfef"
+    },
+    {
+     "seed": 950023,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5897,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d9afd18e0ea7dd42dd19974ce43c174aa0f9907e504475711a5429f50a696c74"
+    },
+    {
+     "seed": 950024,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.1143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c1646d46fa5b6b63ed5a9ec16407ae000b3d37cd9dc29298706d3902a9644b17"
+    },
+    {
+     "seed": 950025,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.9524,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "62ae04594c5d5b6820531fca1e641b8e225ffcfead49be8f4d96fdbaa86f0880"
+    },
+    {
+     "seed": 950026,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "67386425d18253c3b40d8e6571072cb8f0965a529363acee370c08dcdc320a12"
+    },
+    {
+     "seed": 950027,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.6154,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d620fc07e05da175b0d354f8614d321aee08be0333c9d4c795d92b7f25715146"
+    },
+    {
+     "seed": 950028,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5897,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b56ceb94c5a482bd2d97d47028c907ca3611056ecbcca1cf0a03a274823d9827"
+    },
+    {
+     "seed": 950029,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b4f99875b4af30c4258ecd36185acd489fe52fbda3269ebfce3602bb5206c551"
+    },
+    {
+     "seed": 950030,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8165595b0d6e455c40ebd280a3da03eae723547d5cce8a04346db947f6ccd7ae"
+    },
+    {
+     "seed": 950031,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.9705,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7627faf67daa35168f37e642d632eabebc049038fa2263aa961d2e627470b61f"
+    },
+    {
+     "seed": 950032,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e64d1eab7b0d4dd220619504c70ff57d71084d7911b4c48059401d1626d0aad5"
+    },
+    {
+     "seed": 950033,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.7326,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "555bf3a717a01e7061efdee523ad65cfd47de4c9777fde2b90cac5852a3572be"
+    },
+    {
+     "seed": 950034,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d8e5ffa1851b94304448de482afca63bb1f703f6bbb56d0805f72f2ebf7bb025"
+    },
+    {
+     "seed": 950035,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7ab7ae95f14a806ef316a518200f810b6fe21fec8d894ea6232554c15a103203"
+    },
+    {
+     "seed": 950036,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ef63d4b108fda50aaa2afa9b4862fe89c0a04cd220b27f93b4b17d7403a5dc6a"
+    },
+    {
+     "seed": 950037,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "25f6aa04417d8798c1db91dca869b7b644b8329fb3d784e64d248c8e7b95e88e"
+    },
+    {
+     "seed": 950038,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2187,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "569d911b5d90bfaa927bdc3b9ffe4cfcfac3e5303af2c2dfc33e094e3804386b"
+    },
+    {
+     "seed": 950039,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "042257c30c5d2d30a019b805992c029d852aa41d32e5ca52d5777617a1d63432"
+    },
+    {
+     "seed": 950040,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6d3dfc00f20dbb845bf4e3d352b166ace70870dfd6e6e19214524de8f2cc2fb0"
+    },
+    {
+     "seed": 950041,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "01d5f855cd265edf46618f76beb03467910d597c755f408aea352dc5c58da5aa"
+    },
+    {
+     "seed": 950042,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "44e25c30aaa7dbfff865077ac28b92f8c3a3518dbd2ef6f04e2649fc541049d9"
+    },
+    {
+     "seed": 950043,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a8f9615d65b3025d4116e921bea3d25dd9108bb790a4a4a5e7f2a7dd8f3a1fd9"
+    },
+    {
+     "seed": 950044,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.281,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5cc66cb642bb830b3115376b04e21f0dba73c50b345a05d0676432b5935b3156"
+    },
+    {
+     "seed": 950045,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a2ab52b6d80ba0060b64af09b05c146aab94901b4f003ca2e99861d35ec5c97e"
+    },
+    {
+     "seed": 950046,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ca96e06b16593491ce04ed34e362dc0ed1b84669faedeeeb7a922eefc5770f7a"
+    },
+    {
+     "seed": 950047,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4476,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "da65db5c2aff46efa48b4f839402dd3c1e5c4d9d18458bade19b81549de00ac7"
+    },
+    {
+     "seed": 950048,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5d7a834fd47c173c8870cef130bb7ceddf4126473e3d41bc6d73643a4817febd"
+    },
+    {
+     "seed": 950049,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1d3282f4cff954cb0585fc199c18cfd4833ccf183bb597a03e3b0ec71cb788d1"
+    },
+    {
+     "seed": 950050,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "968ffeab2287cc02f3da6e1f528114cb71c2bb74e6524a548448105b90e68b32"
+    },
+    {
+     "seed": 950051,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8baf435b94ba59da711ad54b22df2937883b802242f13720ac03b92dd812415a"
+    },
+    {
+     "seed": 950052,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7436,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0d3c16fc56913a513406769765bcbb03f70273ffc380f377ac8bcdced8ffd938"
+    },
+    {
+     "seed": 950053,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 26.0833,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7b1d5f2d9cebd912058a02f7f927373891a2e15877be3ebe1e576969f6f23a8d"
+    },
+    {
+     "seed": 950054,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5833,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3a8e739b0cb63b852e212eef091e50b13f1b7f522973aba9f483e15628adf7cd"
+    },
+    {
+     "seed": 950055,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "52cabeedb2ede11cb47439bce1cdac1c9033e9894cb844bfe04cfbf97a508c06"
+    },
+    {
+     "seed": 950056,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3359,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "225c9390ac5f0830f8f4ece28b08411407a3777090b669d0b428597b3a31bfa5"
+    },
+    {
+     "seed": 950057,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c6d89c5cc11583546133da81bd4339dfb4aaed17fbda6d0b979adf10e0d22989"
+    },
+    {
+     "seed": 950058,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.6436,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "765bfa64c40b3c3d43f6beb81d34c245eb5b0e9f8d08195894670c1d24112051"
+    },
+    {
+     "seed": 950059,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8083b8affc9ff7ff3582cce5b7c3257b742332ce21aa343256967ff13b96fef7"
+    },
+    {
+     "seed": 950060,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "52d3a004df4ff62653a00edb2d7e291ea2ef448da0c0a42b6848380e54135f67"
+    },
+    {
+     "seed": 950061,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 27.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7bbf4adb8fa1a4f0575646d3bf6fa4bac3a957259a3c047117794b210a0eccf9"
+    },
+    {
+     "seed": 950062,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.8476,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3ced90d0a241fef0abc5a48c7c9f71a9d7b687a3811b13c830e10ba3e57b56b9"
+    },
+    {
+     "seed": 950063,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5c18172f4edeea32c2dfe3752acfb51296c1fb3228991de964effa33792ce2aa"
+    }
+   ],
+   "A_mirror": [
+    {
+     "seed": 950000,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d78b0ecff565fdc7e2ae972e67776e2a8a5cfa2e8a533684c4400e85b4577378"
+    },
+    {
+     "seed": 950001,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 29.8,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5ea643572a21f759e6fb2276a156f0313845b8c926b461e63d03257a175039e2"
+    },
+    {
+     "seed": 950002,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 28.4667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "003b18333474069dcfd0b1a15877574027a74b099dc299c2bf56841204e436ef"
+    },
+    {
+     "seed": 950003,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 29.7846,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5cfab1625e49f449321b59517e31b909eb067f12e2521ff350986378d565e4be"
+    },
+    {
+     "seed": 950004,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "01fe91a95b568fa6e0a337dec807d98695963f9af77e89a5a090237105f27e4e"
+    },
+    {
+     "seed": 950005,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a575f13609b5e790fa9cd1fd0ef2e8a503f6bad8b7ec072220e77bc2cf06bfe2"
+    },
+    {
+     "seed": 950006,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5ae87ce20dceb75c45630607d552621070c2db650bee944d2d661bda8b7ff90b"
+    },
+    {
+     "seed": 950007,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ee6adc16129dfba0fed7d7b028e5927ee2c1bbd976914358ff45973f720e906a"
+    },
+    {
+     "seed": 950008,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c23b63783e0abd4f6f40dc8dffad5b49154f412e9004f048ee9c664686b6b8cd"
+    },
+    {
+     "seed": 950009,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f257cc75502b4e6be45761408c1599d772aeaf1cabab29f27986de272685410e"
+    },
+    {
+     "seed": 950010,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d0b142c99e44098d45308ad10bbf3a81dbea36ceb1e0b41eb0a7b73eb560ec3c"
+    },
+    {
+     "seed": 950011,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f98095f4db0b28aac5b3d83a6969a54144bb6917de1507545e319c6cf869c372"
+    },
+    {
+     "seed": 950012,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "53c90000bf6a34c6e13e2292c77815a2ed1141356cd23a406e81c2a59b10438d"
+    },
+    {
+     "seed": 950013,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.3,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "bdc6f0a87db5a9cf30ff25a6d37e0bdba96899feabf51811006fd18ce104256b"
+    },
+    {
+     "seed": 950014,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.7,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "54f38c5cdd8014a934d87d551867b75bfd878b8d9ba79ed4f8746e225d7c1200"
+    },
+    {
+     "seed": 950015,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "90b1a73b28f7b62e54825aa8eb02c61fbf40c1a6c8f57b7c8a7d2a73298662ee"
+    },
+    {
+     "seed": 950016,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "61ad2eda43e71a1783ced02032c3cd97b262e62552545240698119effd46b1ca"
+    },
+    {
+     "seed": 950017,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 29.2333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5ca17e2790b7e824292fb1ed78a3a2d00b10e14ae385e35e2b23a49274340b9c"
+    },
+    {
+     "seed": 950018,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.0,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7e8b73ef857fd3e4c4ab7416639f4b2af2e9c1aefee9db48bf8826f5c5d75249"
+    },
+    {
+     "seed": 950019,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "040e1d17fdd2a2c1df58357eebe2a08468d5d17841d1af4943e5e36be4196a3d"
+    },
+    {
+     "seed": 950020,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d927f4585a310f5d0b9a79718eeec8f5fce897c4437616923fedd50028d49d1f"
+    },
+    {
+     "seed": 950021,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 30.5667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d33a4a86196fa4e2b229367ccddd461ee64574ca58b58895f0c93989b8707bf4"
+    },
+    {
+     "seed": 950022,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 27.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5aea8cfe6487fb525c22be35ed3b3bc5461691037ccfbc15a62fdff3bc057e44"
+    },
+    {
+     "seed": 950023,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7ae79068be98bfd525f4e61381546b4370f3cc9b0b8c7adbfca1f934f1ed8ce7"
+    },
+    {
+     "seed": 950024,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "527701336b39ccf27f067c8568752b9a715efea09d91b74987c1637482dd094a"
+    },
+    {
+     "seed": 950025,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.9,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3180f66b967412984493cfcbb1ec0416f105cc553eaa2fea525384346ad72bda"
+    },
+    {
+     "seed": 950026,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.9667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9cb45458752e378bd93d4fa20a7d5e275454100010ea381d3c23c1e695da23ef"
+    },
+    {
+     "seed": 950027,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "10cfcd4f23b988df2ab0c4c28bd813fdeff410bb8703650ca572044e6a425d2c"
+    },
+    {
+     "seed": 950028,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8833,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e44909c870f4a25e0d37d8bbf950512e57ee41717dbc78f3d3e25a783e3f20a1"
+    },
+    {
+     "seed": 950029,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.7,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e571730e73e49ed5161a24e02d8d9a8537d41f139d81233b435a69b0f79aedd3"
+    },
+    {
+     "seed": 950030,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2192518b23b7f412722790c44aec604d76fbd2139875cd36496084035aa32ab4"
+    },
+    {
+     "seed": 950031,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.2833,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "336cc0393c3be0ebb7d749cf3abc63187cdb917a37d884c583a309eef040a6c5"
+    },
+    {
+     "seed": 950032,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9eb76274960d676b520db3d064200e7590c8a27c99d2de678b776c72c3fe47b9"
+    },
+    {
+     "seed": 950033,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "983359db6b05abd86e3dc60b4abf7889acd4b746538a819bd5156d2309de054b"
+    },
+    {
+     "seed": 950034,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2c14913adb3a462c2b3b5c9afc5f6c36c5090d0ab008892d5d0f7a1ce64fe96b"
+    },
+    {
+     "seed": 950035,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4aa1158226ffc6207544d59ecea9fd59cc74afa3f02cced57359e191eced983f"
+    },
+    {
+     "seed": 950036,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0511144bdb9551e69c24922b1813b930893674c18483a9ebd507dbf02f7fd080"
+    },
+    {
+     "seed": 950037,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 28.8,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "00e84eeca6d71494b05e3b70625f11a635dce66f87d827148a6026d878e96cc7"
+    },
+    {
+     "seed": 950038,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 27.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9917ce15443556974fcffef6ad6a779277c9165a1131dd01f4d05c33eb114aba"
+    },
+    {
+     "seed": 950039,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8833,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b4c97a0182be94ae73585dd3912fc37a23c2ca64db2393711fb941ae7a5a2207"
+    },
+    {
+     "seed": 950040,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "36b6afb861bfe4f0f7a571a3bd9c5cab1496ea0c6336fcb91c029073e96b23b4"
+    },
+    {
+     "seed": 950041,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 29.3,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c7f7d12f576ca83148098e28f50e3de8c361b46f403a306320bb6a37d267f8c9"
+    },
+    {
+     "seed": 950042,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.1333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "281ae1e20555035008a7cbd84c87712bccb6e6a8740c45eafee7af004b3ab0e0"
+    },
+    {
+     "seed": 950043,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ca05e4a614f31cd2ea2cdacb28a46a3afbea9d93a72b9aef8b018dfa2d77c438"
+    },
+    {
+     "seed": 950044,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.2167,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "68678ae5f689c1ad483969d784ae3718325ece47cbb412e725f8bc74b9e1051a"
+    },
+    {
+     "seed": 950045,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0fb2d390fa1f34609326a99cbe4745c4e455ca8afbf4b12f87d01f2eda3b8bc6"
+    },
+    {
+     "seed": 950046,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.95,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b5c6b4babe2a8bbc55a1766d8152722335b1227495eeb72bd2cd81be9c1667be"
+    },
+    {
+     "seed": 950047,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8ee82dd571ed35ce9b1eda5b340844d50afbb88526739501dee89e39808c3a2d"
+    },
+    {
+     "seed": 950048,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "471f83027420c381d8cbe0368ddc50a80d69a96aad28a7b65fc28600ce33685f"
+    },
+    {
+     "seed": 950049,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.9667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f250044690e73c713325fa2c1cfb7b8192b94f85ab6fe4992c7ed9ad022c5b6d"
+    },
+    {
+     "seed": 950050,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "205fddb96988500d6fb0834d07443bd9ad3e9cf15ec3ef04c2b52c23d3ad37ae"
+    },
+    {
+     "seed": 950051,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7728d9d909d93f6e75beeaa622d09f09cb36bc01ac686b2b219998690be4d1ba"
+    },
+    {
+     "seed": 950052,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4cf072d7b9a99e79ff8699d3ef967086238f7b1a67976dd7ad4965a59dc5b894"
+    },
+    {
+     "seed": 950053,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8ab85a1d8d1273abcef373e80d646b0c539a84a14e458a2011c86f5757dda8bf"
+    },
+    {
+     "seed": 950054,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 27.7452,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cd5a379257cd73b244fa22fa7bd1e1bfe11c96d366981688cb9ccd8c996fd61c"
+    },
+    {
+     "seed": 950055,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f3ea5310e83c094139c259b21b1d69e084ade15f0654984026c4a40af041fc12"
+    },
+    {
+     "seed": 950056,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0388213599bbef1b9b5d1eeed7e72fce0d93ecad41ce57a6b6b89bd617bfb66c"
+    },
+    {
+     "seed": 950057,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.8,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9d05c84e96513e46a9632725d591d0c0044024ce62b061c5ae26dc21583d69fb"
+    },
+    {
+     "seed": 950058,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e670eede8515b784276480559235c99d6f31e1a9a7968e0f0fd947fff07ed5b3"
+    },
+    {
+     "seed": 950059,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.519,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "315582b84993255decabc36d87f3dcbe063c19276978be75dac8a515025cbdb6"
+    },
+    {
+     "seed": 950060,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.95,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ad03385fc71b6940082fb877754497f0a2f95f713c10a5650d2cd2c45434962b"
+    },
+    {
+     "seed": 950061,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.3667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cb66b1e93c5563177cc993b7dd41ce14a98fed0ba90cea4b09424e356f07c00c"
+    },
+    {
+     "seed": 950062,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "fada3aecf3e103e2776449dc595100b5ae8e3350ba18caf519fdee7546f27676"
+    },
+    {
+     "seed": 950063,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "fa3a0c97b4e62ce327824860ae5317a62d231aa38d6c0aec03797c9a24d5fb1f"
+    }
+   ],
+   "B_mirror": [
+    {
+     "seed": 950000,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "62bc77bb383864a4a881a4de95eb0372ae2d7d9e76ed85791149834124edcb9c"
+    },
+    {
+     "seed": 950001,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1e302b081d5da9a5c0c53133cbd477f12cd0b718a5bd846d14fc533ac9145f7d"
+    },
+    {
+     "seed": 950002,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.7762,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "857df2d6f4237362cdd0a027375a32bdb41673df4dd4e22f2ed449af0368f41d"
+    },
+    {
+     "seed": 950003,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7196aa56f5ce64206fb8b9602b36e1dfa75bad76ae999ef11c4d77060187ba33"
+    },
+    {
+     "seed": 950004,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.7286,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1224b01165b78f2f0e2e7cba85c8812d11bae50dc52f78c990f01813df6fb2ae"
+    },
+    {
+     "seed": 950005,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 34.3,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3a08ca4d6c2679e05ea8ec1d5c600f86cf23138a114c648ec17e95a5b9a08f20"
+    },
+    {
+     "seed": 950006,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 37.7333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4dd0c999fe12dfd60f898e8f11cb8cc5a7c039ae09559f495eb430a1c8eaa83e"
+    },
+    {
+     "seed": 950007,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 40.3,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "05976c56243bfbfb70adb4ea4b771919a056063ba75627d5bd3d98cca9e17e72"
+    },
+    {
+     "seed": 950008,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.5667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a62e0206ba3e6e3409217109c16d67576b09e385156ec1756c36463c8320ee80"
+    },
+    {
+     "seed": 950009,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 38.5714,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "34cf95c4ee7aad37fde63b99ffe89283abcc0b1beaf6053877542f6a8b794f73"
+    },
+    {
+     "seed": 950010,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 35.7143,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7de689998fcf83f4e879968e699c066a3444f0f5702bcbacb7de476b38364d5b"
+    },
+    {
+     "seed": 950011,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 37.9286,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2847a81d71001cd1626c334308315bc1549c9d6fe2f2080988aa8eed33b4f618"
+    },
+    {
+     "seed": 950012,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.6333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d341f2061fa4e3b654904c429a3bc942dec33647ff43dc99023dee6b83a04e2d"
+    },
+    {
+     "seed": 950013,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 30.7619,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b36814aadaaf3c0dc79b1429efa92b4bb46270c7fb05a409f61a3f0d49574531"
+    },
+    {
+     "seed": 950014,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 37.1429,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "394931a85788818efe3d3fb84ece6c7fb088a8e1080ea7f3e6f415136df06a9e"
+    },
+    {
+     "seed": 950015,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4e759c5cba210f4fc499565d762d1c22f1825692a1cfe3b95fc4bc4773b4131f"
+    },
+    {
+     "seed": 950016,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.0667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b86b421b8fd122f778dc40f8fa0e60ac7923cbe7fab33fbb02fdd9c5ad215214"
+    },
+    {
+     "seed": 950017,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.0667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3ff5f20ddd67bfb2cdc599dd9044eb3a92772e3c1faa3fac3acdd4b5a35e77f0"
+    },
+    {
+     "seed": 950018,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.4667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b32950d4978f9bd9fd7874f06a30d121db9ff04b4df62dbbb998eee7389bb31f"
+    },
+    {
+     "seed": 950019,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.6333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cfc209b41da54691b2c887462eedb09c7d0deebe77b4a1e3dfb0ec85bcfde2a6"
+    },
+    {
+     "seed": 950020,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.1333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "244397ebaf529d8172daecbe5c38a1d2f1d334c6a5473dca78067e74d5c154d1"
+    },
+    {
+     "seed": 950021,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 37.1429,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "36f7c2f5b15e5d85118bfd56116567f405eff1e9f06edb4697ee3f7715899e75"
+    },
+    {
+     "seed": 950022,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 39.5667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e31863c6ae37b02258749be8744db54b128b2754b3c8c0d2f55c29449151eb84"
+    },
+    {
+     "seed": 950023,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 40.0,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d4355b7e5522b05ca0d8be3f612d46e75436d5c166b4c5d648c20ceaf3887b4f"
+    },
+    {
+     "seed": 950024,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.0667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3bab5c24771de7767a9ed1a461c5d7162464f8d7c1b0b14ac7c77cdf29254829"
+    },
+    {
+     "seed": 950025,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9aecd37e8ef0067c9a8bca860d708adc5930787743ada3a622085f67f4cbc152"
+    },
+    {
+     "seed": 950026,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cac117c083ff2c08d9e07f5abbd5c485e8013f56ef4697166de10e72c8164a1a"
+    },
+    {
+     "seed": 950027,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.7333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6d4bc9e7f1d2f132ca7058427de1af295d09bd02bbdf1aeab0dacf2594c524b1"
+    },
+    {
+     "seed": 950028,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 34.7143,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "effeaea773f1bc83453fa6cf3945e7a893d8036682cd48014debc4b34c97655d"
+    },
+    {
+     "seed": 950029,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.5667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "259a57eab6faa12243f09304af63f553adb010a0ca6b954552e9afdac2735c72"
+    },
+    {
+     "seed": 950030,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.1333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "fa2fa051e8fe3a813a3fbdb61993072f2de02e52c5777ac93ce893656d0a62be"
+    },
+    {
+     "seed": 950031,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.9,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "118782c719b2308fce32d67e5316b3bcb5f2e41fc614e072db54a327f2726071"
+    },
+    {
+     "seed": 950032,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 42.8571,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "25608accce0997363e53d888ad5e06478dcedb27046934af07796a868553bc2d"
+    },
+    {
+     "seed": 950033,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 29.0,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "306b0e616428541aef055a277406610667710a6766f0c695e456a091a5fc4d9d"
+    },
+    {
+     "seed": 950034,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 35.7143,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a384c2888b5faec79343bc5d0fd1eedec79c637effa87001f8e48c35587c2831"
+    },
+    {
+     "seed": 950035,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8571,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d75e218231e31f5029f4c5a0204be89b0c349f755fea1559537fb256c204eedf"
+    },
+    {
+     "seed": 950036,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a31fe6e47490f54603095023ae18fd543230be86c7024de66e0d0cb08979210f"
+    },
+    {
+     "seed": 950037,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 42.8571,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2f6c225b1b737ebfd95f182939e326332d0a8904d1586d3bdd4430a21c01512e"
+    },
+    {
+     "seed": 950038,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3ee36405e745f1a4625daeaab30914bd1e0780a5444e3d783d0482bdaebeef3a"
+    },
+    {
+     "seed": 950039,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 37.9286,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e595f5432d48577798f05e4dc99cbebebf8fb7745e7c961049dab800d9a2cf1e"
+    },
+    {
+     "seed": 950040,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.9,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "77141469e66b94fe490b2775d1ab14b27c79c536b9d9659bf4c4b3559fc546d8"
+    },
+    {
+     "seed": 950041,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.9667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "60c848c7fa0e37b2716d14b1f0fb0192a48e1212002f3e76a4b92c3664e55b31"
+    },
+    {
+     "seed": 950042,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 40.0,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "af87bcc8b74ede7ad7b8ae3f66fad40b7aad780206a5e382c6bb097f98273fe1"
+    },
+    {
+     "seed": 950043,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.9476,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c6cd077e59a156e3ff692752d5c3e207beaace25b0ef6a7a45c1694a7237ebb3"
+    },
+    {
+     "seed": 950044,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.5714,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e4be43cafab6261dc89f7d6b0567fcee81a0a5b72cdc8d2934fadd507161bf01"
+    },
+    {
+     "seed": 950045,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 39.2333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a8959ae185a1233a4a706b86fd4e000a4dfcc9449fa503474109fde9061d0bc0"
+    },
+    {
+     "seed": 950046,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 40.0,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "71b38ee5f1c97d33436899f4597245b2b3ccc4f0e81f5b0e85a1cace6fedabea"
+    },
+    {
+     "seed": 950047,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 39.4667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "46753effaf203bd2aedb482dabc228052195f017b1c86e70394dc77770a25681"
+    },
+    {
+     "seed": 950048,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.8571,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "68ec50b16ce4843546ad8dabaa8677a74e549c786872e02ca93017b9e7099950"
+    },
+    {
+     "seed": 950049,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "86298089ac51c6f8c7ab4e0cf2892f1835c57185d639ea43bbdddfafca83d446"
+    },
+    {
+     "seed": 950050,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.3,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "52482d321aab8b3568f0e55c0b0e6f58f59b76f39828392fb62b68b7796d3c63"
+    },
+    {
+     "seed": 950051,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 35.2333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d9193a3fdd12c95574f33c866035d531f79396cf07142251d3a392ca85b53805"
+    },
+    {
+     "seed": 950052,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.3952,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "57fe321837dc7dd43f16a4d93b32814150789c2a7267f6ba0b1f5a8217d5b09e"
+    },
+    {
+     "seed": 950053,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 40.3,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2899b200026f902507031e4a953091fe37c33e13a073860a0d3db857a8ea3292"
+    },
+    {
+     "seed": 950054,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 38.5714,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0028aba019bfb58ded2a51b9617d9814e2ed3b4870f21d2a9b8abcf7c78b0e24"
+    },
+    {
+     "seed": 950055,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.1333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "db383cec7ba40fa1eee02da7cf1688ba05089229c112e72bcae637a64dc51ac8"
+    },
+    {
+     "seed": 950056,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.7619,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c70b15f8e1219bde314f14ff95a38c52ff18d42335a99e83a60ba893ced2116b"
+    },
+    {
+     "seed": 950057,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.8286,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b40b7c477f95f30a6c22f9dd78edbc3105822c557b5f9c3375addfda3990edf9"
+    },
+    {
+     "seed": 950058,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "61a7b27916fbcf2fcaaa1b49b54797071565507a69059a4cc95f4bf20edd9b8d"
+    },
+    {
+     "seed": 950059,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 34.5238,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1f929ca8b20559624f5c6930f33b8789ab23799465ba38302991a2b5baadc0ee"
+    },
+    {
+     "seed": 950060,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 38.8,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9806bab38bfb657b48bbd934bfb60424663c168e2da3a15b32e2d427c528e148"
+    },
+    {
+     "seed": 950061,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 35.7143,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2003ec8a2a8b59f212a36cd1755e73a72a5e0ebb1fe6939fb1920f76bd44c1e4"
+    },
+    {
+     "seed": 950062,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cb2248568f1a2df83c1c41ef21ee9e629b1e0c88d0b245e2ae10ec85589e3fb7"
+    },
+    {
+     "seed": 950063,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.0667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5ee7938d0c8f6723d59d0b0534ecc95d1a88af4250dcbf591824e1bdb49149c0"
+    }
+   ]
+  },
+  "flex-v2-board-checked": {
+   "A_blue": [
+    {
+     "seed": 950000,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.281,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b7fb3b8d7356c146916a85ae95af5e05d0945f530cc48c1db87b261f6db2bd4f"
+    },
+    {
+     "seed": 950001,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "59a0403f902defdbfcffe50e720d0c12363704fe3fd05f9b325fb5a3d4bcd2e9"
+    },
+    {
+     "seed": 950002,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5513,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ce7bb6302457d1ab1b16bd4eb4dc129dc0e53212ebc057e6d17d06018c35c402"
+    },
+    {
+     "seed": 950003,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3a1516dae7c0f56c22134824d85fda840c2b05f4e367151c05264e440b8e0b50"
+    },
+    {
+     "seed": 950004,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.3214,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "38dc7778e79b7b661c88d79e3c777f6babd6da5b9adf4dfddd5fd7da15271f86"
+    },
+    {
+     "seed": 950005,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ea254ab4f145da86623d3eae8eb79b88889c80bd3067a0821e15e28199c01fff"
+    },
+    {
+     "seed": 950006,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6333,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ab76ce30633fd79b36ef44e5c1edf126b43f047f68f799f3ed9c3eeb233b06b6"
+    },
+    {
+     "seed": 950007,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2e8a29a0b71155d50957793d54d712508978754043fc32e0f50940e0089d8f43"
+    },
+    {
+     "seed": 950008,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4ab8f3ae30e2aa65c60df3f25d2fe00029b262fd6d8e9c1cffec58c54989451c"
+    },
+    {
+     "seed": 950009,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9aacb09f7c56ceb06fa32515f3ea25491422de1b7168a33077a48df2d9bf55eb"
+    },
+    {
+     "seed": 950010,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8782,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9d097bc631fda4221f55869a511e28980b16c224952e89c9cff63f5ee1582d32"
+    },
+    {
+     "seed": 950011,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "37b40446280e2ae287045dffd6bdc294e6236f60a796b7321eb5fe872b5e9bf7"
+    },
+    {
+     "seed": 950012,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6154,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f45103c4ede93dd6723c581f7eef3424ec32c7519f3c69f7df598dfe3a934853"
+    },
+    {
+     "seed": 950013,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "438bcf2c275b54aab27283d25da2dc42284d14287da5581ba318c3d8c6e4cafc"
+    },
+    {
+     "seed": 950014,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.1612,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "caa014de6f7a855e534dbc9994f67aa9a74c739f68521a652dfba2634962307b"
+    },
+    {
+     "seed": 950015,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8782,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3e3e4867f5de08d1d706423546ae73c7c136488fa4283c790e107fbf581c8bcd"
+    },
+    {
+     "seed": 950016,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.9231,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5ad991a603ad402ed5b18333196830ffeb5582ca499a69e235dad21d0d0b8cbe"
+    },
+    {
+     "seed": 950017,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.1619,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b0264599144fa5cee3c6bc9e748f21258bffdc2fd1ba9d771fe7054ea4ba6d38"
+    },
+    {
+     "seed": 950018,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.1143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "99eb40f0e88762073b6dfb94d791c7b90998652db1bed806909e964b4a508ba5"
+    },
+    {
+     "seed": 950019,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8476,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ed5b49afc526019acd4a1c025870e73d4ece944ed668e6d5207c622ea4f303c5"
+    },
+    {
+     "seed": 950020,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "115dddd30101ab3ed8fc31192308452300fdd0d4e3d2e2a3b0518e46637fa7f3"
+    },
+    {
+     "seed": 950021,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4b52e31f2cada21c50314fcf009cdec5cfddf0c30731132c625fa81718177426"
+    },
+    {
+     "seed": 950022,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "21edea4a018eee9c62a8c8b47defa9f0415aa1764ef7f79dd379fdf916ff3f8c"
+    },
+    {
+     "seed": 950023,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.5667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "613c874b365f79c07bc0322ebbb8491e5ff5aabc64b5d1366a7e0df616bd8d47"
+    },
+    {
+     "seed": 950024,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6692,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8a1f0742839e0151499a6054f8655b4885524e89ffe8060e392ec79da3f4b447"
+    },
+    {
+     "seed": 950025,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "195bb18d762c43842a153024f868c05053ef401532d14709b61771b8fa389f38"
+    },
+    {
+     "seed": 950026,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0486f1916b560ef0914c95c55d1143dca22f37ba4559137c351b63fcdaa378e4"
+    },
+    {
+     "seed": 950027,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 28.5714,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1dc10ad69552569861c161e2a7d091af9e2ef50cc2abc1d151f0a69bcd25d9a3"
+    },
+    {
+     "seed": 950028,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.1429,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a874b8364d857f08a6c89054d421e1c2d86b76de959f0b74e865421bb0c21211"
+    },
+    {
+     "seed": 950029,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.5667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6698d03f30af4b91a4228ba324a7944740af3576973ebc7ecad904aec87b5efe"
+    },
+    {
+     "seed": 950030,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.1143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1fcc435607f3b2811f2aca14636123bc6bea8de5205e5455efc672e122529f2c"
+    },
+    {
+     "seed": 950031,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.75,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7385d2d915c8f58df584362aaa06292e735d02e411e552c4ef380de359b3b8a0"
+    },
+    {
+     "seed": 950032,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f3193db1c41ca9690384cc383678bb1b919722f8078c1d9d15a7ebfde2dd2338"
+    },
+    {
+     "seed": 950033,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1154a247193c356d4fe8c8bb5321e12410b27cfca9b2030ab83bd2e5a792fbb6"
+    },
+    {
+     "seed": 950034,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.2846,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b75325aa3e5e8221f1773f776ca0e3b51897e055a26f1b6e83f9ce57a3ae29e5"
+    },
+    {
+     "seed": 950035,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.5667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a94e2758d92c5ff22a76857ed0fbf818213d5a1c7a55bd7d3a93aa4868338c61"
+    },
+    {
+     "seed": 950036,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5c2b5267ac9267128dda2a809b102f43b5443ce1882bbb1f9177a328e7b1c595"
+    },
+    {
+     "seed": 950037,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4449,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b5e44036ab843e5c6f62fc3b658c7d5c84fa64d0384b0308e4dff507cf83eb05"
+    },
+    {
+     "seed": 950038,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d2aed1435141ad62144eb41dd4b5475c170a915bc107d9636d124d9244eba198"
+    },
+    {
+     "seed": 950039,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5362d5d4ce0ea15c909785c6085e57a48ee7c219579f621db8f1995752be45ce"
+    },
+    {
+     "seed": 950040,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2b31697b26ff2ac974ba8981b9586f32329ecd69b227fe915b5de51977abe8ec"
+    },
+    {
+     "seed": 950041,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.1143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "322b2cc26f73783e711ec40ac0bd711f388e343bd4c0bd6249bf0dcb468784ec"
+    },
+    {
+     "seed": 950042,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a71a6d26ea4eafee578fb1ce97a3a177e162a266debc66f225bdb264b54e5e09"
+    },
+    {
+     "seed": 950043,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0529966dfb19a223fe90fc457e771f7bd14e15474b0e3ff74da039c25835e137"
+    },
+    {
+     "seed": 950044,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "61147e5196760804ff1962f13f54fbc215f1198df63354ee4f363b79b1e541d1"
+    },
+    {
+     "seed": 950045,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2c24265507710f5c55f2fdc6176404563d95e985d7ae4ab56ca7bd1523527003"
+    },
+    {
+     "seed": 950046,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8864,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cfb175473a759989c48f5928ffaaae1812d7cd851d83c7e99d064010de53fabc"
+    },
+    {
+     "seed": 950047,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "01e3e450cb292365f50a2a2de9a14c912d3fa184e7f8a15fc23939330234d2c0"
+    },
+    {
+     "seed": 950048,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0d4f1eca4dbb28b951eb49b0482da2406580b656691ebbd7b931f9a52644a4d6"
+    },
+    {
+     "seed": 950049,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.4603,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "693feca5b4c9b41fe580b970a2653ca1b97ca24b514162cae1225ddccee1e65a"
+    },
+    {
+     "seed": 950050,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "fecb067e7f9c2f839fb6e23acaca5764408c72ebc37e8ca7ed74a45ff02b9477"
+    },
+    {
+     "seed": 950051,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 30.6667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3671addb85fedb717f03a72f634c4365077fae73b324a855abb3f58c73d8d109"
+    },
+    {
+     "seed": 950052,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5897,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cd12630fbc4c31a441136a03913e17dd67d7ba34adc14160c1c09063fb465163"
+    },
+    {
+     "seed": 950053,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "41d5b5c4594a91f38b98a8c8d4c2d3278eb5096a2f1e618459b9d50d5cdf2f8f"
+    },
+    {
+     "seed": 950054,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ac9bf056653e7be9197a2b8a65aa9e0b98415f760326a2d175b4d243a20249da"
+    },
+    {
+     "seed": 950055,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6ab6845ebeb2b7c34311e39f688ac209e7c10fbe359d15bcc17d539ccae8763d"
+    },
+    {
+     "seed": 950056,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4c926a298be8ff1e298ba4cd7d11797b7b0fa5c61faa3aac0a1d54112009d151"
+    },
+    {
+     "seed": 950057,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.1436,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3f647e0fc035d217527701934f157e6768de080b524e8600aba7e52ed6d8cb3b"
+    },
+    {
+     "seed": 950058,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.1667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a0ecb14038d9ab328661c8e20f11bb7f9a6a52db02a8eaaa325597d6af4a4fd4"
+    },
+    {
+     "seed": 950059,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.8048,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c7babf58a0f4e01f594156bb8287f756bf17dcdc835cdbe0366a972549e10e64"
+    },
+    {
+     "seed": 950060,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c71a1e4ae876cf137efd85c04902cce7476638cf8ddca525656ba5046f26e757"
+    },
+    {
+     "seed": 950061,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "619102f6627193617d6fad3fcb2b0766249772895bbe2daf4585e853144057ac"
+    },
+    {
+     "seed": 950062,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "949aa4815fc937303ebf6c37dbe375f0a10a876d2f521aeb69a362eef2227ca5"
+    },
+    {
+     "seed": 950063,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5833,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "eeca610ec2fd32a02e9938925346cbf9b8457356c90bcc1cf562c740b71cfea8"
+    }
+   ],
+   "B_blue": [
+    {
+     "seed": 950000,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.5143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "89eb2b4383f996d0c38fb6ece6bafeaa7c2f440d723552a8e588e3549db71acc"
+    },
+    {
+     "seed": 950001,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.3095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "81190cc684d2fd7cec04dd9b6e29abb2750d69b9fba7338e5a1b47d1a39cf7c4"
+    },
+    {
+     "seed": 950002,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.3333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5947f50f0a61381c0366ec3c3db405ae9f42a36a46839fa4eb2880a829f6e999"
+    },
+    {
+     "seed": 950003,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2137752a1761aea55cdd4978a404c4b43e1b076a7d82c0b17b0995dd103c6f5c"
+    },
+    {
+     "seed": 950004,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f4e4449fc18e6901d26db90b3cbfde8df589592d5c3359a4c0d5e0b976b83250"
+    },
+    {
+     "seed": 950005,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.9167,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "16bb33f2d07f442818d31105349c69580fb89cb20ded0ba82be968cddb8371ef"
+    },
+    {
+     "seed": 950006,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2361,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b7dedefc990d34c191166846674952f31ef5451799383792dbdd33f21fc9df2e"
+    },
+    {
+     "seed": 950007,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.8231,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "25737df2f5ec6fc81a85f3437b3007f723266010f119db99fda631e8d8c24d28"
+    },
+    {
+     "seed": 950008,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.2333,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4427fa6d26e1d8b8557d0962bd7c090c2f633736e89a2e61d9ea48b190c8a9da"
+    },
+    {
+     "seed": 950009,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 26.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9ec1fba310d65b2a2895672b4ee977dbf3b37dd8e922849f40dded74117e05c6"
+    },
+    {
+     "seed": 950010,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6f09ef64ad4707124af403a38277b91052ed354aaa8e757430426ae4e51c23e1"
+    },
+    {
+     "seed": 950011,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.8,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "baddff6ef9a31ea165527e49c217143870f90dc7c0cda16b70ae26d471ae9742"
+    },
+    {
+     "seed": 950012,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4952,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cac8d47aa01cbd0b737ec9b78caca899cd6a8a6c5b275bec694ced8bafde3e1e"
+    },
+    {
+     "seed": 950013,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.7326,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1011fe927d00f11fabe9ec4ebf6e0c6137e195ac22a1409a6a46a6b5bf3b66f8"
+    },
+    {
+     "seed": 950014,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ebc6c4dad7ccf016dcc850ca53a46fda6866a420cf95b381b080ce14268a3d80"
+    },
+    {
+     "seed": 950015,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8782,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "82f73bdbdc3b7d067be644ad60bfe905ec831ba83079a0a1e4131591c35f4d25"
+    },
+    {
+     "seed": 950016,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e865a823e185734ac3dea026538c6e926b9ccc6824baea8e7afb19f5f9633768"
+    },
+    {
+     "seed": 950017,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.631,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4f9ff947722797d1eb870543be1da14bc9be9e38eb93c302262ce8e8d7d7b448"
+    },
+    {
+     "seed": 950018,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "411fcd7bd6d4335fccab140f5e1f0b871d60ce4abb8ec1d09746dc73223263be"
+    },
+    {
+     "seed": 950019,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "95634614a26fbb8373b7f91d4c46ef8dbcd5dcee2c25c875e1d5a0ce4206af19"
+    },
+    {
+     "seed": 950020,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.1143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cab7ab6defb94cf3bafe39b5baec66f81ae5109385df7405477e808f4f0ecb3a"
+    },
+    {
+     "seed": 950021,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a66bcdb365d3658c8980b13b6f45ed153edf552f2280a366833cb0228ccabf0c"
+    },
+    {
+     "seed": 950022,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 26.1667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "44deb97892915f7050cb991cbc908228208385a40b83dfc1650cc4be9bab9a2f"
+    },
+    {
+     "seed": 950023,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5897,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8e7700825addbde20734f9bef1999e794377c6c512c6acbc75c910943b5b22c6"
+    },
+    {
+     "seed": 950024,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.1143,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ab44a1cb43d26369b595993bf279022cadad46141afe678bdd38d7b2576cd0c5"
+    },
+    {
+     "seed": 950025,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.9524,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f86fb94390130ec647f5b94ae55664f062335c495f758da9c6e1b7cf072c2985"
+    },
+    {
+     "seed": 950026,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "06340f9fcf4c8ff965d41c6969132f1f60e403c51b0aa9aa616d8cf89df9e91a"
+    },
+    {
+     "seed": 950027,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.6154,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8643994010f18107fdf21cfb345c26a7d116a3b51afeb7f827ddfb37469011d6"
+    },
+    {
+     "seed": 950028,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5897,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7ea2e4636081a38ba4ec649934314baa52ef99b6ad1f3e68155ebc454977262c"
+    },
+    {
+     "seed": 950029,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "78ec54835528412530f83a4ce3efeb68bc0b20d72caa415befe2b44f9c3e8352"
+    },
+    {
+     "seed": 950030,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5687c8650e7512b0f6343a413cab1569f082a8bf5e744c8bb24d161cc366007f"
+    },
+    {
+     "seed": 950031,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.9705,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "327e6d6776afadae27f32949f659d938b0bc41231ed14b644d37bf7df250bdaf"
+    },
+    {
+     "seed": 950032,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "aa9151fc620a4afb3ce5764c1083905affe310b122b185ce59cad6e1b7e1263f"
+    },
+    {
+     "seed": 950033,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.7326,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ea26e37237c5bd5e4ee680803dec05a8f8bf85ddc0da78d22addbd841c71501e"
+    },
+    {
+     "seed": 950034,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6e554d7436e9810fc5019b2b869ccf3fb3b99c0e472523a30dfe41e81bb376f8"
+    },
+    {
+     "seed": 950035,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8eac20889fe1ab07704a3c4846834315d52417d60c24c47b5f363cda98348b8a"
+    },
+    {
+     "seed": 950036,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "caf53a3e7019b72fdf33a852504f7a1957b2ad3935594e0eda4dbc2f62911273"
+    },
+    {
+     "seed": 950037,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5736027ed7215825239f857f3bf3db0196e48634b06ff4cfcba5ac22b0e7d907"
+    },
+    {
+     "seed": 950038,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2187,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "7f43026f356b8cef30bd930b602cb30288d689bb7ced462840076cc38df41c9b"
+    },
+    {
+     "seed": 950039,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b740c1d1a0e97935d9557d76c9740203304df25e354a5052173512df984669f0"
+    },
+    {
+     "seed": 950040,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f92c0a8f597ff543ae7cab867622cd338d575817b4a85099ee54a77a51d9e0f4"
+    },
+    {
+     "seed": 950041,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4667,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c7d431321b9bb638870f1275814c8c99346f712f5528b7d0cd737cc53a6ca8d1"
+    },
+    {
+     "seed": 950042,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5c1b410cabe90808dadb2f56e90c7f4e7f65c53615d7781cbfac4f3fafb36cf9"
+    },
+    {
+     "seed": 950043,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1406308f8b17150f6330db3447c90af93e5e60874b1c6e45df30adc8a9d059bd"
+    },
+    {
+     "seed": 950044,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.281,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8ab14228f27a2563df0190e6ea2576cdeab0963e7d017897353ac2c21abd1300"
+    },
+    {
+     "seed": 950045,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d7ad55e547561f23bc8bb82204173218eff0f4a2bc6f730a7511f84f861ee8d9"
+    },
+    {
+     "seed": 950046,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9ad77df29298810f71bc19a3856578ec08ffbb3c723a0d0cc2a717cafad38866"
+    },
+    {
+     "seed": 950047,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4476,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ac889cfca22da4b1d8e936101766395c3f93b37666f2ebf626590d4e95fc4dc1"
+    },
+    {
+     "seed": 950048,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.6143,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6c918356a47bc68809d5f2a7d4517907cad294f0bcd1a49d08a6a1c955f64a27"
+    },
+    {
+     "seed": 950049,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.4,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "87b1e6e72add7cfe2abf7cc59fb3909939b091296297420d6599cad44ac806c4"
+    },
+    {
+     "seed": 950050,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1c653286353ce502782e3fd4700834c4db2f7940eacfa6a5dad574dbf3b8ff14"
+    },
+    {
+     "seed": 950051,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c5b68117b3a04071c3e4a6bc4465a51f43e668658f55ea92d7cc7f0f04b77e55"
+    },
+    {
+     "seed": 950052,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.7436,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ce10218a879790e9af6b0e787e7d70d427ccf5830c63681d71cb2dce7a2840b1"
+    },
+    {
+     "seed": 950053,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 26.0833,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c8ccd73a59a1cb95f9ded49be8d7cff599c5f7e1cbee289134e6a3c8e71e8d84"
+    },
+    {
+     "seed": 950054,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5833,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6e2850dd1a9cee12671cc1995dfa442bf20573b6727c7c21796d7e441bc537ba"
+    },
+    {
+     "seed": 950055,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.131,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3f9f3688b50aad57bed7ff57e160bc53a4b54644fa6c8c634d43263a20f371cc"
+    },
+    {
+     "seed": 950056,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3359,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d64606abba85939625e31213cc09b744198d295ee8fdee5abd178eb4d76aae4e"
+    },
+    {
+     "seed": 950057,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "595762227bda6d11cb6b4b8b855539a43406c07c2dd29200fc623db9bf77ce42"
+    },
+    {
+     "seed": 950058,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.6436,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4495d9abef0f2d26fe4a3893a58f7ab6ce958b7b3988bc218e830b979c857190"
+    },
+    {
+     "seed": 950059,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3571,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "174191f14a20d1859b654f31e9fba073d7bd8d647be61e725cc5f0a5ea04a8a3"
+    },
+    {
+     "seed": 950060,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 23.9667,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "05c891743632ba06db1e6420cb90dd05cf5cb9815f093dc22ed0eb95916dde3a"
+    },
+    {
+     "seed": 950061,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 27.8095,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "13e6d9a78312689e4617d0a6fe6a11e9dea7f9613c1487f15849e6a104620938"
+    },
+    {
+     "seed": 950062,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.8476,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "84f7c856e4ea22a9ea88cc86882bb5646de1015a0325874946d41fa36d4216af"
+    },
+    {
+     "seed": 950063,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 24.3,
+     "survivors": 5,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c52c11af5e6aa83822cf3906320b0ab21144850d6e96d7139e3362645f5e24fe"
+    }
+   ],
+   "A_mirror": [
+    {
+     "seed": 950000,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2f9619c52b44b293480275e910f4cdb73be8a3c532bce13544d4a71577747721"
+    },
+    {
+     "seed": 950001,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 29.8,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "joint_only",
+     "unsupported": null,
+     "digest": "538a36108e534977c221f0a179ec4f80ea756eacfb43a23497ed5143f0908887"
+    },
+    {
+     "seed": 950002,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 28.4667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d618cc5ec458cac70a90ad460fede1edd16bdbba8f63a8808781bbed5d4ebfd5"
+    },
+    {
+     "seed": 950003,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 29.7846,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0953e7da16b4fa99ae1b0b02e9faecbe67ee6d3612740d1c26b48011a12360ef"
+    },
+    {
+     "seed": 950004,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "joint_only",
+     "unsupported": null,
+     "digest": "585d74959671fb6fb18e695a0d4659702b8ecc0b225ffebf7b19e67edefbe0c6"
+    },
+    {
+     "seed": 950005,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cb297169d9b9088bb98c2352ad9dc48f2230fb22d08953b78bc806c809ade668"
+    },
+    {
+     "seed": 950006,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "0c4e06e51f459830528f2cb4af09f15966d4c7b955e06ce043f17d5a24e87311"
+    },
+    {
+     "seed": 950007,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cc2957bf6a9601788ef4aca31876d82cb37e1de0bae5d9676699309c4c00f8af"
+    },
+    {
+     "seed": 950008,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f395f4edf10ca3baa585ceba599f3f8195bccf6075e90a38c467c058a0eaaa4e"
+    },
+    {
+     "seed": 950009,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "c96ffe189912c825b6c6bf8b491e8e74a5882647d077be2c5e3c9e5190edd9b2"
+    },
+    {
+     "seed": 950010,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3c64128d0ad21901e0a54ed485f34dde7c4d336dc29d2cc9fab5d017fc3073bc"
+    },
+    {
+     "seed": 950011,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "55923c05aa3e6104a87100bb5118fedf5901b269f382e263aabbf63413be8615"
+    },
+    {
+     "seed": 950012,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "898f9c24ea99aa09cb13035efa2c8ca4594e4216c2bd3e226d2ab962830ff245"
+    },
+    {
+     "seed": 950013,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 26.3,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ed4a8b8b710089f36da078a4db5db8609f57a12da4b79b863a5ac763b894051a"
+    },
+    {
+     "seed": 950014,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 33.7,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.order_mode.value_only",
+     "unsupported": null,
+     "digest": "404e712e6766b40758ffa288b8cdbf919fc199417c4d06439a89853d661272bf"
+    },
+    {
+     "seed": 950015,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "32d0cdb0501370609b44eedb2d2bbde9073e7f1e6c853e433b83e0bbb9437c53"
+    },
+    {
+     "seed": 950016,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "fcd8cfa885153e78f1e4cb161f5a8aad841f0a3147bd1b1fc22da20f60e61c34"
+    },
+    {
+     "seed": 950017,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 29.2333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0aadc5793cc3c19b3b88bd7b149cbd01f04077a72a1e24f2c24c8e219492fb23"
+    },
+    {
+     "seed": 950018,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.0,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8f5d9bbdd22956f2e12051e29e06cdcb93c51d12e265d4bef08d8b7ac1cc1748"
+    },
+    {
+     "seed": 950019,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.8,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "baf007d4ddf9b83b78ae4c21e2e167d260d032a3c119568ea9fa8fb82ff309a6"
+    },
+    {
+     "seed": 950020,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c55a9f47791ca3d7b2173594bcebd5c7600cb8accdcaa8b2f80c6355146ec366"
+    },
+    {
+     "seed": 950021,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 30.5667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d8a658640d51dca9e7f03873bf6e934af9fefc70a5ef2fa0d0f637d3bc861e7f"
+    },
+    {
+     "seed": 950022,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 27.65,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "6c506b6d2402f36675adfbcb27fba4344d9eaead25c88a14273c5bfe8ef12da5"
+    },
+    {
+     "seed": 950023,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "47e1a11fecd2fc90c9c524d975033c6697b88157a47a294c01248d4b5eba0eef"
+    },
+    {
+     "seed": 950024,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "06e84a7b5af83dcafc758f3943dfdee7e7b527c0b043e08a2bacc12e44c7ac67"
+    },
+    {
+     "seed": 950025,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.9,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.order_mode.value_only",
+     "unsupported": null,
+     "digest": "b6266fd6723ab565228e2bbf9129c44fd3641ba9127f12b80ba090c36db703d5"
+    },
+    {
+     "seed": 950026,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.9667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "be399d82a18357e5c6c913860e9b231682a51c13a162796ec8a5c0307f14189c"
+    },
+    {
+     "seed": 950027,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.order_mode.value_only",
+     "unsupported": null,
+     "digest": "89e732b464c633309e48bd185dcc81c227067b4ecedc5d35835a334279e54456"
+    },
+    {
+     "seed": 950028,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.8833,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2c008a2e224128d0cf25004e281761708769ec34847b92f9fa16f7788f40fcb3"
+    },
+    {
+     "seed": 950029,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.7,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "cb89503aafad5d33f82236b17344334e9d960aad3417f89f97eb910a689f3341"
+    },
+    {
+     "seed": 950030,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "e078a451f8d0d93d15c0a86abb895c324aec9ef59250ea75d447b3ccc3cf3d8c"
+    },
+    {
+     "seed": 950031,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.2833,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "afe577d7a8abd4c4b6e850ae31f8b81221a6a5de3d56b9d67857868df025fe3c"
+    },
+    {
+     "seed": 950032,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.8667,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "e53c55cdf317f6003c53ebc4df126c7d9e6a037ebfb1f0f701297a21b2f45dd0"
+    },
+    {
+     "seed": 950033,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b5e83addc049bc4ccbca1a59aaf73e87ae42f8456b5ade7612d1fbba15ee9092"
+    },
+    {
+     "seed": 950034,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0ea23bf5190ab877ea6e73d7afb04834d6c95a5ce6cf2aafb44f53f42dfb0257"
+    },
+    {
+     "seed": 950035,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.order_mode.value_only",
+     "unsupported": null,
+     "digest": "0a3617bea471f9118f128c68a882563e23abbdbcb31c1c269ac37a1ae1720122"
+    },
+    {
+     "seed": 950036,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "554fcd02fdc64da314ff948c86624fc8fd9e1b6d76bd72b0135f94089e0a4bf7"
+    },
+    {
+     "seed": 950037,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 28.8,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "80d02389a5c11116909ad28fb25f4cd64dd2f1d6f77e893971afaf7c08592999"
+    },
+    {
+     "seed": 950038,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 27.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0d9bc1b40bc72a4d47937a0f47b8bcb57927ee97bff4a6318e3844de0407a6a5"
+    },
+    {
+     "seed": 950039,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.8833,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "0f5e1744176504633e398023f7e9b0631da83e35464fb5bfbf95b7a6a7633df2"
+    },
+    {
+     "seed": 950040,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 31.5,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "594e501db92ab4ce39feb0605c96d6da5df89374098125e0cb5936630f6cf0db"
+    },
+    {
+     "seed": 950041,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 29.3,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6d5947f85e74bba0214cc0f09f17c2c996af1acd1b708ab6fcd6c6c5559e595d"
+    },
+    {
+     "seed": 950042,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.1333,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "d7d854707100c7b2997ff5b1d554492e32b5807969d3ad651bfc807116f90f32"
+    },
+    {
+     "seed": 950043,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "810c9c5f0aaa9182546f03aceb6091762ccfcc3c26fa4d9054187806c6accca1"
+    },
+    {
+     "seed": 950044,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.2167,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a2edca727137f6d4ec7a8ab7e2c6a9c3495a8bc04da4da09c0b391deeb66a70d"
+    },
+    {
+     "seed": 950045,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "5b768747df60e6799d25f914de76aa743c277ed30452ef9df646cd996a085edf"
+    },
+    {
+     "seed": 950046,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.95,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "joint_only",
+     "unsupported": null,
+     "digest": "7770ecaed0451467e52319497e136d1347e0fbe255843b98b6dcc91bd5cbc8da"
+    },
+    {
+     "seed": 950047,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1416fe664c4e0f2be49d9d4b6301c28aabc8cb1c17a78e0b4d591260f8a098ce"
+    },
+    {
+     "seed": 950048,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "ced73cd40f823c459143e720b43d61791920405776506f2979db1427c69e93b0"
+    },
+    {
+     "seed": 950049,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.9667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "04349bdca15106fbce8e477a1f6d0503a49050eedfba1b466cce6ae8bcbc6613"
+    },
+    {
+     "seed": 950050,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "dff78a8435abd556fb062701dd9c540fe5eb402cea0adb002fa5bb83042c8ae2"
+    },
+    {
+     "seed": 950051,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "364e3261f8df908536f87a458790bb66cd72b28cb3307902b6f0f89b7705460a"
+    },
+    {
+     "seed": 950052,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.65,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b2f2d27dc3ce86b34911530af626053584fe80ac600b1c2d34f52045cb0e6a19"
+    },
+    {
+     "seed": 950053,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 25.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "14bd5d751331810875791f81b297d945d87f2f0971358894b22695ede4b52b68"
+    },
+    {
+     "seed": 950054,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 27.7452,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "72f7292c0e2a809798657cf94deac3e4acdd6d0262683acccf2c171373bdc320"
+    },
+    {
+     "seed": 950055,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2266fed01aaad2d1b9dd71b76da005b9d7547a540b57aa6702018fb4663f821e"
+    },
+    {
+     "seed": 950056,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "9d735d2b51b84f840651390f014ae5f6cc06c3d24a500f2b2aea8e638bc9f425"
+    },
+    {
+     "seed": 950057,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.8,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "b795172b5746874bfc312f3d1a4fb5e19ae97b6e29d96e735274a3d9a5cf5f6b"
+    },
+    {
+     "seed": 950058,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2e8d2918f6df4c39b014b287fc504440908e126be0dee2c4a707e7e16f3e7170"
+    },
+    {
+     "seed": 950059,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.519,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "dac75d83be18f49841b3d252f7557d02624559062877ab4531ea8711a89fa37b"
+    },
+    {
+     "seed": 950060,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.95,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "77cc6683679cb65f4ff18cd4f756e6406e1c1d94f5dd7a53285d6b91f384e6c0"
+    },
+    {
+     "seed": 950061,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.3667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "610b8b90abed8e36fcaf70fd09381b4aa1ff82433de118a59ae4faf4bf2eee53"
+    },
+    {
+     "seed": 950062,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 33.2,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "809f5ce222d070ac5efd87a5fa698b5900b94f7dad997e5b7aea681106c23b12"
+    },
+    {
+     "seed": 950063,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 25.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "32a878c673b4ed82c4e7b4c4b0cb7231f89d3b1f55c48bc730bb14ba2824ca5d"
+    }
+   ],
+   "B_mirror": [
+    {
+     "seed": 950000,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5dacf839dc16ce5a6776ad1d420754d8c5f66313d2c1370bd2d2e7d77362d94f"
+    },
+    {
+     "seed": 950001,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6c1d90a9f4d54f50fb6f8c1cca0644aa74aad9b70ce8e4aefb639bd64a3ccff2"
+    },
+    {
+     "seed": 950002,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.7762,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "53f85d0d035f0d8b25c324765c46b0458fe8eb9f0cc3aa4a438d7a47a737b429"
+    },
+    {
+     "seed": 950003,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "3a2ee5832212fd056db10864b3c8f8dc05206c02b559ecc64d0190dba0368ded"
+    },
+    {
+     "seed": 950004,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.7286,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "a9e12dd34880458d042c58e9030026f250b056cd334eba47181151934fca0153"
+    },
+    {
+     "seed": 950005,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 34.3,
+     "survivors": 2,
+     "profile_outcome": "red",
+     "sensitivity": "rules.order_mode.value_only",
+     "unsupported": null,
+     "digest": "6d3e4c96de35b6972114aaac05f5302cb3960a9e7bbff7bfca8704e987247928"
+    },
+    {
+     "seed": 950006,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 37.7333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "1a00b5dd494eb08e97bf14098b98b0f8b5e7f6d986c79cfa3209a663f0e3e09d"
+    },
+    {
+     "seed": 950007,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 40.3,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "ba62ceb9adcdc0fb2f1efd71f0d98677d7e05e8c8676216e7dac91639729ad58"
+    },
+    {
+     "seed": 950008,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 31.5667,
+     "survivors": 3,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "3e8428535e444f8dea516f0ca72573a56894f2f180631404a69397d673e05696"
+    },
+    {
+     "seed": 950009,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 38.5714,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9b1e077e92f6f47833d570dde3f977aca3e7b036b08fde0d498c0d34786eb450"
+    },
+    {
+     "seed": 950010,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 35.7143,
+     "survivors": 2,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "9a2593d843633c38c79fa4232eb021b3fa975b90c7dcf6b1a1470cdbb71a0874"
+    },
+    {
+     "seed": 950011,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 37.9286,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "each_alone",
+     "unsupported": null,
+     "digest": "2f6bc207a5cff421fd145691a63932709a665126e3a643383c5e5faae4e46bab"
+    },
+    {
+     "seed": 950012,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.6333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "57f2bf496a04d938dd818ea1074eea2387e6c09764f29c10e68885ae767197d5"
+    },
+    {
+     "seed": 950013,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 30.7619,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "eeacfcab7e1c5098670b3a0a1adc659b626e2f28ebd8c1868f5d50b7352b1341"
+    },
+    {
+     "seed": 950014,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 37.1429,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "4ce2ac306e406a1f700448c8f62b4039c7858849eec0eb5545cd456f17861573"
+    },
+    {
+     "seed": 950015,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "43d810f5b6f6a54c10dbb427786d174a81dba104623987a8dacb363eec0d3d79"
+    },
+    {
+     "seed": 950016,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.0667,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "44cb9a4f4c6dfc5444ce10098ab1edd6e8503cfc6cd5fa092c73c500c7e3f44d"
+    },
+    {
+     "seed": 950017,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 36.0667,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "d8895c8c8efeef94f63f9409a4ef25d2ebb3f4859c733aa47cf5c2350f720e9a"
+    },
+    {
+     "seed": 950018,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 33.4667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2f89faa77d3f339a4713afa281b47d83b7d71a42f7ee889353d909b302f48d0c"
+    },
+    {
+     "seed": 950019,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.6333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "758548840fc940d4def34d959518c6d36f478ad68b2e9a86f3fd10dd0f52fb9a"
+    },
+    {
+     "seed": 950020,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.1333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "8cec9d7103b07b822b6482e835d3d27080dd44dc76b9007567ab7aef82c7eaa7"
+    },
+    {
+     "seed": 950021,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 37.1429,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2d14815b0b84e24f94926c272baca365a8273cea815c2007f0e49b3ea7b64a9c"
+    },
+    {
+     "seed": 950022,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 39.5667,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d44573cff95794984eb1b13cccaea0c1ef3a9b714b04d8243dacac128697e957"
+    },
+    {
+     "seed": 950023,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 40.0,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "0eab165f82a7692172226a1151ce88ec363e29bfacd357d27c2faa6a59d8764c"
+    },
+    {
+     "seed": 950024,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.0667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "25d650d383392716fa04a87f22a4cf3a5032d7c418b891cade7d056610f3850d"
+    },
+    {
+     "seed": 950025,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9ba3d343bd94ba85742f647a8f9548386d17cbe79bfab4847cbdc71218513df1"
+    },
+    {
+     "seed": 950026,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "552a4298248ae434907c2688155f55b17ed7647a0cc2334f4db0e9678b82b4fb"
+    },
+    {
+     "seed": 950027,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.7333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "082673a3c0c26b53a2246b09d6f85e4c7698f5b76016b7abc25a36ebb3ae7b8c"
+    },
+    {
+     "seed": 950028,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 34.7143,
+     "survivors": 2,
+     "profile_outcome": "red",
+     "sensitivity": "joint_only",
+     "unsupported": null,
+     "digest": "f353c16f67d2284031c88e4e44216bfa92d116a034bf26d4a70f920bffba45c2"
+    },
+    {
+     "seed": 950029,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.5667,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "49d964b47b50706e6087bbec5b1dbd6c683248959aa2fbfd3b1935985e218657"
+    },
+    {
+     "seed": 950030,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 33.1333,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "413c63810dd29d184b2ecb8c1c13a759b5064b1a0db2ea36d3b3bc2681dc46a5"
+    },
+    {
+     "seed": 950031,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.9,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "34b74b63815b7b938f0c11ea7210a597b02ec696fb4e640f88cb33c7e1525242"
+    },
+    {
+     "seed": 950032,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 42.8571,
+     "survivors": 1,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "cef7541ba091e345000143d1e65fe4a67d78c2b96e864b15c307cea37be26486"
+    },
+    {
+     "seed": 950033,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 29.0,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "734e055f4a4b1e16164a024c7805b0b95e3b8d3fef69cf3ae334b06d1a79b0b7"
+    },
+    {
+     "seed": 950034,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 35.7143,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "each_alone",
+     "unsupported": null,
+     "digest": "d2960cf26874077e6d491e1e76fcb0c8121c4eaee0164530fd1734958d68b0be"
+    },
+    {
+     "seed": 950035,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.8571,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f11d292844e78619135d85e9b5f528eac21f972ed81b4e18f86d6d20600b18f7"
+    },
+    {
+     "seed": 950036,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "573afce3771740eb322c05ce0d9ca7b0c6ec491c7a57cd92fdc864185e6ba6a5"
+    },
+    {
+     "seed": 950037,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 42.8571,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "6a160fc7bc4e6c0fc5c1d8e79b27d63a2d1691fe87352b549de6ec5c60a4fc9a"
+    },
+    {
+     "seed": 950038,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.4667,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "81305235ef7074e432bb6e6233cadf18299b5e7673f1ae0ef0018edc01035d57"
+    },
+    {
+     "seed": 950039,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 37.9286,
+     "survivors": 2,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "9463de69643a431711c235749dc9d082f8a0d7f7aecd31d0d67ba8862697dfad"
+    },
+    {
+     "seed": 950040,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.9,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "d59aaee39c99112217c3d451d4931890f4c0f5446d8aa1a4a73bd263014ce223"
+    },
+    {
+     "seed": 950041,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.9667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5b91accefde7bb7de55966af9ed63604fe91ac124674f11b69f78191a234dd9d"
+    },
+    {
+     "seed": 950042,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 40.0,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "each_alone",
+     "unsupported": null,
+     "digest": "ac71608766f404031ff149f02b39591be4356ecebedff386c32472ec2de41e08"
+    },
+    {
+     "seed": 950043,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 31.9476,
+     "survivors": 4,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "5377ff47bd551e04940dc364e740cf685740deee42141b79ee9d67a06b1e2ca2"
+    },
+    {
+     "seed": 950044,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 33.5714,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "f209e65dcb5f0fdf17cb011ee236b5943da9d1bc646421d0ea897d3da445d07c"
+    },
+    {
+     "seed": 950045,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 39.2333,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "94e8b24b03f74b764b3f10029e85f18d7ef406a451c6d665400d021d8f074c35"
+    },
+    {
+     "seed": 950046,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 40.0,
+     "survivors": 1,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "318ccf786b7fb0d63dfcf4905eef9313abe69ab5aa92785073a8ebb912ba8bef"
+    },
+    {
+     "seed": 950047,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 39.4667,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "2acef528bcc001ec43500b1c5e7a1d727db8a6700a56ceabd19219340b6f6e02"
+    },
+    {
+     "seed": 950048,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 31.8571,
+     "survivors": 4,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "1a7ad5f2298c5d5a183fb3bfb099bfc22761bc9c0069e3e7fefbddf3897a01d9"
+    },
+    {
+     "seed": 950049,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.6333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "88203ea661ad3cfb4214e37c0072d8fb9bd6ec473113a410cc08256e89e8cceb"
+    },
+    {
+     "seed": 950050,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 32.3,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "c3d4ef6895f6b7cbee3a51794d71c7f22a64f3cdfbd422d811a2e8559be87347"
+    },
+    {
+     "seed": 950051,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 35.2333,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "115d2b24ba7f0221971b1821397705183a50f6ac131387d6e0c341486a0e82ed"
+    },
+    {
+     "seed": 950052,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 33.3952,
+     "survivors": 2,
+     "profile_outcome": "red",
+     "sensitivity": "rules.order_mode.value_only",
+     "unsupported": null,
+     "digest": "ada8c7095f87a1fc4faa622c5997de83672a1babc302aa02b2668a4f337e9d95"
+    },
+    {
+     "seed": 950053,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 40.3,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "260889e8ec112d08fba8dcf8480a76325d4b8a767b48e251dc462825495618e0"
+    },
+    {
+     "seed": 950054,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 38.5714,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "2efdd2d635663db5cbd3f9bd5b2abf7ae07d47cefd4a18370aa56f882d03a3c8"
+    },
+    {
+     "seed": 950055,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 32.1333,
+     "survivors": 2,
+     "profile_outcome": "blue",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "3842b1698464ed5cc69d69d38f761e2d5390986dfcd020eed83d4936dfd76220"
+    },
+    {
+     "seed": 950056,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 31.7619,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "86f56d9f370addf19917a86c581e7c8e2389db629f2d5b577bc918cd03fc3ab1"
+    },
+    {
+     "seed": 950057,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.8286,
+     "survivors": 4,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "5c014981468f30a7f704b0ef8239d7f5718e69a8405f782dfa07a93ae981a5df"
+    },
+    {
+     "seed": 950058,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 31.6333,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "afdfccf75ae7801c24fa37ccbeb67fe533aeb2c98ed49a2c0a4335b1a2dc034f"
+    },
+    {
+     "seed": 950059,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 34.5238,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "aec052e66c4d9ae3af5d0b9b28b7b01933cb4fc7415080c4ba8abc869745ab91"
+    },
+    {
+     "seed": 950060,
+     "outcome": "assumption_dependent",
+     "end_reason": "elimination",
+     "duration": 38.8,
+     "survivors": 1,
+     "profile_outcome": "red",
+     "sensitivity": "rules.step_seconds.value_only",
+     "unsupported": null,
+     "digest": "a144aecb56f6f6cac16017bcda81d4f3ae93449edc94c12d957f82febbbed21a"
+    },
+    {
+     "seed": 950061,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 35.7143,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9506023e265c1dcfbd3a5d1710bc7a86631ffd2ac68dfa158acd1401a09be77d"
+    },
+    {
+     "seed": 950062,
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "survivors": 2,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "60fe80cab78e999e2830691aaa577b7fbd16e4c289a86f8dad9291047f005a85"
+    },
+    {
+     "seed": 950063,
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 32.0667,
+     "survivors": 3,
+     "profile_outcome": null,
+     "sensitivity": null,
+     "unsupported": null,
+     "digest": "9a278d3e9ffb497dc6dc4296f0e97726572088f663aad8702591ca7eabef033f"
+    }
+   ]
+  }
+ },
+ "tallies": {
+  "flex-v2-board": {
+   "A_blue": {
+    "blue": 64
+   },
+   "B_blue": {
+    "red": 64
+   },
+   "A_mirror": {
+    "blue": 33,
+    "red": 31
+   },
+   "B_mirror": {
+    "blue": 30,
+    "red": 34
+   }
+  },
+  "flex-v2-board-checked": {
+   "A_blue": {
+    "blue": 64
+   },
+   "B_blue": {
+    "red": 64
+   },
+   "A_mirror": {
+    "blue": 20,
+    "red": 24,
+    "assumption_dependent": 20
+   },
+   "B_mirror": {
+    "blue": 21,
+    "red": 20,
+    "assumption_dependent": 23
+   }
+  }
+ },
+ "replay": {
+  "seed": 950000,
+  "digest": "e1f04a4720961526a71c392caa7476515ee4dbbdef6370b9ce9c7af17fcacd40",
+  "repeat_digest": "e1f04a4720961526a71c392caa7476515ee4dbbdef6370b9ce9c7af17fcacd40",
+  "identical": true,
+  "outcome": "blue",
+  "duration": 24.281,
+  "mechanics": {
+   "event_kinds": [
+    "ability",
+    "ability_state",
+    "action_unlock",
+    "attack",
+    "burn",
+    "cast_resolve",
+    "cast_start",
+    "combat_end",
+    "combat_start",
+    "damage",
+    "death",
+    "impact",
+    "mana",
+    "move",
+    "move_start",
+    "shield",
+    "target",
+    "trait",
+    "wound"
+   ],
+   "damage_sources": [
+    "attack",
+    "burn",
+    "cone of fire",
+    "confetti stream",
+    "fox-fire",
+    "orb",
+    "requiem",
+    "requiem recast x0.49",
+    "requiem recast x0.7"
+   ],
+   "active_traits": [
+    [
+     "blue",
+     "Arcanist",
+     2
+    ],
+    [
+     "blue",
+     "Juggernaut",
+     2
+    ],
+    [
+     "red",
+     "Arcanist",
+     2
+    ],
+    [
+     "red",
+     "Juggernaut",
+     2
+    ]
+   ],
+   "deaths": 8,
+   "events": 1005
+  }
+ },
+ "over_level_rejection": "6 units fielded at level 5; at most 5",
+ "unsupported_example": {
+  "outcome": "unsupported",
+  "end_reason": "unsupported",
+  "unsupported": {
+   "entity": "DA_KDA19",
+   "field": "tier3.effect",
+   "errors": [
+    {
+     "entity": "DA_KDA19",
+     "field": "tier3.effect",
+     "reason": "K/DA active at 3 (tier 3); effect not implemented",
+     "team": "blue"
+    }
+   ],
+   "stage": "construction"
+  },
+  "blue": {
+   "name": "kda_three",
+   "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"
+  },
+  "red": {
+   "name": "six_front_wall",
+   "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"
+  },
+  "seed": 950000,
+  "trial": 0,
+  "profile_sha256": "0fa638369dde5157b6177cbc0536f448c46e59a7441a8397deda276d7dd03732"
+ },
+ "assumptions": [
+  {
+   "rule": "combatdata/set19_rules.json star_hp_multiplier",
+   "status": "historical_carry_forward",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json star_ad_multiplier",
+   "status": "historical_carry_forward",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json ability_power_base",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json resist_multiplier",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json crit_chance",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json crit_damage",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json crit_applies_to",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json mana_from_damage_taken",
+   "status": "historical_carry_forward",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json mana_gained_on_attack_not_on_hit",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json mana_lock_after_cast",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json mana_overflow",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json cast_time",
+   "status": "assumption",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json first_attack_delay",
+   "status": "assumption",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json attack_timer_during_cast",
+   "status": "assumption",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json projectile_travel",
+   "status": "assumption",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json movement",
+   "status": "assumption",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json simultaneous_events",
+   "status": "assumption",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json combat_time_limit",
+   "status": "assumption",
+   "value": null
+  },
+  {
+   "rule": "combatdata/set19_rules.json hex_grid",
+   "status": "community",
+   "value": null
+  },
+  {
+   "rule": "rules.occupancy",
+   "status": "assumption",
+   "value": "one unit per hex; a stepping unit holds its origin and reserves its destination until it arrives"
+  },
+  {
+   "rule": "rules.target_tie",
+   "status": "assumption",
+   "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"
+  },
+  {
+   "rule": "rules.unreachable_target",
+   "status": "assumption",
+   "value": "if no free path reaches a hex within range of the target, switch to the nearest reachable enemy (logged 'unreachable'); if none is reachable, wait"
+  },
+  {
+   "rule": "rules.movement",
+   "status": "assumption",
+   "value": "one adjacent free hex per step along a shortest free path to any free hex within range of the target; prefer the step nearer the target, then an initiative draw"
+  },
+  {
+   "rule": "rules.step_seconds",
+   "status": "assumption",
+   "value": 0.3333333333333333
+  },
+  {
+   "rule": "rules.attack_timer_while_moving",
+   "status": "assumption",
+   "value": "keeps running; attacks happen only from the current hex and within range"
+  },
+  {
+   "rule": "rules.spell_range",
+   "status": "assumption",
+   "value": "a spell that needs a target starts only when the target is in range; self-cast spells start anywhere"
+  },
+  {
+   "rule": "rules.waiting",
+   "status": "assumption",
+   "value": "a blocked unit retries only after the occupancy changes (an arrival or a death)"
+  },
+  {
+   "rule": "rules.simultaneous_events",
+   "status": "assumption",
+   "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"
+  },
+  {
+   "rule": "rules.initiative_stream",
+   "status": "assumption",
+   "value": "sha256('tft-set19-flex-initiative|<seed>|<trial>'), separate from the crit streams keyed by side and starting hex"
+  },
+  {
+   "rule": "rules.time_limit",
+   "status": "assumption",
+   "value": "60 s from combatdata/set19_rules.json; a timeout and a stalemate (every unit waiting) are unresolved"
+  },
+  {
+   "rule": "rules.first_move_delay",
+   "status": "missing",
+   "value": 0.0
+  },
+  {
+   "rule": "rules.dash",
+   "status": "missing",
+   "value": null
+  },
+  {
+   "rule": "rules.speed_buffs",
+   "status": "missing",
+   "value": null
+  },
+  {
+   "rule": "rules.order_mode",
+   "status": "assumption",
+   "value": "sequential"
+  },
+  {
+   "rule": "rules.burn",
+   "status": "assumption",
+   "value": "four_complete_ticks"
+  },
+  {
+   "rule": "rules.durability",
+   "status": "assumption",
+   "value": {
+    "curve": "linear_missing_hp",
+    "sampling": "before_hit",
+    "order": "after armor/MR, before shields",
+    "true_damage": "exempt"
+   }
+  },
+  {
+   "rule": "annie",
+   "status": {
+    "debuffs": "Burn 1% max HP true per tick (build_transcription), Wound 33% (inference)",
+    "cone_geometry": "missing: every candidate is an assumption",
+    "cone_sample": "missing"
+   },
+   "value": {
+    "debuffs": true,
+    "cone_geometry": "near_target_v1",
+    "cone_sample": "resolve"
+   }
+  },
+  {
+   "rule": "traits.DA_Arcanist19",
+   "status": {
+    "tiers": "build_transcription (evidence-2026-12-03 items.arcanist)",
+    "member_value": "listed total, not team plus member",
+    "formula": "assumption: additive AP points (identical to multiplicative at 100 AP)",
+    "recipients": "team amounts to every non-member ally, member amounts to every fielded member copy",
+    "timing": "assumption: once at combat start",
+    "mixed_source_stacking": "assumption: additive"
+   },
+   "value": "stat_tiers"
+  },
+  {
+   "rule": "traits.DA_Juggernaut19",
+   "status": {
+    "tiers": "build_transcription",
+    "curve": "assumption: linear in missing HP, maximum at 0 HP",
+    "sampling": "assumption: HP before the hit"
+   },
+   "value": "durability_tiers"
+  },
+  {
+   "rule": "traits.DA_IonicSpark19",
+   "status": "thresholds 3/5/7 build_transcription; ten natural members (Riot set overview); prismatic 10 needs a completed Prismatic Quest and is refused by name (prismatic.quest_activation)",
+   "value": "refuse_active"
+  },
+  {
+   "rule": "board_legality",
+   "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected.",
+   "value": {
+    "levels": [
+     1,
+     10
+    ],
+    "max_units": "level"
+   }
+  }
+ ]
+}

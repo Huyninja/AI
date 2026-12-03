@@ -1,0 +1,14 @@
+{
+ "name": "seven_corner_stack",
+ "description": "Level 7, seven units stacked in the left corner with duplicates: two Tarics (2★ and 1★) and Annie 1★ (Belt) in front, Neeko 2★ in the third row, and Karthus 1★ with two Yunara 1★ at the back. Duplicates count once per trait: Arcanist 2 (Annie, Karthus) and Juggernaut 2 (Taric, Annie) are active; K/DA has 2 star levels (Neeko 2★) and Ionic Spark 2 members.",
+ "level": 7,
+ "units": [
+  {"champion": "DA_Taric19", "star": 2, "row": 1, "col": 1, "slot": "Taric_a"},
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 2, "slot": "Taric_b"},
+  {"champion": "DA_Annie19", "star": 1, "row": 2, "col": 1, "item": "DA_Component_GiantsBelt"},
+  {"champion": "DA_Neeko19", "star": 2, "row": 3, "col": 2},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 1},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 2, "slot": "Yunara_a"},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 3, "slot": "Yunara_b"}
+ ]
+}

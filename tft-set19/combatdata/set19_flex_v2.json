@@ -302,7 +302,9 @@
    "gold": "cost x 3^(star-1) per fielded copy"
   },
   "assumption_check": null,
-  "assumption_check_note": "null: the profile freezes its global movement and event-order assumptions (guarantee 'frozen_assumptions'); results are fast development replays. An object lists alternative values per profile path; the API replays the fight under every combination and returns outcome 'assumption_dependent' when any combination changes the result (guarantee 'assumption_checked')."
+  "assumption_check_note": "null: the profile freezes its global movement and event-order assumptions (guarantee 'frozen_assumptions'); results are fast development replays. An object lists alternative values per profile path; the API replays the fight under every combination and returns outcome 'assumption_dependent' when any combination changes the result (guarantee 'assumption_checked').",
+  "board_legality": null,
+  "board_legality_note": "null: no level check (the four-unit profiles use comparison_fixture instead). An object makes comp() and fight(validate=True) require the board's declared player level and cap the fielded units at that level."
  },
  "profiles": {
   "flex-v2-x-none": {
@@ -430,6 +432,52 @@
     "annie.debuffs": true,
     "traits.mode": "catalog",
     "comparison_fixture": null
+   }
+  },
+  "flex-v2-board": {
+   "purpose": "milestone 2: full boards of any legal size (units capped by the declared level) with the flex-v2-experimental values; frozen assumptions, for fast development replays",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "comparison_fixture": null,
+    "board_legality": {
+     "level": "required",
+     "levels": [
+      1,
+      10
+     ],
+     "max_units": "level",
+     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected."
+    }
+   }
+  },
+  "flex-v2-board-checked": {
+   "purpose": "flex-v2-board, replayed at 0.5 s/hex and under simultaneous damage: a result any of those changes is returned as assumption_dependent (no strict refusals, so Annie's assumed Burn schedule and cone run)",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "comparison_fixture": null,
+    "board_legality": {
+     "level": "required",
+     "levels": [
+      1,
+      10
+     ],
+     "max_units": "level",
+     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected."
+    },
+    "assumption_check": {
+     "rules.step_seconds.value": [
+      0.3333333333333333,
+      0.5
+     ],
+     "rules.order_mode.value": [
+      "sequential",
+      "simultaneous_damage"
+     ]
+    }
    }
   }
  }

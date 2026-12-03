@@ -554,7 +554,7 @@ def test_every_profile_setting_reaches_the_engine():
             assert getattr(flex, field) == V._get_path(rec, path), (name, path)
         for path in V._doc()["profiles"][name]["set"]:
             assert (path in V.ENGINE_FIELDS or path in V.FIXED_FIELDS or path.startswith("traits.implementations.")
-                    or path in ("comparison_fixture", "assumption_check")), (name, path)
+                    or path in ("comparison_fixture", "assumption_check", "board_legality")), (name, path)
     rules = V._doc()["defaults"]["rules"]
     covered = {p.split(".")[1] for p in list(V.ENGINE_FIELDS) + list(V.FIXED_FIELDS) if p.startswith("rules.")}
     assert set(rules) == covered | set(V.DOCUMENTED_RULES)
@@ -801,3 +801,67 @@ def test_a_joint_only_assumption_change_is_labelled_joint_only():
     assert joint[0]["outcome"] != o["profile_outcome"]
     assert ac["deciding_assumptions"] == ["rules.order_mode.value", "rules.step_seconds.value"]
     assert "assumption_dependent" in V.OUTCOMES
+
+
+# ---- milestone 2, checkpoint 1: full boards -----------------------------------------------------------------
+
+from tft_set19 import full_board as FB  # noqa: E402
+
+
+def test_two_full_board_formations_are_legal_distinct_and_larger_than_four_units():
+    """Catches: a formation over its level, a duplicate of the other, or one that only fights as unsupported."""
+    docs = {n: FB.load(n) for n in FB.FORMATIONS}
+    infos = {n: V.comp(d, FB.PROFILE) for n, d in docs.items()}
+    assert len({i["sha256"] for i in infos.values()}) == 2
+    for n, i in infos.items():
+        assert len(docs[n]["units"]) > 4 and len(docs[n]["units"]) <= docs[n]["level"] == i["level"]
+        assert i["unsupported"] is None
+        assert sorted((t["trait"], t["breakpoint"]) for t in i["active_traits"]) == [("Arcanist", 2), ("Juggernaut", 2)]
+    shapes = {n: sorted((u["row"], u["col"]) for u in d["units"]) for n, d in docs.items()}
+    assert shapes["six_front_wall"] != shapes["seven_corner_stack"]
+
+
+def test_full_board_fight_completes_with_an_observable_result_and_replays_identically():
+    A, B = (FB.load(n) for n in FB.FORMATIONS)
+    r1 = FB.fight(A, B, seed=950000, trace=True)
+    r2 = FB.fight(A, B, seed=950000, trace=True)
+    assert r1 == r2 and FB.digest(r1) == FB.digest(r2)
+    assert r1["outcome"] in ("blue", "red") and r1["end_reason"] == "elimination" and r1["duration"] < 60
+    assert sum(e["kind"] == "death" for e in r1["trace"]) >= 7  # every loser unit died
+    assert json.loads(json.dumps(r1)) == r1
+
+
+def test_full_board_fight_command_replays_the_published_digest_in_a_fresh_process():
+    """Catches: nondeterminism across processes (hash seeds, dict order, cached state)."""
+    import subprocess
+    import sys
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))
+    for sd in (950000, 950031):
+        row = next(r for r in pub["results"][FB.PROFILE]["A_blue"] if r["seed"] == sd)
+        out = subprocess.run([sys.executable, "-m", "tft_set19.full_board", "fight",
+                              str(FB.BOARDS / "six_front_wall.json"), str(FB.BOARDS / "seven_corner_stack.json"),
+                              "--seed", str(sd)], cwd=ROOT, capture_output=True, text=True,
+                             env={**__import__("os").environ, "PYTHONHASHSEED": str(sd % 97)})
+        assert out.returncode == 0, out.stderr[-2000:]
+        rec = json.loads(out.stdout)
+        assert rec["digest"] == row["digest"] and rec["outcome"] == row["outcome"] and rec["duration"] == row["duration"]
+
+
+def test_full_board_refusals_are_named():
+    """Catches: an over-level or levelless board accepted, or a legal unsupported board raising."""
+    A, B = (FB.load(n) for n in FB.FORMATIONS)
+    over = {**A, "level": 5}
+    with pytest.raises(F1.BoardError, match="6 units fielded at level 5"):
+        FB.fight(over, B, seed=950000)
+    with pytest.raises(F1.BoardError, match="level must be declared"):
+        FB.fight({k: v for k, v in A.items() if k != "level"}, B, seed=950000)
+    k = FB.fight(FB.load(FB.UNSUPPORTED_BOARD), A, seed=950000)
+    assert k["outcome"] == "unsupported" and k["unsupported"]["entity"] == "DA_KDA19"
+    assert k["unsupported"]["field"] == "tier3.effect" and k["blue"]["sha256"] == F1.board_sha256(FB.load("kda_three"))
+    # the four-unit profiles keep their comparison fixture and ignore the level
+    assert V.comp(F1.load_board("taric_front"), EXP)["level"] is None
+
+
+def test_published_full_board_results_are_current(tmp_path):
+    for p in FB.write(tmp_path):
+        assert p.read_bytes() == (FB.OUT / p.name).read_bytes(), p.name

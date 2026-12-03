@@ -1,0 +1,208 @@
+"""Milestone 2, checkpoint 1: full-board combat. Two legal formations of more than four units, fought headless
+through the flex-v2 engine under ``flex-v2-board`` (units capped by the declared player level).
+
+* ``python -m tft_set19.full_board fight BLUE.json RED.json --seed N [--trace] [--profile P]`` plays one fight. It
+  validates both boards first: a malformed board or one over its level is rejected with a named reason. A legal
+  board that needs an unmodelled effect gets an ``unsupported`` record. It prints the full JSON record and its
+  digest.
+* ``python -m tft_set19.full_board publish`` writes ``examples/full_board/results.json`` and ``report.md``. These
+  are development replays on fresh seeds 950000-950063 (not the v3 blind starts and not v1 certification
+  outcomes).
+
+A fight is replayed exactly when its digest (sha256 over the canonical full record, trace included) matches.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from . import four_unit_v2 as V
+from .four_unit import BoardError
+
+PROFILE = "flex-v2-board"
+CHECKED = "flex-v2-board-checked"
+OUT = V.ROOT / "examples" / "full_board"
+BOARDS = OUT / "boards"
+FORMATIONS = ("six_front_wall", "seven_corner_stack")
+UNSUPPORTED_BOARD = "kda_three"
+SEEDS = tuple(range(950000, 950064))
+
+
+def load(name: str) -> dict[str, Any]:
+    return json.loads((BOARDS / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def digest(record: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name: str = PROFILE,
+          trace: bool = False) -> dict[str, Any]:
+    """One validated fight; the full ``four_unit_v2`` record."""
+    return V.fight(blue, red, seed=seed, profile_name=profile_name, trace=trace, validate=True)
+
+
+def _row(o: dict[str, Any], traced: dict[str, Any]) -> dict[str, Any]:
+    return {"seed": o["seed"], "outcome": o["outcome"], "end_reason": o["end_reason"], "duration": o["duration"],
+            "survivors": None if o["survivors"] is None else len(o["survivors"]),
+            "profile_outcome": o["profile_outcome"],
+            "sensitivity": (o["assumption_check"] or {}).get("sensitivity"),
+            "unsupported": None if o["unsupported"] is None else o["unsupported"]["field"],
+            "digest": digest(traced)}
+
+
+def matchup(blue: str, red: str, profile_name: str, seeds=SEEDS) -> list[dict[str, Any]]:
+    b, r = load(blue), load(red)
+    rows = []
+    for sd in seeds:
+        traced = fight(b, r, seed=sd, profile_name=profile_name, trace=True)
+        o = {k: v for k, v in traced.items() if k != "trace"}
+        rows.append(_row(o, traced))
+    return rows
+
+
+def _tally(rows: list[dict[str, Any]]) -> dict[str, int]:
+    return {k: sum(r["outcome"] == k for r in rows) for k in V.OUTCOMES if any(r["outcome"] == k for r in rows)}
+
+
+def _mechanics(record: dict[str, Any]) -> dict[str, Any]:
+    """What one traced fight exercised: abilities, effects and event kinds."""
+    t = record["trace"]
+    return {"event_kinds": sorted({e["kind"] for e in t}),
+            "damage_sources": sorted({e["source"] for e in t if e["kind"] == "damage"}),
+            "active_traits": sorted({(x["team"], x["trait"], x["breakpoint"]) for x in record["traits"]}),
+            "deaths": sum(e["kind"] == "death" for e in t), "events": len(t)}
+
+
+def assumptions() -> list[dict[str, Any]]:
+    """Every profile rule a full-board fight relies on that is not documented by Riot, with its status."""
+    rec = V.profile(PROFILE)
+    base = V._engine(PROFILE)[2]
+    out = [{"rule": f"combatdata/set19_rules.json {k}", "status": st, "value": None}
+           for k, st in base.statuses.items() if st != "documented"]
+    out += [{"rule": f"rules.{k}", "status": v.get("status"), "value": v.get("value")}
+           for k, v in rec["rules"].items() if v.get("status") != "documented"]
+    out.append({"rule": "annie", "status": rec["annie"]["status"], "value": {k: rec["annie"][k] for k in (
+        "debuffs", "cone_geometry", "cone_sample")}})
+    for tid, e in rec["traits"]["implementations"].items():
+        out.append({"rule": f"traits.{tid}", "status": e["status"], "value": e["kind"]})
+    out.append({"rule": "board_legality", "status": rec["board_legality"]["status"], "value": {
+        k: rec["board_legality"][k] for k in ("levels", "max_units")}})
+    return out
+
+
+def collect() -> dict[str, Any]:
+    A, B = FORMATIONS
+    boards = {n: V.comp(load(n), PROFILE) for n in (A, B, UNSUPPORTED_BOARD)}
+    pairs = {"A_blue": (A, B), "B_blue": (B, A), "A_mirror": (A, A), "B_mirror": (B, B)}
+    results = {p: {k: matchup(x, y, p) for k, (x, y) in pairs.items()} for p in (PROFILE, CHECKED)}
+    first = fight(load(A), load(B), seed=SEEDS[0], trace=True)
+    again = fight(load(A), load(B), seed=SEEDS[0], trace=True)
+    over = copy.deepcopy(load(A))
+    over["level"] = 5
+    try:
+        fight(over, load(B), seed=SEEDS[0])
+        rejected = None
+    except BoardError as exc:
+        rejected = str(exc).split("\n")[-1].strip(" -")
+    kda = fight(load(UNSUPPORTED_BOARD), load(A), seed=SEEDS[0])
+    return {"schema": "tft-full-board-m2/v1", "profile": PROFILE, "profile_sha256": V.profile(PROFILE)["sha256"],
+            "checked_profile": CHECKED, "checked_profile_sha256": V.profile(CHECKED)["sha256"],
+            "seeds": [SEEDS[0], SEEDS[-1]], "boards": boards,
+            "board_sha256": {n: b["sha256"] for n, b in boards.items()},
+            "results": results,
+            "tallies": {p: {k: _tally(rows) for k, rows in r.items()} for p, r in results.items()},
+            "replay": {"seed": SEEDS[0], "digest": digest(first), "repeat_digest": digest(again),
+                       "identical": first == again, "outcome": first["outcome"], "duration": first["duration"],
+                       "mechanics": _mechanics(first)},
+            "over_level_rejection": rejected,
+            "unsupported_example": {k: kda[k] for k in ("outcome", "end_reason", "unsupported", "blue", "red", "seed",
+                                                        "trial", "profile_sha256")},
+            "assumptions": assumptions()}
+
+
+def _j(x: Any) -> str:
+    return "`" + json.dumps(x, ensure_ascii=False) + "`"
+
+
+def render(d: dict[str, Any]) -> str:
+    A, B = FORMATIONS
+    L = ["# Full-board combat, milestone 2 checkpoint 1", "",
+         "Development replays on fresh seeds " f"{d['seeds'][0]}-{d['seeds'][1]}, not training or certification "
+         "results. Regenerate with `python -m tft_set19.full_board publish`.", "",
+         f"Profile `{d['profile']}` (`{d['profile_sha256']}`): the flex-v2-experimental values, with fielded units "
+         "capped by the declared player level instead of the four-unit comparison fixture.",
+         f"Assumption-checked companion `{d['checked_profile']}` (`{d['checked_profile_sha256']}`).", "",
+         "## Boards", "", "| Board | Level | Units | Unit gold | Active traits | sha256 |", "|---|---:|---:|---:|---|---|"]
+    for n, b in d["boards"].items():
+        traits = ", ".join(f"{t['trait']} {t['breakpoint']}" for t in b["active_traits"]) or "none"
+        L.append(f"| {n} | {b['level']} | {len(b['coordinates'])} | {b['unit_gold']} | {traits}"
+                 f"{' (unsupported: ' + b['unsupported']['errors'][0]['entity'] + ' ' + b['unsupported']['errors'][0]['field'] + ')' if b['unsupported'] else ''} | `{b['sha256'][:16]}…` |")
+    L += ["", "## Results", "", "| Profile | Matchup | Outcomes (64 seeds) | Mean duration | Sensitivity |", "|---|---|---|---:|---|"]
+    names = {"A_blue": f"{A} (blue) vs {B}", "B_blue": f"{B} (blue) vs {A}", "A_mirror": f"{A} mirror",
+             "B_mirror": f"{B} mirror"}
+    for p, res in d["results"].items():
+        for k, rows in res.items():
+            sens: dict[str, int] = {}
+            for r in rows:
+                if r["sensitivity"]:
+                    sens[r["sensitivity"]] = sens.get(r["sensitivity"], 0) + 1
+            mean = round(sum(r["duration"] for r in rows) / len(rows), 2)
+            L.append(f"| `{p}` | {names[k]} | {_j(d['tallies'][p][k])} | {mean} | {_j(sens) if sens else '-'} |")
+    rp = d["replay"]
+    L += ["", "## Deterministic replay", "",
+          f"Seed {rp['seed']}, {A} (blue) vs {B}: {rp['outcome']} at {rp['duration']} s; digest `{rp['digest']}`; "
+          f"repeat in the same process identical: {rp['identical']}. Every row in `results.json` carries the digest of "
+          "its traced record; the test suite replays it in a fresh process.", "",
+          f"Exercised: {rp['mechanics']['events']} events, {rp['mechanics']['deaths']} deaths; damage sources "
+          f"{_j(rp['mechanics']['damage_sources'])}; event kinds {_j(rp['mechanics']['event_kinds'])}.", "",
+          "## Refusals", "",
+          f"- Over the level cap ({A} declared at level 5): rejected before anything runs: {d['over_level_rejection']}",
+          f"- Legal board with an unmodelled trait ({UNSUPPORTED_BOARD}): {_j(d['unsupported_example'])}", "",
+          "## Assumptions these fights rely on", "", "| Rule | Status |", "|---|---|"]
+    for a in d["assumptions"]:
+        st = a["status"] if isinstance(a["status"], str) else json.dumps(a["status"], ensure_ascii=False)
+        L.append(f"| `{a['rule']}` | {st.replace('|', '/')} |")
+    L.append("")
+    return "\n".join(L)
+
+
+def write(out: Path = OUT) -> list[Path]:
+    out.mkdir(parents=True, exist_ok=True)
+    d = collect()
+    p = out / "results.json"
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    md = out / "report.md"
+    md.write_text(render(d), encoding="utf-8")
+    return [p, md]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m tft_set19.full_board", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fight", help="one validated fight between two board files")
+    f.add_argument("blue", type=Path)
+    f.add_argument("red", type=Path)
+    f.add_argument("--seed", type=int, default=SEEDS[0])
+    f.add_argument("--profile", default=PROFILE)
+    f.add_argument("--trace", action="store_true")
+    sub.add_parser("publish", help="write examples/full_board/")
+    args = ap.parse_args(argv)
+    if args.cmd == "fight":
+        load_ = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
+        rec = fight(load_(args.blue), load_(args.red), seed=args.seed, profile_name=args.profile, trace=True)
+        out = rec if args.trace else {k: v for k, v in rec.items() if k != "trace"}
+        print(json.dumps({**out, "digest": digest(rec)}, indent=1, ensure_ascii=False))
+    else:
+        for p in write():
+            print(p)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

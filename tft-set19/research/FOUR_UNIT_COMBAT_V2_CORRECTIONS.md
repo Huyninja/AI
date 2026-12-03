@@ -17,7 +17,7 @@ All new numbers are development replays on the PR #9 smoke seeds (940000–94006
 | Engine | `tft_set19/combat/flex2.py` (subclass of `FlexFight`), `tft_set19/combat/abilities_v2.py` |
 | API | `tft_set19/four_unit_v2.py` |
 | Paired replays | `tft_set19/corrections_v2.py` writes `examples/four_unit_v2/corrections_report.md` and `corrections.json` |
-| Tests | `tests/test_four_unit_v2.py` (35 tests at `4493a0b`; 64 after the review fixes) |
+| Tests | `tests/test_four_unit_v2.py` (35 tests at `4493a0b`; 64 after the first review fixes; 74 after the second at `ec97083`; 79 with the milestone-2 checkpoint) |
 
 ## Baseline reproduced before any change
 

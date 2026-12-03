@@ -374,11 +374,19 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
             problems.append(f"{len(holders)} Belts; at most {fx['belt']['max_per_board']}")
         if spend > fx["unit_gold_ceiling"]:
             problems.append(f"unit spend {spend} gold exceeds the ceiling {fx['unit_gold_ceiling']}")
+    legal = rec.get("board_legality")
+    level = doc.get("level")
+    if legal is not None:
+        lo, hi = legal["levels"]
+        if not isinstance(level, int) or isinstance(level, bool) or not lo <= level <= hi:
+            problems.append(f"level must be declared as an integer {lo}-{hi} (got {level!r})")
+        elif len(b.units) > level:
+            problems.append(f"{len(b.units)} units fielded at level {level}; at most {level}")
     probe, unsupported = _construct(b, b, units, rules, flex, seed=0, trial=0, trace=False, quests=None)
     if problems:
         raise BoardError(f"{doc.get('name', 'board')} is not a legal {profile_name} comp:\n  - " + "\n  - ".join(problems))
     return _plain({"name": b.name, "profile": profile_name, "profile_sha256": rec["sha256"], "sha256": board_sha256(doc),
-            "unit_gold": spend, "comparison_fixture": None if fx is None else {
+            "unit_gold": spend, "level": level, "comparison_fixture": None if fx is None else {
                 k: fx[k] for k in ("units", "level", "unit_gold_ceiling")},
             "belt_holders": holders,
             "frontline": [u.slot for u in b.units if units[u.champion].role_category == "Tank"],
