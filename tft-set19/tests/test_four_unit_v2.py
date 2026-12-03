@@ -1603,3 +1603,120 @@ def test_eight_distinct_champions_are_refused_by_name_on_every_path():
     four["units"][0]["champion"] = "DA_Elise19"
     with pytest.raises(F1.BoardError, match="not in profile"):
         V.fight(four, four, seed=0)
+
+
+# ---- follow-up 4: denominators, budget keys, evidence pointers --------------------------------------------------
+
+def test_aggregate_keeps_timeouts_assumption_dependence_and_refusals_apart():
+    rows = [{"outcome": o} for o in ("blue", "red", "red", "draw", "unresolved", "assumption_dependent", "unsupported")]
+    a = FB.aggregate(rows)
+    assert a == {"fights": 7, "blue": 1, "red": 2, "draw": 1, "resolved": 4, "timeout": 1, "assumption_dependent": 1,
+                 "refused": 1, "completed": 6}
+
+
+def test_published_denominators_come_from_the_primary_records():
+    """Catches (follow-up 4): the report called 1,024 eight-unit fights completed; the eight-unit dataset has 512
+    primary rows (2 profiles x 4 pairings x 64 seeds), the checkpoint-1 dataset the other 512, and the eight-distinct
+    probe one refusal counted separately."""
+    pub = json.loads((FB.OUT / "results.json").read_text())
+    for name, results in (("checkpoint_1", pub["results"]), ("checkpoint_2", pub["eight"]["results"])):
+        rows = [r for res in results.values() for rs in res.values() for r in rs]
+        t = pub["totals"][name]
+        assert len(rows) == 512 and t["all"] == FB.aggregate(rows) and (t["profiles"], t["pairings"], t["seeds"]) == (2, 4, 64)
+        assert sum(t["by_profile"][p]["fights"] for p in t["by_profile"]) == 512
+    eight = pub["totals"]["checkpoint_2"]["all"]
+    assert eight["refused"] == 0 and eight["resolved"] + eight["timeout"] + eight["assumption_dependent"] == 512
+    assert pub["totals"]["eight_distinct_probe"] == FB.aggregate([{"outcome": "unsupported"}])
+    report = (FB.OUT / "report.md").read_text()
+    assert f"Primary records: 512 fights (2 profiles x 4 pairings x 64 seeds): {eight['resolved']} resolved" in report
+
+
+@pytest.mark.parametrize("order", ("renamed_first", "renamed_second"))
+def test_matched_budget_checks_each_board_before_keying_by_name(order):
+    """Catches (follow-up 4): six_front_wall (23 gold, level 6) renamed eight_front_anchor passed matched_budget with
+    the real eight_front_anchor, because the accounting was keyed by display name."""
+    good = FB.load("eight_front_anchor")
+    bad = dict(FB.load("six_front_wall"), name=good["name"])
+    docs = [bad, good] if order == "renamed_first" else [good, bad]
+    with pytest.raises(F1.BoardError) as e:
+        FB.matched_budget(docs)
+    msg = str(e.value)
+    assert "23 unit gold over the 20 ceiling" in msg and "level 6" in msg and "2 boards are named" in msg
+    pos = 1 if order == "renamed_first" else 2
+    assert f"board {pos} ('eight_front_anchor'): level 6" in msg
+    with pytest.raises(F1.BoardError, match="2 boards are named"):
+        FB.matched_budget([good, copy.deepcopy(good)])
+    assert set(FB.matched_budget([FB.load(n) for n in FB.EIGHT])) == set(FB.EIGHT)
+
+
+def test_every_evidence_pointer_resolves_in_the_json_the_fight_reads():
+    """Catches (follow-up 4): the mechanics table named fields without resolvable pointers and gave whole-ability
+    statuses, hiding Taric's assumed 2-hex ally radius, Yunara's disputed orb coefficients and missing target/recast
+    rules, and Karthus's 0.90 s live timing override."""
+    pub = json.loads((FB.OUT / "results.json").read_text())["eight"]
+    rows = pub["mechanics_sources"]
+    disk = {}
+    for r in rows:
+        doc = disk.setdefault(r["file"], json.loads((ROOT / r["file"]).read_text(encoding="utf-8")))
+        assert FB.pointer_get(doc, r["pointer"]) == r["value"], r["mechanic"]
+        if r["evidence"]:
+            f, _, ptr = r["evidence"].partition("#")
+            FB.pointer_get(disk.setdefault(f, json.loads((ROOT / f).read_text(encoding="utf-8"))), ptr)
+    by = {r["mechanic"]: r for r in rows}
+    taric = by["DA_Taric19 Good Reverberations: ally_radius_hexes"]
+    assert (taric["value"], taric["status"]) == (2, "assumption")
+    assert "assumption" in FB.pointer_get(disk["combatdata/set19_units.json"], taric["evidence"].partition("#")[2])
+    for k in ("orb_ad", "orb_ap"):
+        assert by[f"DA_Yunara19 Cultivation of Teen Spirit: {k}"]["status"] == "conflict"
+    assert "alternatives [[17, 26, 40]]" in by["DA_Yunara19 Cultivation of Teen Spirit: orb_damage"]["note"]
+    for k in ("orb_target", "recast"):
+        assert by[f"DA_Yunara19 Cultivation of Teen Spirit: {k}"]["status"] == "missing"
+    k = by["DA_Karthus19 Requiem impact after mana spend (s)"]
+    rules = disk["combatdata/set19_rules.json"]
+    assert k["value"] == 0.9 == rules["timing_profiles"]["live"]["requiem_impact_after_spend"]
+    assert rules["timing_profiles"]["original"]["requiem_impact_after_spend"] is None
+    flex = json.loads(V.PROFILES_PATH.read_text())
+    assert flex["defaults"]["timing_profile"] == "live" and "timing_profile" not in flex["profiles"][BOARD]["set"]
+    assert "/defaults/timing_profile" in k["origin"] and "overrides the 'original'" in k["note"]
+    assert by["rules.step_seconds"]["origin"] == "profile override"
+    assert by["rules.order_mode"]["origin"] == "default"
+    assert taric["ran"] == pub["effects_ran"]["fights"].get("shield:Taric ally", 0)
+    assert k["ran"] == pub["effects_ran"]["fights"]["damage:requiem"] > 0
+
+
+def test_eight_distinct_shows_its_recorded_traits_not_none():
+    pub = json.loads((FB.OUT / "results.json").read_text())["eight"]
+    dt = pub["distinct_traits"]
+    assert [(t["name"], t["tier"]) for t in dt["active"]] == [("Arcanist", 2), ("Juggernaut", 2)]
+    assert [(e["entity"], e["field"]) for e in dt["refused"]] == [("DA_Choreographer19", "tier2.effect"),
+                                                                 ("DA_IonicSpark19", "tier3.gift_recipient_selection")]
+    assert [m["champion"] for m in dt["membership_incomplete"]] == ["DA_Elise19"]
+    line = next(x for x in (FB.OUT / "report.md").read_text().splitlines() if x.startswith(f"| {FB.DISTINCT} |"))
+    assert "Arcanist 2, Juggernaut 2 (recorded members)" in line and "membership incomplete: DA_Elise19" in line
+    assert "| none |" not in line
+
+
+# ---- follow-up 5: controlled trials ------------------------------------------------------------------------------
+
+def test_controlled_trials_change_one_thing_and_replay_the_published_rows():
+    from tft_set19 import full_board_trials as T
+    pub = json.loads((FB.OUT / "trials.json").read_text())
+    for k, t in T.trials().items():
+        T._same_except(t["base"], t["variant"], "hexes" if t["changed"] == "two hexes only" else "items")
+        FB.matched_budget([t["base"], t["variant"]])
+        for p in T.PROFILES:
+            for seat in ("blue", "red"):
+                row = pub["trials"][k]["opponents"]["cross"]["profiles"][p][seat]["rows"][0]
+                for which in ("base", "variant"):
+                    a, b = (t[which], t["opponent"]) if seat == "blue" else (t["opponent"], t[which])
+                    assert T._side(V.fight(a, b, seed=row["seed"], profile_name=p), seat) == row[which], (k, p, seat)
+                paired = pub["trials"][k]["opponents"]["cross"]["profiles"][p][seat]["paired"]
+                assert sum(paired[c] for c in ("both_win", "variant_only", "base_only", "neither")) == 64
+
+
+def test_moving_both_boards_belts_keeps_the_anchor_formation_ahead():
+    """Independent checksum from the review: under the frozen profile, the front anchor's Belts on its 1-star
+    Karthus/Yunara and the back carry's on its 1-star Taric/Annie; the anchor formation wins 125/128 (63 + 62)."""
+    from tft_set19 import full_board_trials as T
+    c = T.belt_swap_checksum()
+    assert (c["anchor_wins"], c["anchor_wins_as_blue"], c["anchor_wins_as_red"], c["fights"]) == (125, 63, 62, 128)

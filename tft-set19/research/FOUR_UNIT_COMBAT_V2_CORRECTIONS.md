@@ -17,7 +17,7 @@ All new numbers are development replays on the PR #9 smoke seeds (940000–94006
 | Engine | `tft_set19/combat/flex2.py` (subclass of `FlexFight`), `tft_set19/combat/abilities_v2.py` |
 | API | `tft_set19/four_unit_v2.py` |
 | Paired replays | `tft_set19/corrections_v2.py` writes `examples/four_unit_v2/corrections_report.md` and `corrections.json` |
-| Tests | `tests/test_four_unit_v2.py` (35 tests at `4493a0b`; 64 after the first review fixes; 74 after the second at `ec97083`; 79 with milestone-2 checkpoint 1; 111 after the third review and checkpoint 2) |
+| Tests | `tests/test_four_unit_v2.py` (35 tests at `4493a0b`; 64 after the first review fixes; 74 after the second at `ec97083`; 79 with milestone-2 checkpoint 1; 111 after the third review and checkpoint 2; 135 after the follow-up at `cdf1bfc`) |
 
 ## Baseline reproduced before any change
 
@@ -172,5 +172,27 @@ Fixed in `e811324`. Each "before" was reproduced at `8168852`; the D rows ran in
 The full-board replays changed only where boards carry custom slot labels (`seven_corner_stack`: `Taric_a`, `Yunara_a`, …), which sorted differently from (champion, star, …). Those fights draw a different initiative permutation from the same seed:
 - The cross matchups stay 64/64 and the six_front_wall mirror is unchanged.
 - The seven_corner_stack mirror moves from 30/34 to 41/23 (`flex-v2-board`) on seeds 950000–950063.
-- On 448 further seeds (950064–950511) that mirror is 230/218 under board state and 227/221 under input order, so there is no side bias.
+- On 448 further seeds (950064–950511) that mirror is 230/218 under board state and 227/221 under input order. This is an observed split, not a measurement of side bias: blue's share under board state is 51.3%, with a 95% Wilson interval of 46.7–55.9% and a two-sided binomial p = 0.60. (An earlier version said "so there is no side bias".)
 - With `unit_identity` forced back to `input_order`, the new engine reproduces every published 8168852 row exactly, so B and C change no full-board result.
+
+## Follow-up review of PR #10 (at `cdf1bfc`): fixes
+
+The rows below are summaries. `research/FULL_BOARD_COMBAT_M2.md` has the full before-and-after table. The rows for 3(a)–(d) were reproduced in temporary package copies.
+
+| # | Defect at `cdf1bfc` | After | Regression |
+|---|---|---|---|
+| 1 | A unit killed while it was mid-step had its move lock cleared by `_release` before the due actions were read. It then attacked at event 786: `eight_back_carry` vs `six_front_wall`, seed 950061, `flex-v2-experimental-simultaneous`. | Due actions, the target and pending effects are captured at the instant of death (`due_at_death`, `target_at_death`). A dying unit's due attack can go only to the target it had then, and only if that target is still alive. The first divergent event is #786. Blue still wins, at 30.2286 instead of 29.4. A due reciprocal attack, a shield or an impact in flight still resolves. | `test_a_unit_killed_mid_step_starts_no_attack_but_a_due_attack_still_resolves` (both initiative orders), `test_shipped_boards_seed_950061_no_attack_from_a_unit_killed_mid_step` (both seats) |
+| 2 | A completed Prismatic Quest whose trait had no fielded member was ignored: blue at 16.9231. | Declared quest traits are counted even at zero members, so the fight is refused with `prismatic.quest_activation`. Legacy trait profiles refuse any declared quest. | `test_a_completed_quest_is_refused_with_zero_one_or_opposite_seat_members` (4 profiles), `test_a_zero_member_quest_is_refused_by_both_command_lines` |
+| 3a | Source provenance depended on import order. | `tft_set19/__init__.py` hashes each submodule from the bytes it compiles (`LOADED`), with `.pyc` caches bypassed. | `test_a_source_edited_between_imports_is_attributed_to_the_code_that_runs` (2 orders), `test_every_engine_source_is_hashed_from_the_bytes_it_executed` |
+| 3b | `pinned()` exposed the live snapshot. | `pinned()` returns a read-only view of identity only. | `test_the_public_snapshot_view_exposes_identity_only` |
+| 3c | A paused cold load could overwrite a newer reload. | Snapshot generations. A stale load serves only its own operation. | `test_a_slow_cold_load_cannot_overwrite_a_newer_snapshot` (real `threading.Event`s) |
+| 3d | Board and evidence caches outlived edits. | Board files are read once per operation, and their hashes key the records cache. The evidence table reads snapshot documents. | `test_result_caches_and_the_evidence_table_follow_the_documents_actually_used`, `test_one_operation_reads_each_board_file_once` |
+| 4 | "1,024 eight-unit fights completed" conflated the two checkpoints. `matched_budget` was keyed by board name. Evidence rows had no pointers. | Denominators are derived from primary records: 512 primary rows (477 resolved, 35 assumption-dependent, 0 refused), plus the eight-distinct probe (1 refusal) counted separately. `matched_budget` checks each board on its own and refuses duplicate names (tested in both orders). Every evidence row has a JSON pointer, and a test resolves each one. | `test_aggregate_keeps_timeouts_assumption_dependence_and_refusals_apart`, `test_published_denominators_come_from_the_primary_records`, `test_matched_budget_checks_each_board_before_keying_by_name` (2 orders), `test_every_evidence_pointer_resolves_in_the_json_the_fight_reads`, `test_eight_distinct_shows_its_recorded_traits_not_none` |
+| 5 | No controlled comparison. | `full_board_trials`: Belt holders only, two hexes only, paired seeds, both seats, both profiles, gated by a sign test. The checksum is 125/128 (63/62). | `test_controlled_trials_change_one_thing_and_replay_the_published_rows`, `test_moving_both_boards_belts_keeps_the_anchor_formation_ahead` |
+
+**Outcome changes.**
+- **Four-unit:** none. Every one of the 9,216 fights keeps the same outcome, profile outcome, duration and end reason: the 17 four-unit profiles × 512 (8,704), plus `x-identity` (512). The 1,024 board-profile fights on the four-unit boards stay rejected, as at `cdf1bfc`.
+- **Full board:** over 1,920 fights, one duration changed (seed 950061 above) and no label changed.
+- **Digests:** published digests changed only because the profile hashes cover the edited engine sources.
+
+The corner-mirror label changes at `8168852 → cdf1bfc` are separate from this follow-up. There, 27 `flex-v2-board` labels and 39 `flex-v2-board-checked` labels changed, all in the `seven_corner_stack` mirror, all from A's identity ordering. The 8,704 four-unit cases were unchanged then too.

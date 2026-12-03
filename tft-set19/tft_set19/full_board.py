@@ -6,7 +6,8 @@ through the flex-v2 engine under ``flex-v2-board`` (units capped by the declared
   one with an uncombined three of a kind is rejected with a named reason (the same check guards every entry point
   of ``four_unit_v2`` under a full-board profile). A legal board that needs an unmodelled effect, or a declared
   completed Prismatic Quest, gets an ``unsupported`` record. It prints the full JSON record and its digest.
-* ``python -m tft_set19.full_board publish`` writes ``examples/full_board/results.json`` and ``report.md``. These
+* ``python -m tft_set19.full_board publish`` writes ``examples/full_board/results.json`` and ``report.md`` (and the
+  controlled trials, ``trials.json`` and ``trials.md``; see ``full_board_trials``). These
   are development replays on fresh seeds 950000-950063 (not the v3 blind starts and not v1 certification
   outcomes).
 
@@ -41,8 +42,29 @@ BUDGET = {"level": 8, "unit_gold_ceiling": 20, "stars": {"1": 6, "2": 2, "3": 0}
                   "seven_corner_stack (13 gold, level 7) matchup is not budget-matched and stays a replay benchmark."}
 
 
+# What a champion's combat record must carry before it can be fielded, and the source that would supply it. The
+# bundle has none of these for Elise (Data Dragon gives only id, name and cost; Riot's overview lists her as an Ionic
+# Spark member). research/combat-19.1/conflict-verification.md transcribes partial stats for eight other units
+# (attack speed, armor, MR, mana, range), not Elise, and no ability values for any of them.
+RECORD_REQUIREMENTS = [
+    {"field": "stats.hp, stats.ad (1-star; 2/3-star by the star multipliers)",
+     "source": "a patch-19.1 build-labelled unit card (as research/combat-19.1/launch-build.md establishes for build "
+               "19.1.0.6056524) or a pinned wiki revision with a Set 19 record"},
+    {"field": "stats.attack_speed, stats.armor, stats.mr, stats.range",
+     "source": "the same; OP.GG's embedded Set 19 record carries these but no attack damage"},
+    {"field": "stats.mana_start, stats.mana_max", "source": "the same build-labelled card or OP.GG initialMana/mana"},
+    {"field": "role", "source": "the build-labelled card (role category sets targeting tie-breaks and damage mana)"},
+    {"field": "traits (complete list)", "source": "Riot's Set 19 overview or the build card; only Ionic Spark "
+                                                  "membership is bundled"},
+    {"field": "ability: name, effect text, every numeric parameter per star, targeting, timing",
+     "source": "the build card's ability text and values, checked against a second source (wiki or OP.GG) as for "
+               "the six fieldable champions; an unresolved behaviour is recorded as missing, never invented"},
+]
+
+
 def load(name: str) -> dict[str, Any]:
-    return json.loads((BOARDS / f"{name}.json").read_text(encoding="utf-8"))
+    """A shipped board as the current operation sees it: read once per operation (``V.read_board``)."""
+    return V.read_board(BOARDS / f"{name}.json")
 
 
 def digest(record: dict[str, Any]) -> str:
@@ -78,10 +100,12 @@ def budget_of(doc: dict[str, Any], profile_name: str = PROFILE) -> dict[str, Any
 
 
 def matched_budget(docs: list[dict[str, Any]], budget: dict[str, Any] = BUDGET) -> dict[str, dict[str, Any]]:
-    """Each board's accounting; a ``BoardError`` names every board that breaks the shared budget."""
-    acc = {d["name"]: budget_of(d) for d in docs}
+    """Each board's accounting, keyed by name. Every board is checked on its own before anything is keyed, and two
+    boards with the same name are refused: a ``BoardError`` names every board (by position and name) that breaks
+    the shared budget."""
+    accs = [(f"board {i + 1} ({d.get('name')!r})", d.get("name"), budget_of(d)) for i, d in enumerate(docs)]
     problems = []
-    for n, a in acc.items():
+    for n, _name, a in accs:
         if a["level"] != budget["level"]:
             problems.append(f"{n}: level {a['level']}, budget level {budget['level']}")
         if a["unit_gold"] > budget["unit_gold_ceiling"]:
@@ -90,67 +114,230 @@ def matched_budget(docs: list[dict[str, Any]], budget: dict[str, Any] = BUDGET) 
             problems.append(f"{n}: stars {a['stars']}, budget {budget['stars']}")
         if a["belts"] > budget["belts"]:
             problems.append(f"{n}: {a['belts']} Belts, at most {budget['belts']}")
+    names = [name for _n, name, _a in accs]
+    for name in sorted({x for x in names if names.count(x) > 1}, key=str):
+        problems.append(f"{names.count(name)} boards are named {name!r}; budget accounting is keyed by name")
     if problems:
         raise BoardError("boards are not budget-matched:\n  - " + "\n  - ".join(problems))
-    return acc
+    return {name: a for _n, name, a in accs}
 
 
-def mechanics_sources(names: tuple[str, ...], profile_name: str = PROFILE) -> list[dict[str, Any]]:
-    """File, field and evidence status of every value a fight between these boards reads: each fielded champion's
-    stats, role and ability, the active trait tiers, the item, and the profile's movement and order rules."""
+# How a parameter's effect shows in a trace, for counting the fights in which it ran. Keys are ``kind:source``
+# (damage and shield events), ``burn``/``wound`` (debuff applications) and ``recast:<champion>`` (a unit that cast
+# more than once). A parameter not listed is counted by its champion's resolved casts (``cast:<champion>``).
+PARAM_EFFECTS: dict[str, dict[str, tuple[str, ...]]] = {
+    "DA_Taric19": {"shield": ("shield:Taric self", "shield:Taric ally"), "duration": ("shield:Taric self", "shield:Taric ally"),
+                   "ally_radius_hexes": ("shield:Taric ally",)},
+    "DA_Karthus19": {"damage": ("damage:requiem",), "recast_effectiveness": ("damage:requiem recast x0.7",)},
+    "DA_Yunara19": {"orb_ad": ("damage:orb",), "orb_ap": ("damage:orb",), "fields.orb_damage": ("damage:orb",),
+                    "fields.orb_target": ("damage:orb",), "fields.recast": ("recast:DA_Yunara19",)},
+    "DA_Annie19": {"shield": ("shield:Annie self",), "duration": ("shield:Annie self",),
+                   "cone_damage": ("damage:cone of fire",), "cone_length_hexes": ("damage:cone of fire",),
+                   "cone_radius_hexes": ("damage:cone of fire",), "burn_fraction": ("burn",), "burn_seconds": ("burn",),
+                   "wound_fraction": ("wound",), "wound_seconds": ("wound",), "wound_status": ("wound",),
+                   "fields.shield": ("shield:Annie self",), "fields.shield_duration": ("shield:Annie self",),
+                   "fields.cone_damage": ("damage:cone of fire",), "fields.cone_shape": ("damage:cone of fire",),
+                   "fields.burn": ("burn",), "fields.wound": ("wound",)},
+    "DA_Neeko19": {"streams": ("damage:confetti stream",), "stream_damage": ("damage:confetti stream",)},
+    "DA_19_Ahri": {"foxfire_damage": ("damage:fox-fire",), "heart_damage": ("damage:heart",),
+                   "split_radius_hexes": ("damage:fox-fire",)},
+}
+# Annie and Yunara record a status per ability field; their engine parameters map onto those fields.
+PARAM_FIELDS = {"DA_Annie19": {"shield": "shield", "duration": "shield_duration", "cone_damage": "cone_damage",
+                               "cone_length_hexes": "cone_shape", "cone_radius_hexes": "cone_shape", "burn_fraction": "burn",
+                               "burn_seconds": "burn", "wound_fraction": "wound", "wound_seconds": "wound",
+                               "wound_status": "wound"},
+                "DA_Yunara19": {"orb_ad": "orb_damage", "orb_ap": "orb_damage"}}
+# Parameter-level statuses the records state only in prose: (status, evidence pointer within the same file).
+PARAM_NOTES = {("DA_Taric19", "ally_radius_hexes"): ("assumption", "/units/DA_Taric19/ability/interpretation/0")}
+
+
+def pointer_get(doc: Any, pointer: str) -> Any:
+    """RFC 6901 JSON pointer lookup (``KeyError``/``IndexError`` if it does not resolve)."""
+    cur = doc
+    for raw in pointer.split("/")[1:]:
+        key = raw.replace("~1", "/").replace("~0", "~")
+        cur = cur[int(key)] if isinstance(cur, (list, tuple)) else cur[key]
+    return cur
+
+
+def _ptr(*keys: Any) -> str:
+    return "".join("/" + str(k).replace("~", "~0").replace("/", "~1") for k in keys)
+
+
+def trace_effects(record: dict[str, Any]) -> dict[str, int]:
+    """Counts of the effect signatures of ``PARAM_EFFECTS`` in one traced record."""
+    champ = {u["unit"]: u["champion"] for u in (record.get("units") or ())}
+    out: dict[str, int] = {}
+    casts: dict[str, int] = {}
+
+    def bump(k: str) -> None:
+        out[k] = out.get(k, 0) + 1
+    for e in record.get("trace") or ():
+        k = e["kind"]
+        if k in ("damage", "shield"):
+            bump(f"{k}:{e.get('source')}")
+        elif k in ("burn", "wound"):
+            bump(k)
+        elif k == "cast_resolve" and e.get("unit") in champ:
+            bump(f"cast:{champ[e['unit']]}")
+            casts[e["unit"]] = casts.get(e["unit"], 0) + 1
+    for u, n in casts.items():
+        if n > 1:
+            bump(f"recast:{champ[u]}")
+    return out
+
+
+def _ran(champion: str, key: str, ran: dict[str, int] | None) -> int | None:
+    if ran is None:
+        return None
+    sigs = PARAM_EFFECTS.get(champion, {}).get(key) or (f"cast:{champion}",)
+    return max(ran.get(s, 0) for s in sigs)
+
+
+def _profile_pointer(profile_name: str, path: str, doc: dict[str, Any]) -> tuple[str, str]:
+    """Where a resolved profile value comes from: the profile's own ``set`` entry (an override) or the defaults."""
+    if path in doc["profiles"][profile_name]["set"]:
+        return _ptr("profiles", profile_name, "set", path), "profile override"
+    return _ptr("defaults", *path.split(".")), "default"
+
+
+@V.operation
+def mechanics_sources(names: tuple[str, ...], profile_name: str = PROFILE,
+                      ran: dict[str, int] | None = None) -> list[dict[str, Any]]:
+    """One row per value a fight between these boards reads, with a JSON pointer that resolves in the snapshot's
+    copy of the file (the bytes the fight runs on), the value, its evidence status (per ability parameter where
+    the record states one; otherwise the record's own status), an evidence pointer for statuses stated in prose,
+    and, given ``ran`` (fights per effect signature), the number of fights in which the effect ran."""
     rec, units, rules, flex = V.fight_inputs(profile_name)
     snap = V._snapshot()
+    docs = snap["docs"]
+    fdoc = snap["doc"]
+    flex_file = str(V.PROFILES_PATH.relative_to(V.ROOT))
     by_file = {f: snap["units"][f] for f in rec["unit_files"]}
-    raw = {f: json.loads((V.ROOT / f).read_text(encoding="utf-8"))["units"] for f in rec["unit_files"]}
     champs = sorted({u["champion"] for n in names for u in load(n)["units"]})
-    rows = []
+    rows: list[dict[str, Any]] = []
+
+    def row(mechanic, file, pointer, status, *, evidence=None, ran_n=None, note=None, origin=None):
+        doc = fdoc if file == flex_file else docs[file]
+        rows.append({"mechanic": mechanic, "file": file, "pointer": pointer, "value": V._thaw(pointer_get(doc, pointer)),
+                     "status": status, "evidence": evidence, "origin": origin, "ran": ran_n, "note": note})
     for c in champs:
         f = [f for f in rec["unit_files"] if c in by_file[f]][-1]  # the overlay wins, as in the engine
-        r = raw[f][c]
+        r = docs[f]["units"][c]
         for k, v in r["stats"].items():
-            rows.append({"mechanic": f"{c} {k}", "file": f, "field": f"units.{c}.stats.{k}", "status": v["status"]})
-        rows.append({"mechanic": f"{c} role", "file": f, "field": f"units.{c}.role", "status": r["role"]["status"]})
+            row(f"{c} {k}", f, _ptr("units", c, "stats", k, "value"), v["status"])
+        row(f"{c} role", f, _ptr("units", c, "role", "value"), r["role"]["status"])
         ab = r["ability"]
-        rows.append({"mechanic": f"{c} ability {ab['name']} ({ab['kind']})", "file": f, "field": f"units.{c}.ability",
-                     "status": ab.get("status", "see fields")})
+        fields = ab.get("fields") or {}
+        for k in ab.get("params") or {}:
+            fld = PARAM_FIELDS.get(c, {}).get(k)
+            if (c, k) in PARAM_NOTES:
+                st, ev = PARAM_NOTES[(c, k)]
+                evidence = f"{f}#{ev}"
+            elif fld is not None:
+                st, evidence = fields[fld]["status"], f"{f}#{_ptr('units', c, 'ability', 'fields', fld)}"
+            else:
+                st, evidence = ab.get("status"), f"{f}#{_ptr('units', c, 'ability', 'status')}"
+            row(f"{c} {ab['name']}: {k}", f, _ptr("units", c, "ability", "params", k), st, evidence=evidence,
+                ran_n=_ran(c, k, ran))
+        for fld, e in fields.items():
+            if fld in set(PARAM_FIELDS.get(c, {}).values()) and "choice" not in e:
+                continue  # already listed through its parameters
+            key = "choice" if "choice" in e else "value"
+            note = None
+            if e.get("alternatives"):
+                note = f"alternatives {json.dumps(V._thaw(e['alternatives']))}"
+            row(f"{c} {ab['name']}: {fld}", f, _ptr("units", c, "ability", "fields", fld, key), e["status"],
+                evidence=f"{f}#{_ptr('units', c, 'ability', 'fields', fld)}", ran_n=_ran(c, f"fields.{fld}", ran),
+                note=note)
+    tp = rec["timing_profile"]
+    tdoc = docs["combatdata/set19_rules.json"]["timing_profiles"]
+    if "DA_Karthus19" in champs and tdoc[tp].get("requiem_impact_after_spend") is not None:
+        default = tdoc["default"]
+        tp_ptr, origin = _profile_pointer(profile_name, "timing_profile", fdoc)
+        row("DA_Karthus19 Requiem impact after mana spend (s)", "combatdata/set19_rules.json",
+            _ptr("timing_profiles", tp, "requiem_impact_after_spend"),
+            "observed (launch footage, two ordinary casts)",
+            evidence=f"combatdata/set19_rules.json#{_ptr('timing_profiles', tp, 'quote')}",
+            ran_n=_ran("DA_Karthus19", "damage", ran), origin=f"timing profile {tp!r} selected at {flex_file}#{tp_ptr}",
+            note=f"overrides the {default!r} profile's value "
+                 f"{json.dumps(tdoc[default].get('requiem_impact_after_spend'))}; the on-kill recast keeps the cast time")
     for t in sorted({(x["trait_id"], x["breakpoint"]) for n in names for x in V.comp(load(n), profile_name)["active_traits"]}):
         impl = rec["traits"]["implementations"][t[0]]
-        rows.append({"mechanic": f"{t[0]} tier {t[1]}", "file": "combatdata/set19_flex_v2.json",
-                     "field": f"traits.implementations.{t[0]}.tiers", "status": impl["status"]})
-    rows.append({"mechanic": "Giant's Belt +HP", "file": "rulesets/item_profiles_v3.json",
-                 "field": "profiles.belt-v3.bonus.hp", "status": snap["belt"].get("status", "item profile")})
+        k = next(i for i, x in enumerate(impl["tiers"]) if x["count"] == t[1])
+        ptr, origin = _profile_pointer(profile_name, f"traits.implementations.{t[0]}.tiers", fdoc)
+        row(f"{t[0]} tier {t[1]}", flex_file, ptr + f"/{k}", json.dumps(V._thaw(impl["status"]), ensure_ascii=False),
+            origin=origin)
+    row("Giant's Belt +HP", "rulesets/item_profiles_v3.json", _ptr("profiles", "belt-v3", "bonus", "hp"),
+        docs["rulesets/item_profiles_v3.json"]["profiles"]["belt-v3"]["status"])
     for k in ("step_seconds", "first_move_delay", "order_mode", "unit_identity", "durability"):
-        rows.append({"mechanic": f"rules.{k}", "file": "combatdata/set19_flex_v2.json", "field": f"rules.{k}.value",
-                     "status": rec["rules"][k]["status"]})
+        path = f"rules.{k}.value"
+        ptr, origin = _profile_pointer(profile_name, path, fdoc)
+        row(f"rules.{k}", flex_file, ptr, rec["rules"][k]["status"], origin=origin)
     for k, st in sorted(rules.statuses.items()):
-        rows.append({"mechanic": k, "file": "combatdata/set19_rules.json", "field": f"rules.{k}", "status": st})
-    rows.append({"mechanic": "level cap and three-of-a-kind combine", "file": "combatdata/set19_flex_v2.json",
-                 "field": f"profiles.{profile_name}.set.board_legality", "status": rec["board_legality"]["status"]})
-    return [{k: (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)) for k, v in r.items()} for r in rows]
+        row(k, "combatdata/set19_rules.json", _ptr("rules", k, "value"), st)
+    ptr, origin = _profile_pointer(profile_name, "board_legality", fdoc)
+    row("level cap and three-of-a-kind combine", flex_file, ptr, rec["board_legality"]["status"], origin=origin)
+    return rows
 
 
-def _row(o: dict[str, Any], traced: dict[str, Any]) -> dict[str, Any]:
-    return {"seed": o["seed"], "outcome": o["outcome"], "end_reason": o["end_reason"], "duration": o["duration"],
-            "survivors": None if o["survivors"] is None else len(o["survivors"]),
-            "profile_outcome": o["profile_outcome"],
-            "sensitivity": (o["assumption_check"] or {}).get("sensitivity"),
-            "unsupported": None if o["unsupported"] is None else o["unsupported"]["field"],
-            "digest": digest(traced)}
+def _row(o: dict[str, Any], traced: dict[str, Any], effects: bool = False) -> dict[str, Any]:
+    out = {"seed": o["seed"], "outcome": o["outcome"], "end_reason": o["end_reason"], "duration": o["duration"],
+           "survivors": None if o["survivors"] is None else len(o["survivors"]),
+           "profile_outcome": o["profile_outcome"],
+           "sensitivity": (o["assumption_check"] or {}).get("sensitivity"),
+           "unsupported": None if o["unsupported"] is None else o["unsupported"]["field"],
+           "digest": digest(traced)}
+    if effects:
+        out["effects"] = trace_effects(traced)
+    return out
+
+
+def aggregate(rows: list[dict[str, Any]]) -> dict[str, int]:
+    """Denominators from primary records. ``fights`` = ``resolved`` (blue, red or draw by elimination) + ``timeout``
+    + ``assumption_dependent`` + ``refused``; ``completed`` is every fight that ran to an end (all but refusals)."""
+    n = {k: sum(r["outcome"] == k for r in rows) for k in V.OUTCOMES}
+    out = {"fights": len(rows), "blue": n["blue"], "red": n["red"], "draw": n["draw"],
+           "resolved": n["blue"] + n["red"] + n["draw"], "timeout": n["unresolved"],
+           "assumption_dependent": n["assumption_dependent"], "refused": n["unsupported"],
+           "completed": len(rows) - n["unsupported"]}
+    assert out["resolved"] + out["timeout"] + out["assumption_dependent"] + out["refused"] == out["fights"], out
+    return out
 
 
 def _counts(rows: list[dict[str, Any]]) -> dict[str, int]:
     """Completed fights (any resolved outcome, assumption-dependent included) and refusals, kept apart."""
-    refused = sum(r["outcome"] == "unsupported" for r in rows)
-    return {"fights": len(rows), "completed": len(rows) - refused, "refused": refused}
+    a = aggregate(rows)
+    return {"fights": a["fights"], "completed": a["completed"], "refused": a["refused"]}
 
 
-def matchup(blue: str, red: str, profile_name: str, seeds=SEEDS) -> list[dict[str, Any]]:
+def dataset_totals(results: dict[str, dict[str, list[dict[str, Any]]]]) -> dict[str, Any]:
+    """``aggregate`` over every primary record of a dataset (all profiles and pairings), and per profile."""
+    rows = [r for res in results.values() for rs in res.values() for r in rs]
+    return {"all": aggregate(rows), "by_profile": {p: aggregate([r for rs in res.values() for r in rs])
+                                                   for p, res in results.items()},
+            "profiles": len(results), "pairings": len(next(iter(results.values()))),
+            "seeds": len(next(iter(next(iter(results.values())).values())))}
+
+
+def effects_ran(results: dict[str, dict[str, list[dict[str, Any]]]], profile_name: str = PROFILE) -> dict[str, int]:
+    """For each effect signature, the number of primary fights under ``profile_name`` in which it ran."""
+    out: dict[str, int] = {}
+    for rs in results[profile_name].values():
+        for r in rs:
+            for k in r.get("effects") or {}:
+                out[k] = out.get(k, 0) + 1
+    return dict(sorted(out.items()))
+
+
+def matchup(blue: str, red: str, profile_name: str, seeds=SEEDS, effects: bool = False) -> list[dict[str, Any]]:
     b, r = load(blue), load(red)
     rows = []
     for sd in seeds:
         traced = fight(b, r, seed=sd, profile_name=profile_name, trace=True)
         o = {k: v for k, v in traced.items() if k != "trace"}
-        rows.append(_row(o, traced))
+        rows.append(_row(o, traced, effects))
     return rows
 
 
@@ -200,7 +387,10 @@ def collect() -> dict[str, Any]:
     except BoardError as exc:
         rejected = str(exc).split("\n")[-1].strip(" -")
     kda = fight(load(UNSUPPORTED_BOARD), load(A), seed=SEEDS[0])
-    return {**_collect_first(boards, results, first, again, rejected, kda), "eight": collect_eight()}
+    eight = collect_eight()
+    totals = {"checkpoint_1": dataset_totals(results), "checkpoint_2": eight["totals"],
+              "eight_distinct_probe": aggregate([{"outcome": eight["distinct_refusal"]["outcome"]}])}
+    return {**_collect_first(boards, results, first, again, rejected, kda), "totals": totals, "eight": eight}
 
 
 def collect_eight() -> dict[str, Any]:
@@ -208,21 +398,26 @@ def collect_eight() -> dict[str, Any]:
     acc = matched_budget([load(X), load(Y)])
     boards = {n: V.comp(load(n), PROFILE) for n in (X, Y, DISTINCT)}
     pairs = {"X_blue": (X, Y), "Y_blue": (Y, X), "X_mirror": (X, X), "Y_mirror": (Y, Y)}
-    results = {p: {k: matchup(x, y, p) for k, (x, y) in pairs.items()} for p in (PROFILE, CHECKED)}
+    results = {p: {k: matchup(x, y, p, effects=True) for k, (x, y) in pairs.items()} for p in (PROFILE, CHECKED)}
     first = fight(load(X), load(Y), seed=SEEDS[0], trace=True)
     refusal = fight(load(DISTINCT), load(X), seed=SEEDS[0])
+    ran = effects_ran(results)
     nxt = [{"entity": e["entity"], "field": e["field"], "why": e["reason"]} for e in refusal["unsupported"]["errors"]]
     return {"budget": BUDGET, "accounting": acc, "boards": boards, "board_sha256": {n: b["sha256"] for n, b in boards.items()},
             "results": results,
             "tallies": {p: {k: _tally(rows) for k, rows in r.items()} for p, r in results.items()},
             "counts": {p: {k: _counts(rows) for k, rows in r.items()} for p, r in results.items()},
+            "aggregates": {p: {k: aggregate(rows) for k, rows in r.items()} for p, r in results.items()},
+            "totals": dataset_totals(results), "effects_ran": {"profile": PROFILE, "fights": ran},
             "replay": {"seed": SEEDS[0], "digest": digest(first), "outcome": first["outcome"],
                        "duration": first["duration"], "mechanics": _mechanics(first)},
             "distinct_refusal": {k: refusal[k] for k in ("outcome", "end_reason", "unsupported", "blue", "red", "seed",
                                                          "profile_sha256")},
             "distinct_counts": _counts([refusal]),
+            "distinct_traits": V.recorded_traits(load(DISTINCT), PROFILE),
             "next_missing_evidence": nxt,
-            "mechanics_sources": mechanics_sources(EIGHT)}
+            "record_requirements": RECORD_REQUIREMENTS,
+            "mechanics_sources": mechanics_sources(EIGHT, ran=ran)}
 
 
 def _collect_first(boards, results, first, again, rejected, kda) -> dict[str, Any]:
@@ -259,7 +454,11 @@ def render(d: dict[str, Any]) -> str:
         traits = ", ".join(f"{t['trait']} {t['breakpoint']}" for t in b["active_traits"]) or "none"
         L.append(f"| {n} | {b['level']} | {len(b['coordinates'])} | {b['unit_gold']} | {traits}"
                  f"{' (unsupported: ' + b['unsupported']['errors'][0]['entity'] + ' ' + b['unsupported']['errors'][0]['field'] + ')' if b['unsupported'] else ''} | `{b['sha256'][:16]}…` |")
-    L += ["", "## Results", "", "| Profile | Matchup | Outcomes (64 seeds) | Mean duration | Sensitivity |", "|---|---|---|---:|---|"]
+    t = d["totals"]["checkpoint_1"]["all"]
+    L += ["", "## Results", "", f"Primary records: {t['fights']} fights; {t['resolved']} resolved by elimination (blue "
+          f"{t['blue']}, red {t['red']}, draw {t['draw']}), {t['timeout']} timeouts, {t['assumption_dependent']} "
+          f"assumption-dependent, {t['refused']} refused.", "",
+          "| Profile | Matchup | Outcomes (64 seeds) | Mean duration | Sensitivity |", "|---|---|---|---:|---|"]
     names = {"A_blue": f"{A} (blue) vs {B}", "B_blue": f"{B} (blue) vs {A}", "A_mirror": f"{A} mirror",
              "B_mirror": f"{B} mirror"}
     for p, res in d["results"].items():
@@ -300,23 +499,34 @@ def render_eight(e: dict[str, Any]) -> list[str]:
         a = e["accounting"].get(n) or budget_of(load(n))
         distinct = len({u["champion"] for u in load(n)["units"]})
         traits = ", ".join(f"{t['trait']} {t['breakpoint']}" for t in c["active_traits"]) or "none"
+        if n == DISTINCT:
+            dt = e["distinct_traits"]
+            traits = (", ".join(f"{t['name']} {t['tier']}" for t in dt["active"]) + " (recorded members); refused: "
+                      + ", ".join(f"`{x['entity']} {x['field']}`" for x in dt["refused"]) + "; membership incomplete: "
+                      + ", ".join(m["champion"] for m in dt["membership_incomplete"]))
         ref = f"`{c['unsupported']['entity']} {c['unsupported']['field']}`" if c["unsupported"] else "-"
         L.append(f"| {n} | {a['level']} | {len(c['coordinates'])} | {distinct} | {a['unit_gold']} | {_j(a['stars'])} | "
                  f"{a['belts']} | {traits} | {ref} | `{c['sha256'][:16]}…` |")
     names = {"X_blue": f"{X} (blue) vs {Y}", "Y_blue": f"{Y} (blue) vs {X}", "X_mirror": f"{X} mirror",
              "Y_mirror": f"{Y} mirror"}
-    L += ["", "| Profile | Matchup | Completed | Refused | Outcomes (64 seeds) | Mean duration | Sensitivity |",
-          "|---|---|---:|---:|---|---:|---|"]
+    t = e["totals"]
+    a = t["all"]
+    L += ["", f"Primary records: {a['fights']} fights ({t['profiles']} profiles x {t['pairings']} pairings x "
+          f"{t['seeds']} seeds): {a['resolved']} resolved by elimination (blue {a['blue']}, red {a['red']}, draw "
+          f"{a['draw']}), {a['timeout']} timeouts, {a['assumption_dependent']} assumption-dependent, {a['refused']} "
+          "refused. The eight-distinct probe below adds one refusal, counted separately.", "",
+          "| Profile | Matchup | Fights | Blue | Red | Draw | Timeout | Assumption-dependent | Refused | Mean duration | Sensitivity |",
+          "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for p, res in e["results"].items():
         for k, rows in res.items():
             sens: dict[str, int] = {}
             for r in rows:
                 if r["sensitivity"]:
                     sens[r["sensitivity"]] = sens.get(r["sensitivity"], 0) + 1
-            c = e["counts"][p][k]
+            g = e["aggregates"][p][k]
             mean = round(sum(r["duration"] for r in rows) / len(rows), 2)
-            L.append(f"| `{p}` | {names[k]} | {c['completed']} | {c['refused']} | {_j(e['tallies'][p][k])} | {mean} | "
-                     f"{_j(sens) if sens else '-'} |")
+            L.append(f"| `{p}` | {names[k]} | {g['fights']} | {g['blue']} | {g['red']} | {g['draw']} | {g['timeout']} | "
+                     f"{g['assumption_dependent']} | {g['refused']} | {mean} | {_j(sens) if sens else '-'} |")
     rp = e["replay"]
     L += ["", f"Replay: seed {rp['seed']}, {X} (blue) vs {Y}: {rp['outcome']} at {rp['duration']} s, digest "
           f"`{rp['digest']}`; {rp['mechanics']['events']} events, {rp['mechanics']['deaths']} deaths, damage sources "
@@ -329,10 +539,27 @@ def render_eight(e: dict[str, Any]) -> list[str]:
           "| Next missing evidence | Field | Why |", "|---|---|---|"]
     for m in e["next_missing_evidence"]:
         L.append(f"| `{m['entity']}` | `{m['field']}` | {m['why'].replace('|', '/')} |")
-    L += ["", "### Where each mechanic of the eight-unit fight comes from", "", "| Mechanic | File | Field | Status |",
-          "|---|---|---|---|"]
+    dt = e["distinct_traits"]
+    L += ["", f"Traits of `{DISTINCT}` as far as membership is recorded: counts {_j(dt['counts'])}; would run "
+          + (", ".join(f"{t['name']} {t['tier']}" for t in dt["active"]) or "none") + "; refused "
+          + ", ".join(f"`{x['entity']} {x['field']}`" for x in dt["refused"]) + ". Incomplete membership: "
+          + "; ".join(f"{m['champion']} (known: {', '.join(m['known_traits']) or 'none'})" for m in dt["membership_incomplete"])
+          + ".", "", "What a missing combat record must carry before the champion can be fielded:", "",
+          "| Field | Required source |", "|---|---|"]
+    for r in e["record_requirements"]:
+        L.append(f"| {r['field']} | {r['source']} |")
+    ran = e["effects_ran"]
+    L += ["", "### Where each mechanic of the eight-unit fight comes from", "",
+          f"Pointers resolve in the snapshot's copy of each file. *Ran* counts the `{ran['profile']}` primary fights "
+          f"(of {sum(len(rs) for rs in e['results'][ran['profile']].values())}) in which the effect occurred.", "",
+          "| Mechanic | Pointer | Value | Status | Evidence | Ran |", "|---|---|---|---|---|---:|"]
     for m in e["mechanics_sources"]:
-        L.append(f"| {m['mechanic']} | `{m['file']}` | `{m['field']}` | {m['status'].replace('|', '/')} |")
+        val = json.dumps(m["value"], ensure_ascii=False)
+        val = val if len(val) <= 60 else val[:57] + "..."
+        extra = "; ".join(x for x in (m.get("origin"), m.get("note")) if x)
+        st = m["status"] + (f" ({extra})" if extra else "")
+        L.append(f"| {m['mechanic']} | `{m['file']}#{m['pointer']}` | `{val.replace('|', '/')}` | {st.replace('|', '/')} | "
+                 f"{'`' + m['evidence'] + '`' if m['evidence'] else '-'} | {'-' if m['ran'] is None else m['ran']} |")
     L.append("")
     return L
 
@@ -345,7 +572,8 @@ def write(out: Path = OUT) -> list[Path]:
     p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     md = out / "report.md"
     md.write_text(render(d), encoding="utf-8")
-    return [p, md]
+    from . import full_board_trials  # the controlled trials share this operation's snapshot and boards
+    return [p, md, *full_board_trials.write(out)]
 
 
 def main(argv: list[str] | None = None) -> int:
