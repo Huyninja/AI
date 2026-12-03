@@ -1,0 +1,368 @@
+{
+ "status": "certified",
+ "champions": [
+  "DA_19_Ahri--belt-frontline"
+ ],
+ "perfect_sweeps": [],
+ "seeds_per_pair": 1024,
+ "confidence": 0.95,
+ "simultaneous_radius": 0.05883835126827395,
+ "expected_pairs": 15,
+ "observed_pairs": 15,
+ "fights": 30720,
+ "unresolved": 0,
+ "standings": {
+  "DA_19_Ahri--belt-frontline": {
+   "worst_rate": 0.68701171875,
+   "worst_opponents": [
+    "DA_19_Ahri--belt-carry"
+   ],
+   "ruled_out_by": [],
+   "opponents": {
+    "DA_19_Ahri--belt-carry": {
+     "wins": 1407,
+     "losses": 641,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.68701171875,
+     "lower": 0.628173367481726,
+     "upper": 0.745850070018274
+    },
+    "DA_Karthus19--belt-frontline": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Karthus19--belt-carry": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Neeko19--belt-frontline": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Neeko19--belt-carry": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    }
+   }
+  },
+  "DA_19_Ahri--belt-carry": {
+   "worst_rate": 0.31298828125,
+   "worst_opponents": [
+    "DA_19_Ahri--belt-frontline"
+   ],
+   "ruled_out_by": [
+    "DA_19_Ahri--belt-frontline"
+   ],
+   "opponents": {
+    "DA_19_Ahri--belt-frontline": {
+     "wins": 641,
+     "losses": 1407,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.31298828125,
+     "lower": 0.25414992998172603,
+     "upper": 0.37182663251827397
+    },
+    "DA_Karthus19--belt-frontline": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Karthus19--belt-carry": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Neeko19--belt-frontline": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Neeko19--belt-carry": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    }
+   }
+  },
+  "DA_Karthus19--belt-frontline": {
+   "worst_rate": 0.0,
+   "worst_opponents": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry"
+   ],
+   "ruled_out_by": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry"
+   ],
+   "opponents": {
+    "DA_19_Ahri--belt-frontline": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_19_Ahri--belt-carry": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Karthus19--belt-carry": {
+     "wins": 1624,
+     "losses": 424,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.79296875,
+     "lower": 0.734130398731726,
+     "upper": 0.851807101268274
+    },
+    "DA_Neeko19--belt-frontline": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Neeko19--belt-carry": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    }
+   }
+  },
+  "DA_Karthus19--belt-carry": {
+   "worst_rate": 0.0,
+   "worst_opponents": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry"
+   ],
+   "ruled_out_by": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry",
+    "DA_Karthus19--belt-frontline"
+   ],
+   "opponents": {
+    "DA_19_Ahri--belt-frontline": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_19_Ahri--belt-carry": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Karthus19--belt-frontline": {
+     "wins": 424,
+     "losses": 1624,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.20703125,
+     "lower": 0.14819289873172606,
+     "upper": 0.26586960126827397
+    },
+    "DA_Neeko19--belt-frontline": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    },
+    "DA_Neeko19--belt-carry": {
+     "wins": 2048,
+     "losses": 0,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 1.0,
+     "lower": 0.941161648731726,
+     "upper": 1.0
+    }
+   }
+  },
+  "DA_Neeko19--belt-frontline": {
+   "worst_rate": 0.0,
+   "worst_opponents": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry",
+    "DA_Karthus19--belt-frontline",
+    "DA_Karthus19--belt-carry"
+   ],
+   "ruled_out_by": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry",
+    "DA_Karthus19--belt-frontline",
+    "DA_Karthus19--belt-carry"
+   ],
+   "opponents": {
+    "DA_19_Ahri--belt-frontline": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_19_Ahri--belt-carry": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Karthus19--belt-frontline": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Karthus19--belt-carry": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Neeko19--belt-carry": {
+     "wins": 1735,
+     "losses": 313,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.84716796875,
+     "lower": 0.788329617481726,
+     "upper": 0.906006320018274
+    }
+   }
+  },
+  "DA_Neeko19--belt-carry": {
+   "worst_rate": 0.0,
+   "worst_opponents": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry",
+    "DA_Karthus19--belt-frontline",
+    "DA_Karthus19--belt-carry"
+   ],
+   "ruled_out_by": [
+    "DA_19_Ahri--belt-frontline",
+    "DA_19_Ahri--belt-carry",
+    "DA_Karthus19--belt-frontline",
+    "DA_Karthus19--belt-carry",
+    "DA_Neeko19--belt-frontline"
+   ],
+   "opponents": {
+    "DA_19_Ahri--belt-frontline": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_19_Ahri--belt-carry": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Karthus19--belt-frontline": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Karthus19--belt-carry": {
+     "wins": 0,
+     "losses": 2048,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.0,
+     "lower": 0.0,
+     "upper": 0.05883835126827395
+    },
+    "DA_Neeko19--belt-frontline": {
+     "wins": 313,
+     "losses": 1735,
+     "draws": 0,
+     "unresolved": 0,
+     "win_rate": 0.15283203125,
+     "lower": 0.09399367998172606,
+     "upper": 0.21167038251827394
+    }
+   }
+  }
+ }
+}

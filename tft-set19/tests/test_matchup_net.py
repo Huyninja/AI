@@ -107,6 +107,22 @@ class MatrixTests(unittest.TestCase):
             subprocess.run([sys.executable, "-B", "-S", *cmd], check=True, capture_output=True)
 
     @unittest.skipUnless(importlib.util.find_spec("torch"), "optional PyTorch unavailable")
+    def test_validation_selects_early_checkpoint_against_training_trend(self):
+        training = matrix("train", 10)
+        validation = matrix("validation", 20)
+        for doc, label in [(training, "blue"), (validation, "red")]:
+            for pair in doc["pairs"]:
+                for direction in ("ab", "ba"):
+                    pair[direction] = {k: 10 * int(k == label) for k in net.OUTCOMES}
+        fit = net.train(write(self.root / "tr.json", training), write(self.root / "va.json", validation),
+                        self.root / "model", device="cpu", epochs=10, hidden=8)
+        first, last = fit["epoch_cross_entropy"][0], fit["epoch_cross_entropy"][-1]
+        self.assertEqual(fit["selected_epoch"], 1)
+        self.assertLess(last["train"], first["train"])
+        self.assertGreater(last["validation"], first["validation"])
+        self.assertAlmostEqual(fit["validation_metrics"]["model"]["cross_entropy"], first["validation"], places=5)
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "optional PyTorch unavailable")
     def test_frozen_cpu_checkpoint_and_holdout(self):
         tr = write(self.root / "train.json", matrix("train", 10))
         va = write(self.root / "val.json", matrix("validation", 20))

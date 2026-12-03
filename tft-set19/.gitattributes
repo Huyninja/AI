@@ -18,6 +18,8 @@ tft_set19/planning_checkpoint.py text eol=lf
 tft_set19/two_stage_rollout.py text eol=lf
 tft_set19/combat/board.py text eol=lf
 tft_set19/combat/sim.py text eol=lf
+# The v3 start lock fingerprints the raw item profile as well.
+rulesets/item_profiles_v3.json text eol=lf
 # The frozen GPU report fingerprints the bytes of these JSON artifacts.
 examples/comp_tournament_v1/*.json text eol=lf
 examples/comp_tournament_v1/net/*.json text eol=lf
