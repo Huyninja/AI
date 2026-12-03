@@ -22,9 +22,13 @@ Boards use the v1 JSON format (``four_unit``). The API for other callers:
 
 Every public record is detached JSON-native data: ``json.loads(json.dumps(r)) == r``, and editing it never reaches
 a later fight. Fights use one input snapshot pinned per process (``profile()`` reports its hash, ``stale_inputs()``
-lists files edited on disk since, ``reload()`` pins a new snapshot of changed data with a new hash and refuses
-changed engine sources, which need a fresh interpreter). Every public operation reads one snapshot (``pinned()``),
-and every fight gets private copies of the mutable rules and unit templates (``fight_inputs``).
+lists files edited on disk since, ``reload()`` starts a new snapshot generation for changed data with a new hash and
+refuses changed engine sources, which need a fresh interpreter). Engine source hashes are taken from the bytes each
+module executed (``tft_set19.LOADED``), whatever the import order. Every public operation reads one snapshot and
+reads each board file once (``pinned()`` yields only the snapshot's identity and file hashes; ``read_board``), a
+load begun before a ``reload()`` never replaces the newer snapshot, and every fight gets private copies of the
+mutable rules and unit templates (``fight_inputs``). A completed Prismatic Quest is refused by name
+(``prismatic.quest_activation``) whether or not the player fields any member of the trait.
 
 ``python -m tft_set19.four_unit_v2 corrections`` writes the paired correction replays to ``examples/four_unit_v2/``.
 """
@@ -40,11 +44,11 @@ import itertools
 import json
 import threading
 from contextlib import contextmanager
-from functools import cache
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from . import LOADED as _EXECUTED
 from .combat import abilities_v2, experimental  # noqa: F401  (register abilities)
 from .combat.board import COLS, ROWS_PER_SIDE, Board, Placement, to_global
 from .combat.data import MissingData, load_rules, load_trait_breakpoints, load_units
@@ -69,6 +73,8 @@ DDRAGON_CHAMPIONS = "research/riot-16.23.1/tft-champion.json"
 INPUTS = ("combatdata/set19_rules.json", "rulesets/item_profiles_v3.json", "combatdata/set19_traits_v2.json",
           DDRAGON_CHAMPIONS,
           "research/evidence/set19_evidence_2026-12-03.json")
+# JSON inputs whose parsed documents the snapshot keeps for evidence pointers (the bytes the fight runs on).
+EVIDENCE_DOCS = ("combatdata/set19_rules.json", "rulesets/item_profiles_v3.json")
 OUTCOMES = ("blue", "red", "draw", "unresolved", "unsupported", "assumption_dependent")
 RECORD_KEYS = ("profile", "profile_sha256", "guarantee", "seed", "trial", "blue", "red", "trait_teams",
                "prismatic_quests", "winner", "outcome", "end_reason", "duration", "unsupported", "profile_outcome",
@@ -139,10 +145,24 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(_lf(path)).hexdigest()
 
 
-# The engine sources as this interpreter loaded them. Every tft_set19 module a fight runs is imported above, before
-# this line, so these hashes describe the executing code; the profile fingerprint uses them, never later disk reads.
-LOADED_SOURCES: dict[str, str] = {f: _sha(ROOT / f) for f in SOURCES}
+def loaded_sources() -> dict[str, str]:
+    """The engine sources as this interpreter executed them: each hash is taken from the bytes the module was compiled
+    from, when it was imported (``tft_set19.LOADED``), so an edit between importing one module and another, in any
+    import order, is attributed to the code that runs. The profile fingerprint uses these, never later disk reads."""
+    missing = [f for f in SOURCES if f not in _EXECUTED]
+    if missing:
+        raise SourcesChanged("engine sources not loaded through the tft_set19 import hook: " + ", ".join(missing))
+    return {f: _EXECUTED[f] for f in SOURCES}
+
+
+LOADED_SOURCES: dict[str, str] = loaded_sources()  # as of this module's import (kept for callers; see above)
 _PIN = threading.local()
+# The process's pinned snapshot. ``reload()`` advances the generation; a load that began in an older generation
+# serves its own operation (consistent bytes) but never becomes the cached snapshot, so a slow cold load cannot
+# overwrite a newer one. ``_AFTER_LOAD_CHECK`` is a test seam called once the byte checks of a load have passed.
+_LOCK = threading.Lock()
+_STATE: dict[str, Any] = {"generation": 0, "snap": None}
+_AFTER_LOAD_CHECK = None
 
 
 def _profile_from(doc: dict[str, Any], name: str) -> dict[str, Any]:
@@ -155,8 +175,24 @@ def _profile_from(doc: dict[str, Any], name: str) -> dict[str, Any]:
     return rec
 
 
-@cache
 def _load_snapshot() -> dict[str, Any]:
+    """The pinned snapshot of the current generation, loading it if needed (see ``_read_snapshot``). A cached
+    snapshot whose engine sources differ from the code now executing (a module re-imported) is not served."""
+    with _LOCK:
+        snap, gen = _STATE["snap"], _STATE["generation"]
+        if snap is not None and dict(snap["sources"]) == loaded_sources():
+            return snap
+    snap = _read_snapshot(gen)
+    with _LOCK:
+        if _STATE["generation"] == gen:
+            cur = _STATE["snap"]
+            if cur is not None and cur["identity"] == snap["identity"]:
+                return cur  # another thread loaded the same generation first: share one snapshot
+            _STATE["snap"] = snap
+        return snap
+
+
+def _read_snapshot(generation: int) -> dict[str, Any]:
     """Every input a v2 fight reads, loaded once per process and pinned: the profile document, unit files, rules,
     the Belt item profile, the trait catalog and the bundled breakpoints. Each data file is hashed before and after
     loading; a file that changes during the load is retried, so the data and the fingerprint always describe the
@@ -169,9 +205,11 @@ def _load_snapshot() -> dict[str, Any]:
         resolved = {n: _profile_from(doc, n) for n in doc["profiles"]}
         unit_files = sorted({f for r in resolved.values() for f in r["unit_files"]})
         data = sorted(set(unit_files) | set(INPUTS))
-        before = {**{f: _sha(ROOT / f) for f in data}, **LOADED_SOURCES}
+        sources = loaded_sources()
+        before = {**{f: _sha(ROOT / f) for f in data}, **sources}
         files = sorted(before)
         units = {f: load_units(ROOT / f) for f in unit_files}
+        docs = _freeze({f: json.loads(_lf(ROOT / f)) for f in [*unit_files, *EVIDENCE_DOCS]})
         rules = {tp: load_rules().with_timing_profile(tp) for tp in sorted({r["timing_profile"] for r in resolved.values()})}
         belt = _freeze(item_profile("belt-v3"))
         dd = json.loads((ROOT / DDRAGON_CHAMPIONS).read_text(encoding="utf-8"))["data"]
@@ -179,9 +217,12 @@ def _load_snapshot() -> dict[str, Any]:
         cat = _freeze(json.loads((ROOT / "combatdata" / "set19_traits_v2.json").read_text(encoding="utf-8")))
         bps = _freeze(load_trait_breakpoints())
         if {f: _sha(ROOT / f) for f in data} == {f: before[f] for f in data} and _lf(PROFILES_PATH) == doc_bytes:
+            if _AFTER_LOAD_CHECK is not None:
+                _AFTER_LOAD_CHECK(generation)
             doc_sha = hashlib.sha256(doc_bytes).hexdigest()
             files_map = {f: before[f] for f in files}
             return {"doc": doc, "doc_sha256": doc_sha, "resolved": resolved, "files": files_map, "units": units,
+                    "docs": docs, "sources": _freeze(sources), "generation": generation,
                     "rules": rules, "belt": belt, "catalog": cat, "breakpoints": bps, "engines": {}, "ddragon": ddragon,
                     "identity": hashlib.sha256(_canon({"doc": doc_sha, "files": files_map})).hexdigest()}
     raise InputsChanged("input files kept changing while the v2 snapshot was loading")
@@ -193,27 +234,59 @@ def _snapshot() -> dict[str, Any]:
     return snap if snap is not None else _load_snapshot()
 
 
+def _public(snap: dict[str, Any]) -> MappingProxyType:
+    """What a caller may see of a snapshot: its identity and file fingerprints, read-only. The data itself stays
+    private, so nothing a caller does can change a fight that runs under the snapshot's hash."""
+    return MappingProxyType({"identity": snap["identity"], "doc_sha256": snap["doc_sha256"],
+                             "generation": snap["generation"], "files": MappingProxyType(dict(snap["files"]))})
+
+
 @contextmanager
-def pinned():
-    """One snapshot for a complete public operation: every input read inside (validation, boards, engine inputs,
-    assumption variants, nested operations) comes from the snapshot current when the outermost operation began, so a
-    ``reload()`` meanwhile cannot mix inputs. Yields the snapshot (its ``identity`` keys derived caches)."""
+def _pinned():
     outer = getattr(_PIN, "snap", None)
     if outer is not None:
         yield outer
         return
-    _PIN.snap = _load_snapshot()
+    _PIN.snap, _PIN.board_bytes, _PIN.board_ids = _load_snapshot(), {}, {}
     try:
         yield _PIN.snap
     finally:
-        _PIN.snap = None
+        _PIN.snap = _PIN.board_bytes = _PIN.board_ids = None
+
+
+@contextmanager
+def pinned():
+    """One snapshot for a complete public operation: every input read inside (validation, boards, engine inputs,
+    assumption variants, nested operations, board files read with ``read_board``) comes from the snapshot current
+    when the outermost operation began, so a ``reload()`` or an edit on disk meanwhile cannot mix inputs. Yields a
+    read-only view of the snapshot's identity and fingerprints (``identity`` keys derived caches), never its data."""
+    with _pinned() as snap:
+        yield _public(snap)
+
+
+def read_board(path: Path) -> dict[str, Any]:
+    """A board JSON file as the current operation sees it: read once per operation and returned as a fresh copy;
+    its sha256 is recorded in the operation's ``boards`` so derived caches can key on the documents actually used."""
+    path = Path(path)
+    with _pinned():
+        key = str(path.resolve())
+        data = _PIN.board_bytes.get(key)
+        if data is None:
+            data = _PIN.board_bytes[key] = _lf(path)
+            _PIN.board_ids[key] = hashlib.sha256(data).hexdigest()
+        return json.loads(data)
+
+
+def operation_boards() -> dict[str, str]:
+    """sha256 of every board file read so far in the current operation (empty outside one)."""
+    return dict(getattr(_PIN, "board_ids", None) or {})
 
 
 def operation(fn):
     """Run ``fn`` as one public operation under ``pinned()``."""
     @functools.wraps(fn)
     def wrapper(*a, **kw):
-        with pinned():
+        with _pinned():
             return fn(*a, **kw)
     return wrapper
 
@@ -228,8 +301,8 @@ def stale_inputs() -> list[str]:
 
 
 def changed_sources() -> list[str]:
-    """Engine sources whose bytes on disk differ from the code this interpreter loaded."""
-    return [f for f, h in LOADED_SOURCES.items() if _sha(ROOT / f) != h]
+    """Engine sources whose bytes on disk differ from the code this interpreter executed."""
+    return [f for f, h in loaded_sources().items() if _sha(ROOT / f) != h]
 
 
 def reload() -> None:
@@ -241,7 +314,9 @@ def reload() -> None:
     if changed:
         raise SourcesChanged("engine sources changed since this interpreter loaded them: " + ", ".join(changed)
                              + "; Python code is not reloaded, so start a fresh interpreter")
-    _load_snapshot.cache_clear()
+    with _LOCK:
+        _STATE["generation"] += 1
+        _STATE["snap"] = None
 
 
 def _doc() -> dict[str, Any]:
@@ -484,6 +559,30 @@ def roster_refusal(sides: list[tuple[str, Board]], rec: dict[str, Any], units: d
         return None
     errors += trait_errors
     return {"entity": errors[0]["entity"], "field": errors[0]["field"], "errors": errors, "stage": "roster"}
+
+
+@operation
+def recorded_traits(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, Any]:
+    """A legal board's trait activation as far as membership is recorded, also for a board the roster refuses:
+    implemented tiers that would run (``active``), active tiers refused by name (``refused``), inactive traits, and
+    every fielded champion whose trait list is incomplete (no bundled unit record; only a trait's Riot-listed
+    ``members_known`` places it)."""
+    rec, units, rules, flex = fight_inputs(profile_name)
+    b = board(doc, profile_name)
+    members, incomplete = [], []
+    for u in sorted(b.units, key=canonical_key):
+        if u.champion in units:
+            traits = list(units[u.champion].traits)
+        else:
+            traits = [e["name"] for e in flex.catalog.values() if u.champion in (e.get("members_known") or ())]
+            incomplete.append({"champion": u.champion, "known_traits": traits,
+                               "reason": "no bundled 19.1 unit record: its trait list is unknown beyond Riot-listed "
+                                         "trait memberships (members_known)"})
+        members.append({"uid": u.slot, "champion": u.champion, "star": u.star, "traits": traits})
+    res = resolve_traits(members, flex.catalog, {i.trait_id: i for i in flex.trait_impls},
+                         flex.unknown_breakpoint_max_units)
+    return _plain({"counts": res["counts"], "active": res["active"], "refused": res["errors"],
+                   "inactive": res["inactive"], "membership_incomplete": incomplete})
 
 
 def unit_gold(b: Board, units: dict) -> int:

@@ -82,8 +82,13 @@ def first_divergence(a: list[dict], b: list[dict]) -> dict[str, Any] | None:
 # Paired smoke: the same matchups, seeds and orientations under every profile
 # ---------------------------------------------------------------------------
 
+def load_board(name: str) -> dict[str, Any]:
+    """A four-unit example board as the current operation sees it (read once per operation; see ``V.read_board``)."""
+    return V.read_board(F1.BOARDS / f"{name}.json")
+
+
 def matchups() -> dict[str, dict[str, Any]]:
-    A, B = F1.load_board("taric_front"), F1.load_board("annie_front")
+    A, B = load_board("taric_front"), load_board("annie_front")
     return {
         "pair": {"a": B, "b": A, "teams_a": None, "label": "annie_front vs taric_front"},
         "formation": {"a": B, "b": F1._in_formation(B, A, "annie_units_in_taric_formation"), "teams_a": None,
@@ -103,10 +108,12 @@ def records(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, list
     """Every smoke fight under a profile, one full ``four_unit_v2.fight`` record per (matchup, seed, orientation):
     the three paired matchups with their designated trait settings, then both mirrors. Every table and count in the
     report is derived from these records. All fights in one call use one input snapshot; results are cached by that
-    snapshot's identity (a ``reload()`` of changed inputs computes them afresh), and each call returns an
+    snapshot's identity and the board documents read in this operation (a ``reload()`` of changed inputs or an edited
+    board computes them afresh), and each call returns an
     independent copy, so editing a returned record changes nothing else."""
-    with V.pinned() as snap:
-        key = (snap["identity"], profile_name, tuple(seeds))
+    with V.pinned() as snap:  # the board documents this operation uses are part of the key, read once
+        boards = tuple((n, F1.board_sha256(load_board(n))) for n in MIRRORS)
+        key = (snap["identity"], boards, profile_name, tuple(seeds))
         if key not in _RECORDS:
             _RECORDS[key] = _records(profile_name, tuple(seeds))
         return copy.deepcopy(_RECORDS[key])
@@ -119,7 +126,7 @@ def _records(profile_name: str, seeds: tuple[int, ...]) -> dict[str, list[dict[s
         V.paired(m["a"], m["b"], seeds=seeds, profile_name=profile_name, trait_teams_a=m["teams_a"], records=recs)
         out[key] = [{"matchup": key, **r} for r in recs]
     for name in MIRRORS:
-        X = F1.load_board(name)
+        X = load_board(name)
         out[f"mirror:{name}"] = [{"matchup": f"mirror:{name}", "a_side": "blue",
                                   **V.fight(X, X, seed=sd, profile_name=profile_name)} for sd in seeds]
     return out
@@ -390,7 +397,7 @@ def cone() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 def arcanist_replay(seed: int = F1.TRAIT_SEED) -> dict[str, Any]:
-    A, B = F1.load_board("taric_front"), F1.load_board("annie_front")
+    A, B = load_board("taric_front"), load_board("annie_front")
     profs = {"old (+20, v1)": CONTROL, "corrected (12/25%)": "flex-v2-x-arcanist", "disabled": "flex-v2-x-arcanist-off"}
     res = {k: V.fight(B, A, seed=seed, profile_name=p, trace=True) for k, p in profs.items()}
     strip = {k: [e for e in r["trace"] if e["kind"] != "trait"] for k, r in res.items()}
@@ -559,7 +566,7 @@ def burn_x_juggernaut() -> dict[str, Any]:
 
 
 def order() -> dict[str, Any]:
-    A, B = F1.load_board("taric_front"), F1.load_board("annie_front")
+    A, B = load_board("taric_front"), load_board("annie_front")
     a = V.fight(B, A, seed=F1.TRAIT_SEED, profile_name=CONTROL, trace=True)
     b = V.fight(B, A, seed=F1.TRAIT_SEED, profile_name="flex-v2-x-order", trace=True)
     return {"fixtures": [order_fixture(n) for n in ("hex_claim", "lethal_impact_vs_shield", "mutual_lethal",
@@ -575,7 +582,7 @@ def order() -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 def allowance_cases() -> dict[str, dict[str, Any]]:
-    A, B = F1.load_board("taric_front"), F1.load_board("annie_front")
+    A, B = load_board("taric_front"), load_board("annie_front")
 
     def edit(doc, name, **unit_changes):
         d = copy.deepcopy(doc)
@@ -702,7 +709,7 @@ def ionic() -> dict[str, Any]:
 def hashes() -> dict[str, Any]:
     return {"v1": {n: F1.profile(n)["sha256"] for n in F1.profile_names()},
             "v2": {n: V.profile(n)["sha256"] for n in V.profile_names()},
-            "boards": {n: F1.board_sha256(F1.load_board(n)) for n in ("taric_front", "annie_front")}}
+            "boards": {n: F1.board_sha256(load_board(n)) for n in ("taric_front", "annie_front")}}
 
 
 def combined() -> dict[str, Any]:

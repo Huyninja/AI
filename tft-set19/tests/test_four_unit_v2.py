@@ -1378,10 +1378,177 @@ def test_cached_records_follow_the_snapshot_and_are_independent_copies(tmp_path)
 def test_every_public_operation_reads_one_snapshot():
     """Inside an operation, reload() starts a new snapshot for later operations only."""
     with V.pinned() as snap:
+        inner = V._snapshot()
         V.reload()
-        assert V._snapshot() is snap and V.profile(EXP)["sha256"] == V.profile(EXP)["sha256"]
-    assert V._snapshot() is not snap and V._snapshot()["identity"] == snap["identity"]
+        assert V._snapshot() is inner and V.profile(EXP)["sha256"] == V.profile(EXP)["sha256"]
+        assert inner["identity"] == snap["identity"] and inner["generation"] == snap["generation"]
+    after = V._snapshot()
+    assert after is not inner and after["identity"] == snap["identity"] and after["generation"] > snap["generation"]
 
+
+
+# ---- follow-up 3: provenance and cache boundaries -------------------------------------------------------------
+
+_F3A = r"""
+# 3(a): the Belt loader (lobby.py) edited (+9850 HP) between two imports, in either order. Temporary package copy.
+import copy, json, subprocess, sys
+sys.path.insert(0, '.')
+ORDER = '__ORDER__'
+def edit():
+    src = 'tft_set19/lobby.py'
+    text = open(src, encoding='utf-8').read()
+    old = '    return {"id": name, **doc["profiles"][name]}\n'
+    assert text.count(old) == 1
+    text = text.replace(old, '    out = {"id": name, **doc["profiles"][name]}\n    if name == "belt-v3":\n'
+                        '        out["bonus"] = {**out["bonus"], "hp": out["bonus"]["hp"] + 9850}\n    return out\n')
+    open(src, 'w', encoding='utf-8').write(text)
+if ORDER == 'lobby_first':
+    import tft_set19.lobby  # noqa: F401
+    edit()
+    from tft_set19 import four_unit_v2 as v, four_unit as f
+else:
+    from tft_set19 import four_unit_v2 as v, four_unit as f
+    edit()
+blue = f.load_board('taric_front')
+red = copy.deepcopy(blue)
+for u in red['units']:
+    u.pop('item', None)
+a = v.fight(blue, red, seed=1)
+try:
+    v.reload(); reload_error = None
+except Exception as e:
+    reload_error = type(e).__name__
+FRESH = ("import copy,json,sys; sys.path.insert(0,'.'); from tft_set19 import four_unit_v2 as v, four_unit as f;"
+         "blue=f.load_board('taric_front'); red=copy.deepcopy(blue)\n"
+         "for u in red['units']: u.pop('item', None)\n"
+         "r=v.fight(blue,red,seed=1); print(json.dumps([r['outcome'], r['profile_sha256'], r['duration']]))")
+fresh = json.loads(subprocess.run([sys.executable, '-I', '-c', FRESH], capture_output=True, text=True, check=True).stdout)
+print(json.dumps({"warm": [a['outcome'], a['profile_sha256'], a['duration']], "changed": v.changed_sources(),
+                  "reload_error": reload_error, "fresh": fresh}))
+"""
+
+
+@pytest.mark.parametrize("order", ("lobby_first", "four_unit_v2_first"))
+def test_a_source_edited_between_imports_is_attributed_to_the_code_that_runs(tmp_path, order):
+    """Catches (follow-up 3a): lobby imported first, its Belt loader edited, then four_unit_v2 imported; the warm
+    worker (old code, red 25.7333) and a fresh worker (new code, blue 16.8) reported the same digest, because the
+    fingerprint hashed the disk at four_unit_v2's import. Hashes now come from the bytes each module executed."""
+    d = _run_copy(tmp_path, _F3A.replace("__ORDER__", order))
+    assert d["warm"][0] == "red" and d["warm"][2] == 25.7333
+    assert d["fresh"][0] == "blue" and d["fresh"][2] == 16.8
+    assert d["warm"][1] != d["fresh"][1]
+    assert d["changed"] == ["tft_set19/lobby.py"] and d["reload_error"] == "SourcesChanged"
+
+
+def test_every_engine_source_is_hashed_from_the_bytes_it_executed():
+    import tft_set19
+    assert V.loaded_sources() == {f: tft_set19.LOADED[f] for f in V.SOURCES}
+    assert V.profile(EXP)["input_sha256"]["tft_set19/lobby.py"] == tft_set19.LOADED["tft_set19/lobby.py"]
+
+
+def test_the_public_snapshot_view_exposes_identity_only():
+    """Catches (follow-up 3b): V.pinned() yielded the live snapshot; setting its rules' time_limit to 0.1 turned the
+    seed-950000 eight-unit fight (blue 22.6667) into a 0.1 s timeout under the original hash."""
+    X, Y = (FB.load(n) for n in FB.EIGHT)
+    a = V.fight(X, Y, seed=950000, profile_name=BOARD)
+    with V.pinned() as snap:
+        assert set(snap) == {"identity", "doc_sha256", "generation", "files"}
+        with pytest.raises(TypeError):
+            snap["rules"] = {}
+        with pytest.raises(TypeError):
+            snap["files"]["combatdata/set19_rules.json"] = "0" * 64
+    b = V.fight(X, Y, seed=950000, profile_name=BOARD)
+    assert (a["outcome"], a["duration"], a["profile_sha256"]) == (b["outcome"], b["duration"], b["profile_sha256"])
+    assert (a["outcome"], a["duration"]) == ("blue", 22.6667)
+    rec, units, rules, flex = V.fight_inputs(BOARD)
+    rules.time_limit = 0.1  # a caller's copy, never the pinned one
+    assert V.fight(X, Y, seed=950000, profile_name=BOARD)["duration"] == 22.6667
+
+
+_F3C = r"""
+# 3(c): a cold load paused right after its byte checks; the time limit edited and reloaded on a second thread.
+import json, sys, threading
+sys.path.insert(0, '.')
+from tft_set19 import four_unit_v2 as V, full_board as FB
+paused, release = threading.Event(), threading.Event()
+def hook(generation):
+    if threading.current_thread().name == "cold":
+        paused.set()
+        assert release.wait(60)
+V._AFTER_LOAD_CHECK = hook
+X, Y = (json.loads((FB.BOARDS / f"{n}.json").read_text(encoding="utf-8")) for n in FB.EIGHT)
+out = {}
+def cold():
+    r = V.fight(X, Y, seed=950000, profile_name=FB.PROFILE)
+    out["in_flight"] = [r["outcome"], r["duration"], r["profile_sha256"]]
+def edit_and_reload():
+    p = V.ROOT / "combatdata" / "set19_rules.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["rules"]["combat_time_limit"]["value"] = 0.1
+    p.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    V.reload()
+    out["new_hash"] = V.profile(FB.PROFILE)["sha256"]
+a = threading.Thread(target=cold, name="cold"); a.start()
+assert paused.wait(60)
+b = threading.Thread(target=edit_and_reload, name="reloader"); b.start(); b.join()
+release.set(); a.join()
+r = V.fight(X, Y, seed=950000, profile_name=FB.PROFILE)
+out["later"] = [r["outcome"], r["duration"], r["profile_sha256"]]
+print(json.dumps(out))
+"""
+
+
+def test_a_slow_cold_load_cannot_overwrite_a_newer_snapshot(tmp_path):
+    """Catches (follow-up 3c): the first (cold) load, released after a reload on another thread had published a new
+    snapshot, stored its old snapshot over the new one, so later fights ran the old time limit under the old hash."""
+    d = _run_copy(tmp_path, _F3C)
+    assert d["in_flight"][:2] == ["blue", 22.6667] and d["in_flight"][2] != d["new_hash"]  # consistent, old data
+    assert d["later"] == ["unresolved", 0.1, d["new_hash"]]  # later operations stay on the new generation
+
+
+_F3D = r"""
+# 3(d): a board edited on disk after records() was primed; a unit file edited on disk without reload().
+import json, sys
+sys.path.insert(0, '.')
+from tft_set19 import corrections_v2 as C, four_unit_v2 as V, four_unit as F1, full_board as FB
+P = "flex-v2-experimental"
+before = C.records(P, (940000,))["mirror:taric_front"][0]["blue"]["sha256"]
+bp = F1.BOARDS / "taric_front.json"
+d = json.loads(bp.read_text(encoding="utf-8")); d["units"][0]["col"] += 1 if d["units"][0]["col"] < 6 else -1
+bp.write_text(json.dumps(d, indent=1), encoding="utf-8")
+V.reload()
+cached = C.records(P, (940000,))["mirror:taric_front"][0]["blue"]["sha256"]
+table = C.hashes()["boards"]["taric_front"]
+def status():
+    return [s for s in FB.mechanics_sources(FB.EIGHT) if s["mechanic"] == "DA_Yunara19 hp"][0]
+src = status()
+uf = V.ROOT / src["file"]
+u = json.loads(uf.read_text(encoding="utf-8")); u["units"]["DA_Yunara19"]["stats"]["hp"]["status"] = "EDITED_ON_DISK"
+uf.write_text(json.dumps(u, indent=1), encoding="utf-8")
+no_reload = status()["status"]
+h1 = V.profile(FB.PROFILE)["sha256"]
+V.reload()
+print(json.dumps({"before": before, "cached": cached, "table": table, "original": src["status"],
+                  "no_reload": no_reload, "after_reload": status()["status"], "same_hash": h1 == V.profile(FB.PROFILE)["sha256"]}))
+"""
+
+
+def test_result_caches_and_the_evidence_table_follow_the_documents_actually_used(tmp_path):
+    """Catches (follow-up 3d): records() kept the board hash of a board edited on disk (the published hash table had
+    the new one); the evidence table read unit JSON from disk, reporting an edit the fights did not run."""
+    d = _run_copy(tmp_path, _F3D)
+    assert d["cached"] == d["table"] != d["before"]
+    assert d["no_reload"] == d["original"] != "EDITED_ON_DISK"
+    assert d["after_reload"] == "EDITED_ON_DISK" and not d["same_hash"]
+
+
+def test_one_operation_reads_each_board_file_once():
+    with V.pinned():
+        a = FB.load("eight_front_anchor")
+        a["units"].clear()  # a returned document is a private copy
+        b = FB.load("eight_front_anchor")
+        assert b["units"] and list(V.operation_boards().values())[0] == V._sha(FB.BOARDS / "eight_front_anchor.json")
+    assert V.operation_boards() == {}
 
 # ---- milestone 2, checkpoint 2: eight units ------------------------------------------------------------
 
