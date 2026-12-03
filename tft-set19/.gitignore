@@ -6,3 +6,4 @@ build/
 dist/
 out.json
 /corpus/
+/starts/examples/fixtures/*.seat[0-9].json

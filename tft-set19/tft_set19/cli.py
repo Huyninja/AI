@@ -20,7 +20,7 @@ from .report import render
 from .ruleset import RulesetError, load_ruleset
 from .scenario import ScenarioError, load_scenario
 from .combat import cli as combat_cli
-from . import advisor, episode_cli, launch_rounds, lobby_cli, observed, starts_cli
+from . import advisor, checkpoint_cli, episode_cli, launch_rounds, lobby_cli, observed, starts_cli
 from .lobby import LobbyError
 from .episode import EpisodeError
 
@@ -177,6 +177,7 @@ def build_parser() -> argparse.ArgumentParser:
     launch_rounds.add_parser(sub)
     lobby_cli.add_parser(sub)
     starts_cli.add_parser(sub)
+    checkpoint_cli.add_parser(sub)
     return p
 
 
@@ -193,7 +194,8 @@ def main(argv: list[str] | None = None) -> int:
     except (combat_cli.NotModeled, combat_cli.UnresolvedRule) as exc:
         print(f"not simulated: {exc}", file=sys.stderr)
         return 3
-    except (advisor.AdvisorError, EpisodeError, observed.ObservedError, LobbyError, starts_cli.S.StartError) as exc:
+    except (advisor.AdvisorError, EpisodeError, observed.ObservedError, LobbyError, starts_cli.S.StartError,
+            checkpoint_cli.P.CheckpointError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     except combat_cli.COMBAT_ERRORS as exc:
