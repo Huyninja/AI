@@ -262,18 +262,101 @@ def sample(out: Path) -> dict[str, Any]:
     return collect(starts, [0, 1], out, workers=1, log=None)
 
 
+LABELED_SPLITS = ("train", "validation")
+
+
+def split_starts(corpus: Path, split: str) -> tuple[list[dict[str, Any]], list[int]]:
+    """Start records and gameplay seeds for a labeled split of a materialized v3 corpus (checked against the
+    published lock). The blind split is inputs only and is refused."""
+    from . import starts_v3
+    if split not in LABELED_SPLITS:
+        raise ValueError(f"only {' and '.join(LABELED_SPLITS)} are collected; the blind split is inputs only")
+    starts_v3.verify(corpus)
+    lock = json.loads((Path(corpus) / "lock.json").read_text(encoding="utf-8"))
+    return starts_v3.collector_starts(corpus, split), list(lock["splits"][split]["gameplay_seeds"])
+
+
+def report(out: Path) -> dict[str, Any]:
+    """Coverage of a collected split: starts, checkpoints, distinct inputs, item exposure, masks, label spread."""
+    out = Path(out)
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    names = [f["name"] for f in D.feature_names()]
+    eq = names.index("item.equipped")
+    starts, vectors = set(), set()
+    n = {D.OPENING_STAGE: 0, D.REPLAN_STAGE: 0}
+    belt = {D.OPENING_STAGE: 0, D.REPLAN_STAGE: 0}
+    masked = {D.OPENING_STAGE: 0, D.REPLAN_STAGE: 0}
+    aliased = {D.OPENING_STAGE: 0, D.REPLAN_STAGE: 0}
+    illegal = {D.OPENING_STAGE: 0, D.REPLAN_STAGE: 0}
+    disagree = {D.OPENING_STAGE: 0, D.REPLAN_STAGE: 0}
+    single = {D.OPENING_STAGE: 0, D.REPLAN_STAGE: 0}
+    by_exposure: dict[str, dict[str, int]] = {}
+    for row, prov in iter_rows(out):
+        st = row["stage"]
+        n[st] += 1
+        starts.add(prov["start"])
+        vectors.add((st, tuple(row["x"]), tuple(row["mask"])))
+        belt[st] += int(row["x"][eq] == 1)
+        masked[st] += int(0 in row["mask"])
+        aliased[st] += int(bool(prov["alias_of"]))
+        illegal[st] += int(bool(prov["illegal"]))
+        labels = {v for v in row["alive"] if v is not None}
+        disagree[st] += int(len(labels) > 1)
+        single[st] += int(sum(row["mask"]) == 1)
+        e = by_exposure.setdefault(f"{prov['exposure']} {st}", {"rows": 0, "belt_equipped": 0})
+        e["rows"] += 1
+        e["belt_equipped"] += int(row["x"][eq] == 1)
+    eps = {"reached": 0, "early_exit": 0}
+    for e in m["shards"]:
+        doc = read_shard(out / e["path"])
+        for ep in doc["episodes"]:
+            eps["reached" if ep["status"] == "reached" else "early_exit"] += 1
+    t = m.get("timing") or {}
+    cases = m["starts_expected"] * len(m["seeds"])
+    pct = lambda a, b: round(100 * a / b, 1) if b else None  # noqa: E731
+    return {
+        "splits": m["splits"], "digest": m["digest"], "shards_complete": m["shards_complete"],
+        "missing": len(m["missing"]), "distinct_starts": len(starts), "seeds": len(m["seeds"]), "cases": cases,
+        "rows": n, "checkpoint_attempts": eps, "distinct_visible_vectors": len(vectors),
+        "belt_equipped_at_decision_pct": {k: pct(belt[k], n[k]) for k in n},
+        "rows_with_a_masked_action": masked, "rows_with_an_alias": aliased, "rows_with_an_illegal_action": illegal,
+        "rows_with_one_canonical_action": single,
+        "rows_where_canonical_actions_disagree_on_survival": {k: [disagree[k], pct(disagree[k], n[k])] for k in n},
+        "by_exposure": dict(sorted(by_exposure.items())),
+        "timing": t, "cases_per_cpu_second": round(cases / t["cpu_seconds"], 2) if t.get("cpu_seconds") else None,
+        "cases_per_wall_second": round(cases / t["wall_seconds"], 2) if t.get("wall_seconds") else None,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tft_set19.coach_collect_v3", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("schema", help="write coach_data_v3/schema.json and print its hash")
     s = sub.add_parser("sample", help="write the tiny example shard")
     s.add_argument("--out", type=Path, default=DATA_DIR / "sample")
+    c = sub.add_parser("collect", help="label one split of a materialized v3 corpus (restartable)")
+    c.add_argument("--corpus", type=Path, required=True, help="directory made by python -m tft_set19.starts_v3 --out")
+    c.add_argument("--split", choices=LABELED_SPLITS, required=True)
+    c.add_argument("--out", type=Path, required=True)
+    c.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    c.add_argument("--limit", type=int, help="first N starts only (smoke runs)")
+    c.add_argument("--quiet", action="store_true")
+    r = sub.add_parser("report", help="coverage summary of a collected split")
+    r.add_argument("out", type=Path)
     args = ap.parse_args(argv)
     if args.cmd == "schema":
         print(write_schema())
     elif args.cmd == "sample":
         m = sample(args.out)
         print(f"{m['totals']} manifest digest {m['digest']}")
+    elif args.cmd == "collect":
+        starts, seeds = split_starts(args.corpus, args.split)
+        m = collect(starts[:args.limit] if args.limit else starts, seeds, args.out, workers=args.workers,
+                    log=None if args.quiet else print)
+        print(f"{m['shards_complete']}/{m['starts_expected']} shards, {m['totals']}, missing {len(m['missing'])}; "
+              f"manifest digest {m['digest']}")
+    elif args.cmd == "report":
+        print(json.dumps(report(args.out), indent=1))
     return 0
 
 

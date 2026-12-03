@@ -31,14 +31,14 @@
   "two_stage_rollout.py": "98f95d1fc00a28c27fddbe183f3d5bc4ffed416c14ef185d15d3eb207d0d5020",
   "sim.py": "ca6e8077662a3eb14dbcea8aa6895a07ae41b0f9881b27573233c977d35606d7",
   "board.py": "f8606742f23a2f4f42a0835c90007387457b518144e7a3f5cb033ac476664767",
-  "coach_collect_v3.py": "67c1ac37bc40b43d680fe6a0f412d093272f9c7d4bc134eb01b014139a36a947"
+  "coach_collect_v3.py": "43b6a683c9b3d079bacbc056069d966b3821715e84c2887fff9d848d0dd3d27f"
  },
  "shards": [
   {
    "start": "dev-020",
    "split": "sample",
    "path": "shards/sample/dev-020.json.gz",
-   "sha256": "5edf955d212e398bc002e6396ff54387d521d065ac3f3161f00cc64b73962c0f",
+   "sha256": "aafe17bf09e4f06d56d88039ebfb0a87b2b8e177bcb18d9b1dbf1579d4687c9e",
    "rows": 6,
    "rows_4_5": 2,
    "rows_5_1": 4,
@@ -48,7 +48,7 @@
    "start": "dev-026",
    "split": "sample",
    "path": "shards/sample/dev-026.json.gz",
-   "sha256": "b15b1fb2efeb4eb957d82729d46465006cf169bf53197132cc36f34d806f2ed2",
+   "sha256": "a3a3a1235efd9fe04c854647d0c5b5b66141069a5bf86e3e8d762c4f52a07665",
    "rows": 6,
    "rows_4_5": 2,
    "rows_5_1": 4,
@@ -57,7 +57,7 @@
  ],
  "timing": {
   "wall_seconds": 1.2,
-  "cpu_seconds": 1.2
+  "cpu_seconds": 1.1
  },
- "digest": "adb2f95d359f8669d673a9c6457ee6cba88cdd7605298c28e8a9548069b31eda"
+ "digest": "ea439094f540452ddb190c9e113ac2777f44e441be8e2f0d74c7851d8dd4b6f4"
 }
