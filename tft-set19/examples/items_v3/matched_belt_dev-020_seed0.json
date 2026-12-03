@@ -1,0 +1,187 @@
+{
+ "schema": "tft-item-matched-replay/v1",
+ "fixture": "dev-020.json",
+ "seed": 0,
+ "coach_plan": [
+  "keep_later",
+  "DA_Karthus19"
+ ],
+ "profiles": [
+  "belt-v3",
+  "belt-v3-inert"
+ ],
+ "exposure": "start",
+ "equip": [
+  {
+   "stage": "4-5",
+   "seat": 0,
+   "type": "equip",
+   "location": "board",
+   "index": 1,
+   "champion": "DA_Taric19",
+   "star": 1,
+   "item": "DA_Component_GiantsBelt",
+   "auto": true
+  }
+ ],
+ "first_affected_fight": {
+  "stage": "4-5",
+  "round_index": 0,
+  "opponent": "seat 3",
+  "combat_seed": 0,
+  "combat_trial": 0
+ },
+ "first_fight_with_the_belt": "4-5",
+ "holder": "DA_Taric19 1*",
+ "actions_identical_through_that_round": true,
+ "first_differing_action_index": 100,
+ "first_differing_action_stage": "4-7",
+ "first_trace_difference": {
+  "event": 12,
+  "belt-v3": {
+   "t": 1.4286,
+   "kind": "damage",
+   "actor": "red:Neeko2*",
+   "target": "blue:Taric1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 63.0,
+   "post": 45.0,
+   "absorbed": 0.0,
+   "hp_after": 805.0
+  },
+  "belt-v3-inert": {
+   "t": 1.4286,
+   "kind": "damage",
+   "actor": "red:Neeko2*",
+   "target": "blue:Taric1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 63.0,
+   "post": 45.0,
+   "absorbed": 0.0,
+   "hp_after": 655.0
+  }
+ },
+ "first_behaviour_difference": {
+  "event": 116,
+  "belt-v3": {
+   "t": 10.0,
+   "kind": "cast_start",
+   "actor": "blue:Taric1*",
+   "ability": "Good Reverberations",
+   "resolves_at": 10.5,
+   "mana_after": 1.146
+  },
+  "belt-v3-inert": {
+   "t": 10.0,
+   "kind": "death",
+   "actor": "blue:Taric1*",
+   "killed_by": "red:Neeko2*",
+   "source": "attack"
+  }
+ },
+ "runs": [
+  {
+   "profile": "belt-v3",
+   "holder_starting_hp": 850.0,
+   "fight": {
+    "winner": "coach",
+    "duration": 18.6667,
+    "coach_units_left_stars": [
+     1
+    ],
+    "end_reason": "elimination",
+    "units": [
+     {
+      "unit": "blue:Taric1*",
+      "alive": false,
+      "hp": 0.0,
+      "max_hp": 850.0,
+      "died_at": 18.5714
+     },
+     {
+      "unit": "blue:Karthus1*",
+      "alive": true,
+      "hp": 550.0,
+      "max_hp": 550.0,
+      "died_at": null
+     },
+     {
+      "unit": "red:Taric1*",
+      "alive": false,
+      "hp": 0.0,
+      "max_hp": 700.0,
+      "died_at": 9.2308
+     },
+     {
+      "unit": "red:Neeko2*",
+      "alive": false,
+      "hp": 0.0,
+      "max_hp": 900.0,
+      "died_at": 18.6667
+     }
+    ]
+   },
+   "coach_hp_after_round": 44,
+   "coach_gold_after_round": 35,
+   "final": {
+    "alive": true,
+    "hp": 18,
+    "placement": null
+   }
+  },
+  {
+   "profile": "belt-v3-inert",
+   "holder_starting_hp": 700.0,
+   "fight": {
+    "winner": "opponent",
+    "duration": 21.5,
+    "coach_units_left_stars": [],
+    "end_reason": "elimination",
+    "units": [
+     {
+      "unit": "blue:Taric1*",
+      "alive": false,
+      "hp": 0.0,
+      "max_hp": 700.0,
+      "died_at": 10.0
+     },
+     {
+      "unit": "blue:Karthus1*",
+      "alive": false,
+      "hp": 0.0,
+      "max_hp": 550.0,
+      "died_at": 21.5
+     },
+     {
+      "unit": "red:Taric1*",
+      "alive": false,
+      "hp": 0.0,
+      "max_hp": 700.0,
+      "died_at": 9.2308
+     },
+     {
+      "unit": "red:Neeko2*",
+      "alive": true,
+      "hp": 298.4,
+      "max_hp": 900.0,
+      "died_at": null
+     }
+    ]
+   },
+   "coach_hp_after_round": 35,
+   "coach_gold_after_round": 33,
+   "final": {
+    "alive": false,
+    "hp": -2,
+    "placement": 5
+   }
+  }
+ ],
+ "replays_identical": true,
+ "fixtures": {
+  "belt-v3": "dev-020.belt-v3.json",
+  "belt-v3-inert": "dev-020.belt-v3-inert.json"
+ }
+}

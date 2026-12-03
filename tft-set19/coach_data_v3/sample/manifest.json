@@ -24,13 +24,13 @@
  "sources": {
   "coach_data_v3.py": "0ad9832988423164a47a000c39739376d55076a402b0795d31cd0082837a202a",
   "coach_lab.py": "a233bfffdd5c411785b1c0606bbadef40a02c44e55aca3c05694fa9081df156c",
-  "lobby.py": "b86df16c48637d80f34966938785ecd434dcb8d95a6e3ecd9056416c8cd62208",
+  "lobby.py": "695461f670cc5d21dda2668a0741cf5ec24703e26ce8bd792d6b824dd00e370c",
   "opponent_policies.py": "65ccce775b7bf7bdfbd83bc4b7865c8e6e1a0d1778852c36750bdf5de496e6f1",
   "paired_policy.py": "7e7307681cb2134ba7ad034478c9f3e18768f17049fbf8fe9c0f96f96dbb7424",
   "planning_checkpoint.py": "b945dca5204068243d89625e591f5855653f386b0c704098b1a1ff25530597c1",
   "two_stage_rollout.py": "98f95d1fc00a28c27fddbe183f3d5bc4ffed416c14ef185d15d3eb207d0d5020",
-  "sim.py": "42a948b98934ce19a3346ece0bd23db9cbfda59e0d0a1113da774a6c5ddf8da9",
-  "board.py": "5eb169c079c47de06c481520a481d5ecb387bd043f71d39a30f50527013ee4fc",
+  "sim.py": "ca6e8077662a3eb14dbcea8aa6895a07ae41b0f9881b27573233c977d35606d7",
+  "board.py": "f8606742f23a2f4f42a0835c90007387457b518144e7a3f5cb033ac476664767",
   "coach_collect_v3.py": "67c1ac37bc40b43d680fe6a0f412d093272f9c7d4bc134eb01b014139a36a947"
  },
  "shards": [
@@ -38,7 +38,7 @@
    "start": "dev-020",
    "split": "sample",
    "path": "shards/sample/dev-020.json.gz",
-   "sha256": "626de212856ef182be8a159b49741eefd4ecfafcf6da200713c6b19fc40854ae",
+   "sha256": "5edf955d212e398bc002e6396ff54387d521d065ac3f3161f00cc64b73962c0f",
    "rows": 6,
    "rows_4_5": 2,
    "rows_5_1": 4,
@@ -48,7 +48,7 @@
    "start": "dev-026",
    "split": "sample",
    "path": "shards/sample/dev-026.json.gz",
-   "sha256": "14c8bc5b3d1b3b5d36554cbf9c28a93c913961719c3ea0e72ef3a7990525e9cc",
+   "sha256": "b15b1fb2efeb4eb957d82729d46465006cf169bf53197132cc36f34d806f2ed2",
    "rows": 6,
    "rows_4_5": 2,
    "rows_5_1": 4,
@@ -59,5 +59,5 @@
   "wall_seconds": 1.2,
   "cpu_seconds": 1.2
  },
- "digest": "0785c5ceaeeee81d0858ad0a419e0675db8315024af5a98ccf60fa50584820c5"
+ "digest": "adb2f95d359f8669d673a9c6457ee6cba88cdd7605298c28e8a9548069b31eda"
 }

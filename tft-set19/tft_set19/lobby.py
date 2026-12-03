@@ -154,6 +154,19 @@ class LobbySpec:
     calendar_meta: dict[str, Any] | None = None   # None: legacy two-round fixture (no calendar)
     field_mode: str = "auto_lineup"
     scenario_outcomes: dict[str, Any] = dataclasses.field(default_factory=dict)
+    item_profile: dict[str, Any] | None = None    # None: parent rules (items are inert labels)
+    item_bench0: dict[int, list[str]] = dataclasses.field(default_factory=dict)
+
+
+ITEM_PROFILES_PATH = ROOT / "rulesets" / "item_profiles_v3.json"
+
+
+def item_profile(name: str) -> dict[str, Any]:
+    """A named opt-in item profile from rulesets/item_profiles_v3.json, with its id."""
+    doc = json.loads(ITEM_PROFILES_PATH.read_text(encoding="utf-8"))
+    if name not in doc["profiles"]:
+        raise LobbyError(f"unknown item profile {name!r}; known: {', '.join(sorted(doc['profiles']))}")
+    return {"id": name, **doc["profiles"][name]}
 
 
 def _load_calendar(doc: dict[str, Any], base: Path) -> tuple[list[RoundSpec], str, dict[str, Any] | None]:
@@ -268,6 +281,22 @@ def load_lobby(path: str | Path, patch: dict[str, Any] | None = None, *,
                 roles[role] = roles.get(role, 0) + int(h.get("count", 1))
                 if roles[role] > 1:
                     raise LobbyError(f"seat {s['seat']}: more than one {role} on the board")
+    profile = item_profile(doc["item_profile"]) if doc.get("item_profile") else None
+    item_bench0 = {}
+    for s in seats_doc:
+        bench = s.get("item_bench") or []
+        if not isinstance(bench, list) or not all(isinstance(x, str) for x in bench):
+            raise LobbyError(f"seat {s['seat']}: item_bench must be a list of item names")
+        if bench:
+            item_bench0[s["seat"]] = list(bench)
+        held = [h for h in s["holdings"] if int(h.get("items", 0) or 0)]
+        if held and profile is None:
+            continue  # parent rules: item counts on units are inert state
+        if profile is not None:
+            n = sum(int(h.get("count", 1)) * int(h.get("items", 0) or 0) for h in held)
+            if n > profile["max_equipped_per_seat"] or any(h["champion"] not in COMBAT_ROSTER for h in held):
+                raise LobbyError(f"seat {s['seat']}: at most {profile['max_equipped_per_seat']} equipped "
+                                 f"{profile['component']} per seat, on a combat roster unit")
     outcomes = dict(doc.get("scenario_outcomes") or {})
     for r in cal:
         if r.type in ("pve", "selection"):
@@ -284,7 +313,7 @@ def load_lobby(path: str | Path, patch: dict[str, Any] | None = None, *,
         rules={k: v["value"] for k, v in rules_doc["rules"].items()},
         rule_status={k: v["status"] for k, v in rules_doc["rules"].items()},
         assumptions=dict(doc.get("assumptions") or {}), calendar=cal, calendar_meta=meta, field_mode=field_mode,
-        scenario_outcomes=outcomes,
+        scenario_outcomes=outcomes, item_profile=profile, item_bench0=item_bench0,
     )
 
 
@@ -322,7 +351,7 @@ class Lobby:
             s.pool = self.pool
             self.sessions.append(s)
         self._share_tier_stock()
-        self.items: dict[int, list[str]] = {s.seat: [] for s in spec.seats}
+        self.items: dict[int, list[str]] = {s.seat: list(spec.item_bench0.get(s.seat, [])) for s in spec.seats}
         self.hp = {s.seat: s.hp for s in spec.seats}
         self.streak = {s.seat: dict(s.streak) for s in spec.seats}
         self.alive = {s.seat: True for s in spec.seats}
@@ -431,7 +460,7 @@ class Lobby:
                      and not (u["champion"] in KDA and u["star"] >= 3)]
             board.sort(key=lambda u: (COMBAT_ROSTER[u["champion"]]["role"] != "frontline",))
             return [{"champion": u["champion"], "star": u["star"], "row": COMBAT_ROSTER[u["champion"]]["hex"][0],
-                     "col": COMBAT_ROSTER[u["champion"]]["hex"][1]} for u in board]
+                     "col": COMBAT_ROSTER[u["champion"]]["hex"][1], **self._bonus(u)} for u in board]
         units = [u for u in self._units(seat) if u["champion"] in COMBAT_ROSTER]
         front = sorted((u for u in units if COMBAT_ROSTER[u["champion"]]["role"] == "frontline"),
                        key=lambda u: -u["star"])
@@ -441,11 +470,19 @@ class Lobby:
         out = []
         for u in (front[:1] + carries[:1]):
             row, col = COMBAT_ROSTER[u["champion"]]["hex"]
-            out.append({"champion": u["champion"], "star": u["star"], "row": row, "col": col})
+            out.append({"champion": u["champion"], "star": u["star"], "row": row, "col": col, **self._bonus(u)})
         return out
 
+    def _bonus(self, unit: dict[str, Any]) -> dict[str, Any]:
+        """The holder's combat bonus under the item profile (an empty dict under the parent rules)."""
+        prof = self.spec.item_profile
+        if not prof or not unit["items"]:
+            return {}
+        return {"item": prof["component"], "bonus_hp": prof["bonus"].get("hp", 0)}
+
     def _board(self, lineup: list[dict[str, Any]], name: str) -> Board:
-        return Board(name, [Placement(u["champion"], u["star"], u["row"], u["col"], f"{u['champion']}") for u in lineup])
+        return Board(name, [Placement(u["champion"], u["star"], u["row"], u["col"], f"{u['champion']}",
+                                      bonus_hp=u.get("bonus_hp", 0)) for u in lineup])
 
     def _player_state(self, seat: int) -> dict[str, Any]:
         """The seat's own visible state, with the same keys as the episode's player state."""
@@ -457,11 +494,69 @@ class Lobby:
                 "shop": [self._id(c) for c in s.shop], "shop_locked": s.locked,
                 "board": [u for u in units if u["location"] == "board"],
                 "bench": [u for u in units if u["location"] == "bench"], "bench_free": s.bench_free,
-                "item_bench": list(self.items[seat])}
+                "item_bench": list(self.items[seat]),
+                **({"equipment": self.equipment(seat)} if self.spec.item_profile else {})}
 
     def snapshot(self, seat: int) -> dict[str, Any]:
         """Diagnostic state for logs, saves and results (not given to policies)."""
         return {"seat": seat, **self._player_state(seat), "combat_lineup": self.lineup(seat)}
+
+    # ---- items (opt-in profile) -------------------------------------------
+    def _holder(self, seat: int) -> list | None:
+        """The unit holding the seat's pilot component (unit item count > 0), under an item profile."""
+        if not self.spec.item_profile:
+            return None
+        return next((u for u in self.sessions[seat].units if u[3] > 0), None)
+
+    def equipment(self, seat: int) -> dict[str, Any]:
+        """The seat's visible equipment state under the item profile (part of its own player view)."""
+        prof = self.spec.item_profile
+        comp = prof["component"]
+        h = self._holder(seat)
+        return {"profile": prof["id"], "component": comp, "loose": self.items[seat].count(comp),
+                "holder": None if h is None else {"champion": self.ids[h[0]], "star": h[1], "location": h[2]},
+                "bonus": dict(prof["bonus"]), "inert": sum(1 for x in self.items[seat] if x != comp)}
+
+    def _equip_actions(self, seat: int, snap: dict[str, Any]) -> list[dict[str, Any]]:
+        prof = self.spec.item_profile
+        if not prof or prof["component"] not in self.items[seat] or self._holder(seat) is not None:
+            return []
+        acts = []
+        for loc in ("board", "bench"):
+            for k, u in enumerate(snap[loc]):
+                if u["champion"] in COMBAT_ROSTER and not (u["champion"] in KDA and u["star"] >= 3) and not u["items"]:
+                    acts.append({"type": "equip", "location": loc, "index": k, "champion": u["champion"],
+                                 "star": u["star"], "item": prof["component"]})
+        return acts
+
+    def _maybe_auto_equip(self) -> None:
+        """Scenario policy of the item profile: when a seat takes its turn holding a loose pilot component and
+        no equipped one, equip it to the fielded frontline if there is one. Logged as an ordinary action with
+        ``auto``; the seat keeps its turn, pays nothing and no RNG is drawn."""
+        prof = self.spec.item_profile
+        if not prof or prof.get("auto_equip") != "fielded_frontline" or self.phase != "planning":
+            return
+        seat = self.acting_seat()
+        if seat is None:
+            return
+        snap = self.snapshot(seat)
+        for a in self._equip_actions(seat, snap):
+            if a["location"] == "board" and COMBAT_ROSTER[a["champion"]]["role"] == "frontline":
+                self._equip(seat, a, auto=True)
+                return
+
+    def _equip(self, seat: int, action: dict[str, Any], *, auto: bool = False) -> None:
+        a = self._match(seat, action)  # validates ownership, a loose copy and the recipient before any change
+        s = self.sessions[seat]
+        comp = self.spec.item_profile["component"]
+        pos = self._unit_pos(seat, a["location"], a["index"])
+        u = s.units[pos]
+        self.items[seat].remove(comp)
+        u[3] = 1
+        self.actions.append({"stage": self.stage, "seat": seat, **a, "champion": self.ids[u[0]], "star": u[1],
+                             "item": comp, **({"auto": True} if auto else {})})
+        self._log(seat, "planning", "equip", 0, item=comp, champion=self.ids[u[0]], star=u[1], location=u[2],
+                  auto=auto)
 
     def acting_seat(self) -> int | None:
         if self.phase != "planning" or not self.turn_order:
@@ -490,7 +585,9 @@ class Lobby:
                           "fits": place, "buyable": s.gold >= cp.price[c] and place,
                           "combines_on_buy": cp.combine_free and sum(1 for u in s.units if u[0] == c and u[1] == 1) >= 2})
         obs["shop_slots"] = slots
-        obs["fielded_board"] = [dataclasses.asdict(p) for p in self._board(self.lineup(seat), "fielded").units]
+        obs["fielded_board"] = [{k: v for k, v in dataclasses.asdict(p).items()
+                                 if k != "bonus_hp" or self.spec.item_profile}
+                                for p in self._board(self.lineup(seat), "fielded").units]
         obs["legal_actions"] = self.legal_actions(seat)
         return obs
 
@@ -513,6 +610,7 @@ class Lobby:
         acts.append({"type": "unlock"} if s.locked else {"type": "lock"})
         if self.spec.field_mode == "fielded":
             acts.extend(self._field_actions(seat, snap))
+        acts.extend(self._equip_actions(seat, snap))
         return acts
 
     def _field_actions(self, seat: int, snap: dict[str, Any]) -> list[dict[str, Any]]:
@@ -536,7 +634,8 @@ class Lobby:
                 acts.append({"type": "bench", "index": k, "champion": u["champion"], "star": u["star"]})
         return acts
 
-    IDENTIFYING = {"buy": ("slot",), "sell": ("location", "index"), "field": ("index",), "bench": ("index",)}
+    IDENTIFYING = {"buy": ("slot",), "sell": ("location", "index"), "field": ("index",), "bench": ("index",),
+                   "equip": ("location", "index")}
 
     def _match(self, seat: int, action: dict[str, Any]) -> dict[str, Any]:
         """The logged form of a legal action. Identifying keys select it; extra keys (champion, star) must agree."""
@@ -574,12 +673,16 @@ class Lobby:
         if self.calendar_mode:
             entry = {"stage": self.stage, "type": self.round_spec.type, **{k: v for k, v in entry.items() if k != "stage"}}
         self.rounds_log.append(entry)
+        self._maybe_auto_equip()
 
     def step(self, action: dict[str, Any], seat: int | None = None) -> None:
         """Apply one action for the acting seat (the coach, when called from outside)."""
         seat = self.acting_seat() if seat is None else seat
         if self.phase != "planning" or seat != self.acting_seat():
             raise LobbyError(f"seat {seat} cannot act now (acting: {self.acting_seat()}, phase {self.phase})")
+        if action.get("type") == "equip":
+            self._equip(seat, action)  # keeps the turn: no planning-action count, no gold, no RNG
+            return
         a = self._match(seat, action)
         self.planning_actions[seat] += 1
         if self.planning_actions[seat] > MAX_ACTIONS_PER_PLANNING:
@@ -598,9 +701,13 @@ class Lobby:
                       stars_after=sorted(u[1] for u in s.units if u[0] == c))
         elif t == "sell":
             pos = self._unit_pos(seat, a["location"], a["index"])
-            champ, star = s.units[pos][0], s.units[pos][1]
+            champ, star, held = s.units[pos][0], s.units[pos][1], s.units[pos][3]
             refund = s.sell_unit(pos)
             self._log(seat, "planning", "sell", refund, champion=self.ids[champ], star=star, copies_returned=3 ** (star - 1))
+            if held and self.spec.item_profile:  # the holder departs: its component returns to the item bench
+                self.items[seat].append(self.spec.item_profile["component"])
+                self._log(seat, "planning", "unequip", 0, item=self.spec.item_profile["component"],
+                          champion=self.ids[champ], star=star, reason="holder sold")
         elif t == "buy_xp":
             lv, xp = s.level, s.xp
             s.gold -= cp.xp_cost
@@ -638,6 +745,7 @@ class Lobby:
                 self._resolve_round()
         else:
             self.turn_idx = (self.turn_idx + 1) % len(self.turn_order)
+        self._maybe_auto_equip()
 
     def _skip_turn(self, seat: int, note: str) -> None:
         """Counterfactual analysis only: the seat uses its turn without acting (not a player action)."""
@@ -645,6 +753,7 @@ class Lobby:
             raise LobbyError(f"seat {seat} cannot skip now")
         self.actions.append({"stage": self.stage, "seat": seat, "type": "skip", "note": note})
         self.turn_idx = (self.turn_idx + 1) % len(self.turn_order)
+        self._maybe_auto_equip()
 
     def advance(self) -> int | None:
         """Run scripted seats until the coach must act (returns the coach seat) or the lobby ends (None)."""
@@ -1031,6 +1140,10 @@ def replay(spec: LobbySpec, seed: int, actions: list[dict[str, Any]],
     """Rebuild a lobby from its full action log. Scripted actions are re-derived and must match the log."""
     lb = Lobby(spec, seed, overrides=overrides)
     for k, a in enumerate(actions):
+        if a.get("auto"):  # the item profile's automatic equip: the lobby re-creates it and it must agree
+            if k >= len(lb.actions) or lb.actions[k] != a:
+                raise LobbyError(f"replay diverged at action {k}: automatic {a} was not re-created")
+            continue
         seat = lb.acting_seat()
         if seat is None or a["seat"] != seat or a["stage"] != lb.stage:
             raise LobbyError(f"replay diverged at action {k}: log says seat {a['seat']} at {a['stage']}, "
@@ -1065,6 +1178,10 @@ def replay_log(spec: LobbySpec, seed: int, actions: list[dict[str, Any]], *, cap
     """Apply a logged action sequence as given (no policy re-derivation). Each action must still be legal."""
     lb = Lobby(spec, seed, overrides=overrides, capture_draws=capture_draws)
     for k, a in enumerate(actions):
+        if a.get("auto"):
+            if k >= len(lb.actions) or lb.actions[k] != a:
+                raise LobbyError(f"log action {k}: automatic {a} was not re-created")
+            continue
         if lb.acting_seat() != a["seat"] or lb.stage != a["stage"]:
             raise LobbyError(f"log action {k} is for seat {a['seat']} at {a['stage']}, but seat {lb.acting_seat()} "
                              f"acts at {lb.stage}")

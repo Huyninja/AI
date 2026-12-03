@@ -1,0 +1,26 @@
+{
+ "schema": "tft-item-profiles/v1",
+ "note": "Opt-in item profiles for lobby fixtures (fixture key 'item_profile'). A fixture without the key runs the parent rules: items are inert labels on the item bench.",
+ "profiles": {
+  "belt-v3": {
+   "component": "DA_Component_GiantsBelt",
+   "bonus": {"hp": 150},
+   "status": "sourced, medium confidence",
+   "source": "research/items-19.1/giants_belt_source.json",
+   "holders": "combat roster units (Taric, Ahri, Karthus, Neeko); K/DA 3-star excluded",
+   "max_equipped_per_seat": 1,
+   "auto_equip": "fielded_frontline",
+   "description": "One pilot Giant's Belt per seat. At a seat's first turn with a loose pilot Belt, no equipped Belt and a fielded frontline, the lobby equips it to that frontline: the seat keeps its turn, pays nothing and no RNG is drawn. The holder gains flat HP when combat starts, on the board only. Other loot, including generic 'Giant's Belt' labels, stays inert."
+  },
+  "belt-v3-inert": {
+   "component": "DA_Component_GiantsBelt",
+   "bonus": {"hp": 0},
+   "status": "matched control",
+   "source": "research/items-19.1/giants_belt_source.json",
+   "holders": "combat roster units (Taric, Ahri, Karthus, Neeko); K/DA 3-star excluded",
+   "max_equipped_per_seat": 1,
+   "auto_equip": "fielded_frontline",
+   "description": "Identical give and equip as belt-v3; the Belt adds nothing in combat."
+  }
+ }
+}

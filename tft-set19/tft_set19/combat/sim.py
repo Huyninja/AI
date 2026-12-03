@@ -154,6 +154,8 @@ class Fight:
                 if tpl.ability_kind not in ABILITIES:
                     raise NotModeled(f"{p.champion}: ability kind {tpl.ability_kind!r} is not implemented")
                 st = _scaled(tpl, p.star, rules)
+                if p.bonus_hp:  # an item's flat HP: added once, after star scaling, to current and maximum HP
+                    st["hp"] = st["hp"] + p.bonus_hp
                 pos = to_global(team, p.row, p.col)
                 material = f"tft-set19-combat|{seed}|{trial}|{team}|{p.row}|{p.col}"
                 f = Fighter(
