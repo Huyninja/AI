@@ -1,0 +1,418 @@
+{
+ "schema": "tft-combat-flex-profiles/v2",
+ "patch": "19.1",
+ "note": "Opt-in flex-v2 profiles (tft_set19.combat.flex2, tft_set19.four_unit_v2). Each profile is 'defaults' with its 'set' paths applied. The v1 file combatdata/set19_flex.json and its replays are unchanged.",
+ "evidence": "research/evidence/set19_evidence_2026-12-03.json",
+ "status_legend": {
+  "documented": "stated in a bundled Riot source",
+  "observed": "measured from a saved recording",
+  "build_transcription": "community reading of build 19.1.0.6056524",
+  "inference": "derived from a related field",
+  "assumption": "simulator choice with no evidence",
+  "missing": "no evidence"
+ },
+ "defaults": {
+  "timing_profile": "live",
+  "unit_files": [
+   "combatdata/set19_units.json",
+   "combatdata/set19_units_experimental_v2.json"
+  ],
+  "roster": [
+   "DA_Taric19",
+   "DA_19_Ahri",
+   "DA_Karthus19",
+   "DA_Neeko19",
+   "DA_Annie19",
+   "DA_Yunara19"
+  ],
+  "excluded": {
+   "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved"
+  },
+  "rules": {
+   "occupancy": {
+    "status": "assumption",
+    "value": "one unit per hex; a stepping unit holds its origin and reserves its destination until it arrives"
+   },
+   "targeting": {
+    "status": "documented",
+    "value": "nearest enemy by hex distance, equal distance broken by role (Tank first, Assassin last); keep the target until it dies",
+    "evidence": "Riot 15.1 notes: Tank first, then the middle role group, then Assassin"
+   },
+   "target_tie": {
+    "status": "assumption",
+    "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"
+   },
+   "unreachable_target": {
+    "status": "assumption",
+    "value": "if no free path reaches a hex within range of the target, switch to the nearest reachable enemy (logged 'unreachable'); if none is reachable, wait"
+   },
+   "movement": {
+    "status": "assumption",
+    "value": "one adjacent free hex per step along a shortest free path to any free hex within range of the target; prefer the step nearer the target, then an initiative draw"
+   },
+   "step_seconds": {
+    "status": "assumption",
+    "value": 0.5,
+    "note": "the published v1 replay value; the observed alternative is 1/3 s/hex",
+    "observed_alternative": {
+     "value": 0.3333333333333333,
+     "status": "observed",
+     "bounds": [
+      0.3167,
+      0.35
+     ],
+     "evidence": "research/evidence/set19_evidence_2026-12-03.json#items.movement"
+    }
+   },
+   "attack_timer_while_moving": {
+    "status": "assumption",
+    "value": "keeps running; attacks happen only from the current hex and within range"
+   },
+   "spell_range": {
+    "status": "assumption",
+    "value": "a spell that needs a target starts only when the target is in range; self-cast spells start anywhere"
+   },
+   "waiting": {
+    "status": "assumption",
+    "value": "a blocked unit retries only after the occupancy changes (an arrival or a death)"
+   },
+   "simultaneous_events": {
+    "status": "assumption",
+    "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"
+   },
+   "initiative_stream": {
+    "status": "assumption",
+    "value": "sha256('tft-set19-flex-initiative|<seed>|<trial>'), separate from the crit streams keyed by side and starting hex"
+   },
+   "time_limit": {
+    "status": "assumption",
+    "value": "60 s from combatdata/set19_rules.json; a timeout and a stalemate (every unit waiting) are unresolved"
+   },
+   "first_move_delay": {
+    "status": "missing",
+    "value": 0.0,
+    "unit": "s",
+    "note": "not separated in the single observed walk; 0 by assumption"
+   },
+   "dash": {
+    "status": "missing",
+    "value": null,
+    "note": "no supported unit dashes"
+   },
+   "speed_buffs": {
+    "status": "missing",
+    "value": null,
+    "note": "Ahri's flow state 'moves faster' has no magnitude; not applied"
+   },
+   "order_mode": {
+    "status": "assumption",
+    "value": "sequential",
+    "alternative": "simultaneous_damage: a unit killed at time t still resolves its own attacks, impacts and cast ends at t",
+    "evidence": "no 19.1 source gives the server order (evidence-2026-12-03 items.event_order)"
+   },
+   "burn": {
+    "status": "assumption",
+    "value": "four_complete_ticks",
+    "note": "one tick per second, first at +1 s; reapplication restarts; one burn per target, larger magnitude kept; burn is true damage, absorbed by shields, and grants damage-taken mana like any damage"
+   },
+   "durability": {
+    "status": "assumption",
+    "value": {
+     "curve": "linear_missing_hp",
+     "sampling": "before_hit",
+     "order": "after armor/MR, before shields"
+    }
+   }
+  },
+  "annie": {
+   "debuffs": false,
+   "cone_geometry": "near_target_v1",
+   "cone_sample": "resolve",
+   "status": {
+    "debuffs": "Burn 1% max HP true per tick (build_transcription), Wound 33% (inference)",
+    "cone_geometry": "missing: every candidate is an assumption",
+    "cone_sample": "missing"
+   }
+  },
+  "cone_geometries": {
+   "near_target_v1": {
+    "kind": "near_target",
+    "radius": 1,
+    "length": 2,
+    "status": "assumption",
+    "note": "v1 approximation: the target plus enemies adjacent to it and within 2 hexes of Annie"
+   },
+   "sector60_d2_inclusive": {
+    "kind": "sector",
+    "angle": 60,
+    "depth": 2,
+    "edges": "inclusive",
+    "status": "assumption"
+   },
+   "sector60_d2_exclusive": {
+    "kind": "sector",
+    "angle": 60,
+    "depth": 2,
+    "edges": "exclusive",
+    "status": "assumption"
+   },
+   "sector120_d2_inclusive": {
+    "kind": "sector",
+    "angle": 120,
+    "depth": 2,
+    "edges": "inclusive",
+    "status": "assumption"
+   },
+   "sector60_d3_inclusive": {
+    "kind": "sector",
+    "angle": 60,
+    "depth": 3,
+    "edges": "inclusive",
+    "status": "assumption"
+   }
+  },
+  "traits": {
+   "mode": "legacy",
+   "catalog": "combatdata/set19_traits_v2.json",
+   "unknown_breakpoint_max_units": 1,
+   "legacy_effects": {
+    "Arcanist": {
+     "breakpoint": 2,
+     "counts": "units",
+     "recipients": "trait_members",
+     "stat": "ap",
+     "amount": 20,
+     "enabled": true,
+     "status": "the v1 experimental value, kept only for the matched control"
+    }
+   },
+   "implementations": {
+    "DA_Arcanist19": {
+     "kind": "stat_tiers",
+     "formula": "additive",
+     "enabled": true,
+     "tiers": [
+      {
+       "count": 2,
+       "team": {
+        "ap": 12
+       },
+       "members": {
+        "ap": 25
+       }
+      },
+      {
+       "count": 4,
+       "team": {
+        "ap": 18
+       },
+       "members": {
+        "ap": 50
+       }
+      },
+      {
+       "count": 6,
+       "team": {
+        "ap": 30
+       },
+       "members": {
+        "ap": 75
+       }
+      }
+     ],
+     "status": {
+      "tiers": "build_transcription (evidence-2026-12-03 items.arcanist)",
+      "member_value": "listed total, not team plus member",
+      "formula": "assumption: additive AP points (identical to multiplicative at 100 AP)",
+      "recipients": "team amounts to every non-member ally, member amounts to every fielded member copy",
+      "timing": "assumption: once at combat start",
+      "mixed_source_stacking": "assumption: additive"
+     }
+    },
+    "DA_Juggernaut19": {
+     "kind": "durability_tiers",
+     "enabled": true,
+     "tiers": [
+      {
+       "count": 2,
+       "range": [
+        0.18,
+        0.25
+       ],
+       "max_at": 1.0
+      },
+      {
+       "count": 4,
+       "range": [
+        0.28,
+        0.35
+       ],
+       "max_at": 1.0
+      },
+      {
+       "count": 6,
+       "range": [
+        0.35,
+        0.48
+       ],
+       "max_at": 1.0
+      }
+     ],
+     "status": {
+      "tiers": "build_transcription",
+      "curve": "assumption: linear in missing HP, maximum at 0 HP",
+      "sampling": "assumption: HP before the hit"
+     }
+    },
+    "DA_IonicSpark19": {
+     "kind": "refuse_active",
+     "missing": {
+      "3": "tier3.gift_recipient_selection",
+      "5": "tier5.gift_recipient_selection",
+      "7": "tier7.reward_tables"
+     },
+     "status": "thresholds 3/5/7 build_transcription; members Annie, Elise, Yunara (Riot); prismatic 10 quest-gated, not modelled"
+    }
+   }
+  },
+  "strict": false,
+  "comparison_fixture": {
+   "status": "fixture: the published PR #9 comparison, not a Set 19 rule and never a lobby action mask",
+   "units": 4,
+   "level": 4,
+   "stars": {
+    "allowed": [
+     1,
+     2
+    ],
+    "max_two_star_units": 2
+   },
+   "belt": {
+    "item": "DA_Component_GiantsBelt",
+    "profile": "belt-v3",
+    "max_per_board": 1
+   },
+   "unit_gold_ceiling": 17,
+   "gold": "cost x 3^(star-1) per fielded copy"
+  }
+ },
+ "profiles": {
+  "flex-v2-x-none": {
+   "purpose": "control: v1 experimental parameters through the v2 engine; must reproduce flex-v1-experimental",
+   "set": {}
+  },
+  "flex-v2-x-movement": {
+   "purpose": "one change: 1/3 s per hex",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333
+   }
+  },
+  "flex-v2-x-annie": {
+   "purpose": "one change: Annie Burn and Wound",
+   "set": {
+    "annie.debuffs": true
+   }
+  },
+  "flex-v2-x-arcanist": {
+   "purpose": "one change: catalog traits with the corrected Arcanist (12/25% at 2)",
+   "set": {
+    "traits.mode": "catalog"
+   }
+  },
+  "flex-v2-x-arcanist-off": {
+   "purpose": "one change: catalog traits with Arcanist counted but not applied",
+   "set": {
+    "traits.mode": "catalog",
+    "traits.implementations.DA_Arcanist19.enabled": false
+   }
+  },
+  "flex-v2-x-order": {
+   "purpose": "one change: the simultaneous-damage alternative",
+   "set": {
+    "rules.order_mode.value": "simultaneous_damage"
+   }
+  },
+  "flex-v2-x-cone-sample": {
+   "purpose": "one change: cone positions read at cast start",
+   "set": {
+    "annie.cone_sample": "cast_start"
+   }
+  },
+  "flex-v2-x-cone-sector60_d2_inclusive": {
+   "purpose": "one change: cone geometry sector60_d2_inclusive",
+   "set": {
+    "annie.cone_geometry": "sector60_d2_inclusive"
+   }
+  },
+  "flex-v2-x-cone-sector60_d2_exclusive": {
+   "purpose": "one change: cone geometry sector60_d2_exclusive",
+   "set": {
+    "annie.cone_geometry": "sector60_d2_exclusive"
+   }
+  },
+  "flex-v2-x-cone-sector120_d2_inclusive": {
+   "purpose": "one change: cone geometry sector120_d2_inclusive",
+   "set": {
+    "annie.cone_geometry": "sector120_d2_inclusive"
+   }
+  },
+  "flex-v2-x-cone-sector60_d3_inclusive": {
+   "purpose": "one change: cone geometry sector60_d3_inclusive",
+   "set": {
+    "annie.cone_geometry": "sector60_d3_inclusive"
+   }
+  },
+  "flex-v2-experimental": {
+   "purpose": "combined corrections: 1/3 s per hex, Annie Burn/Wound, catalog traits (corrected Arcanist, Juggernaut, Ionic Spark thresholds)",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog"
+   }
+  },
+  "flex-v2-experimental-arcanist-off": {
+   "purpose": "matched control for flex-v2-experimental: Arcanist counted, not applied",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "traits.implementations.DA_Arcanist19.enabled": false
+   }
+  },
+  "flex-v2-experimental-step050": {
+   "purpose": "flex-v2-experimental with the published 0.5 s per hex",
+   "set": {
+    "rules.step_seconds.value": 0.5,
+    "annie.debuffs": true,
+    "traits.mode": "catalog"
+   }
+  },
+  "flex-v2-experimental-simultaneous": {
+   "purpose": "flex-v2-experimental with the simultaneous-damage alternative",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "rules.order_mode.value": "simultaneous_damage"
+   }
+  },
+  "flex-v2-strict": {
+   "purpose": "flex-v2-experimental values; any missing or inferred field the fight reaches is returned as unsupported",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "strict": true
+   }
+  },
+  "flex-v2-open": {
+   "purpose": "flex-v2-experimental without the comparison fixture: any legal formation, no gold, star or Belt allowance",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "comparison_fixture": null
+   }
+  }
+ }
+}

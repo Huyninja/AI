@@ -1,0 +1,27 @@
+{
+ "name": "hex_claim",
+ "description": "Blue Taric 1★ and red Annie 1★ stand two hexes apart in a straight line, so the single hex between them is the only first step that puts either in range. Both step at t=0; the initiative permutation decides who reserves it.",
+ "blue": {
+  "name": "blue-taric",
+  "units": [
+   {
+    "champion": "DA_Taric19",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   }
+  ]
+ },
+ "red": {
+  "name": "red-annie",
+  "units": [
+   {
+    "champion": "DA_Annie19",
+    "star": 1,
+    "row": 1,
+    "col": 3
+   }
+  ]
+ },
+ "setup": {}
+}

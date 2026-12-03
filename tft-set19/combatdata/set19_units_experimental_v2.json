@@ -1,0 +1,322 @@
+{
+ "schema": "tft-combat-units/v1",
+ "patch": "19.1",
+ "note": "Experimental overlay for the flex-v2 profiles only. Never loaded by the legacy engine, the 2v2 tournament, the lobby or any v1 profile. Annie gains Burn/Wound parameters (evidence-2026-12-03); Yunara comes from the two bundled extracts.",
+ "sources": {
+  "wiki": "research/combat-19.1/wiki_unitdata_set19_extract.json (League of Legends Wiki Module:TFTUnitData/data, revision 4098926)",
+  "opgg": "research/combat-19.1/opgg_set19_extract.json (op.gg/tft/set/19, embedded champion records)",
+  "ddragon": "research/riot-16.23.1/tft-champion.json (DA_Annie19: cost 2)",
+  "conflict_note": "research/COMBAT_SOURCES_19_1.md: 'the wiki also contradicts OP.GG on some ability values (for example, Annie's damage repeats her shield values)'",
+  "evidence": "research/evidence/set19_evidence_2026-12-03.json"
+ },
+ "units": {
+  "DA_Annie19": {
+   "name": "Annie",
+   "cost": 2,
+   "cost_sources": {
+    "ddragon": 2,
+    "opgg": 2,
+    "wiki_tier": 2
+   },
+   "traits": {
+    "value": [
+     "Ionic Spark",
+     "Arcanist",
+     "Juggernaut"
+    ],
+    "status": "agree",
+    "wiki": {
+     "origin": [
+      "Ionic Spark"
+     ],
+     "class": [
+      "Arcanist",
+      "Juggernaut"
+     ]
+    },
+    "opgg": [
+     "Ionic Spark",
+     "Arcanist",
+     "Juggernaut"
+    ]
+   },
+   "role": {
+    "value": "Magic Tank",
+    "status": "single_source",
+    "wiki": "Magic Tank",
+    "opgg": null
+   },
+   "stats": {
+    "hp": {
+     "value": 900,
+     "status": "agree",
+     "wiki": 900,
+     "opgg": 900
+    },
+    "ad": {
+     "value": 50,
+     "status": "single_source",
+     "wiki": 50,
+     "opgg": null
+    },
+    "attack_speed": {
+     "value": 0.6,
+     "status": "agree",
+     "wiki": 0.6,
+     "opgg": 0.6
+    },
+    "armor": {
+     "value": 45,
+     "status": "agree",
+     "wiki": 45,
+     "opgg": 45
+    },
+    "mr": {
+     "value": 45,
+     "status": "agree",
+     "wiki": 45,
+     "opgg": 45
+    },
+    "range": {
+     "value": 1,
+     "status": "single_source",
+     "wiki": 1,
+     "opgg": null,
+     "note": "wiki behavior 'Melee'"
+    },
+    "mana_start": {
+     "value": 20,
+     "status": "agree",
+     "wiki": 20,
+     "opgg": 20
+    },
+    "mana_max": {
+     "value": 80,
+     "status": "agree",
+     "wiki": 80,
+     "opgg": 80
+    }
+   },
+   "ability": {
+    "name": "We DID Start the Fire",
+    "kind": "annie_v2",
+    "status": "experimental (cone shape missing; burn tick schedule missing; wound inferred)",
+    "text": {
+     "wiki": "Gain 325/375/525 (AP) Shield for 4 seconds. Unleash a cone of fire, dealing 325/375/525 (AP) magic damage to enemies. 1% Burn and Wound them for 4 seconds.",
+     "opgg": "Gain 325/375/525 (AP) Shield for 4 seconds. Unleash a cone of fire, dealing 80/120/180 (AP) magic damage to enemies. 1% Burn and Wound them for 4 seconds."
+    },
+    "fields": {
+     "shield": {
+      "status": "agree",
+      "value": [
+       325,
+       375,
+       525
+      ]
+     },
+     "shield_duration": {
+      "status": "agree",
+      "value": 4.0
+     },
+     "cone_damage": {
+      "status": "build_transcription",
+      "value": [
+       80,
+       120,
+       180
+      ],
+      "alternatives": [
+       [
+        325,
+        375,
+        525
+       ]
+      ],
+      "note": "80/120/180 at 100 AP before mitigation (OP.GG, tft.ninja and the separately named tftraits Target Damage field; may share one upstream source). The wiki extract repeats the shield triplet: recorded conflict.",
+      "evidence": "research/evidence/set19_evidence_2026-12-03.json#items.annie.fields.cone_damage"
+     },
+     "cone_shape": {
+      "status": "missing",
+      "value": "profile switch cone_geometry",
+      "choice": "near_target_v1 (named approximation: the target plus enemies adjacent to it and within 2 hexes of Annie) unless a profile selects another candidate shape"
+     },
+     "burn": {
+      "status": "build_transcription",
+      "value": 0.01,
+      "unit": "fraction of target maximum HP, true damage per tick",
+      "seconds": 4.0,
+      "semantics": "Tango keyword, same build",
+      "tick_schedule": {
+       "status": "missing",
+       "assumption": "four complete ticks at +1..+4 s; repeat application restarts; one burn per target, larger magnitude kept"
+      }
+     },
+     "wound": {
+      "status": "inference",
+      "value": 0.33,
+      "seconds": 4.0,
+      "note": "Annie's tooltip omits the percentage; 33% is Tango's Wound for the same keyword"
+     }
+    },
+    "params": {
+     "shield": [
+      325,
+      375,
+      525
+     ],
+     "duration": 4.0,
+     "cone_damage": [
+      80,
+      120,
+      180
+     ],
+     "cone_length_hexes": 2,
+     "cone_radius_hexes": 1,
+     "burn_fraction": 0.01,
+     "burn_seconds": 4.0,
+     "wound_fraction": 0.33,
+     "wound_seconds": 4.0,
+     "wound_status": "inference"
+    }
+   }
+  },
+  "DA_Yunara19": {
+   "name": "Yunara",
+   "cost": 1,
+   "cost_sources": {
+    "ddragon": 1,
+    "opgg": 1,
+    "wiki_tier": 1
+   },
+   "traits": {
+    "value": [
+     "Ionic Spark",
+     "Swiftstriker"
+    ],
+    "status": "agree",
+    "wiki": {
+     "origin": [
+      "Ionic Spark"
+     ],
+     "class": [
+      "Swiftstriker"
+     ]
+    },
+    "opgg": [
+     "Ionic Spark",
+     "Swiftstriker"
+    ]
+   },
+   "role": {
+    "value": "Attack Marksman",
+    "status": "single_source",
+    "wiki": "Attack Marksman",
+    "opgg": null
+   },
+   "stats": {
+    "hp": {
+     "value": 500,
+     "status": "agree",
+     "wiki": 500,
+     "opgg": 500
+    },
+    "ad": {
+     "value": 50,
+     "status": "single_source",
+     "wiki": 50,
+     "opgg": null
+    },
+    "attack_speed": {
+     "value": 0.7,
+     "status": "agree",
+     "wiki": 0.7,
+     "opgg": 0.7
+    },
+    "armor": {
+     "value": 25,
+     "status": "agree",
+     "wiki": 25,
+     "opgg": 25
+    },
+    "mr": {
+     "value": 25,
+     "status": "agree",
+     "wiki": 25,
+     "opgg": 25
+    },
+    "range": {
+     "value": 4,
+     "status": "agree",
+     "wiki": 4,
+     "opgg": 4
+    },
+    "mana_start": {
+     "value": 50,
+     "status": "agree",
+     "wiki": 50,
+     "opgg": 50
+    },
+    "mana_max": {
+     "value": 80,
+     "status": "agree",
+     "wiki": 80,
+     "opgg": 80
+    }
+   },
+   "ability": {
+    "name": "Cultivation of Teen Spirit",
+    "kind": "yunara_v2",
+    "status": "experimental",
+    "text": {
+     "wiki": "For the rest of combat, attacks fire an additional orb that deals (13/20/30% AD + 3/5/7% AP) physical damage.",
+     "opgg": "For the rest of combat, attacks fire an additional orb that deals 17/26/40 (AD)(AP) physical damage."
+    },
+    "fields": {
+     "orb_damage": {
+      "status": "conflict",
+      "value": {
+       "ad": [
+        0.13,
+        0.2,
+        0.3
+       ],
+       "ap": [
+        3,
+        5,
+        7
+       ]
+      },
+      "alternatives": [
+       [
+        17,
+        26,
+        40
+       ]
+      ],
+      "choice": "experimental: the wiki's two explicit components"
+     },
+     "orb_target": {
+      "status": "missing",
+      "choice": "the attack's target, if it survived the attack"
+     },
+     "recast": {
+      "status": "missing",
+      "choice": "a second cast changes nothing"
+     }
+    },
+    "params": {
+     "orb_ad": [
+      0.13,
+      0.2,
+      0.3
+     ],
+     "orb_ap": [
+      3,
+      5,
+      7
+     ]
+    }
+   }
+  }
+ }
+}

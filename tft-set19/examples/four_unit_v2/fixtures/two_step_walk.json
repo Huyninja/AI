@@ -1,0 +1,7 @@
+{
+ "name": "two_step_walk",
+ "description": "Blue Taric 1★ is three hexes from red Karthus 1★ (range 4, stays put) and walks two unobstructed steps into range.",
+ "blue": {"name": "blue-taric", "units": [{"champion": "DA_Taric19", "star": 1, "row": 2, "col": 4}]},
+ "red": {"name": "red-karthus", "units": [{"champion": "DA_Karthus19", "star": 1, "row": 2, "col": 4}]},
+ "setup": {}
+}

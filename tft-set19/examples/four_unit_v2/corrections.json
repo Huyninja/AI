@@ -1,0 +1,8387 @@
+{
+ "schema": "tft-four-unit-corrections/v1",
+ "evidence": "research/evidence/set19_evidence_2026-12-03.json",
+ "seeds": [
+  940000,
+  940063
+ ],
+ "control": "flex-v2-x-none",
+ "combined": "flex-v2-experimental",
+ "hashes": {
+  "v1": {
+   "flex-v1": "09fabf3ec9eb0ebf7b63ecaa2fd66d96cc9bec8e9d4441ef278e303d0ef7eb8d",
+   "flex-v1-experimental": "d7f2b4702d663d73492d5fa13f2d61b70e6d3731d3d94fe1bff56f740f440649",
+   "flex-v1-experimental-arcanist-off": "295eba896d2e62f65354a9cfbb2cc526ea58005a6cb10aa9c2f5309c532d7cc7"
+  },
+  "v2": {
+   "flex-v2-x-none": "639af2e7d80a95761b3b7c5c0a35e698bc85e5ae0f81bc2e016c88ca8db79717",
+   "flex-v2-x-movement": "3d88e08435c97488c87f0a901e5d650cebad69707fb6abc29e6707f390847fe8",
+   "flex-v2-x-annie": "2b4caf3be65206b5cd85943ef69a33458324bedb9ef8fd63480e7893d9390bc7",
+   "flex-v2-x-arcanist": "ae6f68f8eff169d36abe1354db9a08de8f8316ed7be706e3bdfcffed7bdf3376",
+   "flex-v2-x-arcanist-off": "c5e518713c212bed2fdb46b5eb735a3b6ded136e2054d09e54ab2f33bd1f394b",
+   "flex-v2-x-order": "4776f8430b316bc31a938fa45cb648bf7c0536546a659290337fe5113233867e",
+   "flex-v2-x-cone-sample": "fb45ef48f7f0d3266a3b6e1419cf9403805e305ed4739f0d817e7951e9718501",
+   "flex-v2-x-cone-sector60_d2_inclusive": "1bd4899261f0e4d686a72aeddf4030d1670f2a3e97a1c66146dfc666c9cd1a59",
+   "flex-v2-x-cone-sector60_d2_exclusive": "1607dc7c5c42580668fed64f1245e88b4ddc04ebbf7a1fe0cb8bea9f1d621f66",
+   "flex-v2-x-cone-sector120_d2_inclusive": "d345bdf1609d28d830612af09d01bef24a42efd75e7d0bfb98d63d99870e7e47",
+   "flex-v2-x-cone-sector60_d3_inclusive": "d6821f5a98812ddba28fad971994bbc1ec6d247a67a9fdb30576b692b887f166",
+   "flex-v2-experimental": "c26e328be3894026889b9bc854df70af5967e57e0b5865b4c974542a264070b5",
+   "flex-v2-experimental-arcanist-off": "537a196bf1c894029177b2d14cb2f24d88c56c7f5385feb8485f590b7751c195",
+   "flex-v2-experimental-step050": "63140f7983c01d6a5222f1194f23532f94f7c30cba9eb72f24e7dbe7368191bb",
+   "flex-v2-experimental-simultaneous": "59e2a821332adca77028b2b0028f466db75a2c941dcf2be322e34ce4c22366c4",
+   "flex-v2-strict": "e1f414bb3e92c105566e7b1ed3a9182018286d7bd3fb1b1a59af2bdb9c7bf624",
+   "flex-v2-open": "67c105e8b1496206eef3f59a5152534c7fbf77548f0d9b694524aa80964f0055"
+  },
+  "boards": {
+   "taric_front": "b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387",
+   "annie_front": "0d3502debd31e82d525b3111f1314f62b9aa97e145804df25a5de20828fc91f5"
+  }
+ },
+ "movement": {
+  "fixture": "two_step_walk",
+  "walks": {
+   "flex-v2-x-none": {
+    "step_seconds": 0.5,
+    "first_move_delay": 0.0,
+    "move_starts": [
+     0.0,
+     0.5
+    ],
+    "arrivals": [
+     0.5,
+     1.0
+    ],
+    "two_steps_after_first_start": 1.0,
+    "first_attack": 1.5385
+   },
+   "flex-v2-x-movement": {
+    "step_seconds": 0.3333333333333333,
+    "first_move_delay": 0.0,
+    "move_starts": [
+     0.0,
+     0.3333
+    ],
+    "arrivals": [
+     0.3333,
+     0.6667
+    ],
+    "two_steps_after_first_start": 0.6667,
+    "first_attack": 1.5385
+   }
+  },
+  "paired": [
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-movement",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 20,
+        "loss": 44,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 21,
+        "loss": 43,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 41,
+        "loss": 87,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 16,
+      "changed_examples": [
+       [
+        940004,
+        "red"
+       ],
+       [
+        940010,
+        "red"
+       ],
+       [
+        940014,
+        "red"
+       ],
+       [
+        940015,
+        "blue"
+       ],
+       [
+        940016,
+        "red"
+       ],
+       [
+        940017,
+        "blue"
+       ],
+       [
+        940024,
+        "red"
+       ],
+       [
+        940025,
+        "blue"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 26,
+      "changed_seeds": [
+       940003,
+       940005,
+       940009,
+       940010,
+       940015,
+       940017,
+       940018,
+       940022
+      ],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-experimental-step050",
+    "new": "flex-v2-experimental",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 28,
+        "loss": 36,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 30,
+        "loss": 34,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 58,
+        "loss": 70,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 35,
+        "loss": 29,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 66,
+        "loss": 62,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 10,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940008,
+        "red"
+       ],
+       [
+        940025,
+        "blue"
+       ],
+       [
+        940029,
+        "blue"
+       ],
+       [
+        940033,
+        "red"
+       ],
+       [
+        940037,
+        "red"
+       ],
+       [
+        940044,
+        "blue"
+       ],
+       [
+        940046,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 26,
+      "changed_seeds": [
+       940003,
+       940005,
+       940009,
+       940010,
+       940015,
+       940017,
+       940018,
+       940022
+      ],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     }
+    }
+   }
+  ]
+ },
+ "annie": {
+  "fixture": "annie_cast",
+  "profile": "flex-v2-x-annie",
+  "base": {
+   "shield": {
+    "t": 0.5,
+    "kind": "shield",
+    "actor": "blue:Annie2*",
+    "amount": 375.0,
+    "expires": 4.5,
+    "source": "Annie self",
+    "unit": "blue:DA_Annie19"
+   },
+   "cone": {
+    "t": 0.5,
+    "kind": "ability",
+    "actor": "blue:Annie2*",
+    "detail": "cone of fire hits 1",
+    "targets": [
+     "red:near"
+    ],
+    "per_hit": 120.0,
+    "unit": "blue:DA_Annie19"
+   },
+   "cone_damage": [
+    {
+     "t": 0.5,
+     "kind": "damage",
+     "actor": "blue:Annie2*",
+     "target": "red:Karthus1*",
+     "source": "cone of fire",
+     "damage_type": "magic",
+     "raw": 120.0,
+     "post": 120.0,
+     "absorbed": 0.0,
+     "hp_after": 880.0,
+     "unit": "blue:DA_Annie19",
+     "target_unit": "red:near"
+    },
+    {
+     "t": 13.8333,
+     "kind": "damage",
+     "actor": "blue:Annie2*",
+     "target": "red:Karthus1*",
+     "source": "cone of fire",
+     "damage_type": "magic",
+     "raw": 120.0,
+     "post": 120.0,
+     "absorbed": 0.0,
+     "hp_after": 258.462,
+     "unit": "blue:DA_Annie19",
+     "target_unit": "red:near"
+    }
+   ],
+   "burn": [
+    {
+     "t": 0.5,
+     "kind": "burn",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.01,
+     "ticks": 4,
+     "first_tick": 1.5,
+     "last_tick": 4.5,
+     "replaced": false,
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 13.8333,
+     "kind": "burn",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.01,
+     "ticks": 4,
+     "first_tick": 14.8333,
+     "last_tick": 17.8333,
+     "replaced": false,
+     "unit": "blue:DA_Annie19"
+    }
+   ],
+   "burn_ticks": [
+    {
+     "t": 1.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 2.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 3.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 4.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 14.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 15.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 16.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 17.8333,
+     "target": "red:near",
+     "post": 10.0
+    }
+   ],
+   "wound": [
+    {
+     "t": 0.5,
+     "kind": "wound",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.33,
+     "expires": 4.5,
+     "status": "inference",
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 13.8333,
+     "kind": "wound",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.33,
+     "expires": 17.8333,
+     "status": "inference",
+     "unit": "blue:DA_Annie19"
+    }
+   ]
+  },
+  "ap150": {
+   "shield": {
+    "t": 0.5,
+    "kind": "shield",
+    "actor": "blue:Annie2*",
+    "amount": 562.5,
+    "expires": 4.5,
+    "source": "Annie self",
+    "unit": "blue:DA_Annie19"
+   },
+   "cone": {
+    "t": 0.5,
+    "kind": "ability",
+    "actor": "blue:Annie2*",
+    "detail": "cone of fire hits 1",
+    "targets": [
+     "red:near"
+    ],
+    "per_hit": 180.0,
+    "unit": "blue:DA_Annie19"
+   },
+   "cone_damage": [
+    {
+     "t": 0.5,
+     "kind": "damage",
+     "actor": "blue:Annie2*",
+     "target": "red:Karthus1*",
+     "source": "cone of fire",
+     "damage_type": "magic",
+     "raw": 180.0,
+     "post": 180.0,
+     "absorbed": 0.0,
+     "hp_after": 820.0,
+     "unit": "blue:DA_Annie19",
+     "target_unit": "red:near"
+    },
+    {
+     "t": 13.8333,
+     "kind": "damage",
+     "actor": "blue:Annie2*",
+     "target": "red:Karthus1*",
+     "source": "cone of fire",
+     "damage_type": "magic",
+     "raw": 180.0,
+     "post": 180.0,
+     "absorbed": 0.0,
+     "hp_after": 138.462,
+     "unit": "blue:DA_Annie19",
+     "target_unit": "red:near"
+    },
+    {
+     "t": 24.0667,
+     "kind": "damage",
+     "actor": "blue:Annie2*",
+     "target": "red:Karthus1*",
+     "source": "cone of fire",
+     "damage_type": "magic",
+     "raw": 180.0,
+     "post": 138.462,
+     "absorbed": 0.0,
+     "hp_after": 584.615,
+     "unit": "blue:DA_Annie19",
+     "target_unit": "red:far"
+    }
+   ],
+   "burn": [
+    {
+     "t": 0.5,
+     "kind": "burn",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.01,
+     "ticks": 4,
+     "first_tick": 1.5,
+     "last_tick": 4.5,
+     "replaced": false,
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 13.8333,
+     "kind": "burn",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.01,
+     "ticks": 4,
+     "first_tick": 14.8333,
+     "last_tick": 17.8333,
+     "replaced": false,
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 24.0667,
+     "kind": "burn",
+     "actor": "blue:Annie2*",
+     "target": "red:far",
+     "fraction": 0.01,
+     "ticks": 4,
+     "first_tick": 25.0667,
+     "last_tick": 28.0667,
+     "replaced": false,
+     "unit": "blue:DA_Annie19"
+    }
+   ],
+   "burn_ticks": [
+    {
+     "t": 1.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 2.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 3.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 4.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 14.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 15.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 25.0667,
+     "target": "red:far",
+     "post": 10.0
+    },
+    {
+     "t": 26.0667,
+     "target": "red:far",
+     "post": 10.0
+    },
+    {
+     "t": 27.0667,
+     "target": "red:far",
+     "post": 10.0
+    },
+    {
+     "t": 28.0667,
+     "target": "red:far",
+     "post": 10.0
+    }
+   ],
+   "wound": [
+    {
+     "t": 0.5,
+     "kind": "wound",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.33,
+     "expires": 4.5,
+     "status": "inference",
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 13.8333,
+     "kind": "wound",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.33,
+     "expires": 17.8333,
+     "status": "inference",
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 24.0667,
+     "kind": "wound",
+     "actor": "blue:Annie2*",
+     "target": "red:far",
+     "fraction": 0.33,
+     "expires": 28.0667,
+     "status": "inference",
+     "unit": "blue:DA_Annie19"
+    }
+   ]
+  },
+  "mr50": {
+   "shield": {
+    "t": 0.5,
+    "kind": "shield",
+    "actor": "blue:Annie2*",
+    "amount": 375.0,
+    "expires": 4.5,
+    "source": "Annie self",
+    "unit": "blue:DA_Annie19"
+   },
+   "cone": {
+    "t": 0.5,
+    "kind": "ability",
+    "actor": "blue:Annie2*",
+    "detail": "cone of fire hits 1",
+    "targets": [
+     "red:near"
+    ],
+    "per_hit": 120.0,
+    "unit": "blue:DA_Annie19"
+   },
+   "cone_damage": [
+    {
+     "t": 0.5,
+     "kind": "damage",
+     "actor": "blue:Annie2*",
+     "target": "red:Karthus1*",
+     "source": "cone of fire",
+     "damage_type": "magic",
+     "raw": 120.0,
+     "post": 80.0,
+     "absorbed": 0.0,
+     "hp_after": 920.0,
+     "unit": "blue:DA_Annie19",
+     "target_unit": "red:near"
+    },
+    {
+     "t": 13.8333,
+     "kind": "damage",
+     "actor": "blue:Annie2*",
+     "target": "red:Karthus1*",
+     "source": "cone of fire",
+     "damage_type": "magic",
+     "raw": 120.0,
+     "post": 80.0,
+     "absorbed": 0.0,
+     "hp_after": 338.462,
+     "unit": "blue:DA_Annie19",
+     "target_unit": "red:near"
+    }
+   ],
+   "burn": [
+    {
+     "t": 0.5,
+     "kind": "burn",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.01,
+     "ticks": 4,
+     "first_tick": 1.5,
+     "last_tick": 4.5,
+     "replaced": false,
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 13.8333,
+     "kind": "burn",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.01,
+     "ticks": 4,
+     "first_tick": 14.8333,
+     "last_tick": 17.8333,
+     "replaced": false,
+     "unit": "blue:DA_Annie19"
+    }
+   ],
+   "burn_ticks": [
+    {
+     "t": 1.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 2.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 3.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 4.5,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 14.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 15.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 16.8333,
+     "target": "red:near",
+     "post": 10.0
+    },
+    {
+     "t": 17.8333,
+     "target": "red:near",
+     "post": 10.0
+    }
+   ],
+   "wound": [
+    {
+     "t": 0.5,
+     "kind": "wound",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.33,
+     "expires": 4.5,
+     "status": "inference",
+     "unit": "blue:DA_Annie19"
+    },
+    {
+     "t": 13.8333,
+     "kind": "wound",
+     "actor": "blue:Annie2*",
+     "target": "red:near",
+     "fraction": 0.33,
+     "expires": 17.8333,
+     "status": "inference",
+     "unit": "blue:DA_Annie19"
+    }
+   ]
+  },
+  "heal_100": {
+   "wounded_at_t1": 67.0,
+   "unhit_unit": 100.0,
+   "after_expiry_t4_5": 100.0
+  },
+  "strict": {
+   "outcome": "unsupported",
+   "unsupported": {
+    "entity": "DA_Annie19",
+    "field": "ability.burn_tick_schedule",
+    "errors": [
+     {
+      "entity": "DA_Annie19",
+      "field": "ability.burn_tick_schedule",
+      "reason": "first tick, tick interval and partial final tick are not in any record"
+     }
+    ]
+   }
+  },
+  "paired": [
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-annie",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 26,
+        "loss": 38,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 29,
+        "loss": 35,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 55,
+        "loss": 73,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 52,
+      "changed_examples": [
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940004,
+        "blue"
+       ],
+       [
+        940004,
+        "red"
+       ],
+       [
+        940005,
+        "blue"
+       ],
+       [
+        940005,
+        "red"
+       ],
+       [
+        940008,
+        "red"
+       ],
+       [
+        940009,
+        "blue"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 60,
+        "loss": 4,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 121,
+        "loss": 7,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 2,
+      "changed_examples": [
+       [
+        940043,
+        "blue"
+       ],
+       [
+        940048,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 32,
+       "red": 32,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 5,
+      "changed_seeds": [
+       940006,
+       940024,
+       940027,
+       940028,
+       940051
+      ],
+      "fights": 64
+     }
+    }
+   }
+  ]
+ },
+ "cone": {
+  "fixture_table": {
+   "labels": [
+    "target (ahead, 1)",
+    "ahead 2",
+    "ahead 3",
+    "flank left 1 (60 deg)",
+    "flank right 1 (60 deg)",
+    "edge left 2 (30 deg)",
+    "edge right 2 (30 deg)",
+    "wide left 2 (60 deg)",
+    "wide right 2 (60 deg)",
+    "side left 1 (120 deg)",
+    "behind 1 (180 deg)"
+   ],
+   "geometries": {
+    "near_target_v1": [
+     "target (ahead, 1)",
+     "ahead 2",
+     "flank left 1 (60 deg)",
+     "flank right 1 (60 deg)",
+     "edge left 2 (30 deg)",
+     "edge right 2 (30 deg)"
+    ],
+    "sector60_d2_inclusive": [
+     "target (ahead, 1)",
+     "ahead 2",
+     "edge left 2 (30 deg)",
+     "edge right 2 (30 deg)"
+    ],
+    "sector60_d2_exclusive": [
+     "target (ahead, 1)",
+     "ahead 2"
+    ],
+    "sector120_d2_inclusive": [
+     "target (ahead, 1)",
+     "ahead 2",
+     "flank left 1 (60 deg)",
+     "flank right 1 (60 deg)",
+     "edge left 2 (30 deg)",
+     "edge right 2 (30 deg)",
+     "wide left 2 (60 deg)",
+     "wide right 2 (60 deg)"
+    ],
+    "sector60_d3_inclusive": [
+     "target (ahead, 1)",
+     "ahead 2",
+     "ahead 3",
+     "edge left 2 (30 deg)",
+     "edge right 2 (30 deg)"
+    ]
+   },
+   "equivariant": {
+    "near_target_v1": {
+     "transforms": 12,
+     "all_same": true
+    },
+    "sector60_d2_inclusive": {
+     "transforms": 12,
+     "all_same": true
+    },
+    "sector60_d2_exclusive": {
+     "transforms": 12,
+     "all_same": true
+    },
+    "sector120_d2_inclusive": {
+     "transforms": 12,
+     "all_same": true
+    },
+    "sector60_d3_inclusive": {
+     "transforms": 12,
+     "all_same": true
+    }
+   },
+   "caster_hex": [
+    2,
+    1
+   ]
+  },
+  "audit": {
+   "profile": "flex-v2-x-none",
+   "casts": 640,
+   "casts_where_shapes_disagree": 208,
+   "casts_differing_from_near_target_v1": {
+    "near_target_v1": 0,
+    "sector60_d2_inclusive": 0,
+    "sector60_d2_exclusive": 0,
+    "sector120_d2_inclusive": 20,
+    "sector60_d3_inclusive": 188
+   },
+   "first_disagreement": {
+    "matchup": "formation",
+    "seed": 940001,
+    "a_on": "blue",
+    "t": 7.4,
+    "caster": "blue:DA_Annie19",
+    "target": "red:DA_Annie19",
+    "chosen": "near_target_v1",
+    "sets": {
+     "near_target_v1": [],
+     "sector60_d2_inclusive": [],
+     "sector60_d2_exclusive": [],
+     "sector120_d2_inclusive": [],
+     "sector60_d3_inclusive": [
+      "red:DA_19_Ahri"
+     ]
+    },
+    "agree": false
+   }
+  },
+  "paired": [
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-cone-sample",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-cone-sector60_d2_inclusive",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-cone-sector60_d2_exclusive",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-cone-sector120_d2_inclusive",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 60,
+        "loss": 4,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 58,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 118,
+        "loss": 10,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 5,
+      "changed_examples": [
+       [
+        940006,
+        "red"
+       ],
+       [
+        940029,
+        "blue"
+       ],
+       [
+        940034,
+        "red"
+       ],
+       [
+        940057,
+        "red"
+       ],
+       [
+        940060,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 34,
+       "red": 30,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 7,
+      "changed_seeds": [
+       940006,
+       940010,
+       940014,
+       940029,
+       940034,
+       940035,
+       940060
+      ],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-cone-sector60_d3_inclusive",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 15,
+        "loss": 49,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 17,
+        "loss": 47,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 32,
+        "loss": 96,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 7,
+      "changed_examples": [
+       [
+        940016,
+        "red"
+       ],
+       [
+        940027,
+        "red"
+       ],
+       [
+        940028,
+        "red"
+       ],
+       [
+        940040,
+        "blue"
+       ],
+       [
+        940049,
+        "blue"
+       ],
+       [
+        940049,
+        "red"
+       ],
+       [
+        940052,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 60,
+        "loss": 4,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 1,
+      "changed_examples": [
+       [
+        940008,
+        "blue"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 33,
+       "red": 31,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 10,
+      "changed_seeds": [
+       940001,
+       940016,
+       940020,
+       940025,
+       940028,
+       940037,
+       940050,
+       940054
+      ],
+      "fights": 64
+     }
+    }
+   }
+  ]
+ },
+ "arcanist": {
+  "replay": {
+   "blue": "annie_front",
+   "red": "taric_front",
+   "seed": 940000,
+   "profiles": {
+    "old (+20, v1)": "flex-v2-x-none",
+    "corrected (12/25%)": "flex-v2-x-arcanist",
+    "disabled": "flex-v2-x-arcanist-off"
+   },
+   "first_changed_stat": {
+    "old (+20, v1)": {
+     "blue:DA_Annie19": [
+      100.0,
+      120.0
+     ],
+     "blue:DA_Karthus19": [
+      100.0,
+      120.0
+     ]
+    },
+    "corrected (12/25%)": {
+     "blue:DA_Annie19": [
+      100.0,
+      125.0
+     ],
+     "blue:DA_Neeko19": [
+      100.0,
+      112.0
+     ],
+     "blue:DA_Karthus19": [
+      100.0,
+      125.0
+     ],
+     "blue:DA_19_Ahri": [
+      100.0,
+      112.0
+     ]
+    },
+    "disabled": {
+     "blue:DA_Annie19": [
+      100.0,
+      100.0
+     ],
+     "blue:DA_Neeko19": [
+      100.0,
+      100.0
+     ],
+     "blue:DA_Karthus19": [
+      100.0,
+      100.0
+     ],
+     "blue:DA_19_Ahri": [
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "pairs": {
+    "old (+20, v1) vs corrected (12/25%)": {
+     "first_changed_event": {
+      "index": 130,
+      "a": {
+       "t": 5.0,
+       "kind": "ability",
+       "actor": "blue:Ahri1*",
+       "detail": "launch 6 fox-fires",
+       "per_hit": 28.0,
+       "unit": "blue:DA_19_Ahri"
+      },
+      "b": {
+       "t": 5.0,
+       "kind": "ability",
+       "actor": "blue:Ahri1*",
+       "detail": "launch 6 fox-fires",
+       "per_hit": 31.36,
+       "unit": "blue:DA_19_Ahri"
+      }
+     },
+     "first_changed_damage": {
+      "a": {
+       "t": 5.0,
+       "kind": "damage",
+       "actor": "blue:Ahri1*",
+       "target": "red:Taric2*",
+       "source": "fox-fire",
+       "damage_type": "magic",
+       "raw": 28.0,
+       "post": 20.0,
+       "absorbed": 0.0,
+       "hp_after": 974.286,
+       "unit": "blue:DA_19_Ahri",
+       "target_unit": "red:DA_Taric19"
+      },
+      "b": {
+       "t": 5.0,
+       "kind": "damage",
+       "actor": "blue:Ahri1*",
+       "target": "red:Taric2*",
+       "source": "fox-fire",
+       "damage_type": "magic",
+       "raw": 31.36,
+       "post": 22.4,
+       "absorbed": 0.0,
+       "hp_after": 971.886,
+       "unit": "blue:DA_19_Ahri",
+       "target_unit": "red:DA_Taric19"
+      }
+     }
+    },
+    "corrected (12/25%) vs disabled": {
+     "first_changed_event": {
+      "index": 130,
+      "a": {
+       "t": 5.0,
+       "kind": "ability",
+       "actor": "blue:Ahri1*",
+       "detail": "launch 6 fox-fires",
+       "per_hit": 31.36,
+       "unit": "blue:DA_19_Ahri"
+      },
+      "b": {
+       "t": 5.0,
+       "kind": "ability",
+       "actor": "blue:Ahri1*",
+       "detail": "launch 6 fox-fires",
+       "per_hit": 28.0,
+       "unit": "blue:DA_19_Ahri"
+      }
+     },
+     "first_changed_damage": {
+      "a": {
+       "t": 5.0,
+       "kind": "damage",
+       "actor": "blue:Ahri1*",
+       "target": "red:Taric2*",
+       "source": "fox-fire",
+       "damage_type": "magic",
+       "raw": 31.36,
+       "post": 22.4,
+       "absorbed": 0.0,
+       "hp_after": 971.886,
+       "unit": "blue:DA_19_Ahri",
+       "target_unit": "red:DA_Taric19"
+      },
+      "b": {
+       "t": 5.0,
+       "kind": "damage",
+       "actor": "blue:Ahri1*",
+       "target": "red:Taric2*",
+       "source": "fox-fire",
+       "damage_type": "magic",
+       "raw": 28.0,
+       "post": 20.0,
+       "absorbed": 0.0,
+       "hp_after": 974.286,
+       "unit": "blue:DA_19_Ahri",
+       "target_unit": "red:DA_Taric19"
+      }
+     }
+    }
+   },
+   "results": {
+    "old (+20, v1)": {
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 17.3
+    },
+    "corrected (12/25%)": {
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 17.3
+    },
+    "disabled": {
+     "outcome": "red",
+     "end_reason": "elimination",
+     "duration": 29.9667
+    }
+   }
+  },
+  "tiers_at_100_ap": [
+   {
+    "distinct_arcanists": 1,
+    "fielded_arcanist_copies": 2,
+    "tier": null,
+    "ap": {
+     "blue:arc1": 100.0,
+     "blue:arc1_dup": 100.0,
+     "blue:ally": 100.0,
+     "red:enemy": 100.0
+    }
+   },
+   {
+    "distinct_arcanists": 2,
+    "fielded_arcanist_copies": 3,
+    "tier": 2,
+    "ap": {
+     "blue:arc1": 125.0,
+     "blue:arc2": 125.0,
+     "blue:arc1_dup": 125.0,
+     "blue:ally": 112.0,
+     "red:enemy": 100.0
+    }
+   },
+   {
+    "distinct_arcanists": 3,
+    "fielded_arcanist_copies": 4,
+    "tier": 2,
+    "ap": {
+     "blue:arc1": 125.0,
+     "blue:arc2": 125.0,
+     "blue:arc3": 125.0,
+     "blue:arc1_dup": 125.0,
+     "blue:ally": 112.0,
+     "red:enemy": 100.0
+    }
+   },
+   {
+    "distinct_arcanists": 4,
+    "fielded_arcanist_copies": 5,
+    "tier": 4,
+    "ap": {
+     "blue:arc1": 150.0,
+     "blue:arc2": 150.0,
+     "blue:arc3": 150.0,
+     "blue:arc4": 150.0,
+     "blue:arc1_dup": 150.0,
+     "blue:ally": 118.0,
+     "red:enemy": 100.0
+    }
+   },
+   {
+    "distinct_arcanists": 5,
+    "fielded_arcanist_copies": 6,
+    "tier": 4,
+    "ap": {
+     "blue:arc1": 150.0,
+     "blue:arc2": 150.0,
+     "blue:arc3": 150.0,
+     "blue:arc4": 150.0,
+     "blue:arc5": 150.0,
+     "blue:arc1_dup": 150.0,
+     "blue:ally": 118.0,
+     "red:enemy": 100.0
+    }
+   },
+   {
+    "distinct_arcanists": 6,
+    "fielded_arcanist_copies": 7,
+    "tier": 6,
+    "ap": {
+     "blue:arc1": 175.0,
+     "blue:arc2": 175.0,
+     "blue:arc3": 175.0,
+     "blue:arc4": 175.0,
+     "blue:arc5": 175.0,
+     "blue:arc6": 175.0,
+     "blue:arc1_dup": 175.0,
+     "blue:ally": 130.0,
+     "red:enemy": 100.0
+    }
+   }
+  ],
+  "tier2_at_120_ap": {
+   "additive": {
+    "distinct_arcanists": 2,
+    "fielded_arcanist_copies": 3,
+    "tier": 2,
+    "ap": {
+     "blue:arc1": 145.0,
+     "blue:arc2": 145.0,
+     "blue:arc1_dup": 145.0,
+     "blue:ally": 132.0,
+     "red:enemy": 120.0
+    }
+   },
+   "multiplicative": {
+    "distinct_arcanists": 2,
+    "fielded_arcanist_copies": 3,
+    "tier": 2,
+    "ap": {
+     "blue:arc1": 150.0,
+     "blue:arc2": 150.0,
+     "blue:arc1_dup": 150.0,
+     "blue:ally": 134.4,
+     "red:enemy": 120.0
+    }
+   }
+  },
+  "juggernaut": [
+   {
+    "tier": 2,
+    "missing_hp": 0.0,
+    "durability": 0.18
+   },
+   {
+    "tier": 2,
+    "missing_hp": 0.5,
+    "durability": 0.215
+   },
+   {
+    "tier": 2,
+    "missing_hp": 1.0,
+    "durability": 0.25
+   },
+   {
+    "tier": 4,
+    "missing_hp": 0.0,
+    "durability": 0.28
+   },
+   {
+    "tier": 4,
+    "missing_hp": 0.5,
+    "durability": 0.315
+   },
+   {
+    "tier": 4,
+    "missing_hp": 1.0,
+    "durability": 0.35
+   },
+   {
+    "tier": 6,
+    "missing_hp": 0.0,
+    "durability": 0.35
+   },
+   {
+    "tier": 6,
+    "missing_hp": 0.5,
+    "durability": 0.415
+   },
+   {
+    "tier": 6,
+    "missing_hp": 1.0,
+    "durability": 0.48
+   }
+  ],
+  "paired": [
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-arcanist",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 29,
+        "loss": 35,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 60,
+        "loss": 68,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 59,
+      "changed_examples": [
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940003,
+        "blue"
+       ],
+       [
+        940004,
+        "blue"
+       ],
+       [
+        940004,
+        "red"
+       ],
+       [
+        940005,
+        "blue"
+       ],
+       [
+        940005,
+        "red"
+       ],
+       [
+        940008,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 60,
+        "loss": 4,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 3,
+      "changed_examples": [
+       [
+        940001,
+        "red"
+       ],
+       [
+        940045,
+        "blue"
+       ],
+       [
+        940048,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 24,
+      "changed_seeds": [
+       940001,
+       940006,
+       940009,
+       940019,
+       940020,
+       940024,
+       940026,
+       940028
+      ],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-arcanist-off",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 59,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 120,
+        "loss": 8,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 8,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940006,
+        "red"
+       ],
+       [
+        940008,
+        "blue"
+       ],
+       [
+        940013,
+        "blue"
+       ],
+       [
+        940016,
+        "blue"
+       ],
+       [
+        940024,
+        "blue"
+       ],
+       [
+        940055,
+        "red"
+       ],
+       [
+        940063,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 18,
+        "loss": 46,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 20,
+        "loss": 44,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 38,
+        "loss": 90,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 37,
+      "changed_examples": [
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "blue"
+       ],
+       [
+        940004,
+        "blue"
+       ],
+       [
+        940006,
+        "blue"
+       ],
+       [
+        940006,
+        "red"
+       ],
+       [
+        940008,
+        "blue"
+       ],
+       [
+        940012,
+        "blue"
+       ],
+       [
+        940012,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 30,
+        "loss": 34,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 34,
+        "loss": 30,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 64,
+        "loss": 64,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 59,
+      "changed_examples": [
+       [
+        940000,
+        "red"
+       ],
+       [
+        940001,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "red"
+       ],
+       [
+        940004,
+        "red"
+       ],
+       [
+        940005,
+        "red"
+       ],
+       [
+        940006,
+        "red"
+       ],
+       [
+        940007,
+        "blue"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 30,
+       "red": 34,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 17,
+      "changed_seeds": [
+       940001,
+       940003,
+       940006,
+       940009,
+       940020,
+       940024,
+       940027,
+       940028
+      ],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-x-arcanist",
+    "new": "flex-v2-x-arcanist-off",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 59,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 120,
+        "loss": 8,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 8,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940006,
+        "red"
+       ],
+       [
+        940008,
+        "blue"
+       ],
+       [
+        940013,
+        "blue"
+       ],
+       [
+        940016,
+        "blue"
+       ],
+       [
+        940024,
+        "blue"
+       ],
+       [
+        940055,
+        "red"
+       ],
+       [
+        940063,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 29,
+        "loss": 35,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 60,
+        "loss": 68,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 18,
+        "loss": 46,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 20,
+        "loss": 44,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 38,
+        "loss": 90,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 70,
+      "changed_examples": [
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940004,
+        "red"
+       ],
+       [
+        940005,
+        "blue"
+       ],
+       [
+        940005,
+        "red"
+       ],
+       [
+        940006,
+        "blue"
+       ],
+       [
+        940006,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 60,
+        "loss": 4,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 30,
+        "loss": 34,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 34,
+        "loss": 30,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 64,
+        "loss": 64,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 60,
+      "changed_examples": [
+       [
+        940000,
+        "red"
+       ],
+       [
+        940001,
+        "blue"
+       ],
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "red"
+       ],
+       [
+        940004,
+        "red"
+       ],
+       [
+        940005,
+        "red"
+       ],
+       [
+        940006,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 30,
+       "red": 34,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 17,
+      "changed_seeds": [
+       940003,
+       940019,
+       940026,
+       940027,
+       940030,
+       940031,
+       940032,
+       940037
+      ],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-experimental",
+    "new": "flex-v2-experimental-arcanist-off",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 35,
+        "loss": 29,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 66,
+        "loss": 62,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 25,
+        "loss": 39,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 29,
+        "loss": 35,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 54,
+        "loss": 74,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 56,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940000,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "blue"
+       ],
+       [
+        940004,
+        "blue"
+       ],
+       [
+        940006,
+        "red"
+       ],
+       [
+        940010,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 29,
+        "loss": 35,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 35,
+        "loss": 29,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 64,
+        "loss": 64,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 58,
+      "changed_examples": [
+       [
+        940000,
+        "red"
+       ],
+       [
+        940001,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "red"
+       ],
+       [
+        940004,
+        "red"
+       ],
+       [
+        940005,
+        "red"
+       ],
+       [
+        940006,
+        "red"
+       ],
+       [
+        940007,
+        "blue"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 16,
+      "changed_seeds": [
+       940003,
+       940026,
+       940027,
+       940030,
+       940031,
+       940037,
+       940038,
+       940039
+      ],
+      "fights": 64
+     }
+    }
+   }
+  ]
+ },
+ "order": {
+  "fixtures": [
+   {
+    "fixture": "hex_claim",
+    "description": "Blue Taric 1★ and red Annie 1★ stand two hexes apart in a straight line, so the single hex between them is the only first step that puts either in range. Both step at t=0; the initiative permutation decides who reserves it.",
+    "orientations": {
+     "as written": {
+      "by_profile": {
+       "flex-v2-x-none": {
+        "outcomes": {
+         "blue": 8,
+         "red": 8,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "blue"
+         }
+        ]
+       },
+       "flex-v2-x-order": {
+        "outcomes": {
+         "blue": 8,
+         "red": 8,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "blue:DA_Taric19 takes [3, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Annie19",
+          "decided_by": "red:DA_Annie19 takes [3, 3]",
+          "outcome": "blue"
+         }
+        ]
+       }
+      },
+      "sequential_vs_simultaneous": [
+       {
+        "seed": 0,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 1,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 2,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 3,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 4,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 5,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 6,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 7,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 8,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 9,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 10,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 11,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 12,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 13,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 14,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 15,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       }
+      ]
+     },
+     "sides swapped": {
+      "by_profile": {
+       "flex-v2-x-none": {
+        "outcomes": {
+         "blue": 8,
+         "red": 8,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         }
+        ]
+       },
+       "flex-v2-x-order": {
+        "outcomes": {
+         "blue": 8,
+         "red": 8,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Annie19",
+          "decided_by": "blue:DA_Annie19 takes [4, 3]",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "red:DA_Taric19 takes [4, 3]",
+          "outcome": "red"
+         }
+        ]
+       }
+      },
+      "sequential_vs_simultaneous": [
+       {
+        "seed": 0,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 1,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 2,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 3,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 4,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 5,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 6,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 7,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 8,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 9,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 10,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 11,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 12,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 13,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 14,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 15,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "fixture": "lethal_impact_vs_shield",
+    "description": "Red Karthus 1★ starts with full mana, so Requiem (440 magic, 314.3 after Taric's 40 MR) lands at t=0.9. Blue Taric 1★ starts at 200 HP with full mana locked until t=0.4, so his 275 shield resolves at t=0.9 too. Both events have kind priority 0; the initiative permutation orders them. Karthus starts at 60 HP, so a Taric who survives the Requiem wins.",
+    "orientations": {
+     "as written": {
+      "by_profile": {
+       "flex-v2-x-none": {
+        "outcomes": {
+         "blue": 9,
+         "red": 7,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "red"
+         }
+        ]
+       },
+       "flex-v2-x-order": {
+        "outcomes": {
+         "blue": 9,
+         "red": 7,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "red"
+         }
+        ]
+       }
+      },
+      "sequential_vs_simultaneous": [
+       {
+        "seed": 0,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 1,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 2,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "blue:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 3,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 4,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "blue:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 5,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "blue:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 6,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 7,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 8,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 9,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "blue:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 10,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "blue:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 11,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 12,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "blue:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 13,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 14,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 15,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "blue:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "blue:DA_Taric19"
+         }
+        }
+       }
+      ]
+     },
+     "sides swapped": {
+      "by_profile": {
+       "flex-v2-x-none": {
+        "outcomes": {
+         "blue": 9,
+         "red": 7,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "no shield (Taric died first)",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         }
+        ]
+       },
+       "flex-v2-x-order": {
+        "outcomes": {
+         "blue": 9,
+         "red": 7,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Karthus19",
+          "decided_by": "impact before shield",
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": "shield before impact",
+          "outcome": "red"
+         }
+        ]
+       }
+      },
+      "sequential_vs_simultaneous": [
+       {
+        "seed": 0,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 1,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 2,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 3,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 4,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 5,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 6,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 7,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 8,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 9,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 10,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 11,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 12,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       },
+       {
+        "seed": 13,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 14,
+        "sequential": "blue",
+        "simultaneous": "blue",
+        "first_divergent_event": {
+         "index": 9,
+         "a": {
+          "t": 0.9,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 0.9,
+          "kind": "cast_resolve",
+          "actor": "red:Taric1*",
+          "ability": "Good Reverberations",
+          "target": null,
+          "unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 15,
+        "sequential": "red",
+        "simultaneous": "red",
+        "first_divergent_event": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "fixture": "mutual_lethal",
+    "description": "Two adjacent Taric 1★ with 1 HP each attack at the same instant (t=1/0.65). Sequentially the first in initiative kills the other; under the simultaneous-damage alternative both attacks resolve and both die.",
+    "orientations": {
+     "as written": {
+      "by_profile": {
+       "flex-v2-x-none": {
+        "outcomes": {
+         "blue": 9,
+         "red": 7,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         }
+        ]
+       },
+       "flex-v2-x-order": {
+        "outcomes": {
+         "blue": 0,
+         "red": 0,
+         "draw": 16,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         }
+        ]
+       }
+      },
+      "sequential_vs_simultaneous": [
+       {
+        "seed": 0,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 1,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 2,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 3,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 4,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 5,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 6,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 7,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 8,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 9,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 10,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 11,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 12,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 13,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 14,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 15,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       }
+      ]
+     },
+     "sides swapped": {
+      "by_profile": {
+       "flex-v2-x-none": {
+        "outcomes": {
+         "blue": 9,
+         "red": 7,
+         "draw": 0,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19"
+          ],
+          "outcome": "blue"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19"
+          ],
+          "outcome": "red"
+         }
+        ]
+       },
+       "flex-v2-x-order": {
+        "outcomes": {
+         "blue": 0,
+         "red": 0,
+         "draw": 16,
+         "unresolved": 0,
+         "unsupported": 0
+        },
+        "decided_by": [
+         {
+          "seed": 0,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 1,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 2,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 3,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 4,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 5,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 6,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 7,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 8,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 9,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 10,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 11,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 12,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 13,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 14,
+          "first_in_initiative": "blue:DA_Taric19",
+          "decided_by": [
+           "blue:DA_Taric19",
+           "red:DA_Taric19"
+          ],
+          "outcome": "draw"
+         },
+         {
+          "seed": 15,
+          "first_in_initiative": "red:DA_Taric19",
+          "decided_by": [
+           "red:DA_Taric19",
+           "blue:DA_Taric19"
+          ],
+          "outcome": "draw"
+         }
+        ]
+       }
+      },
+      "sequential_vs_simultaneous": [
+       {
+        "seed": 0,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 1,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 2,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 3,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 4,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 5,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 6,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 7,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 8,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 9,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 10,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 11,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 12,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 13,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": false,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 14,
+        "sequential": "blue",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "blue",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "red:Taric1*",
+          "target": "blue:Taric1*",
+          "crit": true,
+          "unit": "red:DA_Taric19",
+          "target_unit": "blue:DA_Taric19"
+         }
+        }
+       },
+       {
+        "seed": 15,
+        "sequential": "red",
+        "simultaneous": "draw",
+        "first_divergent_event": {
+         "index": 8,
+         "a": {
+          "t": 1.5385,
+          "kind": "combat_end",
+          "winner": "red",
+          "reason": "elimination"
+         },
+         "b": {
+          "t": 1.5385,
+          "kind": "attack",
+          "actor": "blue:Taric1*",
+          "target": "red:Taric1*",
+          "crit": false,
+          "unit": "blue:DA_Taric19",
+          "target_unit": "red:DA_Taric19"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "pair_seed": {
+   "seed": 940000,
+   "first_divergent_event": null,
+   "sequential": "blue",
+   "simultaneous": "blue"
+  },
+  "paired": [
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-x-order",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 11,
+        "loss": 53,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 10,
+        "loss": 52,
+        "draw": 2,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 21,
+        "loss": 105,
+        "draw": 2,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 10,
+      "changed_examples": [
+       [
+        940010,
+        "red"
+       ],
+       [
+        940017,
+        "red"
+       ],
+       [
+        940018,
+        "blue"
+       ],
+       [
+        940018,
+        "red"
+       ],
+       [
+        940031,
+        "blue"
+       ],
+       [
+        940038,
+        "red"
+       ],
+       [
+        940041,
+        "red"
+       ],
+       [
+        940044,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 2,
+        "draw": 1,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 4,
+        "draw": 1,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 1,
+      "changed_examples": [
+       [
+        940045,
+        "blue"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 34,
+       "red": 23,
+       "draw": 7,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 8,
+      "changed_seeds": [
+       940003,
+       940007,
+       940018,
+       940027,
+       940044,
+       940045,
+       940046,
+       940050
+      ],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 30,
+       "red": 30,
+       "draw": 4,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 4,
+      "changed_seeds": [
+       940012,
+       940021,
+       940034,
+       940061
+      ],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-experimental",
+    "new": "flex-v2-experimental-simultaneous",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 35,
+        "loss": 29,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 66,
+        "loss": 62,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 29,
+        "loss": 33,
+        "draw": 2,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 33,
+        "loss": 31,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 62,
+        "loss": 64,
+        "draw": 2,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 8,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940001,
+        "blue"
+       ],
+       [
+        940005,
+        "blue"
+       ],
+       [
+        940008,
+        "red"
+       ],
+       [
+        940016,
+        "red"
+       ],
+       [
+        940025,
+        "red"
+       ],
+       [
+        940033,
+        "red"
+       ],
+       [
+        940044,
+        "blue"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 26,
+       "red": 30,
+       "draw": 8,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 8,
+      "changed_seeds": [
+       940004,
+       940007,
+       940009,
+       940024,
+       940032,
+       940045,
+       940052,
+       940058
+      ],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 17,
+       "red": 23,
+       "draw": 24,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 24,
+      "changed_seeds": [
+       940001,
+       940008,
+       940010,
+       940012,
+       940015,
+       940017,
+       940019,
+       940021
+      ],
+      "fights": 64
+     }
+    }
+   }
+  ]
+ },
+ "allowance": {
+  "flex-v2-experimental": {
+   "profile_sha256": "c26e328be3894026889b9bc854df70af5967e57e0b5865b4c974542a264070b5",
+   "fixture": {
+    "status": "fixture: the published PR #9 comparison, not a Set 19 rule and never a lobby action mask",
+    "units": 4,
+    "level": 4,
+    "stars": {
+     "allowed": [
+      1,
+      2
+     ],
+     "max_two_star_units": 2
+    },
+    "belt": {
+     "item": "DA_Component_GiantsBelt",
+     "profile": "belt-v3",
+     "max_per_board": 1
+    },
+    "unit_gold_ceiling": 17,
+    "gold": "cost x 3^(star-1) per fielded copy"
+   },
+   "cases": {
+    "taric_front (14 gold)": {
+     "accepted": true,
+     "unit_gold": 14,
+     "belt_holders": [
+      "DA_Taric19"
+     ]
+    },
+    "annie_front (17 gold, at the ceiling)": {
+     "accepted": true,
+     "unit_gold": 17,
+     "belt_holders": [
+      "DA_Annie19"
+     ]
+    },
+    "18 gold (Annie 2, Karthus 2, Karthus 1, Ahri 1)": {
+     "accepted": false,
+     "reasons": [
+      "  - unit spend 18 gold exceeds the ceiling 17"
+     ]
+    },
+    "third two-star unit (Taric 2, Karthus 2, Annie 2, Neeko 1; 16 gold)": {
+     "accepted": false,
+     "reasons": [
+      "  - 3 two-star units; at most 2"
+     ]
+    },
+    "second Belt": {
+     "accepted": false,
+     "reasons": [
+      "  - 2 Belts; at most 1"
+     ]
+    },
+    "fifth unit": {
+     "accepted": false,
+     "reasons": [
+      "  - 5 units; the comparison fixture fields exactly 4 (level 4)"
+     ]
+    }
+   }
+  },
+  "flex-v2-open": {
+   "profile_sha256": "67c105e8b1496206eef3f59a5152534c7fbf77548f0d9b694524aa80964f0055",
+   "fixture": null,
+   "cases": {
+    "taric_front (14 gold)": {
+     "accepted": true,
+     "unit_gold": 14,
+     "belt_holders": [
+      "DA_Taric19"
+     ]
+    },
+    "annie_front (17 gold, at the ceiling)": {
+     "accepted": true,
+     "unit_gold": 17,
+     "belt_holders": [
+      "DA_Annie19"
+     ]
+    },
+    "18 gold (Annie 2, Karthus 2, Karthus 1, Ahri 1)": {
+     "accepted": true,
+     "unit_gold": 18,
+     "belt_holders": [
+      "DA_Annie19"
+     ]
+    },
+    "third two-star unit (Taric 2, Karthus 2, Annie 2, Neeko 1; 16 gold)": {
+     "accepted": true,
+     "unit_gold": 16,
+     "belt_holders": [
+      "DA_Taric19"
+     ]
+    },
+    "second Belt": {
+     "accepted": true,
+     "unit_gold": 14,
+     "belt_holders": [
+      "DA_Taric19",
+      "DA_Neeko19"
+     ]
+    },
+    "fifth unit": {
+     "accepted": true,
+     "unit_gold": 15,
+     "belt_holders": [
+      "DA_Taric19"
+     ]
+    }
+   }
+  }
+ },
+ "ionic": {
+  "resolver": [
+   {
+    "case": "0 members",
+    "ionic_count": 0,
+    "ionic_active_effect": false,
+    "ionic_error": null,
+    "other_errors": []
+   },
+   {
+    "case": "1: Annie",
+    "ionic_count": 1,
+    "ionic_active_effect": false,
+    "ionic_error": null,
+    "other_errors": []
+   },
+   {
+    "case": "2: Annie + Elise",
+    "ionic_count": 2,
+    "ionic_active_effect": false,
+    "ionic_error": null,
+    "other_errors": []
+   },
+   {
+    "case": "2: Annie + Yunara",
+    "ionic_count": 2,
+    "ionic_active_effect": false,
+    "ionic_error": null,
+    "other_errors": []
+   },
+   {
+    "case": "2: Annie + Elise + duplicate Annie",
+    "ionic_count": 2,
+    "ionic_active_effect": false,
+    "ionic_error": null,
+    "other_errors": []
+   },
+   {
+    "case": "2: Annie 3★ + Elise 1★ (stars add nothing)",
+    "ionic_count": 2,
+    "ionic_active_effect": false,
+    "ionic_error": null,
+    "other_errors": []
+   },
+   {
+    "case": "3: Annie + Elise + Yunara",
+    "ionic_count": 3,
+    "ionic_active_effect": false,
+    "ionic_error": {
+     "entity": "DA_IonicSpark19",
+     "field": "tier3.gift_recipient_selection",
+     "reason": "Ionic Spark active at 3 (tier 3); needs tier3.gift_recipient_selection, which no record supplies"
+    },
+    "other_errors": []
+   },
+   {
+    "case": "5: three members + two emblems",
+    "ionic_count": 5,
+    "ionic_active_effect": false,
+    "ionic_error": {
+     "entity": "DA_IonicSpark19",
+     "field": "tier5.gift_recipient_selection",
+     "reason": "Ionic Spark active at 5 (tier 5); needs tier5.gift_recipient_selection, which no record supplies"
+    },
+    "other_errors": []
+   },
+   {
+    "case": "7: three members + four emblems",
+    "ionic_count": 7,
+    "ionic_active_effect": false,
+    "ionic_error": {
+     "entity": "DA_IonicSpark19",
+     "field": "tier7.reward_tables",
+     "reason": "Ionic Spark active at 7 (tier 7); needs tier7.reward_tables, which no record supplies"
+    },
+    "other_errors": []
+   },
+   {
+    "case": "generic: an unknown trait on two champions",
+    "errors": [
+     {
+      "entity": "Made-up Trait",
+      "field": "breakpoints",
+      "reason": "Made-up Trait: 2 units and no breakpoint record"
+     }
+    ]
+   }
+  ],
+  "fight": {
+   "blue": {
+    "name": "annie_yunara",
+    "units": [
+     {
+      "champion": "DA_Annie19",
+      "star": 1,
+      "row": 1,
+      "col": 4
+     },
+     {
+      "champion": "DA_Yunara19",
+      "star": 1,
+      "row": 4,
+      "col": 4
+     }
+    ]
+   },
+   "red": {
+    "name": "taric_neeko",
+    "units": [
+     {
+      "champion": "DA_Taric19",
+      "star": 1,
+      "row": 1,
+      "col": 4
+     },
+     {
+      "champion": "DA_Neeko19",
+      "star": 1,
+      "row": 4,
+      "col": 4
+     }
+    ]
+   },
+   "seed": 0,
+   "results": {
+    "flex-v1-experimental": {
+     "outcome": "refused",
+     "reason": "- annie_yunara units[1]: 'DA_Yunara19' is not in profile flex-v1-experimental (roster DA_Taric19, DA_19_Ahri, DA_Karthus19, DA_Neeko19, DA_Annie19)"
+    },
+    "flex-v2-experimental": {
+     "outcome": "blue",
+     "end_reason": "elimination",
+     "duration": 27.6667,
+     "traits": [],
+     "ionic_events": [],
+     "orb_hits": 15
+    }
+   }
+  }
+ },
+ "combined_profile": {
+  "paired": [
+   {
+    "base": "flex-v2-x-none",
+    "new": "flex-v2-experimental",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 13,
+        "loss": 51,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 14,
+        "loss": 50,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 27,
+        "loss": 101,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 35,
+        "loss": 29,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 66,
+        "loss": 62,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 65,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940004,
+        "blue"
+       ],
+       [
+        940004,
+        "red"
+       ],
+       [
+        940005,
+        "blue"
+       ],
+       [
+        940005,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 62,
+        "loss": 2,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 123,
+        "loss": 5,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 3,
+      "changed_examples": [
+       [
+        940043,
+        "blue"
+       ],
+       [
+        940045,
+        "blue"
+       ],
+       [
+        940048,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 26,
+      "changed_seeds": [
+       940003,
+       940005,
+       940009,
+       940010,
+       940015,
+       940017,
+       940018,
+       940022
+      ],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 31,
+       "red": 33,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 24,
+      "changed_seeds": [
+       940001,
+       940006,
+       940009,
+       940019,
+       940020,
+       940024,
+       940026,
+       940028
+      ],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-experimental",
+    "new": "flex-v2-experimental-step050",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 35,
+        "loss": 29,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 66,
+        "loss": 62,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 28,
+        "loss": 36,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 30,
+        "loss": 34,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 58,
+        "loss": 70,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 10,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940008,
+        "red"
+       ],
+       [
+        940025,
+        "blue"
+       ],
+       [
+        940029,
+        "blue"
+       ],
+       [
+        940033,
+        "red"
+       ],
+       [
+        940037,
+        "red"
+       ],
+       [
+        940044,
+        "blue"
+       ],
+       [
+        940046,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "changed": 0,
+      "changed_examples": [],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 35,
+       "red": 29,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 26,
+      "changed_seeds": [
+       940003,
+       940005,
+       940009,
+       940010,
+       940015,
+       940017,
+       940018,
+       940022
+      ],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     }
+    }
+   },
+   {
+    "base": "flex-v2-experimental",
+    "new": "flex-v2-strict",
+    "matchups": {
+     "pair": {
+      "base": {
+       "blue": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 64,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 128,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 64
+       },
+       "red": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 64
+       },
+       "total": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 128
+       }
+      },
+      "changed": 128,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940000,
+        "red"
+       ],
+       [
+        940001,
+        "blue"
+       ],
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "blue"
+       ],
+       [
+        940003,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "formation": {
+      "base": {
+       "blue": {
+        "win": 31,
+        "loss": 33,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 35,
+        "loss": 29,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 66,
+        "loss": 62,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 64
+       },
+       "red": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 64
+       },
+       "total": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 128
+       }
+      },
+      "changed": 128,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940000,
+        "red"
+       ],
+       [
+        940001,
+        "blue"
+       ],
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "blue"
+       ],
+       [
+        940003,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "trait_one_sided": {
+      "base": {
+       "blue": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "red": {
+        "win": 61,
+        "loss": 3,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       },
+       "total": {
+        "win": 122,
+        "loss": 6,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 0
+       }
+      },
+      "new": {
+       "blue": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 64
+       },
+       "red": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 64
+       },
+       "total": {
+        "win": 0,
+        "loss": 0,
+        "draw": 0,
+        "unresolved": 0,
+        "unsupported": 128
+       }
+      },
+      "changed": 128,
+      "changed_examples": [
+       [
+        940000,
+        "blue"
+       ],
+       [
+        940000,
+        "red"
+       ],
+       [
+        940001,
+        "blue"
+       ],
+       [
+        940001,
+        "red"
+       ],
+       [
+        940002,
+        "blue"
+       ],
+       [
+        940002,
+        "red"
+       ],
+       [
+        940003,
+        "blue"
+       ],
+       [
+        940003,
+        "red"
+       ]
+      ],
+      "fights": 128
+     },
+     "mirror:taric_front": {
+      "base": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 29,
+       "red": 35,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "changed": 0,
+      "changed_seeds": [],
+      "fights": 64
+     },
+     "mirror:annie_front": {
+      "base": {
+       "blue": 25,
+       "red": 39,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 0
+      },
+      "new": {
+       "blue": 0,
+       "red": 0,
+       "draw": 0,
+       "unresolved": 0,
+       "unsupported": 64
+      },
+      "changed": 64,
+      "changed_seeds": [
+       940000,
+       940001,
+       940002,
+       940003,
+       940004,
+       940005,
+       940006,
+       940007
+      ],
+      "fights": 64
+     }
+    }
+   }
+  ],
+  "strict_unsupported_fields": {
+   "ability.burn_tick_schedule": 270,
+   "ability.cone_shape": 114
+  }
+ }
+}
