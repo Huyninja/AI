@@ -471,6 +471,20 @@ python -m tft_set19 starts-replay starts/examples/replays/contested_upgrade_dev-
 
 See [research/TRAINING_STARTS.md](research/TRAINING_STARTS.md).
 
+## The 5-1 decision checkpoint and the acceptance corpus
+
+`tft_set19/planning_checkpoint.py` plays a lobby from 4-5 with a declared opening controller to just before the
+coach's first 5-1 action. It returns the coach's detached observation and a harness-only checkpoint. Forks resume the
+original controller (reproducing the uninterrupted game exactly) or take any other coach. The acceptance corpus is 48
+fresh held-out starts pinned by `starts/acceptance_v1.lock.json`.
+
+```sh
+python -m tft_set19 checkpoint-example                                  # reached, eliminated before, won before
+python -m tft_set19 starts-accept-build --out corpus/acceptance-v1      # 48 starts, checked against the lock
+```
+
+See [research/DECISION_CHECKPOINT_5-1.md](research/DECISION_CHECKPOINT_5-1.md).
+
 ## Statistics and reproducibility
 
 * Trials run in fixed chunks of 2,000. Chunk *k* uses `random.Random(sha256("tft-set19|seed|k"))`. Every

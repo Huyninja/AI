@@ -1,0 +1,489 @@
+{
+ "schema": "tft-coach-starts-lock/v1",
+ "corpus": "acceptance-v1",
+ "split": "heldout",
+ "generator_version": "1.0.0",
+ "corpus_seeds": [
+  31901,
+  31902
+ ],
+ "rules": {
+  "allocation": "for each corpus seed in order, the 24 held-out cells of starts.allocation(); 2 per economy-situation family, 8 held-out-only combinations and 16 shared combinations per seed",
+  "ids": "accept-001..accept-048: corpus seed 31901 cells 1-24, then corpus seed 31902 cells 1-24",
+  "start_seed": "starts._cell_seed(corpus_seed, 'heldout', cell index from 0, attempt)",
+  "duplicate_rule": "retry the cell (next attempt) only when generation is infeasible or the state hash equals a v1 start or an earlier acceptance start; never because of ties, early deaths or policy results",
+  "max_attempts_per_cell": 25,
+  "digest": "sha256 of the lines '<id> <state_hash>\\n' in id order"
+ },
+ "summary": {
+  "starts": 48,
+  "family_counts": {
+   "healthy-finish-pair": 4,
+   "healthy-keep-or-pivot": 4,
+   "healthy-roll-for-copy": 4,
+   "healthy-save-threshold": 4,
+   "low-hp-finish-pair": 4,
+   "low-hp-keep-or-pivot": 4,
+   "low-hp-roll-for-copy": 4,
+   "low-hp-save-threshold": 4,
+   "mid-finish-pair": 4,
+   "mid-keep-or-pivot": 4,
+   "mid-roll-for-copy": 4,
+   "mid-save-threshold": 4
+  },
+  "carry_counts": {
+   "ahri": 10,
+   "karthus": 20,
+   "neeko": 18
+  },
+  "reserved_combination_starts": 16,
+  "shared_combination_starts": 32,
+  "situation_counts": {
+   "finish-pair": 12,
+   "keep-or-pivot": 12,
+   "roll-for-copy": 12,
+   "save-threshold": 12
+  },
+  "pressure_counts": {
+   "alt-pressure": 18,
+   "contest": 20,
+   "passive": 10
+  }
+ },
+ "note": "Frozen before any candidate or baseline was scored on these starts.",
+ "digest": "11dc0a727c96a6c04b942f8735a8ec1a1107a57fbabb3f3246de2be6fc89dc55",
+ "starts": [
+  {
+   "id": "accept-001",
+   "family": "low-hp-finish-pair",
+   "corpus_seed": 31901,
+   "cell": 0,
+   "attempt": 0,
+   "start_seed": 290983407,
+   "state_hash": "a25cd3567e9b25b5aadef3a681e5f7361850cfcec02192782742146d8788f594"
+  },
+  {
+   "id": "accept-002",
+   "family": "low-hp-roll-for-copy",
+   "corpus_seed": 31901,
+   "cell": 1,
+   "attempt": 0,
+   "start_seed": 1469999942,
+   "state_hash": "5d91b69e78b49e0ebe1b30d2a2c079a327b48f1b9f738fa451adc4bab051a834"
+  },
+  {
+   "id": "accept-003",
+   "family": "low-hp-save-threshold",
+   "corpus_seed": 31901,
+   "cell": 2,
+   "attempt": 0,
+   "start_seed": 1386666336,
+   "state_hash": "65fd4dd4bd1a80e4fd18e6176d8b5aa197c4e0f475a0ef78562c4b8c2cdceb3c"
+  },
+  {
+   "id": "accept-004",
+   "family": "low-hp-keep-or-pivot",
+   "corpus_seed": 31901,
+   "cell": 3,
+   "attempt": 0,
+   "start_seed": 2115575465,
+   "state_hash": "892dff6ed340ca98d708ef0cc3e7938c1b98630aed4a4e779ca8d1eca1748ddf"
+  },
+  {
+   "id": "accept-005",
+   "family": "low-hp-finish-pair",
+   "corpus_seed": 31901,
+   "cell": 4,
+   "attempt": 0,
+   "start_seed": 1256916949,
+   "state_hash": "290aa7cd6ef75160493e3673bb9d4d77cea0f2723d9692e414a78456d45201ba"
+  },
+  {
+   "id": "accept-006",
+   "family": "low-hp-roll-for-copy",
+   "corpus_seed": 31901,
+   "cell": 5,
+   "attempt": 0,
+   "start_seed": 897810724,
+   "state_hash": "1c66a481a6623e66775268c0e19d207fabbfeab96bdb0025985e29b40273b22c"
+  },
+  {
+   "id": "accept-007",
+   "family": "low-hp-save-threshold",
+   "corpus_seed": 31901,
+   "cell": 6,
+   "attempt": 0,
+   "start_seed": 1704903052,
+   "state_hash": "44c4279c20f57a89e0aa1d4c19a3b7f7cd5cb720b23118ef53db03e4526ee05b"
+  },
+  {
+   "id": "accept-008",
+   "family": "low-hp-keep-or-pivot",
+   "corpus_seed": 31901,
+   "cell": 7,
+   "attempt": 0,
+   "start_seed": 1638352315,
+   "state_hash": "cd57e50d1356ff0804143ae2397a0f78b7d1944fa6d205263949a2b56f41e032"
+  },
+  {
+   "id": "accept-009",
+   "family": "mid-finish-pair",
+   "corpus_seed": 31901,
+   "cell": 8,
+   "attempt": 0,
+   "start_seed": 568919183,
+   "state_hash": "98480c0be46cae677ac9a44f2959c918a6cb976d56565592fc7ee3aab630138d"
+  },
+  {
+   "id": "accept-010",
+   "family": "mid-roll-for-copy",
+   "corpus_seed": 31901,
+   "cell": 9,
+   "attempt": 0,
+   "start_seed": 1885918885,
+   "state_hash": "66a1927ef86c3fe070f03e4f369638eefc7eb4644b490a848eca46dd1eedfdb9"
+  },
+  {
+   "id": "accept-011",
+   "family": "mid-save-threshold",
+   "corpus_seed": 31901,
+   "cell": 10,
+   "attempt": 0,
+   "start_seed": 1752097349,
+   "state_hash": "f14cdb7d9638afcec42fb56322beca3dae730a89ba352dec0247c0876179c925"
+  },
+  {
+   "id": "accept-012",
+   "family": "mid-keep-or-pivot",
+   "corpus_seed": 31901,
+   "cell": 11,
+   "attempt": 0,
+   "start_seed": 450956063,
+   "state_hash": "0ab0e64d9bdf49fbb1303a66492f9643529278aae412a91fbe3135a844d7c05b"
+  },
+  {
+   "id": "accept-013",
+   "family": "mid-finish-pair",
+   "corpus_seed": 31901,
+   "cell": 12,
+   "attempt": 0,
+   "start_seed": 875948317,
+   "state_hash": "db206ef9a2ed5009a20327d833cd28821f620e368db7507212c4ea0169189372"
+  },
+  {
+   "id": "accept-014",
+   "family": "mid-roll-for-copy",
+   "corpus_seed": 31901,
+   "cell": 13,
+   "attempt": 0,
+   "start_seed": 874489355,
+   "state_hash": "91ac192180470fd4f04f05d86ae131019639ac0af02cbabb1f489e43181f4846"
+  },
+  {
+   "id": "accept-015",
+   "family": "mid-save-threshold",
+   "corpus_seed": 31901,
+   "cell": 14,
+   "attempt": 0,
+   "start_seed": 955989108,
+   "state_hash": "f21d83fb3b15397034837ba46618ebac9da072b74691c044f4a97ed0486a3f73"
+  },
+  {
+   "id": "accept-016",
+   "family": "mid-keep-or-pivot",
+   "corpus_seed": 31901,
+   "cell": 15,
+   "attempt": 0,
+   "start_seed": 1661377352,
+   "state_hash": "328fc9abd8dc4ec9499e6b8a49fc90683d94d6d226799b52248f3dde83f63374"
+  },
+  {
+   "id": "accept-017",
+   "family": "healthy-finish-pair",
+   "corpus_seed": 31901,
+   "cell": 16,
+   "attempt": 0,
+   "start_seed": 1928060599,
+   "state_hash": "67370b3690917e9754a7fd62d50dfe48a3e1087362da79551b58ea758981974a"
+  },
+  {
+   "id": "accept-018",
+   "family": "healthy-roll-for-copy",
+   "corpus_seed": 31901,
+   "cell": 17,
+   "attempt": 0,
+   "start_seed": 344217431,
+   "state_hash": "9eb316f7e795ec45b81ab8f5445e7c7e1423683f688005024e720e6c644304fb"
+  },
+  {
+   "id": "accept-019",
+   "family": "healthy-save-threshold",
+   "corpus_seed": 31901,
+   "cell": 18,
+   "attempt": 0,
+   "start_seed": 1351418245,
+   "state_hash": "812db2c0054026083bb2ba23e010ca37d0bad88ba2d853bd38c284a92f9f438e"
+  },
+  {
+   "id": "accept-020",
+   "family": "healthy-keep-or-pivot",
+   "corpus_seed": 31901,
+   "cell": 19,
+   "attempt": 0,
+   "start_seed": 1104412896,
+   "state_hash": "982911ff54afb9fb2f14441a8a394b2d9819af974dda4a8ed8f59a1b08bff45a"
+  },
+  {
+   "id": "accept-021",
+   "family": "healthy-finish-pair",
+   "corpus_seed": 31901,
+   "cell": 20,
+   "attempt": 0,
+   "start_seed": 1658244913,
+   "state_hash": "81589f2e8063218ac382b43f0d8c411e8d7517327db1ef8dd3f2029cfbb6d084"
+  },
+  {
+   "id": "accept-022",
+   "family": "healthy-roll-for-copy",
+   "corpus_seed": 31901,
+   "cell": 21,
+   "attempt": 0,
+   "start_seed": 1313429953,
+   "state_hash": "71769e33c74883bc1ef948d56ebb1f4d42c85f893353a153aa1fa6c4947b9ef3"
+  },
+  {
+   "id": "accept-023",
+   "family": "healthy-save-threshold",
+   "corpus_seed": 31901,
+   "cell": 22,
+   "attempt": 0,
+   "start_seed": 30878250,
+   "state_hash": "0e8ae8bec11a1bced9b5a791e09159708204117ec27bfa156d9369379fd959ed"
+  },
+  {
+   "id": "accept-024",
+   "family": "healthy-keep-or-pivot",
+   "corpus_seed": 31901,
+   "cell": 23,
+   "attempt": 0,
+   "start_seed": 838876017,
+   "state_hash": "353c8fe1a7561fc438ee46787f8d238b9d3f43b41d54f377cd5c1159cfe215c4"
+  },
+  {
+   "id": "accept-025",
+   "family": "low-hp-finish-pair",
+   "corpus_seed": 31902,
+   "cell": 0,
+   "attempt": 0,
+   "start_seed": 128347717,
+   "state_hash": "0936ebb3a10b87d45d6ecd18311130faa9753a7f3dd17c13baa87090743ee88d"
+  },
+  {
+   "id": "accept-026",
+   "family": "low-hp-roll-for-copy",
+   "corpus_seed": 31902,
+   "cell": 1,
+   "attempt": 0,
+   "start_seed": 468366651,
+   "state_hash": "90759bd3dec668bc4bdadc993f522b3c2ac7df0dd57af5035f90386647188671"
+  },
+  {
+   "id": "accept-027",
+   "family": "low-hp-save-threshold",
+   "corpus_seed": 31902,
+   "cell": 2,
+   "attempt": 0,
+   "start_seed": 2039322272,
+   "state_hash": "a4f8e94d2e32541199f284e0606e7f3c0f31456689fd91e6349accdcaab86c41"
+  },
+  {
+   "id": "accept-028",
+   "family": "low-hp-keep-or-pivot",
+   "corpus_seed": 31902,
+   "cell": 3,
+   "attempt": 0,
+   "start_seed": 342223116,
+   "state_hash": "14545d87486eeb0538e29bf36cb249168d23d1c58fb800c5ca2afc6446b663c5"
+  },
+  {
+   "id": "accept-029",
+   "family": "low-hp-finish-pair",
+   "corpus_seed": 31902,
+   "cell": 4,
+   "attempt": 0,
+   "start_seed": 1285310504,
+   "state_hash": "099482288a182725978241c033c542f33ce3ee167d14c8cea4023a1f835abe28"
+  },
+  {
+   "id": "accept-030",
+   "family": "low-hp-roll-for-copy",
+   "corpus_seed": 31902,
+   "cell": 5,
+   "attempt": 0,
+   "start_seed": 32877873,
+   "state_hash": "7eb89a1087f0c3819933e1ce94b6ae5c3e63868bf1faf3d946dfef38d29dec87"
+  },
+  {
+   "id": "accept-031",
+   "family": "low-hp-save-threshold",
+   "corpus_seed": 31902,
+   "cell": 6,
+   "attempt": 0,
+   "start_seed": 1392040248,
+   "state_hash": "9d799ecaab0885a2ed18e2a577c08dc809f2da519ca405850a1e8bd055a59b0b"
+  },
+  {
+   "id": "accept-032",
+   "family": "low-hp-keep-or-pivot",
+   "corpus_seed": 31902,
+   "cell": 7,
+   "attempt": 0,
+   "start_seed": 1254248393,
+   "state_hash": "1ecb87b73bbdce7fda3afa2b8fa7d83fe16f1eafa53a78fc4cfef32ea0cb448b"
+  },
+  {
+   "id": "accept-033",
+   "family": "mid-finish-pair",
+   "corpus_seed": 31902,
+   "cell": 8,
+   "attempt": 0,
+   "start_seed": 1854936228,
+   "state_hash": "b72b506ef5f05222fc90f2fc5f19b0d813fbcec40dccbf7e5df40940f33e1252"
+  },
+  {
+   "id": "accept-034",
+   "family": "mid-roll-for-copy",
+   "corpus_seed": 31902,
+   "cell": 9,
+   "attempt": 0,
+   "start_seed": 1851186628,
+   "state_hash": "2f65b89093b9596a7fc6b2695c58a4ddb64e170ef40fb1ab0c75671316de4e5a"
+  },
+  {
+   "id": "accept-035",
+   "family": "mid-save-threshold",
+   "corpus_seed": 31902,
+   "cell": 10,
+   "attempt": 0,
+   "start_seed": 79351476,
+   "state_hash": "86d4da9657ae51731ea7482652504958e876fbf489f24b93e1e2524546807767"
+  },
+  {
+   "id": "accept-036",
+   "family": "mid-keep-or-pivot",
+   "corpus_seed": 31902,
+   "cell": 11,
+   "attempt": 0,
+   "start_seed": 1515315576,
+   "state_hash": "9c0f9b17ed1b1f08608b30a41cd8046f7033e8afd25c585acb2bcd39e7baaca4"
+  },
+  {
+   "id": "accept-037",
+   "family": "mid-finish-pair",
+   "corpus_seed": 31902,
+   "cell": 12,
+   "attempt": 0,
+   "start_seed": 1670058625,
+   "state_hash": "90a5b3e999ad39cced0fc49f32317142789ad74e810f8a4f05e940ba2416af0c"
+  },
+  {
+   "id": "accept-038",
+   "family": "mid-roll-for-copy",
+   "corpus_seed": 31902,
+   "cell": 13,
+   "attempt": 0,
+   "start_seed": 2120286507,
+   "state_hash": "762782ff979c85f0919031b58c2f72e06f0d6d39f90c8d38eb4dbb76ec53506d"
+  },
+  {
+   "id": "accept-039",
+   "family": "mid-save-threshold",
+   "corpus_seed": 31902,
+   "cell": 14,
+   "attempt": 0,
+   "start_seed": 882747284,
+   "state_hash": "c24e3e6647c50a4182d1c680bedda45e1950227aa17a6d6a2b6ba150cacbcdee"
+  },
+  {
+   "id": "accept-040",
+   "family": "mid-keep-or-pivot",
+   "corpus_seed": 31902,
+   "cell": 15,
+   "attempt": 0,
+   "start_seed": 1444864549,
+   "state_hash": "38a9f415484629c111b5b88ad7150c0292468b6d0c06f9d9eaff4496afbd9570"
+  },
+  {
+   "id": "accept-041",
+   "family": "healthy-finish-pair",
+   "corpus_seed": 31902,
+   "cell": 16,
+   "attempt": 0,
+   "start_seed": 87204816,
+   "state_hash": "cf9b7265a4c563941797ca66275fd7ca6631f554170149d3021779baa5f07c10"
+  },
+  {
+   "id": "accept-042",
+   "family": "healthy-roll-for-copy",
+   "corpus_seed": 31902,
+   "cell": 17,
+   "attempt": 0,
+   "start_seed": 950392454,
+   "state_hash": "603e04b0ab3818a9a9da6f62020db4e8a3270a4462572a2e177a0bdfbfe81ce7"
+  },
+  {
+   "id": "accept-043",
+   "family": "healthy-save-threshold",
+   "corpus_seed": 31902,
+   "cell": 18,
+   "attempt": 0,
+   "start_seed": 1188478822,
+   "state_hash": "a66237df05df18f4cc5ceef7479022d2c8e6469d8abc8961dc3b20c0350970a2"
+  },
+  {
+   "id": "accept-044",
+   "family": "healthy-keep-or-pivot",
+   "corpus_seed": 31902,
+   "cell": 19,
+   "attempt": 0,
+   "start_seed": 103561774,
+   "state_hash": "97ca49f2507f574ae793447144ccfcc6f2d513ebc6db36dfe7c5c5b39c2f62a7"
+  },
+  {
+   "id": "accept-045",
+   "family": "healthy-finish-pair",
+   "corpus_seed": 31902,
+   "cell": 20,
+   "attempt": 0,
+   "start_seed": 294909735,
+   "state_hash": "5601e879e7542df1924c7cc30c09188a0fcf8d029bccedfb777452f939b8b4ea"
+  },
+  {
+   "id": "accept-046",
+   "family": "healthy-roll-for-copy",
+   "corpus_seed": 31902,
+   "cell": 21,
+   "attempt": 0,
+   "start_seed": 414467318,
+   "state_hash": "841ff74f1d34a00d1b4c743b451fccedc25109d61318fa8094b3b3bd5169633e"
+  },
+  {
+   "id": "accept-047",
+   "family": "healthy-save-threshold",
+   "corpus_seed": 31902,
+   "cell": 22,
+   "attempt": 0,
+   "start_seed": 149665578,
+   "state_hash": "0f3eaa6a8813a756175f646288182f8471a58484b96902c24c81d86cd0dd29d8"
+  },
+  {
+   "id": "accept-048",
+   "family": "healthy-keep-or-pivot",
+   "corpus_seed": 31902,
+   "cell": 23,
+   "attempt": 0,
+   "start_seed": 736093703,
+   "state_hash": "ee816fcce503f143a3e678d0237d1cbabff4af4fab79c6785bec35aebc1c4e47"
+  }
+ ]
+}

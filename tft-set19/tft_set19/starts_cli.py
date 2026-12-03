@@ -127,6 +127,28 @@ def cmd_replay(args) -> int:
     return 0 if ok else 1
 
 
+def cmd_accept_build(args) -> int:
+    from . import acceptance as A
+    out = Path(args.out)
+    rep = A.build(out, check_lock=not args.write_lock, log=(lambda m: print(m)) if args.verbose else None)
+    if args.write_lock:
+        A.LOCK.write_text((out / "lock.json").read_text(encoding="utf-8"), encoding="utf-8")
+        print(f"Lock written to {A.LOCK}")
+    res = S.validate_manifests([out / "heldout.json"], play_seeds=range(args.play_seeds))
+    problems = A.check_against_v1(out / "heldout.json")
+    if problems:
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+    print(f"Built {res['starts']} acceptance starts ({res['distinct_states']} distinct, none equal to a v1 start) in {out} "
+          f"({rep['runtime_seconds']} s); rejected candidates: {rep['rejected_candidates']}")
+    print(f"Manifest: {out / 'heldout.json'} (split heldout)")
+    print(f"Families: {rep['family_counts']}")
+    print(f"Carries: {rep['carry_counts']}; reserved-combination starts {rep['reserved_combination_starts']}, "
+          f"shared-combination starts {rep['shared_combination_starts']}")
+    print(f"Digest {rep['digest']} " + ("(written to the lock)" if args.write_lock else f"(matches {A.LOCK.name})"))
+    return 0
+
+
 def add_parser(sub) -> None:
     b = sub.add_parser("starts-build", help="generate the development and held-out start corpus into a folder")
     b.add_argument("--out", required=True, help="output folder (manifests, fixtures/, support/, allocation.json)")
@@ -170,6 +192,14 @@ def add_parser(sub) -> None:
     d = sub.add_parser("starts-demos", help="rewrite the two demonstration replays")
     d.add_argument("--out", default=str(S.EXAMPLES / "replays"))
     d.set_defaults(func=cmd_demos)
+
+    a = sub.add_parser("starts-accept-build",
+                       help="materialize the 48-start acceptance corpus and check it against starts/acceptance_v1.lock.json")
+    a.add_argument("--out", default="corpus/acceptance-v1")
+    a.add_argument("--play-seeds", type=int, default=0, help="also play each start to the cutoff on seeds 0..N-1")
+    a.add_argument("--write-lock", action="store_true", help=argparse_suppress())
+    a.add_argument("--verbose", action="store_true")
+    a.set_defaults(func=cmd_accept_build)
 
     r = sub.add_parser("starts-replay", help="replay a demonstration record and check result, digest and restore")
     r.add_argument("record")
