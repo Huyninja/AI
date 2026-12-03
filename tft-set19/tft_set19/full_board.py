@@ -202,6 +202,14 @@ def _profile_pointer(profile_name: str, path: str, doc: dict[str, Any]) -> tuple
     return _ptr("defaults", *path.split(".")), "default"
 
 
+def evidence_id(path: Any, root: Any) -> str:
+    """A repository-relative evidence identifier with forward slashes on every platform (``combatdata/x.json``),
+    for serialized records. File I/O keeps using the real ``Path``."""
+    from pathlib import PurePath
+    pp = path if isinstance(path, PurePath) else PurePath(path)
+    return pp.relative_to(type(pp)(root)).as_posix()
+
+
 @V.operation
 def mechanics_sources(names: tuple[str, ...], profile_name: str = PROFILE,
                       ran: dict[str, int] | None = None) -> list[dict[str, Any]]:
@@ -213,7 +221,7 @@ def mechanics_sources(names: tuple[str, ...], profile_name: str = PROFILE,
     snap = V._snapshot()
     docs = snap["docs"]
     fdoc = snap["doc"]
-    flex_file = str(V.PROFILES_PATH.relative_to(V.ROOT))
+    flex_file = evidence_id(V.PROFILES_PATH, V.ROOT)
     by_file = {f: snap["units"][f] for f in rec["unit_files"]}
     champs = sorted({u["champion"] for n in names for u in load(n)["units"]})
     rows: list[dict[str, Any]] = []

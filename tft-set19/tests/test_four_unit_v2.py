@@ -1191,7 +1191,7 @@ def test_completed_prismatic_quests_have_a_full_board_route():
     assert top["outcome"] == low["outcome"] == "unsupported" and top["unsupported"] == low["unsupported"]
     assert top["unsupported"]["field"] == "prismatic.quest_activation" and top["prismatic_quests"] == q
     plain = FB.fight(A, B, seed=950000)
-    published = json.loads((FB.OUT / "results.json").read_text())["results"][BOARD]["A_blue"][0]
+    published = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["results"][BOARD]["A_blue"][0]
     assert plain["outcome"] == published["outcome"] and plain["duration"] == published["duration"]
     r = subprocess.run([sys.executable, "-m", "tft_set19.full_board", "fight", str(FB.BOARDS / "six_front_wall.json"),
                         str(FB.BOARDS / "seven_corner_stack.json"), "--seed", "950000", "--quest",
@@ -1567,7 +1567,7 @@ def test_eight_unit_boards_are_legal_and_budget_matched():
 
 
 def test_eight_unit_fights_complete_and_replay_the_published_digest():
-    pub = json.loads((FB.OUT / "results.json").read_text())["eight"]
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]
     X, Y = (FB.load(n) for n in FB.EIGHT)
     o = FB.fight(X, Y, seed=FB.SEEDS[0], trace=True)
     assert o["outcome"] in ("blue", "red") and FB.digest(o) == pub["replay"]["digest"]
@@ -1618,7 +1618,7 @@ def test_published_denominators_come_from_the_primary_records():
     """Catches (follow-up 4): the report called 1,024 eight-unit fights completed; the eight-unit dataset has 512
     primary rows (2 profiles x 4 pairings x 64 seeds), the checkpoint-1 dataset the other 512, and the eight-distinct
     probe one refusal counted separately."""
-    pub = json.loads((FB.OUT / "results.json").read_text())
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))
     for name, results in (("checkpoint_1", pub["results"]), ("checkpoint_2", pub["eight"]["results"])):
         rows = [r for res in results.values() for rs in res.values() for r in rs]
         t = pub["totals"][name]
@@ -1627,7 +1627,7 @@ def test_published_denominators_come_from_the_primary_records():
     eight = pub["totals"]["checkpoint_2"]["all"]
     assert eight["refused"] == 0 and eight["resolved"] + eight["timeout"] + eight["assumption_dependent"] == 512
     assert pub["totals"]["eight_distinct_probe"] == FB.aggregate([{"outcome": "unsupported"}])
-    report = (FB.OUT / "report.md").read_text()
+    report = (FB.OUT / "report.md").read_text(encoding="utf-8")
     assert f"Primary records: 512 fights (2 profiles x 4 pairings x 64 seeds): {eight['resolved']} resolved" in report
 
 
@@ -1653,7 +1653,7 @@ def test_every_evidence_pointer_resolves_in_the_json_the_fight_reads():
     """Catches (follow-up 4): the mechanics table named fields without resolvable pointers and gave whole-ability
     statuses, hiding Taric's assumed 2-hex ally radius, Yunara's disputed orb coefficients and missing target/recast
     rules, and Karthus's 0.90 s live timing override."""
-    pub = json.loads((FB.OUT / "results.json").read_text())["eight"]
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]
     rows = pub["mechanics_sources"]
     disk = {}
     for r in rows:
@@ -1675,7 +1675,7 @@ def test_every_evidence_pointer_resolves_in_the_json_the_fight_reads():
     rules = disk["combatdata/set19_rules.json"]
     assert k["value"] == 0.9 == rules["timing_profiles"]["live"]["requiem_impact_after_spend"]
     assert rules["timing_profiles"]["original"]["requiem_impact_after_spend"] is None
-    flex = json.loads(V.PROFILES_PATH.read_text())
+    flex = json.loads(V.PROFILES_PATH.read_text(encoding="utf-8"))
     assert flex["defaults"]["timing_profile"] == "live" and "timing_profile" not in flex["profiles"][BOARD]["set"]
     assert "/defaults/timing_profile" in k["origin"] and "overrides the 'original'" in k["note"]
     assert by["rules.step_seconds"]["origin"] == "profile override"
@@ -1685,13 +1685,13 @@ def test_every_evidence_pointer_resolves_in_the_json_the_fight_reads():
 
 
 def test_eight_distinct_shows_its_recorded_traits_not_none():
-    pub = json.loads((FB.OUT / "results.json").read_text())["eight"]
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]
     dt = pub["distinct_traits"]
     assert [(t["name"], t["tier"]) for t in dt["active"]] == [("Arcanist", 2), ("Juggernaut", 2)]
     assert [(e["entity"], e["field"]) for e in dt["refused"]] == [("DA_Choreographer19", "tier2.effect"),
                                                                  ("DA_IonicSpark19", "tier3.gift_recipient_selection")]
     assert [m["champion"] for m in dt["membership_incomplete"]] == ["DA_Elise19"]
-    line = next(x for x in (FB.OUT / "report.md").read_text().splitlines() if x.startswith(f"| {FB.DISTINCT} |"))
+    line = next(x for x in (FB.OUT / "report.md").read_text(encoding="utf-8").splitlines() if x.startswith(f"| {FB.DISTINCT} |"))
     assert "Arcanist 2, Juggernaut 2 (recorded members)" in line and "membership incomplete: DA_Elise19" in line
     assert "| none |" not in line
 
@@ -1700,7 +1700,7 @@ def test_eight_distinct_shows_its_recorded_traits_not_none():
 
 def test_controlled_trials_change_one_thing_and_replay_the_published_rows():
     from tft_set19 import full_board_trials as T
-    pub = json.loads((FB.OUT / "trials.json").read_text())
+    pub = json.loads((FB.OUT / "trials.json").read_text(encoding="utf-8"))
     for k, t in T.trials().items():
         T._same_except(t["base"], t["variant"], "hexes" if t["changed"] == "two hexes only" else "items")
         FB.matched_budget([t["base"], t["variant"]])
@@ -1709,7 +1709,11 @@ def test_controlled_trials_change_one_thing_and_replay_the_published_rows():
                 row = pub["trials"][k]["opponents"]["cross"]["profiles"][p][seat]["rows"][0]
                 for which in ("base", "variant"):
                     a, b = (t[which], t["opponent"]) if seat == "blue" else (t["opponent"], t[which])
-                    assert T._side(V.fight(a, b, seed=row["seed"], profile_name=p), seat) == row[which], (k, p, seat)
+                    o = V.fight(a, b, seed=row["seed"], profile_name=p)
+                    assert T._side(o, seat) == row[which] and T.margin(o, seat) == row[which + "_margin"], (k, p, seat)
+                    if p == FB.CHECKED:
+                        assert T.replay_settings(a, b, seed=row["seed"], profile_name=p, seat=seat) == \
+                            row[which + "_settings"]
                 cell = pub["trials"][k]["opponents"]["cross"]["profiles"][p][seat]
                 assert cell["win_rate"]["paired_seeds"] == len(cell["rows"]) == 64
                 assert {(r["opponent"], r["profile"], r["seat"]) for r in cell["rows"]} == {(t["opponent"]["name"], p, seat)}
@@ -1723,26 +1727,37 @@ def test_moving_both_boards_belts_keeps_the_anchor_formation_ahead():
     assert (c["anchor_wins"], c["anchor_wins_as_blue"], c["anchor_wins_as_red"], c["fights"]) == (125, 63, 62, 128)
 
 
-# --- Coaching interpretation of the controlled trials (review of 6fa1a08) ---------------------------------------
+# --- Coaching interpretation of the controlled trials (reviews of 6fa1a08 and 50b98d3) --------------------------
+
+def _trials_json():
+    return json.loads((FB.OUT / "trials.json").read_text(encoding="utf-8"))
+
 
 def _trial_cell(trial, opponent, profile_name, seat):
-    pub = json.loads((FB.OUT / "trials.json").read_text())
+    pub = _trials_json()
     return pub, pub["trials"][trial]["opponents"][opponent]["profiles"][profile_name][seat]
 
 
-def _row(seed, base, variant, base_margin=0.0, variant_margin=0.0, cell=("opp", "flex-v2-board", "blue")):
+def _row(seed, base, variant, base_margin=0.0, variant_margin=0.0, cell=("opp", "flex-v2-board", "blue"),
+         settings=None):
     def basis(res, m):
-        return "missing" if m is None else "baseline_assumption" if res == "assumption_dependent" else "measured"
-    return {"opponent": cell[0], "profile": cell[1], "seat": cell[2], "seed": seed,
-            "base": base, "base_margin": base_margin, "base_margin_basis": basis(base, base_margin),
-            "variant": variant, "variant_margin": variant_margin, "variant_margin_basis": basis(variant, variant_margin)}
+        return ("missing" if m is None else "baseline_assumption" if res == "assumption_dependent" else
+                "timeout" if res == "timeout" else "measured")
+    r = {"opponent": cell[0], "profile": cell[1], "seat": cell[2], "seed": seed,
+         "base": base, "base_margin": base_margin, "base_margin_basis": basis(base, base_margin),
+         "variant": variant, "variant_margin": variant_margin, "variant_margin_basis": basis(variant, variant_margin)}
+    if settings is not None:    # {label: ((base result, base margin), (variant result, variant margin))}
+        for i, w in enumerate(("base", "variant")):
+            r[w + "_settings"] = {k: {"result": v[i][0], "margin": v[i][1]} for k, v in settings.items()}
+        r["settings_verified"] = True
+    return r
 
 
 def test_win_rate_compares_only_pairs_where_both_builds_resolve():
-    """Acceptance example from the review: front-anchor Belt trial against its own base board, blue seat, checked
-    profile. 64 paired seeds, 51 with both builds resolved: 21 win/win, 25 loss/loss, 5 favour frontline Belts,
-    0 favour backline Belts, two-sided exact sign test p = 0.0625 (the old count, 8 vs 1 at p = 0.0391, scored wins
-    against assumption-dependent results)."""
+    """Acceptance example: front-anchor Belt trial against its own base board, blue seat, checked profile. 64 paired
+    seeds, 51 with both builds resolved: 21 win/win, 25 loss/loss, 5 favour frontline Belts, 0 favour backline Belts,
+    two-sided exact sign test p = 0.0625 (the 6fa1a08 count, 8 vs 1 at p = 0.0391, scored wins against
+    assumption-dependent results)."""
     from tft_set19 import full_board_trials as T
     _pub, cell = _trial_cell("belts_front_anchor", "base_mirror", FB.CHECKED, "blue")
     w = cell["win_rate"]
@@ -1751,52 +1766,119 @@ def test_win_rate_compares_only_pairs_where_both_builds_resolve():
     assert w["sign_test_p"] == 0.0625 == T.sign_test(0, 5)
     assert sum(w["excluded_reasons"].values()) == 13
     assert all("assumption_dependent" in k for k in w["excluded_reasons"])
-    assert cell["verdict"]["category"] != "win_rate"            # not a supported win-rate preference any more
-    # the excluded pairs stay visible in the observed tallies
+    assert cell["verdict"]["category"] != "win_rate"
     assert cell["tally"]["base"]["assumption_dependent"] == 8 and cell["tally"]["variant"]["assumption_dependent"] == 7
-    # recomputing from the rows gives the published comparison, and the rows replay: one seed per pair, paired by
-    # seed, seat, opponent and rules profile
     assert T.compare_win_rate(cell["rows"]) == w
     t = T.trials()["belts_front_anchor"]
-    arms = {wh: {(t["base"]["name"], FB.CHECKED, "blue", sd): T.arm_row(
-        V.fight(t[wh], t["base"], seed=sd, profile_name=FB.CHECKED), "blue") for sd in FB.SEEDS} for wh in T.ARMS}
+    key = lambda sd: (t["base"]["name"], FB.CHECKED, "blue", sd)  # noqa: E731
+    arms = {wh: {key(sd): T.arm_row(V.fight(t[wh], t["base"], seed=sd, profile_name=FB.CHECKED), "blue",
+                                    T.replay_settings(t[wh], t["base"], seed=sd, profile_name=FB.CHECKED, seat="blue"))
+                 for sd in FB.SEEDS} for wh in T.ARMS}
     assert T.pair_rows(arms) == cell["rows"]
+
+
+def test_seed_950002_reverses_the_positioning_margin_when_movement_slows():
+    """Review reproduction: back-carry positioning against the front anchor, blue, seed 950002, boards, items, RNG
+    and event order fixed. At 1/3 s/hex the corners and centre end at -3780.46 and -3882.86 HP; at 0.5 s/hex at
+    -3953.04 and -3500.77; blue loses all four. The seed supports the baseline result but is not robust."""
+    from tft_set19 import full_board_trials as T
+    t = T.trials()["position_back_carry"]
+    got = {w: T.replay_settings(t[w], t["opponent"], seed=950002, profile_name=FB.CHECKED, seat="blue")
+           for w in T.ARMS}
+    for w, (b, slow) in (("base", (-3780.46, -3953.04)), ("variant", (-3882.86, -3500.77))):
+        assert got[w]["baseline"] == {"result": "loss", "margin": b}
+        assert got[w]["step_seconds=0.5"] == {"result": "loss", "margin": slow}
+        assert {x["result"] for x in got[w].values()} == {"loss"}
+    _pub, cell = _trial_cell("position_back_carry", "cross", FB.CHECKED, "blue")
+    m, v = cell["margin"], cell["verdict"]
+    assert 950002 in m["seeds"]["reverses"] and 950002 not in v["supporting_seeds"]
+    assert 950002 in m["by_setting"]["baseline"]["seeds_base_higher"]
+    assert 950002 in m["by_setting"]["step_seconds=0.5"]["seeds_variant_higher"]
+    # independent aggregate controls: corners 46/18 at baseline, 47/17 at 0.5 s/hex with sequential events
+    base, slow = m["by_setting"]["baseline"], m["by_setting"]["step_seconds=0.5"]
+    assert (base["base_higher"], base["variant_higher"], slow["base_higher"], slow["variant_higher"]) == (46, 18, 47, 17)
+    assert m["settings_verified"] and m["robust_direction"] == "base"
+    assert (v["category"], v["direction"], v["kind"]) == ("margin", "base", "smaller loss")
+    assert len(v["supporting_seeds"]) == len(m["seeds"]["robust_base"]) < 46
+    md = (FB.OUT / "trials.md").read_text(encoding="utf-8")
+    assert "950002" not in md or "+2" in md
+
+
+def test_a_margin_preference_needs_every_checked_setting():
+    """Front-anchor Belt holders against the back carry, blue: baseline margins favour the variant 40/24
+    (p = 0.05994), slower movement alone 41/23 (p = 0.03277); red does not corroborate. The seat-specific result
+    is shown and the overall verdict stays 'no recommendation'."""
+    from tft_set19 import full_board_trials as T
+    pub, cell = _trial_cell("belts_front_anchor", "cross", FB.CHECKED, "blue")
+    by = cell["margin"]["by_setting"]
+    assert (by["baseline"]["variant_higher"], by["baseline"]["base_higher"]) == (40, 24)
+    assert by["baseline"]["sign_test_p"] == pytest.approx(0.05994119, rel=1e-6) == T.sign_test(40, 24)
+    assert (by["step_seconds=0.5"]["variant_higher"], by["step_seconds=0.5"]["base_higher"]) == (41, 23)
+    assert by["step_seconds=0.5"]["sign_test_p"] == pytest.approx(0.03276579, rel=1e-6)
+    v = cell["verdict"]
+    assert v["direction"] is None and v["settings_significant"] == {"step_seconds=0.5": "variant",
+                                                                     "step_seconds=0.5 + order_mode=simultaneous_damage": "variant"}
+    assert "significant only under step_seconds=0.5" in v["text"]
+    red = pub["trials"]["belts_front_anchor"]["opponents"]["cross"]["profiles"][FB.CHECKED]["red"]
+    assert not red["verdict"]["settings_significant"]
+    sc = pub["trials"]["belts_front_anchor"]["opponents"]["cross"]["scope"]
+    assert sc["prefer"] is None and sc["text"].startswith("no recommendation")
+
+
+def test_margin_not_robust_when_a_checked_setting_disagrees():
+    from tft_set19 import full_board_trials as T
+    cell = ("opp", FB.CHECKED, "blue")
+    rows = []
+    for i in range(10):
+        st = {"baseline": (("loss", -500.0), ("loss", -400.0)),
+              "step_seconds=0.5": (("loss", -500.0), ("loss", -400.0 if i < 5 else -600.0))}
+        rows.append(_row(i, "loss", "loss", -500.0, -400.0, cell=cell, settings=st))
+    w, m = T.compare_win_rate(rows), T.compare_margin(rows)
+    assert m["by_setting"]["baseline"]["direction"] == "variant" and m["robust_direction"] is None
+    assert m["seeds"]["reverses"] == [5, 6, 7, 8, 9] and m["seeds"]["robust_variant"] == [0, 1, 2, 3, 4]
+    v = T.cell_verdict(rows, w, m)
+    assert (v["category"], v["direction"], v["baseline_direction"]) == ("margin_not_robust", None, "variant")
+    assert v["settings_not_significant"] == ["step_seconds=0.5"]
+    # an unverified replay never supports a robust claim
+    for r in rows:
+        r["settings_verified"] = False
+    assert T.compare_margin(rows)["robust_direction"] is None
 
 
 def test_inconclusive_differences_are_not_reported_as_no_difference():
     """Acceptance example: frozen back-carry positioning trial against its own base board. Centring the carries
     raised observed wins 38 -> 47 (blue) and 26 -> 34 (red) with paired p = 0.1221 and 0.2153: inconclusive on these
     64 seeds, with the counts visible, not 'no difference'."""
-    pub, _ = _trial_cell("position_back_carry", "base_mirror", FB.PROFILE, "blue")
+    pub = _trials_json()
     opp = pub["trials"]["position_back_carry"]["opponents"]["base_mirror"]
     for seat, wins, p in (("blue", (38, 47), 0.1221), ("red", (26, 34), 0.2153)):
         c = opp["profiles"][FB.PROFILE][seat]
         assert (c["tally"]["base"]["win"], c["tally"]["variant"]["win"]) == wins
-        assert c["win_rate"]["sign_test_p"] == p
+        assert c["win_rate"]["sign_test_p"] == pytest.approx(p, abs=5e-5)
         assert c["verdict"]["category"] == "inconclusive" and c["verdict"]["direction"] is None
         assert c["verdict"]["text"].startswith("inconclusive on these 64 seeds: wins %d → %d" % wins)
     assert opp["scope"]["prefer"] is None and "inconclusive on these 64 seeds" in opp["scope"]["text"]
-    md = (FB.OUT / "trials.md").read_text()
+    md = (FB.OUT / "trials.md").read_text(encoding="utf-8")
     assert "no difference" not in md and "no difference" not in json.dumps(pub)
+    assert "inconclusive on these 64 seeds: wins 38 → 47" in md
 
 
 def test_conclusions_distinguish_identical_inconclusive_win_rate_and_smaller_loss():
-    pub = json.loads((FB.OUT / "trials.json").read_text())["trials"]
+    pub = _trials_json()["trials"]
     cat = lambda k, o, p, s: pub[k]["opponents"][o]["profiles"][p][s]["verdict"]  # noqa: E731
-    # identical observed outcomes on every seed (both builds win all 64), margins not separated
-    assert cat("belts_front_anchor", "cross", FB.PROFILE, "blue")["category"] == "identical_outcomes"
-    # a better margin in fights that are still lost is a smaller loss, not a win
+    v = cat("belts_front_anchor", "cross", FB.PROFILE, "blue")
+    assert v["category"] == "identical_outcomes" and v["eligible_pairs"] == 64
+    assert "identical outcomes on all 64 eligible pairs of 64" in v["text"]
     for k, d in (("position_back_carry", "base"), ("belts_back_carry", "variant")):
         v = cat(k, "cross", FB.PROFILE, "blue")
         assert (v["category"], v["direction"], v["kind"], v["identical_outcomes"]) == ("margin", d, "smaller loss", True)
-        assert "smaller loss" in pub[k]["opponents"]["cross"]["scope"]["text"]
-    # one seat's red variant won a single seed: the margin claim is not called a smaller loss there
+        assert v["outcome_classes"]["smaller_loss"] == len(v["supporting_seeds"])
+    # red: the variant won one supporting seed, so the margin claim is not called a smaller loss there
     v = cat("belts_back_carry", "cross", FB.PROFILE, "red")
-    assert v["category"] == "margin" and "1 win, 58 losses" in v["kind"]
-    # win-rate preference on one seat only: no recommendation, and the text names the cells
+    assert v["category"] == "margin" and v["kind"] != "smaller loss"
+    assert (v["outcome_classes"]["loss_to_win"], v["outcome_classes"]["smaller_loss"]) == (1, 58)
     s = pub["belts_back_carry"]["opponents"]["base_mirror"]["scope"]
-    assert s["prefer"] is None and "`flex-v2-board` red: variant win rate" in s["text"] and "blue: inconclusive" in s["text"]
-    # every supporting seed list points at pairs that actually support the claim
+    assert s["prefer"] is None and "`flex-v2-board` red: variant win rate" in s["text"]
     for k, t in pub.items():
         for o in t["opponents"].values():
             for p, res in o["profiles"].items():
@@ -1806,9 +1888,48 @@ def test_conclusions_distinguish_identical_inconclusive_win_rate_and_smaller_los
                         assert all(rows[sd][v["direction"]] == "win" for sd in v["supporting_seeds"])
                     if v["category"] == "margin":
                         other = "base" if v["direction"] == "variant" else "variant"
-                        assert all(rows[sd][v["direction"] + "_margin"] > rows[sd][other + "_margin"]
-                                   and rows[sd]["base_margin_basis"] == rows[sd]["variant_margin_basis"] == "measured"
-                                   for sd in v["supporting_seeds"])
+                        for sd in v["supporting_seeds"]:
+                            r = rows[sd]
+                            if p == FB.CHECKED:     # higher under every setting
+                                assert all(r[v["direction"] + "_settings"][lab]["margin"] >
+                                           r[other + "_settings"][lab]["margin"] for lab in r["base_settings"])
+                            else:
+                                assert r[v["direction"] + "_margin"] > r[other + "_margin"]
+
+
+def test_smaller_loss_and_larger_win_need_both_arms_results():
+    from tft_set19 import full_board_trials as T
+    rows = [_row(1, "loss", "win", -100.0, 200.0), _row(2, "win", "win", 100.0, 300.0),
+            _row(3, "loss", "loss", -300.0, -100.0), _row(4, "draw", "win", 0.0, 50.0)]
+    c = T._outcome_classes(rows, [1, 2, 3, 4], "variant", None)
+    assert c == {"smaller_loss": 1, "larger_win": 1, "loss_to_win": 2, "win_to_loss": 0, "varies_by_setting": 0,
+                 "other": 0}
+    assert T._kind(c).startswith("higher surviving-HP margin (1 smaller loss, 1 larger win, 2 loss to win")
+    assert T._kind(T._outcome_classes(rows, [3], "variant", None)) == "smaller loss"
+    assert T._kind(T._outcome_classes(rows, [2], "variant", None)) == "larger win"
+    assert T._kind(T._outcome_classes(rows, [], "variant", None)) == "higher surviving-HP margin (no pairs)"
+
+
+def test_no_usable_evidence_gives_no_outcome_conclusion():
+    from tft_set19 import full_board_trials as T
+    empty_w, empty_m = T.compare_win_rate([]), T.compare_margin([])
+    v = T.cell_verdict([], empty_w, empty_m)
+    assert (v["category"], v["direction"], v["identical_outcomes"]) == ("no_pairs", None, False)
+    for res in ("refused", "assumption_dependent"):
+        m0 = None if res == "refused" else 10.0
+        rows = [_row(i, res, res, m0, m0) for i in range(5)]
+        w, m = T.compare_win_rate(rows), T.compare_margin(rows)
+        v = T.cell_verdict(rows, w, m)
+        assert (v["category"], v["identical_outcomes"], w["paired_seeds"], w["eligible_pairs"]) == \
+            ("no_eligible_pairs", False, 5, 0), res
+        assert T._cell_text(v, w, m, {"base": "B", "variant": "V"}).startswith("no outcome conclusion")
+    # some pairs resolve: an identical-outcomes claim states its denominator
+    rows = [_row(1, "win", "win", 10.0, 10.0), _row(2, "loss", "loss", -5.0, -5.0), _row(3, "refused", "refused", None, None),
+            _row(4, "assumption_dependent", "win", 3.0, 4.0)]
+    w, m = T.compare_win_rate(rows), T.compare_margin(rows)
+    v = T.cell_verdict(rows, w, m)
+    assert (v["category"], v["eligible_pairs"], v["paired_seeds"]) == ("identical_outcomes", 2, 4)
+    assert T._cell_text(v, w, m, {"base": "B", "variant": "V"}).startswith("identical outcomes on all 2 eligible pairs of 4")
 
 
 def test_a_batch_with_zero_eligible_pairs_reaches_no_conclusion():
@@ -1821,10 +1942,11 @@ def test_a_batch_with_zero_eligible_pairs_reaches_no_conclusion():
     assert w["excluded_reasons"] == {"base assumption_dependent, variant win": 1, "base refused, variant refused": 1,
                                      "base timeout, variant timeout": 1, "base win, variant assumption_dependent": 1}
     m = T.compare_margin(rows)
-    assert m["measured"]["pairs"] == 1 and m["baseline_assumption"]["pairs"] == 2 and m["excluded_pairs"] == 1
+    b = m["baseline"]
+    assert (b["resolved"]["pairs"], b["timeout"]["pairs"], b["disputed"]["pairs"], m["excluded_pairs"]) == (0, 1, 2, 1)
+    assert b["timeout"]["seeds_variant_higher"] == [2]        # measured timeout HP kept, labelled apart
     v = T.cell_verdict(rows, w, m)
     assert (v["category"], v["direction"]) == ("no_eligible_pairs", None)
-    assert T._cell_text(v, w, m, {"base": "B", "variant": "V"}).startswith("no conclusion: no eligible pairs")
 
 
 def test_a_missing_hp_margin_is_not_a_measured_zero():
@@ -1838,24 +1960,141 @@ def test_a_missing_hp_margin_is_not_a_measured_zero():
     rows = [_row(1, "loss", "loss", -100.0, -50.0), _row(2, "loss", "refused", -100.0, None),
             _row(3, "loss", "loss", -100.0, -60.0), _row(4, "draw", "loss", 0.0, -10.0)]
     m = T.compare_margin(rows)
-    assert m["measured"]["pairs"] == 3 and m["excluded_reasons"] == {"variant has no survivor data (refused)": 1}
-    assert m["measured"]["variant_mean"] == round((-50 - 60 - 10) / 3, 1)      # the refused seed is not averaged as 0
-    assert m["measured"]["seeds_variant_higher"] == [1, 3] and m["measured"]["seeds_base_higher"] == [4]
-    # a disputed fight's margin is the baseline-assumption run, reported apart from the measured margins
+    g = m["baseline"]["resolved"]
+    assert g["pairs"] == 3 and m["excluded_reasons"] == {"variant has no survivor data (refused)": 1}
+    assert g["variant_mean"] == pytest.approx((-50 - 60 - 10) / 3)      # the refused seed is not averaged as 0
+    assert g["seeds_variant_higher"] == [1, 3] and g["seeds_base_higher"] == [4]
     rows.append(_row(5, "assumption_dependent", "loss", 400.0, -10.0))
     m = T.compare_margin(rows)
-    assert m["measured"]["pairs"] == 3 and m["baseline_assumption"]["pairs"] == 1
-    assert m["baseline_assumption"]["seeds_base_higher"] == [5]
-    pub = json.loads((FB.OUT / "trials.json").read_text())
-    for t in pub["trials"].values():
+    assert m["baseline"]["resolved"]["pairs"] == 3 and m["baseline"]["disputed"]["seeds_base_higher"] == [5]
+    for t in _trials_json()["trials"].values():
         for o in t["opponents"].values():
             for res in o["profiles"].values():
                 for c in res.values():
                     for r in c["rows"]:
                         for w in T.ARMS:
                             assert (r[w + "_margin_basis"] == "baseline_assumption") == (r[w] == "assumption_dependent")
-                    mm = c["margin"]
-                    assert mm["measured"]["pairs"] + mm["baseline_assumption"]["pairs"] + mm["excluded_pairs"] == 64
+                    b = c["margin"]["baseline"]
+                    assert sum(b[k]["pairs"] for k in ("resolved", "timeout", "disputed")) + \
+                        c["margin"]["excluded_pairs"] == len(c["rows"])
+
+
+def test_hp_differences_are_paired_and_rounded_once():
+    """Mean differences come from paired variant-minus-base margins, rounded once for display: the checked red
+    front-anchor mirror's resolved pairs average -408.4051 HP and display -408.4 (a difference of rounded means
+    gave -408.5). p-values stay at full precision."""
+    from tft_set19 import full_board_trials as T
+    _pub, cell = _trial_cell("belts_front_anchor", "base_mirror", FB.CHECKED, "red")
+    g = cell["margin"]["baseline"]["resolved"]
+    diffs = [r["variant_margin"] - r["base_margin"] for r in cell["rows"]
+             if r["base"] in T.RESOLVED and r["variant"] in T.RESOLVED]
+    assert g["pairs"] == len(diffs) == 51
+    assert g["mean_difference"] == pytest.approx(sum(diffs) / 51) == pytest.approx(-408.4051, abs=1e-4)
+    assert T._hp(g["mean_difference"]) == "-408.4"
+    assert "| -408.4 |" in (FB.OUT / "trials.md").read_text(encoding="utf-8")
+    assert T.sign_test(150, 117) == pytest.approx(0.04998318, rel=1e-6) and T.sign_test(150, 117) < T.SIGNIFICANCE
+    assert T.sign_test(54, 10) == pytest.approx(1.9965e-8, rel=1e-4)
+    assert T._p(T.sign_test(150, 117)) == "0.04998" and T._p(T.sign_test(54, 10)) == "2e-08"
+    pub = _trials_json()
+    bf = pub["trials"]["belts_back_carry"]["opponents"]["cross"]["profiles"][FB.PROFILE]["blue"]["margin"]
+    assert bf["baseline"]["resolved"]["sign_test_p"] == T.sign_test(54, 10)        # not rounded to 0.0000
+
+
+def test_scope_follows_the_seeds_actually_evaluated():
+    from tft_set19 import full_board_trials as T
+    with pytest.raises(ValueError, match="no seeds selected"):
+        T.select_seeds([])
+    with pytest.raises(ValueError, match="no seeds selected"):
+        T.run_trial(T.trials()["position_back_carry"], seeds=iter(()))
+    assert T.select_seeds([5, 3, 5, 3, 9]) == (5, 3, 9)
+    t = T.trials()["position_back_carry"]
+    one = T.run_trial(t, seeds=[42])
+    sc = one["opponents"]["cross"]["scope"]
+    assert one["seeds"] == [42] and sc["applies_to"]["seeds"] == [42] and "42 (1 seed)" in sc["text"]
+    assert "950000" not in sc["text"] and "64" not in sc["text"]
+    for o in one["opponents"].values():
+        for res in o["profiles"].values():
+            for c in res.values():
+                assert [r["seed"] for r in c["rows"]] == [42] and c["win_rate"]["paired_seeds"] == 1
+    gen = (s for s in (950009, 950001, 950009, 950005))            # one-shot, noncontiguous, repeated
+    sparse = T.run_trial(t, seeds=gen)
+    assert sparse["seeds"] == [950009, 950001, 950005]
+    for o in sparse["opponents"].values():
+        assert "950009, 950001, 950005 (3 seeds)" in o["scope"]["text"]
+        for res in o["profiles"].values():
+            for c in res.values():
+                assert sorted(r["seed"] for r in c["rows"]) == [950001, 950005, 950009]
+    c = T.belt_swap_checksum(seeds=(s for s in (950000, 950000)))
+    assert (c["seeds"], c["fights"]) == ([950000], 2)
+
+
+def test_collect_and_render_keep_a_sparse_selection_reconstructible():
+    from tft_set19 import full_board_trials as T
+    d = T.collect(seeds=iter([950003, 950001, 950003]))
+    assert d["seeds"] == [950003, 950001] and d["seed_selection"] == {"requested": 3, "unique": 2, "duplicates_dropped": 1}
+    assert d["belt_swap_checksum"]["seeds"] == [950003, 950001] and d["belt_swap_checksum"]["fights"] == 4
+    assert all(t["seeds"] == [950003, 950001] for t in d["trials"].values())
+    md = T.render(d)
+    assert "950003, 950001 (2 seeds)" in md and "950000-950063" not in md and "64 seeds" not in md
+
+
+def test_checked_setting_replays_match_the_engines_own_assumption_check():
+    for t in _trials_json()["trials"].values():
+        for o in t["opponents"].values():
+            for p, res in o["profiles"].items():
+                for c in res.values():
+                    for r in c["rows"]:
+                        if p == FB.CHECKED:
+                            assert r["settings_verified"] is True
+                            assert list(r["base_settings"]) == ["baseline", "order_mode=simultaneous_damage",
+                                                                "step_seconds=0.5",
+                                                                "step_seconds=0.5 + order_mode=simultaneous_damage"]
+                            for w in ("base", "variant"):
+                                assert r[w + "_settings"]["baseline"]["margin"] == r[w + "_margin"]
+                        else:
+                            assert "base_settings" not in r and c["margin"]["sensitivity"].startswith("unverified")
+
+
+def test_trial_fixtures_are_read_as_utf8_under_a_non_utf8_default(tmp_path):
+    """The published trial files contain '→'. Under Windows' CP1252 default, ``read_text()`` without an encoding
+    misreads them; the tests read them as UTF-8. Here a child interpreter runs with a non-UTF-8 locale (C locale,
+    no coercion, UTF-8 mode off), so its default text encoding is ASCII: the default read fails or differs, the
+    explicit read finds the text."""
+    import os
+    import subprocess
+    import sys
+    code = (
+        "import locale, pathlib, sys\n"
+        "enc = locale.getpreferredencoding(False)\n"
+        "print('ENCODING', enc)\n"
+        "p = pathlib.Path(sys.argv[1])\n"
+        "needle = 'wins 38 \\u2192 47'\n"
+        "assert 'inconclusive on these 64 seeds: ' + needle in p.read_text(encoding='utf-8')\n"
+        "try:\n"
+        "    default_ok = needle in p.read_text()\n"
+        "except UnicodeDecodeError:\n"
+        "    default_ok = False\n"
+        "print('DEFAULT_OK', default_ok)\n")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("LC_", "LANG", "PYTHONUTF8", "PYTHONIOENCODING"))}
+    env.update(LC_ALL="C", PYTHONCOERCECLOCALE="0", PYTHONUTF8="0")
+    r = subprocess.run([sys.executable, "-X", "utf8=0", "-c", code, str(FB.OUT / "trials.md")], env=env,
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    enc = r.stdout.split("ENCODING ", 1)[1].split()[0].lower().replace("-", "").replace("_", "")
+    if enc in ("utf8",):
+        pytest.skip("this platform gives a UTF-8 default even in the C locale")
+    assert "DEFAULT_OK False" in r.stdout        # the default encoding really cannot read the fixture
+
+
+def test_evidence_paths_are_serialized_with_forward_slashes():
+    from pathlib import PureWindowsPath
+    assert FB.evidence_id(PureWindowsPath(r"C:\repo\tft-set19\combatdata\set19_flex_v2.json"),
+                          PureWindowsPath(r"C:\repo\tft-set19")) == "combatdata/set19_flex_v2.json"
+    assert FB.evidence_id(V.PROFILES_PATH, V.ROOT) == "combatdata/set19_flex_v2.json"
+    text = (FB.OUT / "results.json").read_text(encoding="utf-8")
+    assert "\\\\" not in text
+    for row in json.loads(text)["eight"]["mechanics_sources"]:
+        assert "\\" not in row["file"] and "\\" not in (row["origin"] or "")
 
 
 def test_pairs_cannot_cross_seeds_seats_opponents_or_profiles():
@@ -1874,4 +2113,3 @@ def test_draws_count_as_not_a_win_for_the_win_rate():
     w = T.compare_win_rate([_row(1, "draw", "loss"), _row(2, "win", "draw"), _row(3, "draw", "draw")])
     assert (w["eligible_pairs"], w["favours_base"], w["favours_variant"], w["neither_win_with_draw"]) == (3, 1, 0, 2)
     assert (w["base_draws"], w["variant_draws"]) == (2, 2) and "not a win" in w["draw_rule"]
-

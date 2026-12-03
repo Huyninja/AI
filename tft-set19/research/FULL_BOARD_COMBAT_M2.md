@@ -119,38 +119,66 @@ A test resolves every pointer against the JSON on disk.
 
 The two builds are paired by seed, seat, opponent and rules profile.
 
-**How a pair is read** (since the review of `6fa1a08`):
+**How a pair is read** (reviews of `6fa1a08` and `50b98d3`). `trials.json` keeps gameplay records (`rows`) apart from the analysis (`win_rate`, `margin`, `verdict`, `scope`).
+- **Seeds.** The selection is read once, and duplicates count once. Every arm, seat, profile and the checksum use the same tuple. An empty selection is an error. The JSON lists the seeds explicitly, so a sparse selection can be reconstructed, and every scope names exactly the seeds evaluated.
 - **Win rate.** A pair counts only when both builds resolve to a win, loss or draw.
-  - Assumption-dependent, timeout and refused results are excluded, with their reason.
-  - Each seed counts once among the 64 paired seeds, even when both builds are excluded.
-  - A draw (mutual elimination) counts as not a win, because it damages both players. So a draw/loss pair is concordant, and a win/draw pair favours the winner.
+  - Assumption-dependent, timeout and refused pairs are excluded, with their reason.
+  - A draw counts as not a win.
   - The exact two-sided sign test runs on the eligible pairs in which exactly one build wins.
-- **Surviving-HP margin.** Compared only where both fights have measured survivor data.
-  - A disputed fight's margin comes from the profile's baseline-assumption run. It is reported apart and never used for a conclusion.
-  - A refused fight has no margin. It is never counted as zero.
-- **Conclusion per seat and profile**, at p < 0.05, checked in this order:
-  1. A supported win-rate preference.
-  2. A margin-only preference. A better margin in fights that are still lost is called a *smaller loss*.
-  3. Identical observed outcomes.
-  4. Inconclusive on these 64 seeds, with the observed counts shown.
-- **Recommendation.** It needs the same direction from both seats under `flex-v2-board`, and no `flex-v2-board-checked` cell may point the other way. When the cells disagree, the report names them.
+- **Surviving HP: the profile run.**
+  - The mean difference is the mean of the paired variant-minus-base differences, rounded once for display.
+  - A refused fight has no margin, not 0. A timeout's HP is labelled separately.
+  - Under `flex-v2-board`, the margin is measured at the profile's own settings, and its sensitivity is **unverified**.
+- **Surviving HP: by setting.** Under `flex-v2-board-checked`, both builds are replayed under every setting the profile checks: movement ⅓ or 0.5 s/hex, crossed with sequential or simultaneous damage, which includes the joint alternative.
+  - The replays use the same boards, seed and engine inputs as `four_unit_v2.fight`.
+  - Each replay is cross-checked against the engine's own record: the profile run's result and margin, and every alternative's outcome. All 768 checked rows match.
+  - A margin conclusion holds there only if every setting shows a significant difference in the same direction.
+  - Each seed is classified across settings: higher in every setting, lower in every setting, reversing, or tied. A reversing seed can support the baseline result, but it is never called robust.
+- **Wording.**
+  - *Smaller loss* only when both builds lose on every supporting pair (under every setting, under the checked profile). *Larger win* only when both win.
+  - Loss-to-win flips, and pairs whose results vary by setting, are counted separately.
+  - An identical-outcomes claim states its eligible denominator. Empty input, or pairs that are all refused, disputed or timed out, give no outcome conclusion.
+- **Precision.** p-values are exact and stored at full precision. For example, 150 vs 117 gives p = 0.04998318, which is significant. Markdown shows them to four significant figures.
 
-**Results.**
+**Seed 950002** (back-carry positioning vs the front anchor, blue, rerun here). Blue loses all four fights. The event order does not change these margins.
 
-| Trial (opponent) | At `6fa1a08` | Now | Why it changed |
+| Movement | Corners | Centre | Loses less |
+|---|---:|---:|---|
+| ⅓ s/hex (baseline) | −3780.46 | −3882.86 | corners |
+| 0.5 s/hex | −3953.04 | −3500.77 | centre |
+
+At `50b98d3`, this seed was listed as supporting the corners under the checked profile. That fight compared winners across settings and kept only the baseline survivors. It is now one of 12 seeds whose direction reverses.
+
+**Margins by setting** (`flex-v2-board-checked`; variant higher / lower on the 64 pairs):
+
+| Trial (opponent), seat | Baseline | Simultaneous | 0.5 s/hex | Both | Seeds: variant always / base always / reversing |
+|---|---|---|---|---|---|
+| Front-anchor Belts (vs back carry), blue | 40/24, p = 0.05994 | 39/25, p = 0.1034 | 41/23, p = 0.03277 | 41/23, p = 0.03277 | 32 / 17 / 15 |
+| Front-anchor Belts (vs back carry), red | 36/28, p = 0.3817 | 39/25, p = 0.1034 | 37/27, p = 0.2604 | 37/27, p = 0.2604 | 26 / 15 / 23 |
+| Front-anchor Belts (vs own base), blue | 17/47, p = 0.0002 | 18/45, p = 0.0009 | 14/49, p = 1.1e−5 | 16/47, p = 0.0001 | 7 / 34 / 22 |
+| Back-carry Belts (vs front anchor), blue | 54/10, p = 2.0e−8 | 51/13, p = 1.9e−6 | 56/7, p = 1.4e−10 | 55/8, p = 9.8e−10 | 51 / 5 / 7 |
+| Back-carry Belts (vs front anchor), red | 59/5, p = 9.0e−13 | 60/4, p = 7.4e−14 | 57/7, p = 7.6e−11 | 58/6, p = 9.0e−12 | 54 / 2 / 8 |
+| Back-carry positioning (vs front anchor), blue | 18/46, p = 0.0006 | 18/46, p = 0.0006 | 17/47, p = 0.0002 | 18/46, p = 0.0006 | 12 / 40 / 12 |
+| Back-carry positioning (vs front anchor), red | 17/47, p = 0.0002 | 16/48, p = 7.7e−5 | 20/44, p = 0.0037 | 23/41, p = 0.03277 | 14 / 41 / 9 |
+
+**Which conclusions survive, by seat:**
+
+| Trial (opponent) | Advice at `50b98d3` | Now | What changed |
 |---|---|---|---|
-| Front-anchor Belts (vs back carry) | No recommendation: "no difference in wins or margins" | No recommendation: identical observed outcomes (64/64 wins for both builds, every seat and profile); margins not separated (p = 0.06 and 0.38) | Wording only |
-| Front-anchor Belts (vs own base board) | Prefer Belts on 2★ Taric/Annie. Checked blue: 8 vs 1 discordant pairs, p = 0.0391 | Prefer Belts on 2★ Taric/Annie, with a split basis. Red: win rate (frozen 12 vs 1, p = 0.0034; checked 6 vs 0 on 51 eligible pairs, p = 0.0312). Blue: margin only, not a win-rate result (frozen wins 9 vs 2, p = 0.0654; checked 5 vs 0 on 51 eligible pairs, p = 0.0625). The blue margin favours 2★ Belts on 47 of 64 measured pairs (p = 0.0002), over 24 wins and 23 losses | The old count scored wins against assumption-dependent results (checked blue 8 vs 1 → 5 vs 0; checked red 9 vs 0 → 6 vs 0). Blue's win-rate preference under the checked profile no longer holds, and the frozen-profile blue cell was always margin only |
-| Back-carry Belts (vs front anchor) | Prefer Belts on 1★ Taric/Annie, margin only | The same preference. Blue: a *smaller loss* (−3411 → −2474 HP, every fight lost). Red under the frozen profile: a better margin over 1 win and 58 losses. Red under the checked profile: a smaller loss on 63 measured pairs, with the one disputed pair reported apart | Wording: the margin claim is a smaller loss, not an improvement in results |
-| Back-carry Belts (vs own base board) | No recommendation: "the two seats or the two rule sets disagree" | No recommendation: supported in some cells only. Red: a win-rate preference for 1★ Belts under both profiles (26 vs 5, p = 0.0002; checked 13 vs 0 on 30 eligible pairs). Blue: inconclusive (38 → 36 wins, p = 0.80; checked 26 eligible pairs, p = 1.0) | The report now names the disagreeing cells |
-| Back-carry positioning (vs front anchor) | Prefer the corners, margin only | Prefer the corners. Centring is a *larger loss*: −3411 → −3773 and −3415 → −3783 HP (p = 0.0006 and 0.0002). Outcomes are identical on every seed | Wording: "smaller loss" with the corners |
-| Back-carry positioning (vs own base board) | "No difference in wins or margins" | Inconclusive on these 64 seeds. Frozen: wins 38 → 47 (p = 0.1221) and 26 → 34 (p = 0.2153). Checked: 21 and 24 eligible pairs, p = 0.45 and 1.0 | The observed differences are shown and are not called "no difference" |
+| Front-anchor Belts (vs back carry) | No recommendation | No recommendation | Blue's margin favours the 1★ Belts only at 0.5 s/hex (41/23, p = 0.03277), not at baseline (p = 0.05994). Red does not corroborate under any setting. This is reported per seat and is not advice. |
+| Front-anchor Belts (vs own base) | Keep Belts on 2★ Taric/Annie | Same. Red: win rate under both profiles. Blue: margin only, significant under every checked setting (34 seeds always higher, 22 reversing) | The blue basis is now a breakdown of results (23 smaller losses, 15 larger wins, 9 loss-to-win flips), not a single phrase |
+| Back-carry Belts (vs front anchor) | Belts on 1★ Taric/Annie, a smaller loss | Same, robust under every setting on both seats | Red: 58 smaller losses and 1 loss-to-win flip, so it is not called a smaller loss outright. Under the checked profile, 53 smaller losses and 1 seed whose result varies by setting |
+| Back-carry Belts (vs own base) | No recommendation (red only) | No recommendation (red only) | None |
+| Back-carry positioning (vs front anchor) | Corners, a smaller loss | Corners, a smaller loss, robust under every setting on both seats (blue 40 seeds always, 12 reversing including 950002; red 41 always, 9 reversing) | The per-seed evidence now excludes reversing seeds |
+| Back-carry positioning (vs own base) | Inconclusive | Inconclusive under every setting | None |
 
-Every conclusion is scoped to its two boards, its opponent, the level-8 / 20-unit-gold / two-Belt budget, both seats, these two rules profiles, and seeds 950000–950063.
+None of the three recommendations changed direction. Each is now qualified by its per-seat evidence across settings.
+
+Every conclusion is scoped to its two boards, its opponent, the level-8 / 20-unit-gold / two-Belt budget, both seats, `flex-v2-board` and `flex-v2-board-checked` with the four checked settings, and the seeds evaluated (950000–950063).
 
 **Checksum.** Moving both boards' Belts at once, under the frozen profile, the anchor formation still wins 125/128 (63 as blue, 62 as red), as Codex reported.
 
-The interpretation change left every per-seed result, margin, baseline-assumption result and tally in the 1,536 paired rows unchanged.
+Neither interpretation change touched gameplay. Every per-seed result, profile-run margin, baseline-assumption result and tally in the 1,536 paired rows is identical to `6fa1a08` and `50b98d3`. The new per-setting fields come from replays, added alongside the original records.
 
 These are development replays under assumed movement, order and Annie/Yunara values. They are not training data or certification results.
 
