@@ -1,0 +1,35 @@
+{
+ "schema": "tft-combat-flex-profiles/v1",
+ "patch": "19.1",
+ "note": "Opt-in flexible-formation rules for direct board fights (tft_set19.combat.flex). The legacy direct engine (tft_set19.combat.sim) and the 2v2 tournament ignore this file.",
+ "status_legend": {
+  "documented": "stated in a bundled source (combatdata/set19_rules.json)",
+  "assumption": "a simulator choice with no bundled evidence; change it only with a new profile id",
+  "experimental": "a value chosen between disputed sources or invented to demonstrate a mechanic; never used by a supported profile"
+ },
+ "profiles": {
+  "flex-v1": {
+   "status": "supported mechanics; movement and tie-break rules are assumptions",
+   "timing_profile": "live",
+   "unit_files": ["combatdata/set19_units.json"],
+   "roster": ["DA_Taric19", "DA_19_Ahri", "DA_Karthus19", "DA_Neeko19"],
+   "excluded": {"DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved"},
+   "rules": {
+    "occupancy": {"status": "assumption", "value": "one unit per hex; a stepping unit holds its origin and reserves its destination until it arrives"},
+    "targeting": {"status": "documented", "value": "nearest enemy by hex distance, equal distance broken by role (Tank first, Assassin last); keep the target until it dies"},
+    "target_tie": {"status": "assumption", "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"},
+    "unreachable_target": {"status": "assumption", "value": "if no free path reaches a hex within range of the target, switch to the nearest reachable enemy (logged 'unreachable'); if none is reachable, wait"},
+    "movement": {"status": "assumption", "value": "one adjacent free hex per step along a shortest free path to any free hex within range of the target; prefer the step nearer the target, then an initiative draw"},
+    "step_seconds": {"status": "assumption", "value": 0.5, "note": "no bundled source gives a movement speed"},
+    "attack_timer_while_moving": {"status": "assumption", "value": "keeps running; attacks happen only from the current hex and within range"},
+    "spell_range": {"status": "assumption", "value": "a spell that needs a target starts only when the target is in range; self-cast spells start anywhere"},
+    "waiting": {"status": "assumption", "value": "a blocked unit retries only after the occupancy changes (an arrival or a death)"},
+    "simultaneous_events": {"status": "assumption", "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"},
+    "initiative_stream": {"status": "assumption", "value": "sha256('tft-set19-flex-initiative|<seed>|<trial>'), separate from the crit streams keyed by side and starting hex"},
+    "time_limit": {"status": "assumption", "value": "60 s from combatdata/set19_rules.json; a timeout and a stalemate (every unit waiting) are unresolved"}
+   },
+   "trait_effects": {},
+   "unknown_breakpoint_max_units": 1
+  }
+ }
+}

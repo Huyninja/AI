@@ -1,0 +1,45 @@
+{
+ "description": "Blue Taric 2★ starts in the back corner; both neighbouring hexes hold its own casters, so it has no free path and waits. When red kills blue Ahri the path opens and Taric walks to red Neeko.",
+ "profile": "flex-v1",
+ "seed": 0,
+ "blue": {
+  "name": "blue-corner",
+  "units": [
+   {
+    "champion": "DA_Taric19",
+    "star": 2,
+    "row": 4,
+    "col": 1
+   },
+   {
+    "champion": "DA_Neeko19",
+    "star": 1,
+    "row": 4,
+    "col": 2
+   },
+   {
+    "champion": "DA_19_Ahri",
+    "star": 1,
+    "row": 3,
+    "col": 1
+   }
+  ]
+ },
+ "red": {
+  "name": "red-casters",
+  "units": [
+   {
+    "champion": "DA_Karthus19",
+    "star": 2,
+    "row": 1,
+    "col": 7
+   },
+   {
+    "champion": "DA_Neeko19",
+    "star": 2,
+    "row": 1,
+    "col": 6
+   }
+  ]
+ }
+}

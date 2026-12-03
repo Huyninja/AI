@@ -1,0 +1,1629 @@
+{
+ "schema": "tft-four-unit-mechanics/v1",
+ "fixture": "route_and_retarget",
+ "description": "Blue Taric 1\u2605 (melee) starts directly behind its own Karthus and must route around it to reach red Neeko. Blue Ahri 1\u2605 (range 4) attacks from her starting hex. When Neeko dies, every blue unit acquires red Karthus.",
+ "profile": "flex-v1",
+ "profile_sha256": "09ab67cb3e78a23927a499f4962b8f2dc05582e951f5e442d1fd7e880ddbd7ff",
+ "seed": 0,
+ "boards": {
+  "blue": {
+   "name": "blue-route",
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 1,
+     "row": 2,
+     "col": 4
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "row": 1,
+     "col": 4
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "row": 2,
+     "col": 2
+    }
+   ]
+  },
+  "red": {
+   "name": "red-pair",
+   "units": [
+    {
+     "champion": "DA_Neeko19",
+     "star": 1,
+     "row": 2,
+     "col": 4
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "row": 3,
+     "col": 3
+    }
+   ]
+  }
+ },
+ "result": {
+  "winner": "blue",
+  "end_reason": "elimination",
+  "duration": 8.75,
+  "initiative_draws": 2
+ },
+ "winner_board": "blue-route",
+ "replayed_identically": true,
+ "checks": {
+  "problems": [],
+  "max_events_at_one_instant": 12
+ },
+ "step_seconds": 0.5,
+ "ranged_units_attacking_before_any_step": [
+  "blue:Ahri1*",
+  "blue:Karthus1*",
+  "red:Karthus1*",
+  "red:Neeko1*"
+ ],
+ "summary": {
+  "first_move": {
+   "t": 0.5,
+   "kind": "move",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Neeko19",
+   "old": [
+    2,
+    3
+   ],
+   "new": [
+    3,
+    2
+   ],
+   "old_local": [
+    2,
+    4
+   ],
+   "new_local": [
+    1,
+    3
+   ]
+  },
+  "first_retarget_after_death": {
+   "t": 5.3333,
+   "kind": "target",
+   "actor": "blue:Karthus1*",
+   "unit": "blue:DA_Karthus19",
+   "target": "red:DA_Karthus19",
+   "distance": 3,
+   "previous": "red:DA_Neeko19",
+   "reason": "previous target dead",
+   "tied": null
+  },
+  "first_blocked": null,
+  "first_step_after_blocked": null
+ },
+ "sides_swapped": {
+  "winner": "red",
+  "winner_board": "blue-route",
+  "end_reason": "elimination",
+  "duration": 7.6923,
+  "same_winning_board": true
+ },
+ "units": [
+  {
+   "unit": "blue:DA_Taric19",
+   "champion": "DA_Taric19",
+   "star": 1,
+   "alive": true,
+   "hp": 458.57,
+   "max_hp": 700.0,
+   "ap": 100.0,
+   "pos": [
+    5,
+    3
+   ],
+   "died_at": null,
+   "crit_draws": 5,
+   "attacks": 5,
+   "crits": 1,
+   "casts": 0,
+   "damage_dealt": 276.0,
+   "damage_taken": 241.43,
+   "shield_absorbed": 0.0
+  },
+  {
+   "unit": "blue:DA_Karthus19",
+   "champion": "DA_Karthus19",
+   "star": 1,
+   "alive": false,
+   "hp": 0.0,
+   "max_hp": 550.0,
+   "ap": 100.0,
+   "pos": [
+    3,
+    3
+   ],
+   "died_at": 6.9,
+   "crit_draws": 5,
+   "attacks": 5,
+   "crits": 0,
+   "casts": 1,
+   "damage_dealt": 457.54,
+   "damage_taken": 550.77,
+   "shield_absorbed": 0.0
+  },
+  {
+   "unit": "blue:DA_19_Ahri",
+   "champion": "DA_19_Ahri",
+   "star": 1,
+   "alive": true,
+   "hp": 850.0,
+   "max_hp": 850.0,
+   "ap": 100.0,
+   "pos": [
+    2,
+    2
+   ],
+   "died_at": null,
+   "crit_draws": 7,
+   "attacks": 7,
+   "crits": 3,
+   "casts": 1,
+   "damage_dealt": 328.06,
+   "damage_taken": 0.0,
+   "shield_absorbed": 0.0
+  },
+  {
+   "unit": "red:DA_Neeko19",
+   "champion": "DA_Neeko19",
+   "star": 1,
+   "alive": false,
+   "hp": 0.0,
+   "max_hp": 500.0,
+   "ap": 100.0,
+   "pos": [
+    5,
+    3
+   ],
+   "died_at": 5.3333,
+   "crit_draws": 3,
+   "attacks": 3,
+   "crits": 2,
+   "casts": 0,
+   "damage_dealt": 87.69,
+   "damage_taken": 501.6,
+   "shield_absorbed": 0.0
+  },
+  {
+   "unit": "red:DA_Karthus19",
+   "champion": "DA_Karthus19",
+   "star": 1,
+   "alive": false,
+   "hp": 0.0,
+   "max_hp": 550.0,
+   "ap": 100.0,
+   "pos": [
+    6,
+    4
+   ],
+   "died_at": 8.75,
+   "crit_draws": 6,
+   "attacks": 6,
+   "crits": 1,
+   "casts": 1,
+   "damage_dealt": 704.51,
+   "damage_taken": 560.0,
+   "shield_absorbed": 0.0
+  }
+ ],
+ "trace": [
+  {
+   "t": 0.0,
+   "kind": "target",
+   "actor": "blue:Karthus1*",
+   "unit": "blue:DA_Karthus19",
+   "target": "red:DA_Neeko19",
+   "distance": 2,
+   "previous": null,
+   "reason": "first target",
+   "tied": null
+  },
+  {
+   "t": 0.0,
+   "kind": "target",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Neeko19",
+   "distance": 3,
+   "previous": null,
+   "reason": "first target",
+   "tied": null
+  },
+  {
+   "t": 0.0,
+   "kind": "target",
+   "actor": "red:Neeko1*",
+   "unit": "red:DA_Neeko19",
+   "target": "blue:DA_Karthus19",
+   "distance": 2,
+   "previous": null,
+   "reason": "first target",
+   "tied": null
+  },
+  {
+   "t": 0.0,
+   "kind": "target",
+   "actor": "blue:Ahri1*",
+   "unit": "blue:DA_19_Ahri",
+   "target": "red:DA_Neeko19",
+   "distance": 4,
+   "previous": null,
+   "reason": "first target",
+   "tied": null
+  },
+  {
+   "t": 0.0,
+   "kind": "target",
+   "actor": "red:Karthus1*",
+   "unit": "red:DA_Karthus19",
+   "target": "blue:DA_Karthus19",
+   "distance": 3,
+   "previous": null,
+   "reason": "first target",
+   "tied": null
+  },
+  {
+   "t": 0.0,
+   "kind": "combat_start",
+   "blue": [
+    "blue:DA_Taric19",
+    "blue:DA_Karthus19",
+    "blue:DA_19_Ahri"
+   ],
+   "red": [
+    "red:DA_Neeko19",
+    "red:DA_Karthus19"
+   ],
+   "initiative": [
+    "blue:DA_Karthus19",
+    "blue:DA_Taric19",
+    "red:DA_Neeko19",
+    "blue:DA_19_Ahri",
+    "red:DA_Karthus19"
+   ],
+   "positions": {
+    "blue:DA_Taric19": [
+     2,
+     3
+    ],
+    "blue:DA_Karthus19": [
+     3,
+     3
+    ],
+    "blue:DA_19_Ahri": [
+     2,
+     1
+    ],
+    "red:DA_Neeko19": [
+     5,
+     3
+    ],
+    "red:DA_Karthus19": [
+     6,
+     4
+    ]
+   }
+  },
+  {
+   "t": 0.0,
+   "kind": "move_start",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Neeko19",
+   "origin": [
+    2,
+    3
+   ],
+   "dest": [
+    3,
+    2
+   ],
+   "origin_local": [
+    2,
+    4
+   ],
+   "dest_local": [
+    1,
+    3
+   ],
+   "arrive": 0.5
+  },
+  {
+   "t": 0.5,
+   "kind": "move",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Neeko19",
+   "old": [
+    2,
+    3
+   ],
+   "new": [
+    3,
+    2
+   ],
+   "old_local": [
+    2,
+    4
+   ],
+   "new_local": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": 0.5,
+   "kind": "move_start",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Neeko19",
+   "origin": [
+    3,
+    2
+   ],
+   "dest": [
+    4,
+    3
+   ],
+   "origin_local": [
+    1,
+    3
+   ],
+   "dest_local": [
+    0,
+    4
+   ],
+   "arrive": 1.0
+  },
+  {
+   "t": 1.0,
+   "kind": "move",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Neeko19",
+   "old": [
+    3,
+    2
+   ],
+   "new": [
+    4,
+    3
+   ],
+   "old_local": [
+    1,
+    3
+   ],
+   "new_local": [
+    0,
+    4
+   ]
+  },
+  {
+   "t": 1.25,
+   "kind": "attack",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "crit": true,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 1.25,
+   "kind": "mana",
+   "actor": "blue:Ahri1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 9.5,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 1.25,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 42.0,
+   "post": 33.6,
+   "absorbed": 0.0,
+   "hp_after": 466.4,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 1.3333,
+   "kind": "attack",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 1.3333,
+   "kind": "mana",
+   "actor": "blue:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 19.667,
+   "unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 1.3333,
+   "kind": "damage",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 24.0,
+   "absorbed": 0.0,
+   "hp_after": 442.4,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 1.3333,
+   "kind": "attack",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "crit": true,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 1.3333,
+   "kind": "mana",
+   "actor": "red:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 19.667,
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 1.3333,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 42.0,
+   "post": 32.308,
+   "absorbed": 0.0,
+   "hp_after": 517.692,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 1.4286,
+   "kind": "attack",
+   "actor": "red:Neeko1*",
+   "target": "blue:Karthus1*",
+   "crit": true,
+   "unit": "red:DA_Neeko19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 1.4286,
+   "kind": "mana",
+   "actor": "red:Neeko1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 9.857,
+   "unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 1.4286,
+   "kind": "damage",
+   "actor": "red:Neeko1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 42.0,
+   "post": 32.308,
+   "absorbed": 0.0,
+   "hp_after": 485.385,
+   "unit": "red:DA_Neeko19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 1.5385,
+   "kind": "attack",
+   "actor": "blue:Taric1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 1.5385,
+   "kind": "mana",
+   "actor": "blue:Taric1*",
+   "gain": 5.0,
+   "source": "attack",
+   "mana": 35.0,
+   "unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 1.5385,
+   "kind": "damage",
+   "actor": "blue:Taric1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 65.0,
+   "post": 52.0,
+   "absorbed": 0.0,
+   "hp_after": 390.4,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 2.5,
+   "kind": "attack",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "crit": true,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 2.5,
+   "kind": "mana",
+   "actor": "blue:Ahri1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 19.0,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 2.5,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 42.0,
+   "post": 33.6,
+   "absorbed": 0.0,
+   "hp_after": 356.8,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 2.6667,
+   "kind": "attack",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 2.6667,
+   "kind": "mana",
+   "actor": "blue:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 29.333,
+   "unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 2.6667,
+   "kind": "damage",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 24.0,
+   "absorbed": 0.0,
+   "hp_after": 332.8,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 2.6667,
+   "kind": "attack",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "crit": false,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 2.6667,
+   "kind": "mana",
+   "actor": "red:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 29.333,
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 2.6667,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 462.308,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 2.8571,
+   "kind": "attack",
+   "actor": "red:Neeko1*",
+   "target": "blue:Karthus1*",
+   "crit": true,
+   "unit": "red:DA_Neeko19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 2.8571,
+   "kind": "mana",
+   "actor": "red:Neeko1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 19.714,
+   "unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 2.8571,
+   "kind": "damage",
+   "actor": "red:Neeko1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 42.0,
+   "post": 32.308,
+   "absorbed": 0.0,
+   "hp_after": 430.0,
+   "unit": "red:DA_Neeko19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 3.0769,
+   "kind": "attack",
+   "actor": "blue:Taric1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 3.0769,
+   "kind": "mana",
+   "actor": "blue:Taric1*",
+   "gain": 5.0,
+   "source": "attack",
+   "mana": 40.0,
+   "unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 3.0769,
+   "kind": "damage",
+   "actor": "blue:Taric1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 65.0,
+   "post": 52.0,
+   "absorbed": 0.0,
+   "hp_after": 280.8,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 3.75,
+   "kind": "attack",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 3.75,
+   "kind": "mana",
+   "actor": "blue:Ahri1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 28.5,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 3.75,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 24.0,
+   "absorbed": 0.0,
+   "hp_after": 256.8,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 4.0,
+   "kind": "attack",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 4.0,
+   "kind": "mana",
+   "actor": "blue:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 39.0,
+   "unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 4.0,
+   "kind": "damage",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 24.0,
+   "absorbed": 0.0,
+   "hp_after": 232.8,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 4.0,
+   "kind": "attack",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "crit": false,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 4.0,
+   "kind": "mana",
+   "actor": "red:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 39.0,
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 4.0,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 406.923,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 4.2857,
+   "kind": "attack",
+   "actor": "red:Neeko1*",
+   "target": "blue:Karthus1*",
+   "crit": false,
+   "unit": "red:DA_Neeko19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 4.2857,
+   "kind": "mana",
+   "actor": "red:Neeko1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 29.571,
+   "unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 4.2857,
+   "kind": "damage",
+   "actor": "red:Neeko1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 383.846,
+   "unit": "red:DA_Neeko19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 4.5,
+   "kind": "cast_start",
+   "actor": "blue:Ahri1*",
+   "ability": "Burn it Down",
+   "resolves_at": 5.0,
+   "mana_after": 0,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 4.6154,
+   "kind": "attack",
+   "actor": "blue:Taric1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 4.6154,
+   "kind": "mana",
+   "actor": "blue:Taric1*",
+   "gain": 5.0,
+   "source": "attack",
+   "mana": 45.0,
+   "unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 4.6154,
+   "kind": "damage",
+   "actor": "blue:Taric1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 65.0,
+   "post": 52.0,
+   "absorbed": 0.0,
+   "hp_after": 180.8,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "cast_resolve",
+   "actor": "blue:Ahri1*",
+   "ability": "Burn it Down",
+   "target": "red:Neeko1*",
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 5.0,
+   "kind": "ability",
+   "actor": "blue:Ahri1*",
+   "detail": "launch 6 fox-fires",
+   "per_hit": 28.0,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 5.0,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "fox-fire",
+   "damage_type": "magic",
+   "raw": 28.0,
+   "post": 22.4,
+   "absorbed": 0.0,
+   "hp_after": 158.4,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "fox-fire",
+   "damage_type": "magic",
+   "raw": 28.0,
+   "post": 22.4,
+   "absorbed": 0.0,
+   "hp_after": 136.0,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "fox-fire",
+   "damage_type": "magic",
+   "raw": 28.0,
+   "post": 22.4,
+   "absorbed": 0.0,
+   "hp_after": 113.6,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "fox-fire",
+   "damage_type": "magic",
+   "raw": 28.0,
+   "post": 22.4,
+   "absorbed": 0.0,
+   "hp_after": 91.2,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "fox-fire",
+   "damage_type": "magic",
+   "raw": 28.0,
+   "post": 22.4,
+   "absorbed": 0.0,
+   "hp_after": 68.8,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "fox-fire",
+   "damage_type": "magic",
+   "raw": 28.0,
+   "post": 22.4,
+   "absorbed": 0.0,
+   "hp_after": 46.4,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "ability_state",
+   "actor": "blue:Ahri1*",
+   "foxfires": 8,
+   "flow": false,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 5.0,
+   "kind": "attack",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.0,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 24.0,
+   "absorbed": 0.0,
+   "hp_after": 22.4,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "attack",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "crit": false,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "mana",
+   "actor": "blue:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 48.667,
+   "unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "damage",
+   "actor": "blue:Karthus1*",
+   "target": "red:Neeko1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 24.0,
+   "absorbed": 0.0,
+   "hp_after": 0.0,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Neeko19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "death",
+   "actor": "red:Neeko1*",
+   "killed_by": "blue:Karthus1*",
+   "source": "attack",
+   "unit": "red:DA_Neeko19",
+   "killer_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "attack",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "crit": false,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "mana",
+   "actor": "red:Karthus1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 48.667,
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 360.769,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 5.3333,
+   "kind": "target",
+   "actor": "blue:Karthus1*",
+   "unit": "blue:DA_Karthus19",
+   "target": "red:DA_Karthus19",
+   "distance": 3,
+   "previous": "red:DA_Neeko19",
+   "reason": "previous target dead",
+   "tied": null
+  },
+  {
+   "t": 5.3333,
+   "kind": "target",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Karthus19",
+   "distance": 2,
+   "previous": "red:DA_Neeko19",
+   "reason": "previous target dead",
+   "tied": null
+  },
+  {
+   "t": 5.3333,
+   "kind": "move_start",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Karthus19",
+   "origin": [
+    4,
+    3
+   ],
+   "dest": [
+    5,
+    3
+   ],
+   "origin_local": [
+    0,
+    4
+   ],
+   "dest_local": [
+    -1,
+    4
+   ],
+   "arrive": 5.8333
+  },
+  {
+   "t": 5.3333,
+   "kind": "target",
+   "actor": "blue:Ahri1*",
+   "unit": "blue:DA_19_Ahri",
+   "target": "red:DA_Karthus19",
+   "distance": 5,
+   "previous": "red:DA_Neeko19",
+   "reason": "previous target dead",
+   "tied": null
+  },
+  {
+   "t": 5.3333,
+   "kind": "move_start",
+   "actor": "blue:Ahri1*",
+   "unit": "blue:DA_19_Ahri",
+   "target": "red:DA_Karthus19",
+   "origin": [
+    2,
+    1
+   ],
+   "dest": [
+    2,
+    2
+   ],
+   "origin_local": [
+    2,
+    2
+   ],
+   "dest_local": [
+    2,
+    3
+   ],
+   "arrive": 5.8333
+  },
+  {
+   "t": 5.8333,
+   "kind": "move",
+   "actor": "blue:Taric1*",
+   "unit": "blue:DA_Taric19",
+   "target": "red:DA_Karthus19",
+   "old": [
+    4,
+    3
+   ],
+   "new": [
+    5,
+    3
+   ],
+   "old_local": [
+    0,
+    4
+   ],
+   "new_local": [
+    -1,
+    4
+   ]
+  },
+  {
+   "t": 5.8333,
+   "kind": "move",
+   "actor": "blue:Ahri1*",
+   "unit": "blue:DA_19_Ahri",
+   "target": "red:DA_Karthus19",
+   "old": [
+    2,
+    1
+   ],
+   "new": [
+    2,
+    2
+   ],
+   "old_local": [
+    2,
+    2
+   ],
+   "new_local": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": 6.0,
+   "kind": "cast_start",
+   "actor": "blue:Karthus1*",
+   "ability": "Requiem",
+   "event": "mana spend",
+   "action_unlock_at": 6.5,
+   "impact_at": 6.9,
+   "mana_after": 0,
+   "unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 6.0,
+   "kind": "cast_start",
+   "actor": "red:Karthus1*",
+   "ability": "Requiem",
+   "event": "mana spend",
+   "action_unlock_at": 6.5,
+   "impact_at": 6.9,
+   "mana_after": 0,
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.1538,
+   "kind": "attack",
+   "actor": "blue:Taric1*",
+   "target": "red:Karthus1*",
+   "crit": false,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.1538,
+   "kind": "mana",
+   "actor": "blue:Taric1*",
+   "gain": 5.0,
+   "source": "attack",
+   "mana": 50.0,
+   "unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 6.1538,
+   "kind": "damage",
+   "actor": "blue:Taric1*",
+   "target": "red:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 65.0,
+   "post": 50.0,
+   "absorbed": 0.0,
+   "hp_after": 500.0,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.25,
+   "kind": "attack",
+   "actor": "blue:Ahri1*",
+   "target": "red:Karthus1*",
+   "crit": false,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.25,
+   "kind": "mana",
+   "actor": "blue:Ahri1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 7.5,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 6.25,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 476.923,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.5,
+   "kind": "action_unlock",
+   "actor": "blue:Karthus1*",
+   "ability": "Requiem",
+   "detail": "cast time over; damage still in flight",
+   "unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 6.5,
+   "kind": "action_unlock",
+   "actor": "red:Karthus1*",
+   "ability": "Requiem",
+   "detail": "cast time over; damage still in flight",
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.6667,
+   "kind": "attack",
+   "actor": "blue:Karthus1*",
+   "target": "red:Karthus1*",
+   "crit": false,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.6667,
+   "kind": "damage",
+   "actor": "blue:Karthus1*",
+   "target": "red:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 453.846,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.6667,
+   "kind": "attack",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "crit": false,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 6.6667,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 337.692,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 6.9,
+   "kind": "impact",
+   "actor": "blue:Karthus1*",
+   "ability": "Requiem",
+   "target": "red:Karthus1*",
+   "unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 6.9,
+   "kind": "damage",
+   "actor": "blue:Karthus1*",
+   "target": "red:Karthus1*",
+   "source": "requiem",
+   "damage_type": "magic",
+   "raw": 440.0,
+   "post": 338.462,
+   "absorbed": 0.0,
+   "hp_after": 115.385,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.9,
+   "kind": "impact",
+   "actor": "red:Karthus1*",
+   "ability": "Requiem",
+   "target": "blue:Karthus1*",
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.9,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Karthus1*",
+   "source": "requiem",
+   "damage_type": "magic",
+   "raw": 440.0,
+   "post": 338.462,
+   "absorbed": 0.0,
+   "hp_after": 0.0,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Karthus19"
+  },
+  {
+   "t": 6.9,
+   "kind": "death",
+   "actor": "blue:Karthus1*",
+   "killed_by": "red:Karthus1*",
+   "source": "requiem",
+   "unit": "blue:DA_Karthus19",
+   "killer_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 6.9,
+   "kind": "cast_start",
+   "actor": "red:Karthus1*",
+   "ability": "Requiem",
+   "resolves_at": 7.4,
+   "detail": "recast at 70%",
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 7.4,
+   "kind": "target",
+   "actor": "red:Karthus1*",
+   "unit": "red:DA_Karthus19",
+   "target": "blue:DA_Taric19",
+   "distance": 1,
+   "previous": "blue:DA_Karthus19",
+   "reason": "previous target dead",
+   "tied": null
+  },
+  {
+   "t": 7.4,
+   "kind": "cast_resolve",
+   "actor": "red:Karthus1*",
+   "ability": "Requiem",
+   "target": "blue:Taric1*",
+   "unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 7.4,
+   "kind": "mana",
+   "actor": "blue:Taric1*",
+   "gain": 9.68,
+   "source": "damage taken",
+   "mana": 59.68,
+   "unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 7.4,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Taric1*",
+   "source": "requiem recast x0.7",
+   "damage_type": "magic",
+   "raw": 308.0,
+   "post": 220.0,
+   "absorbed": 0.0,
+   "hp_after": 480.0,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 7.5,
+   "kind": "attack",
+   "actor": "blue:Ahri1*",
+   "target": "red:Karthus1*",
+   "crit": false,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 7.5,
+   "kind": "mana",
+   "actor": "blue:Ahri1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 17.0,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 7.5,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 23.077,
+   "absorbed": 0.0,
+   "hp_after": 92.308,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 7.6923,
+   "kind": "attack",
+   "actor": "blue:Taric1*",
+   "target": "red:Karthus1*",
+   "crit": true,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 7.6923,
+   "kind": "mana",
+   "actor": "blue:Taric1*",
+   "gain": 5.0,
+   "source": "attack",
+   "mana": 64.68,
+   "unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 7.6923,
+   "kind": "damage",
+   "actor": "blue:Taric1*",
+   "target": "red:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 91.0,
+   "post": 70.0,
+   "absorbed": 0.0,
+   "hp_after": 22.308,
+   "unit": "blue:DA_Taric19",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 8.0,
+   "kind": "attack",
+   "actor": "red:Karthus1*",
+   "target": "blue:Taric1*",
+   "crit": false,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 8.0,
+   "kind": "mana",
+   "actor": "blue:Taric1*",
+   "gain": 0.943,
+   "source": "damage taken",
+   "mana": 65.623,
+   "unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 8.0,
+   "kind": "damage",
+   "actor": "red:Karthus1*",
+   "target": "blue:Taric1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 30.0,
+   "post": 21.429,
+   "absorbed": 0.0,
+   "hp_after": 458.571,
+   "unit": "red:DA_Karthus19",
+   "target_unit": "blue:DA_Taric19"
+  },
+  {
+   "t": 8.75,
+   "kind": "attack",
+   "actor": "blue:Ahri1*",
+   "target": "red:Karthus1*",
+   "crit": true,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 8.75,
+   "kind": "mana",
+   "actor": "blue:Ahri1*",
+   "gain": 7.0,
+   "source": "attack",
+   "mana": 26.5,
+   "unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 8.75,
+   "kind": "damage",
+   "actor": "blue:Ahri1*",
+   "target": "red:Karthus1*",
+   "source": "attack",
+   "damage_type": "physical",
+   "raw": 42.0,
+   "post": 32.308,
+   "absorbed": 0.0,
+   "hp_after": 0.0,
+   "unit": "blue:DA_19_Ahri",
+   "target_unit": "red:DA_Karthus19"
+  },
+  {
+   "t": 8.75,
+   "kind": "death",
+   "actor": "red:Karthus1*",
+   "killed_by": "blue:Ahri1*",
+   "source": "attack",
+   "unit": "red:DA_Karthus19",
+   "killer_unit": "blue:DA_19_Ahri"
+  },
+  {
+   "t": 8.75,
+   "kind": "combat_end",
+   "winner": "blue",
+   "reason": "elimination"
+  }
+ ]
+}
