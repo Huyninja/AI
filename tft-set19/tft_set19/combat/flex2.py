@@ -14,8 +14,22 @@ and hash is unchanged. Each correction is a separate switch in ``V2Rules`` so it
 * **Event order.** ``order_mode="sequential"`` keeps v1 (time, kind, initiative). ``"simultaneous_damage"`` is a
   declared alternative: a unit killed at time t still resolves its own attacks, impacts and cast ends at t, and once
   a side is eliminated every resolution already due at t settles in the ordinary order before victory is evaluated.
+  "Already due" is fixed when it happens: a unit killed at t keeps only the actions that were eligible at the moment
+  it died (a cast ending at t, an impact landing at t, an attack due at t on a target in range), and once a side is
+  eliminated only the events eligible at that moment settle. An action that becomes possible during settlement (an
+  attack unlocked by a cast that ended at t, a new cast) does not start.
 * **Durability and true damage.** ``durability_true_damage="exempt"`` (default) lets true damage such as Burn
   bypass Durability; ``"reduced"`` is the declared alternative. Neither is documented for 19.1.
+* **Unit identity.** ``identity="input_order"`` keeps v1: the fighter list follows the board file's unit order and
+  seeded draws sort units by display label (``slot``). ``"board_state"`` (every v2 profile beyond the one-change
+  ``x-`` fixtures) makes combat independent of how a board is serialized. A unit's combat identity is its side, champion,
+  star, item and starting hex (``combat_id``, e.g. ``blue:DA_Taric19:2@r1c1``); hexes are unique, so it is unique.
+  Units are ordered by (side, champion, star, item HP, row, column), never by list position or label. That order
+  drives the fighter list (ally and enemy iteration, Ahri's split, Annie's cone victims), the initiative permutation
+  (one shuffle from the seed's initiative stream) and target ties (a draw from that stream among the tied units in
+  that order). Taric's ally shield goes to the nearest damaged ally; equal distance goes to the earlier unit in the
+  seeded initiative order (an assumption: no 19.1 record breaks the tie). Display labels appear in the trace and
+  records but decide nothing.
 * **Strict.** ``strict=True`` raises ``Unsupported`` when a fight reaches a field whose value is missing or only
   inferred (Annie's burn tick schedule, cone shape where the candidate shapes disagree, the Wound percentage, the
   Juggernaut curve off full HP, true damage against Durability, Yunara's disputed orb). Global movement and
@@ -25,7 +39,9 @@ and hash is unchanged. Each correction is a separate switch in ``V2Rules`` so it
 
 from __future__ import annotations
 
+import hashlib
 import math
+import random
 from dataclasses import dataclass
 from typing import Any
 
@@ -89,6 +105,21 @@ class V2Rules(FlexRules):
     durability_sampling: str = "before_hit"     # "before_hit" | "after_hit"
     durability_true_damage: str = "exempt"      # "exempt" | "reduced"
     strict: bool = False
+    identity: str = "input_order"               # "input_order" (v1) | "board_state"
+
+
+def canonical_key(p) -> tuple:
+    """Board-state order of one placement on its own side: champion, star, item HP, row, column (labels excluded)."""
+    return (p.champion, p.star, float(p.bonus_hp), p.row, p.col)
+
+
+def canonical_board(b: Board) -> Board:
+    return Board(b.name, sorted(b.units, key=canonical_key), b.path, b.sha256, list(b.notes))
+
+
+def combat_id(team: str, p) -> str:
+    item = f"+{p.bonus_hp:g}hp" if p.bonus_hp else ""
+    return f"{team}:{p.champion}:{p.star}{item}@r{p.row}c{p.col}"
 
 
 # ---------------------------------------------------------------------------
@@ -225,10 +256,47 @@ class FlexFight2(FlexFight):
         self.trait_state: dict[str, Any] = {}
         self.cone_audit: list[dict[str, Any]] = []  # every candidate shape's victims at each cone (not in the trace)
         self._dot_seq = 0
+        if flex.identity not in ("input_order", "board_state"):
+            raise ValueError(flex.identity)
+        self.board_state = flex.identity == "board_state"
+        if self.board_state:
+            blue, red = canonical_board(blue), canonical_board(red)
+        placements = [("blue", p) for p in blue.units] + [("red", p) for p in red.units]
         super().__init__(blue, red, units, rules, flex=flex, seed=seed, trial=trial, trace=trace)
-        for f in self.fighters:
+        ids = {f"{t}:{p.slot}": combat_id(t, p) for t, p in placements}
+        for k, f in enumerate(self.fighters):
             f.state["move_ready"] = flex.first_move_delay
             f.state["dying_at"] = None
+            f.state["due_at_death"] = None
+            f.combat_id = ids[f.uid]
+            f.canon = k
+        if self.board_state:
+            # Redraw the initiative permutation over the board-state order (same stream, same single shuffle).
+            self.initiative = random.Random(int.from_bytes(hashlib.sha256(
+                f"tft-set19-flex-initiative|{seed}|{trial}".encode()).digest()[:8], "big"))
+            order = list(self.fighters)
+            self.initiative.shuffle(order)
+            self.rank = {f.uid: k for k, f in enumerate(order)}
+            for f in self.fighters:
+                f.order = self.rank[f.uid]  # Taric's equal-distance ally tie reads ``order``: seeded initiative
+
+    # ---- targeting ties -----------------------------------------------------
+    def _choose_target(self, f: Fighter, foes: list[Fighter], reason: str) -> Fighter | None:
+        if not self.board_state:
+            return super()._choose_target(f, foes, reason)
+        if not foes:
+            f.target = None
+            return None
+        best_d = min(self.distance(f, e) for e in foes)
+        near = [e for e in foes if self.distance(f, e) == best_d]
+        top = min(sim.ROLE_PRIORITY.get(e.role, 1) for e in near)
+        near = sorted((e for e in near if sim.ROLE_PRIORITY.get(e.role, 1) == top), key=lambda e: e.canon)
+        tgt = self._tiebreak(near, "target")
+        old = f.target
+        f.target = tgt
+        self.log("target", f, unit=f.uid, target=tgt.uid, distance=best_d, previous=old.uid if old else None,
+                 reason=reason, tied=[e.uid for e in near] if len(near) > 1 else None)
+        return tgt
 
     # ---- strict ---------------------------------------------------------
     def unsupported(self, entity: str, field: str, reason: str) -> None:
@@ -358,6 +426,7 @@ class FlexFight2(FlexFight):
                 self.dots = [d for d in self.dots if d["target"] is not dst]
                 if simultaneous:
                     dst.state["dying_at"] = self.t
+                    dst.state["due_at_death"] = self._due_now(dst)
             return post
         finally:
             self._ctx = prev
@@ -438,7 +507,10 @@ class FlexFight2(FlexFight):
                              "candidate shapes disagree: " + "; ".join(f"{n}={list(v)}" for n, v in sets.items()))
         hit = sets[self.flex.cone_geometry] if self.flex.cone_geometry in sets else next(iter(sets.values()))
         by_uid = {e.uid: e for e in self.enemies(f)}
-        return [target] + [by_uid[u] for u in hit]
+        victims = [by_uid[u] for u in hit]
+        if self.board_state:
+            victims.sort(key=lambda e: e.canon)
+        return [target] + victims
 
     def start_cast(self, f: Fighter) -> None:
         super().start_cast(f)
@@ -455,6 +527,19 @@ class FlexFight2(FlexFight):
             hook(self, f, f.target)
 
     # ---- main loop ---------------------------------------------------------
+    def _due_now(self, f: Fighter) -> set[str]:
+        """The actions of ``f`` already eligible at this instant (read at the moment it dies)."""
+        due = set()
+        if f.casting and f.cast_end <= self.t + EPS:
+            due.add("finish_cast")
+        if any(x[2] is f and x[0] <= self.t + EPS for x in self.pending):
+            due.add("impact")
+        tgt = f.target if f.target is not None and f.target.alive else None
+        if not f.casting and f.state.get("moving") is None and tgt is not None and self.in_range(f, tgt) \
+                and f.next_attack <= self.t + EPS:
+            due.add("attack")
+        return due
+
     def _candidates(self) -> list[tuple]:
         out = []
         for item in self.pending:
@@ -484,8 +569,9 @@ class FlexFight2(FlexFight):
                 out.append((max(f.next_attack, self.t), KIND_PRIORITY["attack"], r, "attack", f))
             elif f.state["wait_version"] != self.occ_version and not dying:
                 out.append((max(f.state["move_ready"], self.t), KIND_PRIORITY["move"], r, "move", f))
-        if any(not f.alive for f in self.fighters):  # a dying unit acts only at the instant it died
-            out = [c for c in out if c[3] in ("impact", "dot") or c[4].alive or c[0] <= self.t + EPS]
+        if any(not f.alive for f in self.fighters):  # a dying unit acts only at the instant it died,
+            out = [c for c in out if c[3] in ("impact", "dot") or c[4].alive or (  # and only as it was due when
+                c[0] <= self.t + EPS and c[3] in (c[4].state.get("due_at_death") or ()))]  # it died
         return out
 
     def run(self) -> FightResult:
@@ -496,15 +582,21 @@ class FlexFight2(FlexFight):
         self.log("combat_start", None, blue=[f.uid for f in self.fighters if f.team == "blue"],
                  red=[f.uid for f in self.fighters if f.team == "red"],
                  initiative=sorted(self.rank, key=self.rank.get),
-                 positions={f.uid: list(f.pos) for f in self.fighters})
+                 positions={f.uid: list(f.pos) for f in self.fighters},
+                 **({"combat_ids": {f.uid: f.combat_id for f in self.fighters}} if self.board_state else {}))
         end_reason = "elimination"
         same_instant, last_t = 0, -1.0
+        settle: set | None = None
         while True:
             cands = self._candidates()
             if self.winner() is not None:
-                # simultaneous damage: settle the instant (SETTLE_KINDS) before victory is evaluated
-                cands = [c for c in cands if c[0] <= self.t + EPS and c[3] in SETTLE_KINDS] \
-                    if self.flex.order_mode == "simultaneous_damage" else []
+                # simultaneous damage: settle the instant before victory is evaluated, but only what was already
+                # due when the side was eliminated (SETTLE_KINDS); nothing unlocked during settlement starts
+                if self.flex.order_mode != "simultaneous_damage":
+                    break
+                if settle is None:
+                    settle = {(c[3], id(c[4])) for c in cands if c[0] <= self.t + EPS and c[3] in SETTLE_KINDS}
+                cands = [c for c in cands if c[0] <= self.t + EPS and (c[3], id(c[4])) in settle]
                 if not cands:
                     break
             if not cands:
@@ -526,6 +618,10 @@ class FlexFight2(FlexFight):
             self.advance_mana(t_next)
             self.t = t_next
             kind, f = best[3], best[4]
+            if kind in ("attack", "finish_cast") and not f.alive and f.state.get("due_at_death"):
+                f.state["due_at_death"].discard(kind)  # each due action of a dying unit resolves once
+            if settle is not None and kind in ("attack", "finish_cast"):
+                settle.discard((kind, id(f)))
             if kind == "dot":
                 self._dot_tick(f)
             elif kind == "impact":
@@ -552,7 +648,7 @@ class FlexFight2(FlexFight):
         self.log("combat_end", None, winner=win, reason=end_reason)
         survivors = [{"unit": f.uid, "hp": round(f.hp, 2), "max_hp": round(f.max_hp, 2),
                       "shield": round(f.shield_total(self.t), 2), "pos": list(f.pos)} for f in self.fighters if f.alive]
-        units = [{"unit": f.uid, "champion": f.template.id, "star": f.star, "alive": f.alive, "hp": round(f.hp, 2),
+        units = [{"unit": f.uid, **({"combat_id": f.combat_id} if self.board_state else {}), "champion": f.template.id, "star": f.star, "alive": f.alive, "hp": round(f.hp, 2),
                   "max_hp": round(f.max_hp, 2), "ap": f.ap, "pos": list(f.pos),
                   "died_at": None if f.died_at is None else round(f.died_at, 4), "crit_draws": f.crit.draws,
                   **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in f.stats.items()}}

@@ -31,8 +31,11 @@ import argparse
 import copy
 import dataclasses
 import hashlib
+import functools
 import itertools
 import json
+import threading
+from contextlib import contextmanager
 from functools import cache
 from pathlib import Path
 from types import MappingProxyType
@@ -75,6 +78,7 @@ ENGINE_FIELDS: dict[str, tuple[str, Any]] = {
     "rules.step_seconds.value": ("step_seconds", float),
     "rules.first_move_delay.value": ("first_move_delay", float),
     "rules.order_mode.value": ("order_mode", ("sequential", "simultaneous_damage")),
+    "rules.unit_identity.value": ("identity", ("input_order", "board_state")),
     "rules.burn.value": ("burn_ticks", ("four_complete_ticks",)),
     "rules.durability.value.curve": ("durability_curve", ("linear_missing_hp",)),
     "rules.durability.value.sampling": ("durability_sampling", ("before_hit", "after_hit")),
@@ -120,8 +124,19 @@ class InputsChanged(RuntimeError):
     """An input file changed while the snapshot was being loaded, three times in a row."""
 
 
+class SourcesChanged(RuntimeError):
+    """A Python source a fight runs differs on disk from the code this interpreter loaded. Python modules are not
+    reloaded, so a new fingerprint would describe code that does not run: start a fresh interpreter."""
+
+
 def _sha(path: Path) -> str:
     return hashlib.sha256(_lf(path)).hexdigest()
+
+
+# The engine sources as this interpreter loaded them. Every tft_set19 module a fight runs is imported above, before
+# this line, so these hashes describe the executing code; the profile fingerprint uses them, never later disk reads.
+LOADED_SOURCES: dict[str, str] = {f: _sha(ROOT / f) for f in SOURCES}
+_PIN = threading.local()
 
 
 def _profile_from(doc: dict[str, Any], name: str) -> dict[str, Any]:
@@ -135,32 +150,68 @@ def _profile_from(doc: dict[str, Any], name: str) -> dict[str, Any]:
 
 
 @cache
-def _snapshot() -> dict[str, Any]:
+def _load_snapshot() -> dict[str, Any]:
     """Every input a v2 fight reads, loaded once per process and pinned: the profile document, unit files, rules,
-    the Belt item profile, the trait catalog and the bundled breakpoints. Each file is hashed before and after
+    the Belt item profile, the trait catalog and the bundled breakpoints. Each data file is hashed before and after
     loading; a file that changes during the load is retried, so the data and the fingerprint always describe the
-    same bytes. Later edits on disk do not reach this process's fights (``stale_inputs()`` lists them);
-    ``reload()`` pins a new snapshot with a new fingerprint."""
+    same bytes. Engine sources carry the hashes of the code this interpreter loaded (``LOADED_SOURCES``). Later
+    edits on disk do not reach this process's fights (``stale_inputs()`` lists them); ``reload()`` pins a new
+    snapshot of changed data with a new fingerprint."""
     for _ in range(3):
         doc_bytes = _lf(PROFILES_PATH)
         doc = json.loads(doc_bytes)
         resolved = {n: _profile_from(doc, n) for n in doc["profiles"]}
         unit_files = sorted({f for r in resolved.values() for f in r["unit_files"]})
-        files = sorted(set(unit_files) | set(INPUTS) | set(SOURCES))
-        before = {f: _sha(ROOT / f) for f in files}
+        data = sorted(set(unit_files) | set(INPUTS))
+        before = {**{f: _sha(ROOT / f) for f in data}, **LOADED_SOURCES}
+        files = sorted(before)
         units = {f: load_units(ROOT / f) for f in unit_files}
         rules = {tp: load_rules().with_timing_profile(tp) for tp in sorted({r["timing_profile"] for r in resolved.values()})}
         belt = _freeze(item_profile("belt-v3"))
         cat = _freeze(json.loads((ROOT / "combatdata" / "set19_traits_v2.json").read_text(encoding="utf-8")))
         bps = _freeze(load_trait_breakpoints())
-        if {f: _sha(ROOT / f) for f in files} == before and _lf(PROFILES_PATH) == doc_bytes:
-            return {"doc": doc, "doc_sha256": hashlib.sha256(doc_bytes).hexdigest(), "resolved": resolved,
-                    "files": before, "units": units, "rules": rules, "belt": belt, "catalog": cat, "breakpoints": bps}
+        if {f: _sha(ROOT / f) for f in data} == {f: before[f] for f in data} and _lf(PROFILES_PATH) == doc_bytes:
+            doc_sha = hashlib.sha256(doc_bytes).hexdigest()
+            files_map = {f: before[f] for f in files}
+            return {"doc": doc, "doc_sha256": doc_sha, "resolved": resolved, "files": files_map, "units": units,
+                    "rules": rules, "belt": belt, "catalog": cat, "breakpoints": bps, "engines": {},
+                    "identity": hashlib.sha256(_canon({"doc": doc_sha, "files": files_map})).hexdigest()}
     raise InputsChanged("input files kept changing while the v2 snapshot was loading")
 
 
+def _snapshot() -> dict[str, Any]:
+    """The snapshot of the public operation in progress on this thread, else the process's pinned snapshot."""
+    snap = getattr(_PIN, "snap", None)
+    return snap if snap is not None else _load_snapshot()
+
+
+@contextmanager
+def pinned():
+    """One snapshot for a complete public operation: every input read inside (validation, boards, engine inputs,
+    assumption variants, nested operations) comes from the snapshot current when the outermost operation began, so a
+    ``reload()`` meanwhile cannot mix inputs. Yields the snapshot (its ``identity`` keys derived caches)."""
+    outer = getattr(_PIN, "snap", None)
+    if outer is not None:
+        yield outer
+        return
+    _PIN.snap = _load_snapshot()
+    try:
+        yield _PIN.snap
+    finally:
+        _PIN.snap = None
+
+
+def operation(fn):
+    """Run ``fn`` as one public operation under ``pinned()``."""
+    @functools.wraps(fn)
+    def wrapper(*a, **kw):
+        with pinned():
+            return fn(*a, **kw)
+    return wrapper
+
+
 def stale_inputs() -> list[str]:
-    """Input files whose bytes on disk differ from the snapshot this process's fights use."""
+    """Input files and engine sources whose bytes on disk differ from the snapshot this process's fights use."""
     snap = _snapshot()
     out = [f for f, h in snap["files"].items() if _sha(ROOT / f) != h]
     if hashlib.sha256(_lf(PROFILES_PATH)).hexdigest() != snap["doc_sha256"]:
@@ -168,10 +219,21 @@ def stale_inputs() -> list[str]:
     return out
 
 
+def changed_sources() -> list[str]:
+    """Engine sources whose bytes on disk differ from the code this interpreter loaded."""
+    return [f for f, h in LOADED_SOURCES.items() if _sha(ROOT / f) != h]
+
+
 def reload() -> None:
-    """Drop the pinned snapshot; the next call loads the files on disk with a new fingerprint."""
-    for f in (_snapshot, _engine):
-        f.cache_clear()
+    """Drop the pinned snapshot; the next operation loads the data files on disk with a new fingerprint. Refuses
+    (``SourcesChanged``) when an engine source changed on disk: the loaded code would not match a fingerprint of the
+    new source, and the old fingerprint would not describe the new data alone. An operation already running keeps
+    its own snapshot."""
+    changed = changed_sources()
+    if changed:
+        raise SourcesChanged("engine sources changed since this interpreter loaded them: " + ", ".join(changed)
+                             + "; Python code is not reloaded, so start a fresh interpreter")
+    _load_snapshot.cache_clear()
 
 
 def _doc() -> dict[str, Any]:
@@ -210,14 +272,16 @@ def guarantee(rec: dict[str, Any]) -> str:
     return "assumption_checked" if rec.get("assumption_check") else "frozen_assumptions"
 
 
+@operation
 def profile(name: str = DEFAULT_PROFILE) -> dict[str, Any]:
     """The resolved profile with its hash over the resolved entry, its data files and the engine sources, as pinned
     in this process's snapshot (the hash every fight record carries)."""
+    snap = _snapshot()
     rec = _resolved(name)
     files = list(rec["unit_files"]) + list(INPUTS) + list(SOURCES)
     rec["id"] = name
     rec["guarantee"] = guarantee(rec)
-    rec["input_sha256"] = {f: _snapshot()["files"][f] for f in files}
+    rec["input_sha256"] = {f: snap["files"][f] for f in files}
     rec["sha256"] = hashlib.sha256(_canon({"profile": _resolved(name), "inputs": rec["input_sha256"]})).hexdigest()
     return rec
 
@@ -241,6 +305,7 @@ def _plain(x: Any) -> Any:
     raise TypeError(f"public output holds a {type(x).__name__}")
 
 
+@operation
 def catalog() -> dict[str, Any]:
     """A fresh, editable copy of the pinned trait catalog. Editing it never reaches a fight: the engine holds its
     own read-only copy, fingerprinted by the profile hash."""
@@ -288,10 +353,13 @@ def engine_settings(name: str, rec: dict[str, Any] | None = None) -> dict[str, A
     return out
 
 
-@cache
+@operation
 def _engine(name: str):
-    """The pinned, shared engine inputs for a profile. Callers that run a fight use ``fight_inputs``."""
+    """The shared engine inputs for a profile in the current snapshot (cached inside that snapshot). Callers that
+    run a fight use ``fight_inputs``."""
     snap = _snapshot()
+    if name in snap["engines"]:
+        return snap["engines"][name]
     rec = profile(name)
     units: dict = {}
     for f in rec["unit_files"]:
@@ -303,9 +371,11 @@ def _engine(name: str):
     flex = V2Rules(trait_effects=legacy, breakpoints=snap["breakpoints"], catalog=snap["catalog"]["traits"],
                    trait_impls=trait_impls(rec), cone_geometries=_freeze(rec["cone_geometries"]),
                    **engine_settings(name, rec))
+    snap["engines"][name] = (rec, units, rules, flex)
     return rec, units, rules, flex
 
 
+@operation
 def fight_inputs(name: str):
     """``(profile record, units, rules, flex)`` for one fight: private copies of the mutable rules and unit
     templates, so a caller or fixture that edits them cannot change any other fight under the same hash."""
@@ -313,22 +383,41 @@ def fight_inputs(name: str):
     return copy.deepcopy(rec), copy.deepcopy(units), copy.deepcopy(rules), flex
 
 
+def _is_int(x: Any) -> bool:
+    return type(x) is int  # bool and float are not accepted where the format says integer
+
+
+@operation
 def board(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> Board:
-    """A Board from a JSON board, checked against the profile's roster, the hex grid and item names."""
+    """A Board from a JSON board, checked against the profile's roster, the hex grid and item names. Every
+    malformed entry is named: a null or non-object placement, a non-string champion or slot, a star that is not
+    the integer 1, 2 or 3 (``true`` and ``2.0`` are rejected), a row or column that is not an integer."""
     rec, units, _, _ = _engine(profile_name)
     belt = _snapshot()["belt"]
+    if not isinstance(doc, dict):
+        raise BoardError(f"invalid board: a board must be a JSON object, got {type(doc).__name__}")
+    entries = doc.get("units")
+    if not isinstance(entries, list):
+        raise BoardError(f"invalid board: {doc.get('name', 'board')}: 'units' must be a list, got {entries!r}")
     problems, seen, slots, placements = [], set(), set(), []
-    for i, u in enumerate(doc.get("units", [])):
+    for i, u in enumerate(entries):
         where = f"{doc.get('name', 'board')} units[{i}]"
+        if not isinstance(u, dict):
+            problems.append(f"{where}: a placement must be an object, got {json.dumps(u)}")
+            continue
         champ, star, row, col = u.get("champion"), u.get("star"), u.get("row"), u.get("col")
         slot = u.get("slot", champ)
-        if champ not in rec["roster"]:
+        if not isinstance(champ, str) or champ not in rec["roster"]:
             problems.append(f"{where}: {champ!r} is not in profile {profile_name} (roster {', '.join(rec['roster'])})")
             continue
-        if star not in (1, 2, 3):
-            problems.append(f"{where}: star must be 1, 2 or 3")
-        if not isinstance(row, int) or not 1 <= row <= ROWS_PER_SIDE or not isinstance(col, int) or not 1 <= col <= COLS:
-            problems.append(f"{where}: row must be 1-{ROWS_PER_SIDE} and col 1-{COLS}")
+        if not isinstance(slot, str):
+            problems.append(f"{where}: slot must be a string, got {json.dumps(slot)}")
+            continue
+        if not _is_int(star) or star not in (1, 2, 3):
+            problems.append(f"{where}: star must be the integer 1, 2 or 3, got {json.dumps(star)}")
+        if not _is_int(row) or not 1 <= row <= ROWS_PER_SIDE or not _is_int(col) or not 1 <= col <= COLS:
+            problems.append(f"{where}: row must be an integer 1-{ROWS_PER_SIDE} and col an integer 1-{COLS}, "
+                            f"got row {json.dumps(row)}, col {json.dumps(col)}")
             continue
         if (row, col) in seen:
             problems.append(f"{where}: two units on row {row} col {col}")
@@ -351,6 +440,7 @@ def unit_gold(b: Board, units: dict) -> int:
     return sum(units[u.champion].cost * 3 ** (u.star - 1) for u in b.units)
 
 
+@operation
 def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, Any]:
     """Validate a board against the profile's comparison fixture (if any); return its accounting. Each violated
     limit is named in a ``BoardError``. A legal board whose traits need an effect the profile cannot resolve is not
@@ -374,14 +464,8 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
             problems.append(f"{len(holders)} Belts; at most {fx['belt']['max_per_board']}")
         if spend > fx["unit_gold_ceiling"]:
             problems.append(f"unit spend {spend} gold exceeds the ceiling {fx['unit_gold_ceiling']}")
-    legal = rec.get("board_legality")
     level = doc.get("level")
-    if legal is not None:
-        lo, hi = legal["levels"]
-        if not isinstance(level, int) or isinstance(level, bool) or not lo <= level <= hi:
-            problems.append(f"level must be declared as an integer {lo}-{hi} (got {level!r})")
-        elif len(b.units) > level:
-            problems.append(f"{len(b.units)} units fielded at level {level}; at most {level}")
+    problems += legality_problems(doc, b, rec)
     probe, unsupported = _construct(b, b, units, rules, flex, seed=0, trial=0, trace=False, quests=None)
     if problems:
         raise BoardError(f"{doc.get('name', 'board')} is not a legal {profile_name} comp:\n  - " + "\n  - ".join(problems))
@@ -397,6 +481,63 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
             "trait_counts": (getattr(probe, "trait_state", {}).get("blue") or {}).get("counts"),
             "unsupported": None if unsupported is None else {
                 **unsupported, "errors": [e for e in unsupported["errors"] if e.get("team") in (None, "blue")]}})
+
+
+def legality_problems(doc: dict[str, Any], b: Board, rec: dict[str, Any]) -> list[str]:
+    """The profile's mandatory ``board_legality`` checks (empty when the profile has none). ``board_legality`` is
+    enforced on every fight under the profile, whatever the entry point; the four-unit comparison fixture is a
+    separate, opt-in budget (``validate=True``)."""
+    legal = rec.get("board_legality")
+    if legal is None:
+        return []
+    problems = []
+    lo, hi = legal["levels"]
+    level = doc.get("level")
+    if not _is_int(level) or not lo <= level <= hi:
+        problems.append(f"level must be declared as an integer {lo}-{hi} (got {json.dumps(level)})")
+    elif len(b.units) > level:
+        problems.append(f"{len(b.units)} units fielded at level {level}; at most {level}")
+    if legal.get("combine") == "three_of_a_kind":
+        copies: dict[tuple[str, int], int] = {}
+        for u in b.units:
+            copies[(u.champion, u.star)] = copies.get((u.champion, u.star), 0) + 1
+        for (champ, star), n in sorted(copies.items()):
+            if n >= 3 and star < 3:
+                problems.append(f"{n} copies of {champ} {star}-star on the board: three of a kind combine into one "
+                                f"{star + 1}-star (tft_set19/holdings.py add_copy), so this board cannot exist after "
+                                "planning")
+    return problems
+
+
+@operation
+def check_legal(doc: dict[str, Any], profile_name: str) -> Board:
+    """``board()`` plus the profile's mandatory legality; a ``BoardError`` names every problem."""
+    rec = _engine(profile_name)[0]
+    b = board(doc, profile_name)
+    problems = legality_problems(doc, b, rec)
+    if problems:
+        raise BoardError(f"{doc.get('name', 'board')} is not a legal {profile_name} board:\n  - " + "\n  - ".join(problems))
+    return b
+
+
+def check_quests(prismatic_quests: Any, catalog: Any) -> dict[str, list[str]]:
+    """``{"blue": [trait ids], "red": [...]}``: a malformed declaration or an unknown trait id is a ``BoardError``."""
+    if prismatic_quests is None:
+        return {}
+    if not isinstance(prismatic_quests, dict):
+        raise BoardError(f"prismatic_quests must map a side to trait ids, got {prismatic_quests!r}")
+    out = {}
+    for side, ids in prismatic_quests.items():
+        if side not in ("blue", "red"):
+            raise BoardError(f"prismatic_quests: side must be blue or red, got {side!r}")
+        if not isinstance(ids, (list, tuple)) or not all(isinstance(t, str) for t in ids):
+            raise BoardError(f"prismatic_quests[{side!r}] must be a list of trait ids, got {ids!r}")
+        unknown = [t for t in ids if t not in catalog]
+        if unknown:
+            raise BoardError(f"prismatic_quests[{side!r}]: unknown trait id(s) {unknown}")
+        if ids:
+            out[side] = sorted(set(ids))
+    return out
 
 
 def _unsupported(exc: Exception, stage: str) -> dict[str, Any]:
@@ -448,13 +589,15 @@ def _play(bb: Board, rb: Board, units, rules, flex, *, seed: int, trial: int, tr
     return out
 
 
+@operation
 def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name: str = DEFAULT_PROFILE,
           trial: int = 0, trace: bool = False, trait_teams: tuple[str, ...] | None = None,
           validate: bool = False, prismatic_quests: dict[str, Any] | None = None) -> dict[str, Any]:
     """One orientation; always one record with ``RECORD_KEYS`` (plus ``trace`` when requested).
 
     ``validate=True`` first checks both boards against the comparison fixture (a ``BoardError`` names each
-    violated limit). ``prismatic_quests``: ``{"blue": [trait ids], "red": [...]}`` whose Prismatic Quest is
+    violated limit). A profile's mandatory ``board_legality`` (player level, unit cap, no uncombined three of a
+    kind) is checked on every call, with or without ``validate``. ``prismatic_quests``: ``{"blue": [trait ids], "red": [...]}`` whose Prismatic Quest is
     complete. Under a profile with an ``assumption_check`` the fight is replayed under every combination of the
     listed alternative values; any different result makes the outcome ``assumption_dependent``."""
     rec, units, rules, flex = fight_inputs(profile_name)
@@ -463,8 +606,8 @@ def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name:
         comp(red, profile_name)
     if trait_teams is not None:
         flex = dataclasses.replace(flex, trait_teams=tuple(trait_teams))
-    bb, rb = board(blue, profile_name), board(red, profile_name)
-    quests = {k: sorted(v) for k, v in (prismatic_quests or {}).items() if v}
+    bb, rb = check_legal(blue, profile_name), check_legal(red, profile_name)
+    quests = check_quests(prismatic_quests, flex.catalog)
     out: dict[str, Any] = {
         "profile": profile_name, "profile_sha256": rec["sha256"], "guarantee": rec["guarantee"], "seed": seed,
         "trial": trial, "blue": {"name": blue.get("name"), "sha256": board_sha256(blue)},
@@ -509,6 +652,7 @@ def safe_fight(blue: dict[str, Any], red: dict[str, Any], **kw: Any) -> dict[str
     return fight(blue, red, **kw)
 
 
+@operation
 def paired(a: dict[str, Any], b: dict[str, Any], *, seeds, profile_name: str, trait_teams_a: bool | None = None,
            records: list | None = None) -> list[dict]:
     """Every seed in both orientations. Returns **summary rows**: ``a_result`` is a's result (win, loss, draw,
@@ -555,14 +699,22 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--profile", default=DEFAULT_PROFILE)
     f.add_argument("--trace", action="store_true")
     f.add_argument("--comp", action="store_true", help="validate both boards against the comparison fixture first")
+    f.add_argument("--quest", action="append", metavar="SIDE:TRAIT_ID",
+                   help="a completed Prismatic Quest for that side (repeatable), e.g. blue:DA_IonicSpark19")
     sub.add_parser("profiles", help="list profiles with their hashes")
     c = sub.add_parser("corrections", help="write the paired correction replays")
     c.add_argument("--out", type=Path, default=EXAMPLES)
     args = ap.parse_args(argv)
     if args.cmd == "fight":
         load = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
+        quests: dict[str, list[str]] = {}
+        for it in args.quest or ():
+            side, sep, tid = it.partition(":")
+            if not sep or not tid:
+                raise BoardError(f"--quest takes SIDE:TRAIT_ID, got {it!r}")
+            quests.setdefault(side, []).append(tid)
         print(json.dumps(fight(load(args.blue), load(args.red), seed=args.seed, profile_name=args.profile,
-                               trace=args.trace, validate=args.comp), indent=1))
+                               trace=args.trace, validate=args.comp, prismatic_quests=quests or None), indent=1))
     elif args.cmd == "profiles":
         for n in profile_names():
             print(n, profile(n)["sha256"])

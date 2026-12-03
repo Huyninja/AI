@@ -603,7 +603,15 @@ def test_fingerprint_lists_every_loaded_module_and_changes_with_a_gameplay_depen
     try:
         assert V.profile(EXP)["sha256"] == before  # pinned: this process's fights still use the loaded snapshot
         assert V.stale_inputs() == ["tft_set19/lobby.py"]
-        V.reload()
+        with pytest.raises(V.SourcesChanged, match="lobby.py"):  # loaded code cannot be re-fingerprinted
+            V.reload()
+        assert V.profile(EXP)["sha256"] == before
+    finally:
+        monkeypatch.undo()
+    monkeypatch.setattr(V, "_lf", lambda p: real(p) + (b" " if p.name == "item_profiles_v3.json" else b""))
+    try:
+        assert V.stale_inputs() == ["rulesets/item_profiles_v3.json"]
+        V.reload()  # a data-only change reloads under a new fingerprint
         assert V.profile(EXP)["sha256"] != before
     finally:
         monkeypatch.undo()
@@ -865,3 +873,396 @@ def test_full_board_refusals_are_named():
 def test_published_full_board_results_are_current(tmp_path):
     for p in FB.write(tmp_path):
         assert p.read_bytes() == (FB.OUT / p.name).read_bytes(), p.name
+
+
+# ---- third review of PR #10 (A-D) ------------------------------------------------------------------------
+
+BOARD = "flex-v2-board"
+
+
+def normalized(rec):
+    """The gameplay trace with every display label replaced by the unit's combat id (side, champion, star, item,
+    starting hex) and the actor's display label dropped; board names and hashes are not part of it."""
+    ids = {u["unit"]: u["combat_id"] for u in rec["units"]}
+
+    def sub(x):
+        if isinstance(x, str):
+            return ids.get(x, x)
+        if isinstance(x, list):
+            return [sub(v) for v in x]
+        if isinstance(x, dict):
+            return {ids.get(k, k): sub(v) for k, v in x.items()}
+        return x
+    return [sub({k: v for k, v in e.items() if k != "actor"}) for e in rec["trace"]]
+
+
+def shuffled(doc, rng, relabel):
+    d = copy.deepcopy(doc)
+    rng.shuffle(d["units"])
+    if relabel:
+        for k, u in enumerate(d["units"]):
+            u["slot"] = f"s{rng.randrange(10**6)}_{k}"
+    return d
+
+
+def test_reordering_units_or_renaming_slots_cannot_change_a_full_board_fight():
+    """Catches (review 3 A): seed 950006 flipping red -> blue when only blue's unit list was reversed (Taric's
+    equal-distance ally tie read input order), and initiative following slot labels at seed 950001."""
+    b = FB.load("seven_corner_stack")
+    rev = copy.deepcopy(b)
+    rev["units"] = list(reversed(rev["units"]))
+    x, y = FB.fight(b, b, seed=950006, trace=True), FB.fight(rev, b, seed=950006, trace=True)
+    assert normalized(x) == normalized(y) and (x["outcome"], x["duration"]) == (y["outcome"], y["duration"])
+    ally = [ev(r["trace"], "shield", source="Taric ally") for r in (x, y)]
+    assert [normalized({**x, "trace": a}) for a in ally[:1]] == [normalized({**y, "trace": ally[1]})]
+    zzz = copy.deepcopy(b)
+    zzz["units"][0]["slot"] = "ZZZ"
+    p, q = FB.fight(b, b, seed=950001, trace=True), FB.fight(zzz, b, seed=950001, trace=True)
+    assert normalized(p) == normalized(q) and p["outcome"] == q["outcome"] and p["duration"] == q["duration"]
+    assert [e["initiative"] for e in ev(p["trace"], "combat_start")] != [e["initiative"] for e in ev(q["trace"], "combat_start")]
+
+
+@pytest.mark.parametrize("formation", FB.FORMATIONS)
+def test_permutations_and_labels_on_both_seats_give_the_same_gameplay(formation):
+    """Catches: any remaining selection (targets, allies, cone victims, initiative, crits) that reads list order or
+    labels; both seats, duplicates included, several seeds."""
+    import random
+    A, B = FB.load(formation), FB.load([n for n in FB.FORMATIONS if n != formation][0])
+    rng = random.Random(7)
+    for sd in (950000, 950006, 950013, 950021):
+        for blue, red in ((A, B), (B, A), (A, A)):
+            base = FB.fight(blue, red, seed=sd, trace=True)
+            for relabel in (False, True):
+                o = FB.fight(shuffled(blue, rng, relabel), shuffled(red, rng, relabel), seed=sd, trace=True)
+                assert normalized(o) == normalized(base), (sd, blue["name"], red["name"], relabel)
+                assert (o["outcome"], o["duration"], o["end_reason"]) == (base["outcome"], base["duration"],
+                                                                          base["end_reason"])
+
+
+_HASHSEED = r"""
+import copy, hashlib, json, random, sys
+sys.path.insert(0, '.')
+from tft_set19 import full_board as FB
+from tests.test_four_unit_v2 import normalized, shuffled
+A, B = FB.load('seven_corner_stack'), FB.load('six_front_wall')
+rng = random.Random(int(sys.argv[1]))
+o = FB.fight(shuffled(A, rng, True), shuffled(B, rng, True), seed=950006, trace=True)
+print(hashlib.sha256(json.dumps(normalized(o), sort_keys=True).encode()).hexdigest(), o['outcome'], o['duration'])
+"""
+
+
+def test_normalized_gameplay_is_identical_across_hash_seeds_and_permutations():
+    """Catches: identity or tie order leaking from set/dict iteration that varies with PYTHONHASHSEED."""
+    import os
+    import subprocess
+    import sys
+    outs = set()
+    for hs, perm in (("0", "1"), ("1", "2"), ("12345", "3")):
+        env = {**os.environ, "PYTHONHASHSEED": hs}
+        r = subprocess.run([sys.executable, "-c", _HASHSEED, perm], cwd=ROOT, env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr[-2000:]
+        outs.add(r.stdout.strip())
+    assert len(outs) == 1, outs
+
+
+def test_v1_order_behaviour_is_kept_by_the_input_order_profiles():
+    """Catches: the identity change leaking into the v1-equivalent control or the one-change fixtures."""
+    rec = V.profile("flex-v2-x-none")
+    assert rec["rules"]["unit_identity"]["value"] == "input_order"
+    assert all(V.profile(n)["rules"]["unit_identity"]["value"] == "input_order" for n in V.profile_names()
+               if n.startswith("flex-v2-x-") and n != "flex-v2-x-identity")
+    assert all(V.profile(n)["rules"]["unit_identity"]["value"] == "board_state" for n in V.profile_names()
+               if not n.startswith("flex-v2-x-") or n == "flex-v2-x-identity")
+    X = F1.load_board("taric_front")
+    o = V.fight(X, X, seed=0, profile_name="flex-v2-x-none")
+    assert "combat_id" not in o["units"][0]
+
+
+def cast_locked_kill(seed, swap):
+    """Review 3 B: mutual_burn; both at full mana; red cast-locked until t = 1/AS + 0.2 (its cast ends then), blue
+    locked 0.1 s longer; only the Burn on red remains, due at t."""
+    fx = fixture("mutual_burn")
+    if swap:
+        fx = C.swap_fixture(fx)
+    f = C.build(fx, "flex-v2-experimental-simultaneous", seed=seed)
+    b, r = f.fighters
+    if swap:
+        b, r = r, b
+    t = 1 / r.attack_speed + 0.2
+    b.mana, r.mana = b.mana_max, r.mana_max
+    r.mana_blocked_until = t - f.rules.cast_time
+    b.mana_blocked_until = r.mana_blocked_until + 0.1
+    f.dots = [d for d in f.dots if d["target"] is r]
+    for d in f.dots:
+        d["next"] = t
+    return f, f.run(), b, r, t
+
+
+@pytest.mark.parametrize("swap", (False, True))
+def test_a_unit_killed_while_cast_locked_cannot_start_an_attack_during_settlement(swap):
+    """Catches (review 3 B): at 1.7385 the Burn killed red during its cast; its due self-shield resolved and then
+    unlocked a new attack from dead red that killed blue (draw). Only actions eligible at death may resolve."""
+    seen = set()
+    for seed in range(16):
+        f, res, b, r, t = cast_locked_kill(seed, swap)
+        tr = [e for e in res.trace if e["t"] == round(t, 4)]
+        burn_first = f.rank[b.uid] < f.rank[r.uid]
+        if burn_first:  # the burner acts first: its Burn kills the cast-locked unit, whose due shield still resolves
+            death = next(i for i, e in enumerate(tr) if e["kind"] == "death")
+            assert tr[death]["unit"] == r.uid
+            after = tr[death + 1:]
+            assert [e["kind"] for e in after if e.get("unit") == r.uid] == ["cast_resolve", "shield"]
+            assert not ev(after, "attack", unit=r.uid)
+            assert res.winner == b.team and res.end_reason == "elimination"
+        else:  # the cast-locked unit acts first: its shield lands, absorbs the Burn, and its attack follows normally
+            assert [e["kind"] for e in tr if e.get("unit") == r.uid][:2] == ["cast_resolve", "shield"]
+            assert ev(tr, "damage", source="burn")[0]["absorbed"] == 7.0
+            assert res.winner == r.team
+        seen.add(burn_first)
+    assert seen == {True, False}  # both initiatives occur over the 16 seeds
+
+
+def test_genuine_same_instant_lethals_still_settle_as_draws():
+    """Catches: the due-at-death rule dropping a reciprocal lethal that was eligible when its unit died."""
+    for name in ("mutual_lethal", "mutual_burn", "burn_vs_impact"):
+        for sd in range(16):
+            f = C.build(fixture(name), "flex-v2-experimental-simultaneous", seed=sd)
+            res = f.run()
+            assert res.end_reason == "mutual_elimination", (name, sd)
+
+
+# ---- C: legality on every path ------------------------------------------------------------------------------
+
+def _level(doc, level):
+    d = copy.deepcopy(doc)
+    if level is None:
+        d.pop("level", None)
+    else:
+        d["level"] = level
+    return d
+
+
+@pytest.mark.parametrize("profile_name", (FB.PROFILE, FB.CHECKED))
+@pytest.mark.parametrize("level", (1, None, True, 6.0))
+def test_full_board_legality_is_enforced_on_every_entry_point(profile_name, level):
+    """Catches (review 3 C): level 1 or a missing level accepted by four_unit_v2.fight and paired."""
+    A, B = _level(FB.load("six_front_wall"), level), FB.load("seven_corner_stack")
+    calls = (lambda: V.fight(A, B, seed=950000, profile_name=profile_name),
+             lambda: V.safe_fight(A, B, seed=950000, profile_name=profile_name),
+             lambda: V.paired(A, B, seeds=[950000], profile_name=profile_name),
+             lambda: V.fight(B, A, seed=950000, profile_name=profile_name, validate=True),
+             lambda: FB.fight(A, B, seed=950000, profile_name=profile_name))
+    for call in calls:
+        with pytest.raises(F1.BoardError, match="level"):
+            call()
+
+
+def test_both_command_lines_refuse_an_illegal_full_board(tmp_path):
+    import subprocess
+    import sys
+    bad = tmp_path / "level1.json"
+    bad.write_text(json.dumps(_level(FB.load("six_front_wall"), 1)))
+    good = FB.BOARDS / "seven_corner_stack.json"
+    for cmd in (["tft_set19.four_unit_v2", "fight", str(bad), str(good), "--profile", BOARD, "--seed", "950000"],
+                ["tft_set19.full_board", "fight", str(bad), str(good), "--seed", "950000"]):
+        r = subprocess.run([sys.executable, "-m", *cmd], cwd=ROOT, capture_output=True, text=True)
+        assert r.returncode != 0 and "6 units fielded at level 1" in r.stderr and not r.stdout
+
+
+def test_four_unit_comparison_budget_stays_opt_in():
+    """The historical four-unit budget applies only with validate=True; full-board legality is not applied there."""
+    X, Y = F1.load_board("taric_front"), F1.load_board("annie_front")
+    big = copy.deepcopy(X)
+    big["units"][0]["star"] = 3
+    assert V.fight(big, Y, seed=0)["outcome"] in V.OUTCOMES
+    with pytest.raises(F1.BoardError):
+        V.fight(big, Y, seed=0, validate=True)
+
+
+def test_three_identical_one_star_copies_cannot_be_fielded():
+    """Catches: a post-planning board holding three 1-star copies that the holdings rules would have combined."""
+    t = copy.deepcopy(FB.load("seven_corner_stack"))
+    k = next(i for i, u in enumerate(t["units"]) if u["champion"] == "DA_Karthus19")
+    t["units"][k] = {"champion": "DA_Yunara19", "star": 1, "row": t["units"][k]["row"], "col": t["units"][k]["col"],
+                     "slot": "Yunara_c"}
+    for call in (lambda: V.fight(t, FB.load("six_front_wall"), seed=950000, profile_name=BOARD),
+                 lambda: FB.fight(t, FB.load("six_front_wall"), seed=950000)):
+        with pytest.raises(F1.BoardError, match="3 copies of DA_Yunara19 1-star.*holdings.py"):
+            call()
+
+
+@pytest.mark.parametrize("field,value,needle", [
+    ("star", True, "star must be the integer 1, 2 or 3, got true"),
+    ("star", 2.0, "star must be the integer 1, 2 or 3, got 2.0"),
+    ("row", True, "row must be an integer 1-4 and col an integer 1-7, got row true"),
+    ("col", False, "got row 1, col false"),
+    (None, None, "units[1]: a placement must be an object, got null"),
+])
+def test_malformed_placements_are_named(field, value, needle):
+    A = copy.deepcopy(FB.load("six_front_wall"))
+    if field is None:
+        A["units"][1] = None
+    else:
+        A["units"][0][field] = value
+    for profile_name in (BOARD, EXP):
+        with pytest.raises(F1.BoardError) as e:
+            V.fight(A, FB.load("seven_corner_stack"), seed=950000, profile_name=profile_name)
+        assert needle in str(e.value) or profile_name == EXP and "not in profile" in str(e.value)
+
+
+def test_completed_prismatic_quests_have_a_full_board_route():
+    """Catches (review 3 C): no way to declare a completed quest through the full-board API or CLI."""
+    import subprocess
+    import sys
+    A, B = FB.load("six_front_wall"), FB.load("seven_corner_stack")
+    q = {"blue": ["DA_IonicSpark19"]}
+    top, low = FB.fight(A, B, seed=950000, prismatic_quests=q), V.fight(A, B, seed=950000, profile_name=BOARD,
+                                                                         prismatic_quests=q)
+    assert top["outcome"] == low["outcome"] == "unsupported" and top["unsupported"] == low["unsupported"]
+    assert top["unsupported"]["field"] == "prismatic.quest_activation" and top["prismatic_quests"] == q
+    plain = FB.fight(A, B, seed=950000)
+    published = json.loads((FB.OUT / "results.json").read_text())["results"][BOARD]["A_blue"][0]
+    assert plain["outcome"] == published["outcome"] and plain["duration"] == published["duration"]
+    r = subprocess.run([sys.executable, "-m", "tft_set19.full_board", "fight", str(FB.BOARDS / "six_front_wall.json"),
+                        str(FB.BOARDS / "seven_corner_stack.json"), "--seed", "950000", "--quest",
+                        "blue:DA_IonicSpark19"], cwd=ROOT, capture_output=True, text=True, check=True)
+    assert json.loads(r.stdout)["unsupported"]["field"] == "prismatic.quest_activation"
+    for bad in ({"blue": ["DA_NotATrait"]}, {"green": ["DA_IonicSpark19"]}, {"blue": "DA_IonicSpark19"}):
+        with pytest.raises(F1.BoardError):
+            FB.fight(A, B, seed=950000, prismatic_quests=bad)
+
+
+# ---- D: labels describe the executed inputs ------------------------------------------------------------
+
+_D1 = r"""
+# D1: a Python source edited after import. Run inside a temporary package copy.
+import copy, json, subprocess, sys
+sys.path.insert(0, '.')
+from tft_set19 import four_unit_v2 as v, four_unit as f
+blue = f.load_board('taric_front')
+red = copy.deepcopy(blue); red['name'] = 'taric_front (no Belt)'
+for u in red['units']:
+    u.pop('item', None)
+a = v.fight(blue, red, seed=1)
+src = 'tft_set19/lobby.py'
+text = open(src, encoding='utf-8').read()
+old = '    return {"id": name, **doc["profiles"][name]}\n'
+assert text.count(old) == 1
+text = text.replace(old, '    out = {"id": name, **doc["profiles"][name]}\n    if name == "belt-v3":\n'
+                    '        out["bonus"] = {**out["bonus"], "hp": out["bonus"]["hp"] + 9850}\n    return out\n')
+open(src, 'w', encoding='utf-8').write(text)
+try:
+    v.reload(); reload_error = None
+except Exception as e:
+    reload_error = type(e).__name__ + ': ' + str(e)[:120]
+b = v.fight(blue, red, seed=1)
+FRESH = ("import copy,json,sys; sys.path.insert(0,'.'); from tft_set19 import four_unit_v2 as v, four_unit as f;"
+         "blue=f.load_board('taric_front'); red=copy.deepcopy(blue)\n"
+         "for u in red['units']: u.pop('item', None)\n"
+         "r=v.fight(blue,red,seed=1); print(json.dumps([r['outcome'], r['profile_sha256'][:16], r['duration']]))")
+fresh = json.loads(subprocess.run([sys.executable, '-I', '-c', FRESH], capture_output=True, text=True, check=True).stdout)
+print(json.dumps({"before_edit": [a['outcome'], a['profile_sha256'][:16], a['duration']], "reload_error": reload_error,
+                  "warm_after_reload": [b['outcome'], b['profile_sha256'][:16], b['duration']], "fresh_worker": fresh}))
+"""
+_D2 = r"""
+# D2: a data reload interleaved with a fight (deterministic: a synchronous hook at board construction).
+import copy, json, sys
+sys.path.insert(0, '.')
+from tft_set19 import four_unit_v2 as v, four_unit as f
+blue = f.load_board('taric_front')
+red = copy.deepcopy(blue); red['name'] = 'taric_front (no Belt)'
+for u in red['units']:
+    u.pop('item', None)
+orig = v.board
+state = {"done": False}
+def paused_board(*a, **kw):
+    if not state["done"]:  # fight_inputs has run; edit the Belt and reload before the boards are built
+        state["done"] = True
+        p = 'rulesets/item_profiles_v3.json'
+        doc = json.load(open(p, encoding='utf-8'))
+        doc['profiles']['belt-v3']['bonus']['hp'] = 10000
+        open(p, 'w', encoding='utf-8').write(json.dumps(doc, indent=1))
+        v.reload()
+    return orig(*a, **kw)
+v.board = paused_board
+old_hash = v.profile()['sha256'][:16]
+mid = v.fight(blue, red, seed=1)
+v.board = orig
+after = v.fight(blue, red, seed=1)
+print(json.dumps({"old_hash": old_hash, "interleaved": [mid['outcome'], mid['profile_sha256'][:16], mid['duration']],
+                  "next_fight": [after['outcome'], after['profile_sha256'][:16], after['duration']]}))
+"""
+_D3 = r"""
+# D3: derived caches. Prime records(), edit the copied time limit to 0.1, reload; then edit a returned row.
+import copy, json, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, '.')
+from tft_set19 import four_unit_v2 as v, four_unit as f, corrections_v2 as C
+P = 'flex-v2-experimental'
+first = C.records(P, (940000,))
+row0 = lambda r: [r['outcome'], r['profile_sha256'][:16], r['duration']]
+k = next(iter(first))
+p = 'combatdata/set19_rules.json'
+doc = json.load(open(p, encoding='utf-8'))
+doc['rules']['combat_time_limit']['value'] = 0.1
+open(p, 'w', encoding='utf-8').write(json.dumps(doc, indent=1))
+v.reload()
+cached = C.records(P, (940000,))
+m = C.matchups()[k]
+fresh = v.fight(m['a'], m['b'], seed=940000, profile_name=P,
+                trait_teams=None if m['teams_a'] is None else (('blue',) if m['teams_a'] else ()))
+report_hash = v.profile(P)['sha256'][:16]   # the hash a report written now carries
+census = C.census(P, (940000,))
+# editing a returned row
+a = C.records(P, (940000,)); a[k][0]['outcome'] = 'EDITED'
+b = C.records(P, (940000,)); runs = C.runs(P, (940000,))
+print(json.dumps({"primed": row0(first[k][0]), "cached_after_reload": row0(cached[k][0]),
+                  "fresh_fight": row0(fresh), "report_hash": report_hash,
+                  "census_after_reload": {k2: n for k2, n in census["outcomes"].items() if n},
+                  "edit_leaks_into_records": b[k][0]['outcome'] == 'EDITED',
+                  "edit_leaks_into_runs": runs[k][0]['outcome'] == 'EDITED'}))
+"""
+
+
+def _run_copy(tmp_path, script):
+    import subprocess
+    import sys
+    pkg = _copy_repo(tmp_path)
+    out = subprocess.run([sys.executable, "-I", "-c", script], cwd=pkg, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr[-3000:]
+    return json.loads(out.stdout.strip().splitlines()[-1])
+
+
+def test_a_source_edit_after_import_cannot_be_reloaded_under_a_new_fingerprint(tmp_path):
+    """Catches (review 3 D): Belt code edited (+9850 HP) after import; reload() gave the warm worker a new hash while
+    it still ran the old code (red), and a fresh worker returned blue under that same hash."""
+    d = _run_copy(tmp_path, _D1)
+    assert d["reload_error"].startswith("SourcesChanged") and "lobby.py" in d["reload_error"]
+    assert d["warm_after_reload"] == d["before_edit"] and d["before_edit"][0] == "red"
+    assert d["fresh_worker"][0] == "blue" and d["fresh_worker"][1] != d["before_edit"][1]
+
+
+def test_a_data_reload_during_a_fight_cannot_mix_snapshots(tmp_path):
+    """Catches (review 3 D): Belt data reloaded between fight_inputs and board construction; the fight ran the new
+    10,000-HP Belt (blue) under the old red-win fingerprint."""
+    d = _run_copy(tmp_path, _D2)
+    assert d["interleaved"] == ["red", d["old_hash"], 25.7333]
+    assert d["next_fight"][0] == "blue" and d["next_fight"][1] != d["old_hash"]
+
+
+def test_cached_records_follow_the_snapshot_and_are_independent_copies(tmp_path):
+    """Catches (review 3 D): records() returning blue rows after a 0.1 s time-limit reload while a fresh fight was
+    unresolved under the new hash, and edits to a returned row reaching later records() and runs()."""
+    d = _run_copy(tmp_path, _D3)
+    assert d["primed"][0] == "blue"
+    assert d["cached_after_reload"] == d["fresh_fight"] == ["unresolved", d["report_hash"], 0.1]
+    assert d["census_after_reload"] == {"unresolved": 8}
+    assert not d["edit_leaks_into_records"] and not d["edit_leaks_into_runs"]
+
+
+def test_every_public_operation_reads_one_snapshot():
+    """Inside an operation, reload() starts a new snapshot for later operations only."""
+    with V.pinned() as snap:
+        V.reload()
+        assert V._snapshot() is snap and V.profile(EXP)["sha256"] == V.profile(EXP)["sha256"]
+    assert V._snapshot() is not snap and V._snapshot()["identity"] == snap["identity"]

@@ -9,7 +9,6 @@ from __future__ import annotations
 import copy
 import dataclasses
 import json
-from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -97,11 +96,23 @@ def matchups() -> dict[str, dict[str, Any]]:
 MIRRORS = ("taric_front", "annie_front")
 
 
-@cache
+_RECORDS: dict[tuple, dict[str, list[dict[str, Any]]]] = {}
+
+
 def records(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, list[dict[str, Any]]]:
     """Every smoke fight under a profile, one full ``four_unit_v2.fight`` record per (matchup, seed, orientation):
     the three paired matchups with their designated trait settings, then both mirrors. Every table and count in the
-    report is derived from these records."""
+    report is derived from these records. All fights in one call use one input snapshot; results are cached by that
+    snapshot's identity (a ``reload()`` of changed inputs computes them afresh), and each call returns an
+    independent copy, so editing a returned record changes nothing else."""
+    with V.pinned() as snap:
+        key = (snap["identity"], profile_name, tuple(seeds))
+        if key not in _RECORDS:
+            _RECORDS[key] = _records(profile_name, tuple(seeds))
+        return copy.deepcopy(_RECORDS[key])
+
+
+def _records(profile_name: str, seeds: tuple[int, ...]) -> dict[str, list[dict[str, Any]]]:
     out: dict[str, list[dict[str, Any]]] = {}
     for key, m in matchups().items():
         recs: list = []
@@ -114,6 +125,7 @@ def records(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, list
     return out
 
 
+@V.operation
 def runs(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for key, recs in records(profile_name, seeds).items():
@@ -127,6 +139,7 @@ def runs(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
     return out
 
 
+@V.operation
 def census(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
     """Outcome categories, unsupported fields and cone casts over every smoke record; categories must sum to the
     number of fights attempted."""
@@ -700,6 +713,7 @@ def combined() -> dict[str, Any]:
             "strict_unsupported_fields": strict["unsupported_fields"]}
 
 
+@V.operation
 def collect() -> dict[str, Any]:
     return {"schema": "tft-four-unit-corrections/v1", "evidence": "research/evidence/set19_evidence_2026-12-03.json",
             "seeds": [SEEDS[0], SEEDS[-1]], "control": CONTROL, "combined": COMBINED, "hashes": hashes(),
@@ -866,6 +880,7 @@ def _strip_traces(d: Any) -> Any:
     return d
 
 
+@V.operation
 def write(out: Path = V.EXAMPLES) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     d = collect()

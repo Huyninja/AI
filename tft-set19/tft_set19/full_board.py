@@ -1,10 +1,11 @@
 """Milestone 2, checkpoint 1: full-board combat. Two legal formations of more than four units, fought headless
 through the flex-v2 engine under ``flex-v2-board`` (units capped by the declared player level).
 
-* ``python -m tft_set19.full_board fight BLUE.json RED.json --seed N [--trace] [--profile P]`` plays one fight. It
-  validates both boards first: a malformed board or one over its level is rejected with a named reason. A legal
-  board that needs an unmodelled effect gets an ``unsupported`` record. It prints the full JSON record and its
-  digest.
+* ``python -m tft_set19.full_board fight BLUE.json RED.json --seed N [--trace] [--profile P] [--quest SIDE:ID]``
+  plays one fight. It validates both boards first: a malformed board, one over its level, one without a level or
+  one with an uncombined three of a kind is rejected with a named reason (the same check guards every entry point
+  of ``four_unit_v2`` under a full-board profile). A legal board that needs an unmodelled effect, or a declared
+  completed Prismatic Quest, gets an ``unsupported`` record. It prints the full JSON record and its digest.
 * ``python -m tft_set19.full_board publish`` writes ``examples/full_board/results.json`` and ``report.md``. These
   are development replays on fresh seeds 950000-950063 (not the v3 blind starts and not v1 certification
   outcomes).
@@ -42,9 +43,25 @@ def digest(record: dict[str, Any]) -> str:
 
 
 def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name: str = PROFILE,
-          trace: bool = False) -> dict[str, Any]:
-    """One validated fight; the full ``four_unit_v2`` record."""
-    return V.fight(blue, red, seed=seed, profile_name=profile_name, trace=trace, validate=True)
+          trace: bool = False, prismatic_quests: dict[str, list[str]] | None = None) -> dict[str, Any]:
+    """One validated fight; the full ``four_unit_v2`` record. ``prismatic_quests``: ``{"blue": [trait ids], ...}``
+    whose Prismatic Quest that player has completed; an unknown trait id or side is a ``BoardError``, and the engine
+    refuses a completed quest by name (``prismatic.quest_activation``) since no record defines its activation."""
+    return V.fight(blue, red, seed=seed, profile_name=profile_name, trace=trace, validate=True,
+                   prismatic_quests=prismatic_quests)
+
+
+def parse_quests(items: list[str] | None) -> dict[str, list[str]] | None:
+    """``["blue:DA_IonicSpark19", ...]`` from the command line."""
+    if not items:
+        return None
+    out: dict[str, list[str]] = {}
+    for it in items:
+        side, sep, tid = it.partition(":")
+        if not sep or not tid:
+            raise BoardError(f"--quest takes SIDE:TRAIT_ID (e.g. blue:DA_IonicSpark19), got {it!r}")
+        out.setdefault(side, []).append(tid)
+    return out
 
 
 def _row(o: dict[str, Any], traced: dict[str, Any]) -> dict[str, Any]:
@@ -96,6 +113,7 @@ def assumptions() -> list[dict[str, Any]]:
     return out
 
 
+@V.operation
 def collect() -> dict[str, Any]:
     A, B = FORMATIONS
     boards = {n: V.comp(load(n), PROFILE) for n in (A, B, UNSUPPORTED_BOARD)}
@@ -172,6 +190,7 @@ def render(d: dict[str, Any]) -> str:
     return "\n".join(L)
 
 
+@V.operation
 def write(out: Path = OUT) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     d = collect()
@@ -191,11 +210,14 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--seed", type=int, default=SEEDS[0])
     f.add_argument("--profile", default=PROFILE)
     f.add_argument("--trace", action="store_true")
+    f.add_argument("--quest", action="append", metavar="SIDE:TRAIT_ID",
+                   help="a completed Prismatic Quest for that side (repeatable), e.g. blue:DA_IonicSpark19")
     sub.add_parser("publish", help="write examples/full_board/")
     args = ap.parse_args(argv)
     if args.cmd == "fight":
         load_ = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
-        rec = fight(load_(args.blue), load_(args.red), seed=args.seed, profile_name=args.profile, trace=True)
+        rec = fight(load_(args.blue), load_(args.red), seed=args.seed, profile_name=args.profile, trace=True,
+                    prismatic_quests=parse_quests(args.quest))
         out = rec if args.trace else {k: v for k, v in rec.items() if k != "trace"}
         print(json.dumps({**out, "digest": digest(rec)}, indent=1, ensure_ascii=False))
     else:

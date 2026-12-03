@@ -40,7 +40,7 @@
    },
    "target_tie": {
     "status": "assumption",
-    "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"
+    "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id (input_order: display label; board_state: side, champion, star, item HP, row, column)"
    },
    "unreachable_target": {
     "status": "assumption",
@@ -78,7 +78,7 @@
    },
    "simultaneous_events": {
     "status": "assumption",
-    "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"
+    "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units (shuffled from the stable-id order)"
    },
    "initiative_stream": {
     "status": "assumption",
@@ -107,7 +107,7 @@
    "order_mode": {
     "status": "assumption",
     "value": "sequential",
-    "alternative": "simultaneous_damage: every effect due at time t resolves before victory is evaluated: a unit killed at t still resolves its own attacks, impacts and cast ends at t, and periodic damage due at t still lands on a unit that is standing",
+    "alternative": "simultaneous_damage: every effect due at time t resolves before victory is evaluated: a unit killed at t still resolves its own attacks, impacts and cast ends at t, and periodic damage due at t still lands on a unit that is standing. Already due means eligible at the moment it happened: a unit killed at t keeps only the actions eligible when it died, and once a side is eliminated only the events eligible at that moment settle; an action unlocked during settlement (an attack after a cast ending at t) does not start",
     "evidence": "no 19.1 source gives the server order (evidence-2026-12-03 items.event_order)"
    },
    "burn": {
@@ -128,6 +128,12 @@
      "alternative": "reduced",
      "note": "the handoff gives a Burn tick of exactly 1% maximum HP (10 on 1,000 HP); no 19.1 record says whether Durability reduces true damage. Strict refuses the combination (durability.true_damage)."
     }
+   },
+   "unit_identity": {
+    "status": "assumption",
+    "value": "input_order",
+    "alternative": "board_state: a unit is identified by side, champion, star, item and starting hex; the fighter list, the initiative permutation and every tie are ordered by (side, champion, star, item HP, row, column), so reordering a board file's units or renaming a slot cannot change a fight. Taric's equal-distance ally shield goes to the earlier unit in the seeded initiative order.",
+    "evidence": "no 19.1 source says how the server orders units; the order of a JSON list or a display label is not game state. input_order is the v1 behaviour, kept for the one-change comparison profiles."
    }
   },
   "annie": {
@@ -304,7 +310,7 @@
   "assumption_check": null,
   "assumption_check_note": "null: the profile freezes its global movement and event-order assumptions (guarantee 'frozen_assumptions'); results are fast development replays. An object lists alternative values per profile path; the API replays the fight under every combination and returns outcome 'assumption_dependent' when any combination changes the result (guarantee 'assumption_checked').",
   "board_legality": null,
-  "board_legality_note": "null: no level check (the four-unit profiles use comparison_fixture instead). An object makes comp() and fight(validate=True) require the board's declared player level and cap the fielded units at that level."
+  "board_legality_note": "null: no level check (the four-unit profiles use comparison_fixture instead). An object is mandatory legality, checked on every fight under the profile (fight, safe_fight, paired, comp and both CLIs): the board's declared player level is required and caps the fielded units; combine three_of_a_kind rejects three copies of one champion at the same star below 3, which the holdings rules (tft_set19/holdings.py add_copy) would already have combined during planning. A board is a post-planning board; inventories (bench, shop) are not an input."
  },
  "profiles": {
   "flex-v2-x-none": {
@@ -342,6 +348,12 @@
     "rules.order_mode.value": "simultaneous_damage"
    }
   },
+  "flex-v2-x-identity": {
+   "purpose": "one change: units identified and ordered by board state instead of file order and slot labels",
+   "set": {
+    "rules.unit_identity.value": "board_state"
+   }
+  },
   "flex-v2-x-cone-sample": {
    "purpose": "one change: cone positions read at cast start",
    "set": {
@@ -377,7 +389,8 @@
    "set": {
     "rules.step_seconds.value": 0.3333333333333333,
     "annie.debuffs": true,
-    "traits.mode": "catalog"
+    "traits.mode": "catalog",
+    "rules.unit_identity.value": "board_state"
    }
   },
   "flex-v2-experimental-arcanist-off": {
@@ -386,7 +399,8 @@
     "rules.step_seconds.value": 0.3333333333333333,
     "annie.debuffs": true,
     "traits.mode": "catalog",
-    "traits.implementations.DA_Arcanist19.enabled": false
+    "traits.implementations.DA_Arcanist19.enabled": false,
+    "rules.unit_identity.value": "board_state"
    }
   },
   "flex-v2-experimental-step050": {
@@ -394,7 +408,8 @@
    "set": {
     "rules.step_seconds.value": 0.5,
     "annie.debuffs": true,
-    "traits.mode": "catalog"
+    "traits.mode": "catalog",
+    "rules.unit_identity.value": "board_state"
    }
   },
   "flex-v2-experimental-simultaneous": {
@@ -403,7 +418,8 @@
     "rules.step_seconds.value": 0.3333333333333333,
     "annie.debuffs": true,
     "traits.mode": "catalog",
-    "rules.order_mode.value": "simultaneous_damage"
+    "rules.order_mode.value": "simultaneous_damage",
+    "rules.unit_identity.value": "board_state"
    }
   },
   "flex-v2-strict": {
@@ -422,7 +438,8 @@
       "sequential",
       "simultaneous_damage"
      ]
-    }
+    },
+    "rules.unit_identity.value": "board_state"
    }
   },
   "flex-v2-open": {
@@ -431,7 +448,8 @@
     "rules.step_seconds.value": 0.3333333333333333,
     "annie.debuffs": true,
     "traits.mode": "catalog",
-    "comparison_fixture": null
+    "comparison_fixture": null,
+    "rules.unit_identity.value": "board_state"
    }
   },
   "flex-v2-board": {
@@ -448,8 +466,10 @@
       10
      ],
      "max_units": "level",
-     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected."
-    }
+     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected. Three of a kind combine at once (game rule, as implemented in tft_set19/holdings.py).",
+     "combine": "three_of_a_kind"
+    },
+    "rules.unit_identity.value": "board_state"
    }
   },
   "flex-v2-board-checked": {
@@ -466,7 +486,8 @@
       10
      ],
      "max_units": "level",
-     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected."
+     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected. Three of a kind combine at once (game rule, as implemented in tft_set19/holdings.py).",
+     "combine": "three_of_a_kind"
     },
     "assumption_check": {
      "rules.step_seconds.value": [
@@ -477,7 +498,8 @@
       "sequential",
       "simultaneous_damage"
      ]
-    }
+    },
+    "rules.unit_identity.value": "board_state"
    }
   }
  }
