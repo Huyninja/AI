@@ -1,0 +1,570 @@
+{
+ "schema": "tft-matchup-matrix/v1",
+ "split": "certification",
+ "profile": {
+  "id": "set19-19.1-taric-duos-belt-v3",
+  "patch": "19.1",
+  "mode": "direct combat between pre-equipped boards",
+  "fielded": {
+   "frontline": "DA_Taric19",
+   "carries": [
+    "DA_19_Ahri",
+    "DA_Karthus19",
+    "DA_Neeko19"
+   ],
+   "units_per_side": 2,
+   "stars_each": 2,
+   "hex_by_champion": {
+    "DA_Taric19": [
+     1,
+     4
+    ],
+    "DA_19_Ahri": [
+     1,
+     3
+    ],
+    "DA_Karthus19": [
+     1,
+     3
+    ],
+    "DA_Neeko19": [
+     1,
+     3
+    ]
+   },
+   "placement_order": [
+    "frontline",
+    "carry"
+   ]
+  },
+  "budget": {
+   "purchase_gold_ceiling": 15,
+   "copies_per_unit": 3,
+   "one_star_gold": {
+    "DA_Taric19": 1,
+    "DA_19_Ahri": 4,
+    "DA_Karthus19": 2,
+    "DA_Neeko19": 1
+   },
+   "purchase_gold_by_carry": {
+    "DA_19_Ahri": 15,
+    "DA_Karthus19": 9,
+    "DA_Neeko19": 6
+   },
+   "accounting": "Purchase cost of the fielded copies only. Leftover gold has no combat effect."
+  },
+  "feature_order": [
+   "carry:DA_19_Ahri",
+   "carry:DA_Karthus19",
+   "carry:DA_Neeko19",
+   "holder:frontline",
+   "holder:carry"
+  ],
+  "item": {
+   "profile": "belt-v3",
+   "component": "DA_Component_GiantsBelt",
+   "per_board": 1,
+   "holder_choices": [
+    "frontline",
+    "carry"
+   ],
+   "bonus_hp": 150,
+   "source": "research/items-19.1/giants_belt_source.json",
+   "confidence": "medium: set-matched (Set 19 block) but from a community wiki; no Riot or in-game tooltip states the number. Riot's 19.1 notes list no change.",
+   "unverified": [
+    "an in-game tooltip or Riot statement of +150 for 19.1",
+    "the timing (the engine adds it at combat start, as for every item stat)"
+   ],
+   "application": "Flat current and maximum health at combat start, after star scaling.",
+   "equip_policy": "Boards start equipped. The lobby auto-equip rule for loose Belts runs only in planning."
+  },
+  "combat": {
+   "engine": "tft_set19.combat.sim.run_fight",
+   "timing_profile": "live",
+   "timing_description": "Original timing except that an ordinary Karthus Requiem deals its damage 0.90 s after the mana spend, measured on launch footage. Attack lock (cast time after the spend), mana lock (1 s after the cast time) and the on-kill recast (cast time after the killing impact) keep their original assumptions.",
+   "trial": 0,
+   "seed_streams": "Independent crit streams keyed by seed, trial, side, row and column.",
+   "sides": "Each call plays the specified orientation. Mirror matches also use the native side order.",
+   "results": {
+    "blue": "Blue eliminated red.",
+    "red": "Red eliminated blue.",
+    "draw": "Native mutual elimination.",
+    "unresolved": "Timeout, unsupported board, missing combat data or unresolved mechanic."
+   },
+   "trait_policy": "Native trait validation runs on every duel. An active trait is unsupported.",
+   "assumed_rules": {
+    "cast_time": 0.5,
+    "first_attack_delay": "one attack interval (1 / attack speed)",
+    "attack_timer_during_cast": "keeps running; an attack that falls due during a cast happens when the cast ends",
+    "projectile_travel": "instant",
+    "movement": "not modelled",
+    "simultaneous_events": "ability resolution, then attacks; within a kind, board order (blue first)",
+    "combat_time_limit": 60.0
+   },
+   "rule_status": {
+    "star_hp_multiplier": "historical_carry_forward",
+    "star_ad_multiplier": "historical_carry_forward",
+    "ability_power_base": "community",
+    "resist_multiplier": "community",
+    "crit_chance": "community",
+    "crit_damage": "community",
+    "crit_applies_to": "community",
+    "mana_per_attack": "documented",
+    "caster_mana_per_second": "documented",
+    "mana_from_damage_taken": "historical_carry_forward",
+    "mana_gained_on_attack_not_on_hit": "community",
+    "mana_lock_after_cast": "community",
+    "mana_overflow": "community",
+    "cast_time": "assumption",
+    "first_attack_delay": "assumption",
+    "attack_timer_during_cast": "assumption",
+    "projectile_travel": "assumption",
+    "targeting": "documented",
+    "movement": "assumption",
+    "simultaneous_events": "assumption",
+    "combat_time_limit": "assumption",
+    "hex_grid": "community"
+   },
+   "unit_stat_alternatives": {
+    "DA_19_Ahri.attack_speed": {
+     "used": 0.8,
+     "alternatives": [
+      0.85
+     ]
+    }
+   }
+  },
+  "input_hash_method": "SHA-256 of file bytes with CRLF normalized to LF",
+  "input_sha256": {
+   "combatdata/set19_rules.json": "89b0bc4d2f57aaf25ec64028a216a49e0d3bf9f3c1caafcc59070bfd5b10bce5",
+   "combatdata/set19_units.json": "98f0f5d2d93769464bf7d4e06473c3200a2c56d8c55ab67fbe5065d3630a6fde",
+   "rulesets/item_profiles_v3.json": "3872d6852679d750050821f9c5369185b9700dd66b947274c31a334cd0619ec2",
+   "research/items-19.1/giants_belt_source.json": "6cd8605d34f440487d605bdf2ea7dec9ef5038ebfefb73e44216de10b137a813",
+   "tft_set19/lobby.py": "695461f670cc5d21dda2668a0741cf5ec24703e26ce8bd792d6b824dd00e370c",
+   "tft_set19/combat/board.py": "f8606742f23a2f4f42a0835c90007387457b518144e7a3f5cb033ac476664767",
+   "tft_set19/combat/data.py": "78241df8b5487f443b2daa70aa5e1c9df02a0f403352d4681f429140a1cb4ff8",
+   "tft_set19/combat/sim.py": "ca6e8077662a3eb14dbcea8aa6895a07ae41b0f9881b27573233c977d35606d7",
+   "tft_set19/tournament_boards.py": "8e99a92b84d521064afb0703675beff7b0e09ba234b61afd936cdecf0188dab6"
+  }
+ },
+ "archive": [
+  {
+   "id": "DA_19_Ahri--belt-frontline",
+   "carry": "DA_19_Ahri",
+   "holder": "frontline",
+   "features": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 1,
+     "col": 4,
+     "item": "DA_Component_GiantsBelt",
+     "bonus_hp": 150
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 2,
+     "row": 1,
+     "col": 3
+    }
+   ],
+   "purchase_gold": 15
+  },
+  {
+   "id": "DA_19_Ahri--belt-carry",
+   "carry": "DA_19_Ahri",
+   "holder": "carry",
+   "features": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 1,
+     "col": 4
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 2,
+     "row": 1,
+     "col": 3,
+     "item": "DA_Component_GiantsBelt",
+     "bonus_hp": 150
+    }
+   ],
+   "purchase_gold": 15
+  },
+  {
+   "id": "DA_Karthus19--belt-frontline",
+   "carry": "DA_Karthus19",
+   "holder": "frontline",
+   "features": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 1,
+     "col": 4,
+     "item": "DA_Component_GiantsBelt",
+     "bonus_hp": 150
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 2,
+     "row": 1,
+     "col": 3
+    }
+   ],
+   "purchase_gold": 9
+  },
+  {
+   "id": "DA_Karthus19--belt-carry",
+   "carry": "DA_Karthus19",
+   "holder": "carry",
+   "features": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 1,
+     "col": 4
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 2,
+     "row": 1,
+     "col": 3,
+     "item": "DA_Component_GiantsBelt",
+     "bonus_hp": 150
+    }
+   ],
+   "purchase_gold": 9
+  },
+  {
+   "id": "DA_Neeko19--belt-frontline",
+   "carry": "DA_Neeko19",
+   "holder": "frontline",
+   "features": [
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 1,
+     "col": 4,
+     "item": "DA_Component_GiantsBelt",
+     "bonus_hp": 150
+    },
+    {
+     "champion": "DA_Neeko19",
+     "star": 2,
+     "row": 1,
+     "col": 3
+    }
+   ],
+   "purchase_gold": 6
+  },
+  {
+   "id": "DA_Neeko19--belt-carry",
+   "carry": "DA_Neeko19",
+   "holder": "carry",
+   "features": [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 1,
+     "col": 4
+    },
+    {
+     "champion": "DA_Neeko19",
+     "star": 2,
+     "row": 1,
+     "col": 3,
+     "item": "DA_Component_GiantsBelt",
+     "bonus_hp": 150
+    }
+   ],
+   "purchase_gold": 6
+  }
+ ],
+ "seed_start": 912000,
+ "seeds": 1024,
+ "pairs": [
+  {
+   "a": "DA_19_Ahri--belt-frontline",
+   "b": "DA_19_Ahri--belt-carry",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 641,
+    "red": 383,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-frontline",
+   "b": "DA_Karthus19--belt-frontline",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-frontline",
+   "b": "DA_Karthus19--belt-carry",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-frontline",
+   "b": "DA_Neeko19--belt-frontline",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-frontline",
+   "b": "DA_Neeko19--belt-carry",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-carry",
+   "b": "DA_Karthus19--belt-frontline",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-carry",
+   "b": "DA_Karthus19--belt-carry",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-carry",
+   "b": "DA_Neeko19--belt-frontline",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_19_Ahri--belt-carry",
+   "b": "DA_Neeko19--belt-carry",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_Karthus19--belt-frontline",
+   "b": "DA_Karthus19--belt-carry",
+   "ab": {
+    "blue": 812,
+    "red": 212,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 212,
+    "red": 812,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_Karthus19--belt-frontline",
+   "b": "DA_Neeko19--belt-frontline",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_Karthus19--belt-frontline",
+   "b": "DA_Neeko19--belt-carry",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_Karthus19--belt-carry",
+   "b": "DA_Neeko19--belt-frontline",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_Karthus19--belt-carry",
+   "b": "DA_Neeko19--belt-carry",
+   "ab": {
+    "blue": 1024,
+    "red": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 0,
+    "red": 1024,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "a": "DA_Neeko19--belt-frontline",
+   "b": "DA_Neeko19--belt-carry",
+   "ab": {
+    "blue": 984,
+    "red": 40,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "ba": {
+    "blue": 273,
+    "red": 751,
+    "draw": 0,
+    "unresolved": 0
+   }
+  }
+ ]
+}

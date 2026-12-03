@@ -1,0 +1,746 @@
+{
+  "agreement": {
+    "any_shared_top": true,
+    "same_top_set": true,
+    "shared_candidates": [
+      "DA_19_Ahri--belt-frontline"
+    ]
+  },
+  "classes": [
+    "blue",
+    "red",
+    "draw"
+  ],
+  "direct": {
+    "standings": [
+      {
+        "candidate": "DA_19_Ahri--belt-frontline",
+        "mean_win_rate": 0.93740234375,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.68701171875,
+          "DA_Karthus19--belt-carry": 1.0,
+          "DA_Karthus19--belt-frontline": 1.0,
+          "DA_Neeko19--belt-carry": 1.0,
+          "DA_Neeko19--belt-frontline": 1.0
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-carry"
+        ],
+        "worst_opponent_win_rate": 0.68701171875
+      },
+      {
+        "candidate": "DA_19_Ahri--belt-carry",
+        "mean_win_rate": 0.86259765625,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-frontline": 0.31298828125,
+          "DA_Karthus19--belt-carry": 1.0,
+          "DA_Karthus19--belt-frontline": 1.0,
+          "DA_Neeko19--belt-carry": 1.0,
+          "DA_Neeko19--belt-frontline": 1.0
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.31298828125
+      },
+      {
+        "candidate": "DA_Karthus19--belt-carry",
+        "mean_win_rate": 0.44140625,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0,
+          "DA_19_Ahri--belt-frontline": 0.0,
+          "DA_Karthus19--belt-frontline": 0.20703125,
+          "DA_Neeko19--belt-carry": 1.0,
+          "DA_Neeko19--belt-frontline": 1.0
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-carry",
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.0
+      },
+      {
+        "candidate": "DA_Karthus19--belt-frontline",
+        "mean_win_rate": 0.55859375,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0,
+          "DA_19_Ahri--belt-frontline": 0.0,
+          "DA_Karthus19--belt-carry": 0.79296875,
+          "DA_Neeko19--belt-carry": 1.0,
+          "DA_Neeko19--belt-frontline": 1.0
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-carry",
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.0
+      },
+      {
+        "candidate": "DA_Neeko19--belt-carry",
+        "mean_win_rate": 0.03056640625,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0,
+          "DA_19_Ahri--belt-frontline": 0.0,
+          "DA_Karthus19--belt-carry": 0.0,
+          "DA_Karthus19--belt-frontline": 0.0,
+          "DA_Neeko19--belt-frontline": 0.15283203125
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-carry",
+          "DA_19_Ahri--belt-frontline",
+          "DA_Karthus19--belt-carry",
+          "DA_Karthus19--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.0
+      },
+      {
+        "candidate": "DA_Neeko19--belt-frontline",
+        "mean_win_rate": 0.16943359375,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0,
+          "DA_19_Ahri--belt-frontline": 0.0,
+          "DA_Karthus19--belt-carry": 0.0,
+          "DA_Karthus19--belt-frontline": 0.0,
+          "DA_Neeko19--belt-carry": 0.84716796875
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-carry",
+          "DA_19_Ahri--belt-frontline",
+          "DA_Karthus19--belt-carry",
+          "DA_Karthus19--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.0
+      }
+    ],
+    "top_candidates": [
+      "DA_19_Ahri--belt-frontline"
+    ]
+  },
+  "directions": [
+    {
+      "blue": "DA_19_Ahri--belt-carry",
+      "counts": {
+        "blue": 641,
+        "draw": 0,
+        "red": 383,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.6875382122177708,
+        "draw": 0.0012917483111543743,
+        "red": 0.3111700394710748
+      },
+      "red": "DA_19_Ahri--belt-frontline"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-frontline",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9981009217315822,
+        "draw": 0.00020193219527918726,
+        "red": 0.0016971460731387566
+      },
+      "red": "DA_19_Ahri--belt-carry"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-carry",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9993840926579436,
+        "draw": 8.919263745539181e-05,
+        "red": 0.000526714704600943
+      },
+      "red": "DA_Karthus19--belt-carry"
+    },
+    {
+      "blue": "DA_Karthus19--belt-carry",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.0004585450681297313,
+        "draw": 0.0002199008893974501,
+        "red": 0.9993215540424728
+      },
+      "red": "DA_19_Ahri--belt-carry"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-carry",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.999137923675514,
+        "draw": 0.00011156638929505722,
+        "red": 0.0007505099351909525
+      },
+      "red": "DA_Karthus19--belt-frontline"
+    },
+    {
+      "blue": "DA_Karthus19--belt-frontline",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.0004863573054213581,
+        "draw": 0.00024070162064568086,
+        "red": 0.9992729410739328
+      },
+      "red": "DA_19_Ahri--belt-carry"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-carry",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9995440819444037,
+        "draw": 0.00014756415834256024,
+        "red": 0.00030835389725356846
+      },
+      "red": "DA_Neeko19--belt-carry"
+    },
+    {
+      "blue": "DA_Neeko19--belt-carry",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.00024608479947107174,
+        "draw": 0.00021098539602906223,
+        "red": 0.9995429298044998
+      },
+      "red": "DA_19_Ahri--belt-carry"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-carry",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9995236982787603,
+        "draw": 0.00017786231880550826,
+        "red": 0.0002984394024340342
+      },
+      "red": "DA_Neeko19--belt-frontline"
+    },
+    {
+      "blue": "DA_Neeko19--belt-frontline",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.00024873167659562916,
+        "draw": 0.00022934485830374565,
+        "red": 0.9995219234651007
+      },
+      "red": "DA_19_Ahri--belt-carry"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-frontline",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9995295553570148,
+        "draw": 8.626303429206594e-05,
+        "red": 0.00038418160869296706
+      },
+      "red": "DA_Karthus19--belt-carry"
+    },
+    {
+      "blue": "DA_Karthus19--belt-carry",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.0003339640051036524,
+        "draw": 0.00020538997531351714,
+        "red": 0.9994606460195828
+      },
+      "red": "DA_19_Ahri--belt-frontline"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-frontline",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9994677771471352,
+        "draw": 0.00010870673788010604,
+        "red": 0.00042351611498450356
+      },
+      "red": "DA_Karthus19--belt-frontline"
+    },
+    {
+      "blue": "DA_Karthus19--belt-frontline",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.00033484281780242416,
+        "draw": 0.00021936987521342291,
+        "red": 0.9994457873069841
+      },
+      "red": "DA_19_Ahri--belt-frontline"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-frontline",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.999503800538556,
+        "draw": 0.0002255259988648661,
+        "red": 0.00027067346257904893
+      },
+      "red": "DA_Neeko19--belt-carry"
+    },
+    {
+      "blue": "DA_Neeko19--belt-carry",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.0002447966086533103,
+        "draw": 0.00022365863490008707,
+        "red": 0.9995315447564466
+      },
+      "red": "DA_19_Ahri--belt-frontline"
+    },
+    {
+      "blue": "DA_19_Ahri--belt-frontline",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9994135640087014,
+        "draw": 0.0003407754222457326,
+        "red": 0.0002456605690528266
+      },
+      "red": "DA_Neeko19--belt-frontline"
+    },
+    {
+      "blue": "DA_Neeko19--belt-frontline",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.00024750184893561003,
+        "draw": 0.0002624437352544246,
+        "red": 0.99949005441581
+      },
+      "red": "DA_19_Ahri--belt-frontline"
+    },
+    {
+      "blue": "DA_Karthus19--belt-carry",
+      "counts": {
+        "blue": 212,
+        "draw": 0,
+        "red": 812,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.20242582111422314,
+        "draw": 0.0009332680038990095,
+        "red": 0.7966409108818778
+      },
+      "red": "DA_Karthus19--belt-frontline"
+    },
+    {
+      "blue": "DA_Karthus19--belt-frontline",
+      "counts": {
+        "blue": 812,
+        "draw": 0,
+        "red": 212,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.765662942727813,
+        "draw": 0.0009637547601829429,
+        "red": 0.23337330251200408
+      },
+      "red": "DA_Karthus19--belt-carry"
+    },
+    {
+      "blue": "DA_Karthus19--belt-carry",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.999417488617518,
+        "draw": 8.769282286713149e-05,
+        "red": 0.0004948185596148552
+      },
+      "red": "DA_Neeko19--belt-carry"
+    },
+    {
+      "blue": "DA_Neeko19--belt-carry",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.0003453333718299482,
+        "draw": 0.0002094305100385564,
+        "red": 0.9994452361181314
+      },
+      "red": "DA_Karthus19--belt-carry"
+    },
+    {
+      "blue": "DA_Karthus19--belt-carry",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9991994840187217,
+        "draw": 9.768262940891376e-05,
+        "red": 0.0007028333518693475
+      },
+      "red": "DA_Neeko19--belt-frontline"
+    },
+    {
+      "blue": "DA_Neeko19--belt-frontline",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.0004484557084170781,
+        "draw": 0.00023062000039056595,
+        "red": 0.9993209242911925
+      },
+      "red": "DA_Karthus19--belt-carry"
+    },
+    {
+      "blue": "DA_Karthus19--belt-frontline",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9994975400886387,
+        "draw": 9.126240399031117e-05,
+        "red": 0.0004111975073709371
+      },
+      "red": "DA_Neeko19--belt-carry"
+    },
+    {
+      "blue": "DA_Neeko19--belt-carry",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.00034080728200835194,
+        "draw": 0.0002165307846083031,
+        "red": 0.9994426619333834
+      },
+      "red": "DA_Karthus19--belt-frontline"
+    },
+    {
+      "blue": "DA_Karthus19--belt-frontline",
+      "counts": {
+        "blue": 1024,
+        "draw": 0,
+        "red": 0,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9993944044903645,
+        "draw": 0.00010326410696567633,
+        "red": 0.0005023314026696654
+      },
+      "red": "DA_Neeko19--belt-frontline"
+    },
+    {
+      "blue": "DA_Neeko19--belt-frontline",
+      "counts": {
+        "blue": 0,
+        "draw": 0,
+        "red": 1024,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.0004442435466454609,
+        "draw": 0.0002456889553150625,
+        "red": 0.9993100674980395
+      },
+      "red": "DA_Karthus19--belt-frontline"
+    },
+    {
+      "blue": "DA_Neeko19--belt-carry",
+      "counts": {
+        "blue": 273,
+        "draw": 0,
+        "red": 751,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.2654092042777831,
+        "draw": 0.0008170303014586317,
+        "red": 0.7337737654207582
+      },
+      "red": "DA_Neeko19--belt-frontline"
+    },
+    {
+      "blue": "DA_Neeko19--belt-frontline",
+      "counts": {
+        "blue": 984,
+        "draw": 0,
+        "red": 40,
+        "unresolved": 0
+      },
+      "probabilities": {
+        "blue": 0.9255699568841984,
+        "draw": 0.0004187002398955924,
+        "red": 0.07401134287590587
+      },
+      "red": "DA_Neeko19--belt-carry"
+    }
+  ],
+  "hardware": {
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "deterministic_algorithms": true,
+    "device": "cuda",
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "peak_cuda_allocated_bytes": 34624512,
+    "python": "3.12.10",
+    "torch": "2.9.1+cu128"
+  },
+  "metrics": {
+    "empirical_prior": {
+      "brier": 0.498381222749362,
+      "cross_entropy": 0.6915926146031827
+    },
+    "model": {
+      "brier": 0.053425777802948986,
+      "cross_entropy": 0.08225375868393711
+    },
+    "smoothed_lookup": {
+      "brier": 0.0534946750002274,
+      "cross_entropy": 0.08648470110923445
+    }
+  },
+  "model_sha256": "83799be14089d1919d40d334d6998de4d21b61263b111cfb2579c08db7342396",
+  "predicted": {
+    "standings": [
+      {
+        "candidate": "DA_19_Ahri--belt-frontline",
+        "mean_win_rate": 0.9305113690752889,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.6546354806013285,
+          "DA_Karthus19--belt-carry": 0.9994951006882988,
+          "DA_Karthus19--belt-frontline": 0.9994567822270597,
+          "DA_Neeko19--belt-carry": 0.9995176726475012,
+          "DA_Neeko19--belt-frontline": 0.9994518092122557
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-carry"
+        ],
+        "worst_opponent_win_rate": 0.6546354806013285
+      },
+      {
+        "candidate": "DA_19_Ahri--belt-carry",
+        "mean_win_rate": 0.8684484503233538,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-frontline": 0.34461767914545477,
+          "DA_Karthus19--belt-carry": 0.9993528233502083,
+          "DA_Karthus19--belt-frontline": 0.9992054323747235,
+          "DA_Neeko19--belt-carry": 0.9995435058744517,
+          "DA_Neeko19--belt-frontline": 0.9995228108719305
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.34461767914545477
+      },
+      {
+        "candidate": "DA_Karthus19--belt-frontline",
+        "mean_win_rate": 0.5561943753793516,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0006184336203061552,
+          "DA_19_Ahri--belt-frontline": 0.0003791794663934639,
+          "DA_Karthus19--belt-carry": 0.7811519268048455,
+          "DA_Neeko19--belt-carry": 0.999470101011011,
+          "DA_Neeko19--belt-frontline": 0.999352235994202
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.0003791794663934639
+      },
+      {
+        "candidate": "DA_Karthus19--belt-carry",
+        "mean_win_rate": 0.44348856620583177,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0004926298863653371,
+          "DA_19_Ahri--belt-frontline": 0.0003590728068983097,
+          "DA_Karthus19--belt-frontline": 0.2178995618131136,
+          "DA_Neeko19--belt-carry": 0.9994313623678247,
+          "DA_Neeko19--belt-frontline": 0.9992602041549571
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.0003590728068983097
+      },
+      {
+        "candidate": "DA_Neeko19--belt-carry",
+        "mean_win_rate": 0.03420826126424701,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0002772193483623201,
+          "DA_19_Ahri--belt-frontline": 0.00025773503561617964,
+          "DA_Karthus19--belt-carry": 0.0004200759657224017,
+          "DA_Karthus19--belt-frontline": 0.00037600239468964453,
+          "DA_Neeko19--belt-frontline": 0.16971027357684448
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.00025773503561617964
+      },
+      {
+        "candidate": "DA_Neeko19--belt-frontline",
+        "mean_win_rate": 0.16624819198115762,
+        "opponent_win_rates": {
+          "DA_19_Ahri--belt-carry": 0.0002735855395148317,
+          "DA_19_Ahri--belt-frontline": 0.0002465812089942183,
+          "DA_Karthus19--belt-carry": 0.0005756445301432128,
+          "DA_Karthus19--belt-frontline": 0.0004732874746575631,
+          "DA_Neeko19--belt-carry": 0.8296718611524783
+        },
+        "weakest_matchups": [
+          "DA_19_Ahri--belt-frontline"
+        ],
+        "worst_opponent_win_rate": 0.0002465812089942183
+      }
+    ],
+    "top_candidates": [
+      "DA_19_Ahri--belt-frontline"
+    ]
+  },
+  "ranking_complete_coverage": true,
+  "ranking_rule": "Maximize the minimum resolved win rate, equally weighting sides. Draws count as zero wins.",
+  "schema": "tft-matchup-net-score/v1",
+  "scope": "Unseen simulation seeds for the same archived boards and profile.",
+  "seed": 19,
+  "selected_epoch": 200,
+  "splits": {
+    "test": {
+      "archive_sha256": "ddea0a66ddd0859333f8fa82800973d4086de9f628deb2f7cddfeca60c59ce5b",
+      "boards": 6,
+      "coverage": 1.0,
+      "directions_without_resolved_fights": 0,
+      "fights": 30720,
+      "pairs": 15,
+      "profile_sha256": "4ff2286e82b83de8ccfdd09dadf3c41ed9e76733c273adff3efd5666ea5c5da9",
+      "resolved": 30720,
+      "seed_start": 912000,
+      "seeds": 1024,
+      "sha256": "4f4a1ddee53062f066a52aa820f3d9508cb7577a4053bb611baf4f93960225cf",
+      "split": "certification",
+      "unresolved": 0
+    },
+    "train": {
+      "archive_sha256": "ddea0a66ddd0859333f8fa82800973d4086de9f628deb2f7cddfeca60c59ce5b",
+      "boards": 6,
+      "coverage": 1.0,
+      "directions_without_resolved_fights": 0,
+      "fights": 7680,
+      "pairs": 15,
+      "profile_sha256": "4ff2286e82b83de8ccfdd09dadf3c41ed9e76733c273adff3efd5666ea5c5da9",
+      "resolved": 7680,
+      "seed_start": 712000,
+      "seeds": 256,
+      "sha256": "4f4fbc28197014fe518e1151e37f200a5ec7a5baf8741700ad08fc7a525f20a8",
+      "split": "train",
+      "unresolved": 0
+    },
+    "validation": {
+      "archive_sha256": "ddea0a66ddd0859333f8fa82800973d4086de9f628deb2f7cddfeca60c59ce5b",
+      "boards": 6,
+      "coverage": 1.0,
+      "directions_without_resolved_fights": 0,
+      "fights": 3840,
+      "pairs": 15,
+      "profile_sha256": "4ff2286e82b83de8ccfdd09dadf3c41ed9e76733c273adff3efd5666ea5c5da9",
+      "resolved": 3840,
+      "seed_start": 812000,
+      "seeds": 128,
+      "sha256": "29fc65361468933b25f0dc215e8b0ae695e2e0b297534ea81d7995ac5d47ec58",
+      "split": "validation",
+      "unresolved": 0
+    }
+  }
+}

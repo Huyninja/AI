@@ -1,5 +1,7 @@
 # tft-set19: shop, economy and combat experiments for TFT Set 19 (patch 19.1)
 
+The [first head-to-head comp tournament](research/COMP_TOURNAMENT_V1.md) compares six completed boards, trains a CUDA matchup predictor, and checks its pick on 30,720 fresh simulated fights.
+
 The headless coach can choose an opening at 4-5 and reconsider at 5-1. See the [paired evaluation on 48 fresh starts, training commands and replay examples](research/TWO_STAGE_COACH.md).
 
 An opt-in Giant's Belt pilot and the v3 coach training data (192 train, 48 validation and 96 blind starts) are described in [the v3 simulator note](research/COMPONENT_SIMULATOR_V3.md).
