@@ -1,0 +1,12 @@
+{
+ "name": "mutual_burn",
+ "description": "Both Taric 1★ start at 1 HP, each carrying a Burn from the other whose first tick (1% of maximum HP, lethal at 1 HP) is due at t=1.0. Neither can reach the other with an attack first: both start blocked from acting until t=1.0 by full attack timers (next attack at t=2). Sequential order resolves one tick and ends the fight; the simultaneous-damage alternative resolves both ticks and returns a mutual elimination.",
+ "blue": {"name": "blue-taric", "units": [{"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4}]},
+ "red": {"name": "red-taric", "units": [{"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4}]},
+ "setup": {
+  "blue:DA_Taric19": {"hp": 1, "next_attack": 2.0,
+                      "burn": {"source": "red:DA_Taric19", "fraction": 0.01, "ticks": 4, "first_tick": 1.0}},
+  "red:DA_Taric19": {"hp": 1, "next_attack": 2.0,
+                     "burn": {"source": "blue:DA_Taric19", "fraction": 0.01, "ticks": 4, "first_tick": 1.0}}
+ }
+}

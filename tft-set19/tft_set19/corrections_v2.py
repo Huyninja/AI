@@ -7,6 +7,7 @@ These are development replays on the PR #9 smoke seeds (940000-940063), not trai
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 from functools import cache
 from pathlib import Path
@@ -34,7 +35,9 @@ def swap_fixture(fx: dict[str, Any]) -> dict[str, Any]:
     """The same fixture with the two boards on the other sides (setup keys follow their units)."""
     out = copy.deepcopy(fx)
     out["blue"], out["red"] = fx["red"], fx["blue"]
-    out["setup"] = {("red" if k.startswith("blue:") else "blue") + k[k.index(":"):]: v for k, v in fx["setup"].items()}
+    flip = lambda k: ("red" if k.startswith("blue:") else "blue") + k[k.index(":"):]  # noqa: E731
+    out["setup"] = {flip(k): {a: ({**b, "source": flip(b["source"])} if a == "burn" else b) for a, b in v.items()}
+                    for k, v in fx["setup"].items()}
     out["name"] = fx["name"] + " (sides swapped)"
     return out
 
@@ -47,6 +50,12 @@ def build(fx: dict[str, Any], profile_name: str, seed: int = 0, trace: bool = Tr
     by = {u.uid: u for u in f.fighters}
     for uid, attrs in fx.get("setup", {}).items():
         for k, v in attrs.items():
+            if k == "burn":  # a Burn already running at t=0: {"source", "fraction", "ticks", "first_tick"}
+                f.dots.append({"src": by[v["source"]], "target": by[uid], "fraction": float(v["fraction"]),
+                               "next": float(v["first_tick"]), "left": int(v["ticks"]), "seq": 0, "replaced": False})
+                f.log("burn", by[v["source"]], target=uid, fraction=float(v["fraction"]), ticks=int(v["ticks"]),
+                      first_tick=float(v["first_tick"]), replaced=False, setup=True)
+                continue
             setattr(by[uid], k, float(v))
     return f
 
@@ -89,15 +98,56 @@ MIRRORS = ("taric_front", "annie_front")
 
 
 @cache
-def runs(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
-    out: dict[str, Any] = {}
+def records(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, list[dict[str, Any]]]:
+    """Every smoke fight under a profile, one full ``four_unit_v2.fight`` record per (matchup, seed, orientation):
+    the three paired matchups with their designated trait settings, then both mirrors. Every table and count in the
+    report is derived from these records."""
+    out: dict[str, list[dict[str, Any]]] = {}
     for key, m in matchups().items():
-        out[key] = V.paired(m["a"], m["b"], seeds=seeds, profile_name=profile_name, trait_teams_a=m["teams_a"])
+        recs: list = []
+        V.paired(m["a"], m["b"], seeds=seeds, profile_name=profile_name, trait_teams_a=m["teams_a"], records=recs)
+        out[key] = [{"matchup": key, **r} for r in recs]
     for name in MIRRORS:
         X = F1.load_board(name)
-        out[f"mirror:{name}"] = [{"seed": sd, "outcome": V.safe_fight(X, X, seed=sd, profile_name=profile_name)["outcome"]}
-                                 for sd in seeds]
+        out[f"mirror:{name}"] = [{"matchup": f"mirror:{name}", "a_side": "blue",
+                                  **V.fight(X, X, seed=sd, profile_name=profile_name)} for sd in seeds]
     return out
+
+
+def runs(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, recs in records(profile_name, seeds).items():
+        if key.startswith("mirror:"):
+            out[key] = [{"seed": r["seed"], "outcome": r["outcome"]} for r in recs]
+        else:
+            out[key] = [{"seed": r["seed"], "a_side": r["a_side"], "outcome": r["outcome"],
+                         "a_result": {"blue": "win" if r["a_side"] == "blue" else "loss",
+                                      "red": "win" if r["a_side"] == "red" else "loss"}.get(r["outcome"], r["outcome"])}
+                        for r in recs]
+    return out
+
+
+def census(profile_name: str, seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
+    """Outcome categories, unsupported fields and cone casts over every smoke record; categories must sum to the
+    number of fights attempted."""
+    recs = [r for rs in records(profile_name, seeds).values() for r in rs]
+    cats = {k: sum(r["outcome"] == k for r in recs) for k in V.OUTCOMES}
+    assert sum(cats.values()) == len(recs), (cats, len(recs))
+    fields: dict[str, int] = {}
+    for r in recs:
+        if r["unsupported"]:
+            fields[r["unsupported"]["field"]] = fields.get(r["unsupported"]["field"], 0) + 1
+    assert sum(fields.values()) == cats["unsupported"]
+    by_matchup = {k: {c: sum(r["outcome"] == c for r in rs) for c in V.OUTCOMES if any(r["outcome"] == c for r in rs)}
+                  for k, rs in records(profile_name, seeds).items()}
+    deciding: dict[str, int] = {}
+    for r in recs:
+        if r["outcome"] == "assumption_dependent":
+            key = "+".join(r["assumption_check"]["deciding_assumptions"])
+            deciding[key] = deciding.get(key, 0) + 1
+    return {"profile": profile_name, "fights": len(recs), "outcomes": cats, "by_matchup": by_matchup,
+            "unsupported_fields": fields, "assumption_dependent_by_assumption": deciding,
+            "cone_casts": sum(len(r["cone_audit"] or []) for r in recs)}
 
 
 def _mirror_tally(rows: list[dict]) -> dict[str, int]:
@@ -288,25 +338,28 @@ def cone_table() -> dict[str, Any]:
 
 
 def cone_audit_summary(profile_name: str = CONTROL) -> dict[str, Any]:
-    """Every Annie cone in the profile's smoke fights: how often the candidate shapes pick different victims."""
+    """Every Annie cone in the profile's smoke records (paired matchups with their trait settings, and both
+    mirrors): how often the candidate shapes pick different victims."""
     geoms = list(V.profile(profile_name)["cone_geometries"])
     casts = disagree = 0
     differs = {g: 0 for g in geoms}
+    by_matchup: dict[str, dict[str, int]] = {}
     example = None
-    for key, m in matchups().items():
-        for sd in SEEDS:
-            for a_blue in (True, False):
-                x, y = (m["a"], m["b"]) if a_blue else (m["b"], m["a"])
-                o = V.safe_fight(x, y, seed=sd, profile_name=profile_name)
-                for c in o.get("cone_audit") or []:
-                    casts += 1
-                    disagree += not c["agree"]
-                    for g in geoms:
-                        differs[g] += c["sets"][g] != c["sets"]["near_target_v1"]
-                    if not c["agree"] and example is None:
-                        example = {"matchup": key, "seed": sd, "a_on": "blue" if a_blue else "red", **c}
+    for key, recs in records(profile_name).items():
+        bm = by_matchup.setdefault(key, {"casts": 0, "disagree": 0})
+        for o in recs:
+            for c in o["cone_audit"] or []:
+                casts += 1
+                bm["casts"] += 1
+                disagree += not c["agree"]
+                bm["disagree"] += not c["agree"]
+                for g in geoms:
+                    differs[g] += c["sets"][g] != c["sets"]["near_target_v1"]
+                if not c["agree"] and example is None:
+                    example = {"matchup": key, "seed": o["seed"], "a_on": o["a_side"], **c}
+    assert casts == census(profile_name)["cone_casts"]
     return {"profile": profile_name, "casts": casts, "casts_where_shapes_disagree": disagree,
-            "casts_differing_from_near_target_v1": differs, "first_disagreement": example}
+            "casts_differing_from_near_target_v1": differs, "by_matchup": by_matchup, "first_disagreement": example}
 
 
 def cone() -> dict[str, Any]:
@@ -346,7 +399,6 @@ def arcanist_tiers(profile_name: str = "flex-v2-x-arcanist", start_ap: float = 1
                    formula: str | None = None) -> list[dict[str, Any]]:
     """Tiers 2, 4 and 6 with membership-only test champions (TEST_ARC_k; not real Set 19 units), one non-member
     ally and one enemy, through the real resolver. A duplicate of TEST_ARC_1 is always fielded."""
-    import dataclasses
     from .combat.board import Board, Placement
     rec, units, rules, flex = V._engine(profile_name)
     if formula:
@@ -413,6 +465,9 @@ def _order_key(name: str, r: dict[str, Any]) -> Any:
         return "shield before impact" if hit is None or shield < hit else "impact before shield"
     if name == "mutual_lethal":
         return [e["unit"] for e in t if e["kind"] == "attack"]
+    if name in ("mutual_burn", "burn_vs_impact"):  # which lethal effects at the shared instant resolved, in order
+        return [f"{e['unit']} {e['source']}" for e in t if e["kind"] == "damage" and e.get("post", 0) > 0
+                and e.get("source") in ("burn", "requiem")]
     return None
 
 
@@ -443,11 +498,32 @@ def order_fixture(name: str) -> dict[str, Any]:
     return out
 
 
+def burn_x_juggernaut() -> dict[str, Any]:
+    """A 10-point true Burn tick on a 1,000-HP, unshielded unit with 18% Durability (Juggernaut 2 at full HP),
+    under each declared value of ``rules.durability.value.true_damage`` and under strict."""
+    out = {}
+    for label, p in (("exempt (default)", COMBINED), ("reduced", None), ("strict", "flex-v2-strict")):
+        f = build(load_fixture("mutual_lethal"), p or COMBINED, trace=True)
+        if p is None:
+            f.flex = dataclasses.replace(f.flex, durability_true_damage="reduced")
+        blue, red = f.fighters
+        red.max_hp = red.hp = 1000.0
+        red.state["durability"] = ((0.18, 0.25), 1.0, "DA_Juggernaut19")
+        try:
+            f.deal_damage(blue, red, 10.0, "true", "burn")
+            out[label] = {"hp_lost": round(1000.0 - red.hp, 3)}
+        except Unsupported as exc:
+            out[label] = {"unsupported": exc.to_dict()}
+    return out
+
+
 def order() -> dict[str, Any]:
     A, B = F1.load_board("taric_front"), F1.load_board("annie_front")
     a = V.fight(B, A, seed=F1.TRAIT_SEED, profile_name=CONTROL, trace=True)
     b = V.fight(B, A, seed=F1.TRAIT_SEED, profile_name="flex-v2-x-order", trace=True)
-    return {"fixtures": [order_fixture(n) for n in ("hex_claim", "lethal_impact_vs_shield", "mutual_lethal")],
+    return {"fixtures": [order_fixture(n) for n in ("hex_claim", "lethal_impact_vs_shield", "mutual_lethal",
+                                                    "mutual_burn", "burn_vs_impact")],
+            "burn_x_juggernaut": burn_x_juggernaut(),
             "pair_seed": {"seed": F1.TRAIT_SEED, "first_divergent_event": first_divergence(a["trace"], b["trace"]),
                           "sequential": a["outcome"], "simultaneous": b["outcome"]},
             "paired": [compare(CONTROL, "flex-v2-x-order"), compare(COMBINED, "flex-v2-experimental-simultaneous")]}
@@ -504,37 +580,47 @@ def allowance() -> dict[str, Any]:
 # 6. Ionic Spark
 # ---------------------------------------------------------------------------
 
+IONIC_NATURAL = ("DA_Elise19", "DA_Yunara19", "DA_Annie19", "DA_Lux19", "DA_Briar19", "DA_Tibbers19", "DA_Aurora19",
+                 "DA_Jinx19", "DA_Shyvana19", "DA_Gwen19")  # Riot set overview order
+
+
 def ionic_cases() -> list[dict[str, Any]]:
-    """Membership-only fixtures through the real resolver. Only Ionic Spark is listed for Elise and Yunara (their
-    other traits are not needed). Counts above three use emblem holders (TEST_EMBLEM_k): Riot lists only three
-    members, so 5 and 7 need granted traits."""
+    """Membership-only fixtures through the real resolver, with Riot's ten natural members (only the Ionic Spark
+    trait is listed for each: their other traits are not needed). Prismatic Quest state is a separate input."""
     cat = V.catalog()["traits"]
     impls = {i.trait_id: i for i in V.trait_impls(V.profile(COMBINED))}
     IS = "Ionic Spark"
-    real = {"annie": ("DA_Annie19", [IS, "Arcanist", "Juggernaut"]), "elise": ("DA_Elise19", [IS]),
-            "yunara": ("DA_Yunara19", [IS, "Swiftstriker"])}
-    emb = lambda k: (f"TEST_EMBLEM_{k}", [IS])  # noqa: E731
+    member = {c: (c, [IS]) for c in IONIC_NATURAL}
+    member["DA_Annie19"] = ("DA_Annie19", [IS, "Arcanist", "Juggernaut"])
+    member["DA_Yunara19"] = ("DA_Yunara19", [IS, "Swiftstriker"])
+    first = lambda n: [(member[c], 1) for c in IONIC_NATURAL[:n]]  # noqa: E731
 
     def side(*specs):
         return [{"uid": f"u{i}", "champion": c, "star": s, "traits": tr} for i, ((c, tr), s) in enumerate(specs)]
+    A, E, Y = member["DA_Annie19"], member["DA_Elise19"], member["DA_Yunara19"]
     cases = {
-        "0 members": side(),
-        "1: Annie": side((real["annie"], 1)),
-        "2: Annie + Elise": side((real["annie"], 1), (real["elise"], 1)),
-        "2: Annie + Yunara": side((real["annie"], 1), (real["yunara"], 1)),
-        "2: Annie + Elise + duplicate Annie": side((real["annie"], 1), (real["elise"], 1), (real["annie"], 2)),
-        "2: Annie 3★ + Elise 1★ (stars add nothing)": side((real["annie"], 3), (real["elise"], 1)),
-        "3: Annie + Elise + Yunara": side((real["annie"], 1), (real["elise"], 1), (real["yunara"], 1)),
-        "5: three members + two emblems": side((real["annie"], 1), (real["elise"], 1), (real["yunara"], 1),
-                                                (emb(1), 1), (emb(2), 1)),
-        "7: three members + four emblems": side((real["annie"], 1), (real["elise"], 1), (real["yunara"], 1),
-                                                 *[(emb(k), 1) for k in range(1, 5)]),
+        "0 members": (side(), ()),
+        "1: Annie": (side((A, 1)), ()),
+        "2: Annie + Elise": (side((A, 1), (E, 1)), ()),
+        "2: Annie + Yunara": (side((A, 1), (Y, 1)), ()),
+        "2: Annie + Elise + duplicate Annie": (side((A, 1), (E, 1), (A, 2)), ()),
+        "2: Annie 3★ + Elise 1★ (stars add nothing)": (side((A, 3), (E, 1)), ()),
+        "3: Elise + Yunara + Annie": (side(*first(3)), ()),
+        "4: four natural members": (side(*first(4)), ()),
+        "5: five natural members": (side(*first(5)), ()),
+        "5: five natural members + duplicate Lux": (side(*first(5), (member["DA_Lux19"], 2)), ()),
+        "6: six natural members": (side(*first(6)), ()),
+        "7: seven natural members": (side(*first(7)), ()),
+        "10: all natural members, quest absent": (side(*first(10)), ()),
+        "10: all natural members, quest complete": (side(*first(10)), ("DA_IonicSpark19",)),
+        "3: three members, quest complete": (side(*first(3)), ("DA_IonicSpark19",)),
+        "10: all natural members, another trait's quest": (side(*first(10)), ("DA_KDA19",)),
     }
     out = []
-    for label, us in cases.items():
-        r = resolve_traits(us, cat, impls)
+    for label, (us, quests) in cases.items():
+        r = resolve_traits(us, cat, impls, prismatic_quests=frozenset(quests))
         ion = [e for e in r["errors"] if e["entity"] == "DA_IonicSpark19"]
-        out.append({"case": label, "ionic_count": r["counts"].get("DA_IonicSpark19", 0),
+        out.append({"case": label, "prismatic_quests": list(quests), "ionic_count": r["counts"].get("DA_IonicSpark19", 0),
                     "ionic_active_effect": any(a["trait_id"] == "DA_IonicSpark19" for a in r["active"]),
                     "ionic_error": ion[0] if ion else None,
                     "other_errors": [e for e in r["errors"] if e["entity"] != "DA_IonicSpark19"]})
@@ -579,16 +665,11 @@ def hashes() -> dict[str, Any]:
 
 
 def combined() -> dict[str, Any]:
-    strict_rows = runs("flex-v2-strict")
-    fields: dict[str, int] = {}
-    for key, rows in strict_rows.items():
-        for r in rows:
-            f = (r.get("unsupported") or {}).get("field")
-            if f:
-                fields[f] = fields.get(f, 0) + 1
+    strict = census("flex-v2-strict")
     return {"paired": [compare(CONTROL, COMBINED), compare(COMBINED, "flex-v2-experimental-step050"),
-                       compare(COMBINED, "flex-v2-strict")],
-            "strict_unsupported_fields": fields}
+                       compare(COMBINED, "flex-v2-experimental-simultaneous"), compare(COMBINED, "flex-v2-strict")],
+            "census": {p: census(p) for p in (CONTROL, COMBINED, "flex-v2-strict")},
+            "strict_unsupported_fields": strict["unsupported_fields"]}
 
 
 def collect() -> dict[str, Any]:
@@ -658,7 +739,8 @@ def render(d: dict[str, Any]) -> str:
     au = cn["audit"]
     L += ["", f"In the control smoke fights Annie cast {au['casts']} cones; the candidate shapes disagreed on "
           f"{au['casts_where_shapes_disagree']}. Casts whose victims differ from `near_target_v1`: "
-          f"{_j(au['casts_differing_from_near_target_v1'])}.", ""]
+          f"{_j(au['casts_differing_from_near_target_v1'])}. By matchup (paired matchups with their trait settings, "
+          f"then both mirrors): {_j(au['by_matchup'])}.", ""]
     if au["first_disagreement"]:
         L += [f"First disagreement: {_j(au['first_disagreement'])}", ""]
     for c in cn["paired"]:
@@ -695,6 +777,7 @@ def render(d: dict[str, Any]) -> str:
             L.append(f"- {o}: outcome changed on {len(ch)}/{len(v['sequential_vs_simultaneous'])} seeds; first divergence "
                      f"(seed {ex['seed'] if ex else '-'}): {_j(ex['first_divergent_event']) if ex else 'none'}")
         L.append("")
+    L += [f"Burn tick (10 true) on a 1,000-HP unit with 18% Durability: {_j(od['burn_x_juggernaut'])}", ""]
     ps = od["pair_seed"]
     L += [f"Pair at seed {ps['seed']}: sequential {ps['sequential']}, simultaneous {ps['simultaneous']}; first divergence "
           f"{_j(ps['first_divergent_event'])}", ""]
@@ -708,19 +791,28 @@ def render(d: dict[str, Any]) -> str:
             L.append(f"- {k}: {'accepted, ' + str(c['unit_gold']) + ' gold' if c['accepted'] else 'rejected: ' + '; '.join(x.strip(' -') for x in c['reasons'])}")
         L.append("")
     io = d["ionic"]
-    L += ["## 6. Ionic Spark", "", "| Case | Ionic count | Ionic effect | Ionic error |", "|---|---:|---|---|"]
+    L += ["## 6. Ionic Spark", "", "Natural members (Riot): " + ", ".join(IONIC_NATURAL) + ".", "",
+          "| Case | Prismatic Quest | Ionic count | Ionic effect | Ionic error |", "|---|---|---:|---|---|"]
     for r in io["resolver"]:
         if "ionic_count" in r:
             err = f"{r['ionic_error']['field']}" if r["ionic_error"] else "none"
-            L.append(f"| {r['case']} | {r['ionic_count']} | {r['ionic_active_effect']} | {err} |")
+            L.append(f"| {r['case']} | {', '.join(r['prismatic_quests']) or 'none'} | {r['ionic_count']} | "
+                     f"{r['ionic_active_effect']} | {err} |")
         else:
-            L.append(f"| {r['case']} | | | {', '.join(e['entity'] + ' ' + e['field'] for e in r['errors'])} |")
+            L.append(f"| {r['case']} | | | | {', '.join(e['entity'] + ' ' + e['field'] for e in r['errors'])} |")
     L += ["", f"Direct fight Annie + Yunara vs Taric + Neeko, seed 0: {_j({k: {x: v.get(x) for x in ('outcome', 'end_reason', 'reason')} for k, v in io['fight']['results'].items()})}", ""]
     cb = d["combined_profile"]
     L += ["## Combined profile", ""]
     for c in cb["paired"]:
         L += render_paired(c)
-    L += [f"Strict profile: unsupported fields reached {_j(cb['strict_unsupported_fields'])}", "", "## Hashes", ""]
+    L += ["Census over every smoke record (three paired matchups × 64 seeds × 2 orientations, then two mirrors × 64 "
+          "seeds); categories sum to the fights attempted:", "",
+          "| Profile | Fights | Outcomes | Unsupported fields | Assumption-dependent by assumption | Cone casts |",
+          "|---|---:|---|---|---|---:|"]
+    for p, c in cb["census"].items():
+        L.append(f"| `{p}` | {c['fights']} | {_j({k: v for k, v in c['outcomes'].items() if v})} | "
+                 f"{_j(c['unsupported_fields'])} | {_j(c['assumption_dependent_by_assumption'])} | {c['cone_casts']} |")
+    L += ["", f"Strict by matchup: {_j(cb['census']['flex-v2-strict']['by_matchup'])}", "", "## Hashes", ""]
     for grp, hs in d["hashes"].items():
         for n, h in hs.items():
             L.append(f"- {grp} `{n}`: `{h}`")

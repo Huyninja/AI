@@ -377,25 +377,34 @@
    "counts": "units",
    "breakpoint_status": "build_transcription",
    "members_known": [
-    "DA_Annie19",
     "DA_Elise19",
-    "DA_Yunara19"
+    "DA_Yunara19",
+    "DA_Annie19",
+    "DA_Lux19",
+    "DA_Briar19",
+    "DA_Tibbers19",
+    "DA_Aurora19",
+    "DA_Jinx19",
+    "DA_Shyvana19",
+    "DA_Gwen19"
    ],
    "record": "https://tft.ninja/sets/19/traits/ionic-spark",
-   "evidence": "Members Annie, Elise, Yunara (Riot). Bonus HP 100/225/400; gifts every 4 s; 3: letter heals 2% HP and grants 7% AS; 5: 22% AD or AP; 7: gold and a consumable every second player combat. Prismatic 10 is quest-gated.",
+   "evidence": "Ten natural members (Riot): Elise, Yunara, Annie, Lux, Briar, Tibbers, Aurora, Jinx, Shyvana, Gwen. Bonus HP 100/225/400; gifts every 4 s; 3: letter heals 2% HP and grants 7% AS; 5: 22% AD or AP; 7: gold and a consumable every second player combat. Prismatic 10 is quest-gated.",
    "gaps": [
     "first gift time",
     "recipient selection",
     "refresh/stacking",
     "reward tables",
-    "count/quest interaction at 10"
+    "count/quest interaction at 10",
+    "prismatic effect"
    ],
    "status": "registered_inactive_only",
    "implementation": "flex-v2: thresholds registered; any active tier raises a named unsupported-effect error",
    "prismatic": {
     "count": 10,
     "quest_gated": true,
-    "status": "build_transcription"
+    "status": "build_transcription",
+    "activation": "a completed Prismatic Quest (Riot); the count requirement is unresolved"
    }
   },
   "DA_Janna19_UniqueTrait": {

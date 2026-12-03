@@ -16,8 +16,8 @@ Two unobstructed steps (fixture `two_step_walk`):
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 20/44/0/0/0 | 21/43/0/0/0 | 16 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 61/3/0/0/0 | 62/2/0/0/0 | 0 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 29/35/0/0/0 |  | 26 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 31/33/0/0/0 |  | 0 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 29/35/0/0/0/0 |  | 26 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 31/33/0/0/0/0 |  | 0 / 64 |
 
 `flex-v2-experimental-step050` → `flex-v2-experimental` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -26,8 +26,8 @@ Two unobstructed steps (fixture `two_step_walk`):
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 28/36/0/0/0 | 30/34/0/0/0 | 31/33/0/0/0 | 35/29/0/0/0 | 10 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 0 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 29/35/0/0/0 |  | 26 / 64 |
-| mirror:annie_front | 25/39/0/0/0 |  | 25/39/0/0/0 |  | 0 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 29/35/0/0/0/0 |  | 26 / 64 |
+| mirror:annie_front | 25/39/0/0/0/0 |  | 25/39/0/0/0/0 |  | 0 / 64 |
 
 ## 2. Annie
 
@@ -49,8 +49,8 @@ Fixture `annie_cast` under `flex-v2-x-annie` (Annie 2★, 100 AP; target MR 0, m
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 26/38/0/0/0 | 29/35/0/0/0 | 52 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 60/4/0/0/0 | 61/3/0/0/0 | 2 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 32/32/0/0/0 |  | 5 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 32/32/0/0/0/0 |  | 5 / 64 |
 
 ### Cone geometry
 
@@ -64,7 +64,7 @@ Annie on global hex [2, 1], target one hex ahead. Hit sets:
 | sector120_d2_inclusive | target (ahead, 1), ahead 2, flank left 1 (60 deg), flank right 1 (60 deg), edge left 2 (30 deg), edge right 2 (30 deg), wide left 2 (60 deg), wide right 2 (60 deg) | True (12 transforms) |
 | sector60_d3_inclusive | target (ahead, 1), ahead 2, ahead 3, edge left 2 (30 deg), edge right 2 (30 deg) | True (12 transforms) |
 
-In the control smoke fights Annie cast 640 cones; the candidate shapes disagreed on 208. Casts whose victims differ from `near_target_v1`: `{"near_target_v1": 0, "sector60_d2_inclusive": 0, "sector60_d2_exclusive": 0, "sector120_d2_inclusive": 20, "sector60_d3_inclusive": 188}`.
+In the control smoke fights Annie cast 768 cones; the candidate shapes disagreed on 281. Casts whose victims differ from `near_target_v1`: `{"near_target_v1": 0, "sector60_d2_inclusive": 0, "sector60_d2_exclusive": 0, "sector120_d2_inclusive": 30, "sector60_d3_inclusive": 251}`. By matchup (paired matchups with their trait settings, then both mirrors): `{"pair": {"casts": 128, "disagree": 0}, "formation": {"casts": 256, "disagree": 62}, "trait_one_sided": {"casts": 256, "disagree": 146}, "mirror:taric_front": {"casts": 0, "disagree": 0}, "mirror:annie_front": {"casts": 128, "disagree": 73}}`.
 
 First disagreement: `{"matchup": "formation", "seed": 940001, "a_on": "blue", "t": 7.4, "caster": "blue:DA_Annie19", "target": "red:DA_Annie19", "chosen": "near_target_v1", "sets": {"near_target_v1": [], "sector60_d2_inclusive": [], "sector60_d2_exclusive": [], "sector120_d2_inclusive": [], "sector60_d3_inclusive": ["red:DA_19_Ahri"]}, "agree": false}`
 
@@ -75,8 +75,8 @@ First disagreement: `{"matchup": "formation", "seed": 940001, "a_on": "blue", "t
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 13/51/0/0/0 | 14/50/0/0/0 | 0 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 61/3/0/0/0 | 62/2/0/0/0 | 0 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 31/33/0/0/0 |  | 0 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 31/33/0/0/0/0 |  | 0 / 64 |
 
 `flex-v2-x-none` → `flex-v2-x-cone-sector60_d2_inclusive` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -85,8 +85,8 @@ First disagreement: `{"matchup": "formation", "seed": 940001, "a_on": "blue", "t
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 13/51/0/0/0 | 14/50/0/0/0 | 0 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 61/3/0/0/0 | 62/2/0/0/0 | 0 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 31/33/0/0/0 |  | 0 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 31/33/0/0/0/0 |  | 0 / 64 |
 
 `flex-v2-x-none` → `flex-v2-x-cone-sector60_d2_exclusive` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -95,8 +95,8 @@ First disagreement: `{"matchup": "formation", "seed": 940001, "a_on": "blue", "t
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 13/51/0/0/0 | 14/50/0/0/0 | 0 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 61/3/0/0/0 | 62/2/0/0/0 | 0 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 31/33/0/0/0 |  | 0 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 31/33/0/0/0/0 |  | 0 / 64 |
 
 `flex-v2-x-none` → `flex-v2-x-cone-sector120_d2_inclusive` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -105,8 +105,8 @@ First disagreement: `{"matchup": "formation", "seed": 940001, "a_on": "blue", "t
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 13/51/0/0/0 | 14/50/0/0/0 | 0 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 60/4/0/0/0 | 58/6/0/0/0 | 5 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 34/30/0/0/0 |  | 7 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 34/30/0/0/0/0 |  | 7 / 64 |
 
 `flex-v2-x-none` → `flex-v2-x-cone-sector60_d3_inclusive` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -115,8 +115,8 @@ First disagreement: `{"matchup": "formation", "seed": 940001, "a_on": "blue", "t
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 15/49/0/0/0 | 17/47/0/0/0 | 7 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 60/4/0/0/0 | 62/2/0/0/0 | 1 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 33/31/0/0/0 |  | 10 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 33/31/0/0/0/0 |  | 10 / 64 |
 
 ## 3. Arcanist and Juggernaut
 
@@ -148,8 +148,8 @@ Juggernaut Durability (linear assumption): `[{"tier": 2, "missing_hp": 0.0, "dur
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 31/33/0/0/0 | 29/35/0/0/0 | 59 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 62/2/0/0/0 | 60/4/0/0/0 | 3 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 25/39/0/0/0 |  | 24 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 25/39/0/0/0/0 |  | 24 / 64 |
 
 `flex-v2-x-none` → `flex-v2-x-arcanist-off` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -158,8 +158,8 @@ Juggernaut Durability (linear assumption): `[{"tier": 2, "missing_hp": 0.0, "dur
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 59/5/0/0/0 | 61/3/0/0/0 | 8 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 18/46/0/0/0 | 20/44/0/0/0 | 37 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 30/34/0/0/0 | 34/30/0/0/0 | 59 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 30/34/0/0/0 |  | 17 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 30/34/0/0/0/0 |  | 17 / 64 |
 
 `flex-v2-x-arcanist` → `flex-v2-x-arcanist-off` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -168,8 +168,8 @@ Juggernaut Durability (linear assumption): `[{"tier": 2, "missing_hp": 0.0, "dur
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 59/5/0/0/0 | 61/3/0/0/0 | 8 / 128 |
 | formation | 31/33/0/0/0 | 29/35/0/0/0 | 18/46/0/0/0 | 20/44/0/0/0 | 70 / 128 |
 | trait_one_sided | 62/2/0/0/0 | 60/4/0/0/0 | 30/34/0/0/0 | 34/30/0/0/0 | 60 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 35/29/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 25/39/0/0/0 |  | 30/34/0/0/0 |  | 17 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 35/29/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 25/39/0/0/0/0 |  | 30/34/0/0/0/0 |  | 17 / 64 |
 
 `flex-v2-experimental` → `flex-v2-experimental-arcanist-off` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -178,8 +178,8 @@ Juggernaut Durability (linear assumption): `[{"tier": 2, "missing_hp": 0.0, "dur
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 31/33/0/0/0 | 35/29/0/0/0 | 25/39/0/0/0 | 29/35/0/0/0 | 56 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 61/3/0/0/0 | 29/35/0/0/0 | 35/29/0/0/0 | 58 / 128 |
-| mirror:taric_front | 29/35/0/0/0 |  | 29/35/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 25/39/0/0/0 |  | 29/35/0/0/0 |  | 16 / 64 |
+| mirror:taric_front | 29/35/0/0/0/0 |  | 29/35/0/0/0/0 |  | 0 / 64 |
+| mirror:annie_front | 25/39/0/0/0/0 |  | 29/35/0/0/0/0 |  | 16 / 64 |
 
 ## 4. Event order
 
@@ -187,34 +187,58 @@ Juggernaut Durability (linear assumption): `[{"tier": 2, "missing_hp": 0.0, "dur
 
 Blue Taric 1★ and red Annie 1★ stand two hexes apart in a straight line, so the single hex between them is the only first step that puts either in range. Both step at t=0; the initiative permutation decides who reserves it.
 
-- as written, `flex-v2-x-none`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "blue:DA_Taric19 takes [3, 3]", "red:DA_Annie19 takes [3, 3]"
-- as written, `flex-v2-x-order`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "blue:DA_Taric19 takes [3, 3]", "red:DA_Annie19 takes [3, 3]"
+- as written, `flex-v2-x-none`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "blue:DA_Taric19 takes [3, 3]", "red:DA_Annie19 takes [3, 3]"
+- as written, `flex-v2-x-order`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "blue:DA_Taric19 takes [3, 3]", "red:DA_Annie19 takes [3, 3]"
 - as written: outcome changed on 0/16 seeds; first divergence (seed -): none
-- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "blue:DA_Annie19 takes [4, 3]", "red:DA_Taric19 takes [4, 3]"
-- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "blue:DA_Annie19 takes [4, 3]", "red:DA_Taric19 takes [4, 3]"
+- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "blue:DA_Annie19 takes [4, 3]", "red:DA_Taric19 takes [4, 3]"
+- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 8, "red": 8, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "blue:DA_Annie19 takes [4, 3]", "red:DA_Taric19 takes [4, 3]"
 - sides swapped: outcome changed on 0/16 seeds; first divergence (seed -): none
 
 ### lethal_impact_vs_shield
 
 Red Karthus 1★ starts with full mana, so Requiem (440 magic, 314.3 after Taric's 40 MR) lands at t=0.9. Blue Taric 1★ starts at 200 HP with full mana locked until t=0.4, so his 275 shield resolves at t=0.9 too. Both events have kind priority 0; the initiative permutation orders them. Karthus starts at 60 HP, so a Taric who survives the Requiem wins.
 
-- as written, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "no shield (Taric died first)", "shield before impact"
-- as written, `flex-v2-x-order`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "impact before shield", "shield before impact"
+- as written, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "no shield (Taric died first)", "shield before impact"
+- as written, `flex-v2-x-order`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "impact before shield", "shield before impact"
 - as written: outcome changed on 0/16 seeds; first divergence (seed 2): `{"index": 9, "a": {"t": 0.9, "kind": "combat_end", "winner": "red", "reason": "elimination"}, "b": {"t": 0.9, "kind": "cast_resolve", "actor": "blue:Taric1*", "ability": "Good Reverberations", "target": null, "unit": "blue:DA_Taric19"}}`
-- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "no shield (Taric died first)", "shield before impact"
-- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen "impact before shield", "shield before impact"
+- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "no shield (Taric died first)", "shield before impact"
+- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen "impact before shield", "shield before impact"
 - sides swapped: outcome changed on 0/16 seeds; first divergence (seed 0): `{"index": 9, "a": {"t": 0.9, "kind": "combat_end", "winner": "blue", "reason": "elimination"}, "b": {"t": 0.9, "kind": "cast_resolve", "actor": "red:Taric1*", "ability": "Good Reverberations", "target": null, "unit": "red:DA_Taric19"}}`
 
 ### mutual_lethal
 
 Two adjacent Taric 1★ with 1 HP each attack at the same instant (t=1/0.65). Sequentially the first in initiative kills the other; under the simultaneous-damage alternative both attacks resolve and both die.
 
-- as written, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen ["blue:DA_Taric19"], ["red:DA_Taric19"]
-- as written, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0}`; deciding orders seen ["blue:DA_Taric19", "red:DA_Taric19"], ["red:DA_Taric19", "blue:DA_Taric19"]
+- as written, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19"], ["red:DA_Taric19"]
+- as written, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19", "red:DA_Taric19"], ["red:DA_Taric19", "blue:DA_Taric19"]
 - as written: outcome changed on 16/16 seeds; first divergence (seed 0): `{"index": 8, "a": {"t": 1.5385, "kind": "combat_end", "winner": "blue", "reason": "elimination"}, "b": {"t": 1.5385, "kind": "attack", "actor": "red:Taric1*", "target": "blue:Taric1*", "crit": false, "unit": "red:DA_Taric19", "target_unit": "blue:DA_Taric19"}}`
-- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0}`; deciding orders seen ["blue:DA_Taric19"], ["red:DA_Taric19"]
-- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0}`; deciding orders seen ["blue:DA_Taric19", "red:DA_Taric19"], ["red:DA_Taric19", "blue:DA_Taric19"]
+- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19"], ["red:DA_Taric19"]
+- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19", "red:DA_Taric19"], ["red:DA_Taric19", "blue:DA_Taric19"]
 - sides swapped: outcome changed on 16/16 seeds; first divergence (seed 0): `{"index": 8, "a": {"t": 1.5385, "kind": "combat_end", "winner": "blue", "reason": "elimination"}, "b": {"t": 1.5385, "kind": "attack", "actor": "red:Taric1*", "target": "blue:Taric1*", "crit": false, "unit": "red:DA_Taric19", "target_unit": "blue:DA_Taric19"}}`
+
+### mutual_burn
+
+Both Taric 1★ start at 1 HP, each carrying a Burn from the other whose first tick (1% of maximum HP, lethal at 1 HP) is due at t=1.0. Neither can reach the other with an attack first: both start blocked from acting until t=1.0 by full attack timers (next attack at t=2). Sequential order resolves one tick and ends the fight; the simultaneous-damage alternative resolves both ticks and returns a mutual elimination.
+
+- as written, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19 burn"], ["red:DA_Taric19 burn"]
+- as written, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19 burn", "red:DA_Taric19 burn"], ["red:DA_Taric19 burn", "blue:DA_Taric19 burn"]
+- as written: outcome changed on 16/16 seeds; first divergence (seed 0): `{"index": 8, "a": {"t": 1.0, "kind": "combat_end", "winner": "blue", "reason": "elimination"}, "b": {"t": 1.0, "kind": "mana", "actor": "blue:Taric1*", "gain": 0.28, "source": "damage taken", "mana": 30.28, "unit": "blue:DA_Taric19"}}`
+- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19 burn"], ["red:DA_Taric19 burn"]
+- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19 burn", "red:DA_Taric19 burn"], ["red:DA_Taric19 burn", "blue:DA_Taric19 burn"]
+- sides swapped: outcome changed on 16/16 seeds; first divergence (seed 0): `{"index": 8, "a": {"t": 1.0, "kind": "combat_end", "winner": "blue", "reason": "elimination"}, "b": {"t": 1.0, "kind": "mana", "actor": "blue:Taric1*", "gain": 0.28, "source": "damage taken", "mana": 30.28, "unit": "blue:DA_Taric19"}}`
+
+### burn_vs_impact
+
+Red Karthus 1★ starts with full mana, so Requiem (440 magic, 314.3 after Taric's 40 MR) lands on blue Taric 1★ (200 HP, no mana, no shield) at t=0.9. A Burn from Taric is already running on Karthus (60 HP) with its next tick due at t=0.9 for 100% of maximum HP, so both lethal effects are due at the same instant. Sequential order resolves one and ends the fight; the simultaneous-damage alternative resolves both and returns a mutual elimination.
+
+- as written, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19 burn"], ["red:DA_Karthus19 requiem"]
+- as written, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Taric19 burn", "red:DA_Karthus19 requiem"], ["red:DA_Karthus19 requiem", "blue:DA_Taric19 burn"]
+- as written: outcome changed on 16/16 seeds; first divergence (seed 0): `{"index": 8, "a": {"t": 0.9, "kind": "combat_end", "winner": "blue", "reason": "elimination"}, "b": {"t": 0.9, "kind": "impact", "actor": "red:Karthus1*", "ability": "Requiem", "target": "blue:Taric1*", "unit": "red:DA_Karthus19"}}`
+- sides swapped, `flex-v2-x-none`: outcomes `{"blue": 9, "red": 7, "draw": 0, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Karthus19 requiem"], ["red:DA_Taric19 burn"]
+- sides swapped, `flex-v2-x-order`: outcomes `{"blue": 0, "red": 0, "draw": 16, "unresolved": 0, "unsupported": 0, "assumption_dependent": 0}`; deciding orders seen ["blue:DA_Karthus19 requiem", "red:DA_Taric19 burn"], ["red:DA_Taric19 burn", "blue:DA_Karthus19 requiem"]
+- sides swapped: outcome changed on 16/16 seeds; first divergence (seed 0): `{"index": 10, "a": {"t": 0.9, "kind": "combat_end", "winner": "blue", "reason": "elimination"}, "b": {"t": 0.9, "kind": "damage", "actor": "red:Taric1*", "target": "blue:Karthus1*", "source": "burn", "damage_type": "true", "raw": 550.0, "post": 550.0, "absorbed": 0.0, "hp_after": 0.0, "unit": "red:DA_Taric19", "target_unit": "blue:DA_Karthus19"}}`
+
+Burn tick (10 true) on a 1,000-HP unit with 18% Durability: `{"exempt (default)": {"hp_lost": 10.0}, "reduced": {"hp_lost": 8.2}, "strict": {"unsupported": {"entity": "DA_Juggernaut19", "field": "durability.true_damage", "errors": [{"entity": "DA_Juggernaut19", "field": "durability.true_damage", "reason": "true damage on red:DA_Taric19: no 19.1 record says whether Durability reduces it"}]}}}`
 
 Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 
@@ -225,8 +249,8 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 11/53/0/0/0 | 10/52/2/0/0 | 10 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 61/2/1/0/0 | 62/2/0/0/0 | 1 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 34/23/7/0/0 |  | 8 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 30/30/4/0/0 |  | 4 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 34/23/7/0/0/0 |  | 8 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 30/30/4/0/0/0 |  | 4 / 64 |
 
 `flex-v2-experimental` → `flex-v2-experimental-simultaneous` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -235,12 +259,12 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 31/33/0/0/0 | 35/29/0/0/0 | 29/33/2/0/0 | 33/31/0/0/0 | 8 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 0 / 128 |
-| mirror:taric_front | 29/35/0/0/0 |  | 26/30/8/0/0 |  | 8 / 64 |
-| mirror:annie_front | 25/39/0/0/0 |  | 17/23/24/0/0 |  | 24 / 64 |
+| mirror:taric_front | 29/35/0/0/0/0 |  | 26/30/8/0/0/0 |  | 8 / 64 |
+| mirror:annie_front | 25/39/0/0/0/0 |  | 17/23/24/0/0/0 |  | 24 / 64 |
 
 ## 5. Board allowance
 
-`flex-v2-experimental` (`c26e328be3894026…`, comparison fixture on):
+`flex-v2-experimental` (`3c37ac22c2b7d3d2…`, comparison fixture on):
 
 - taric_front (14 gold): accepted, 14 gold
 - annie_front (17 gold, at the ceiling): accepted, 17 gold
@@ -249,7 +273,7 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 - second Belt: rejected: 2 Belts; at most 1
 - fifth unit: rejected: 5 units; the comparison fixture fields exactly 4 (level 4)
 
-`flex-v2-open` (`67c105e8b1496206…`, comparison fixture none):
+`flex-v2-open` (`e88c5eeaf3e6a72f…`, comparison fixture none):
 
 - taric_front (14 gold): accepted, 14 gold
 - annie_front (17 gold, at the ceiling): accepted, 17 gold
@@ -260,18 +284,27 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 
 ## 6. Ionic Spark
 
-| Case | Ionic count | Ionic effect | Ionic error |
-|---|---:|---|---|
-| 0 members | 0 | False | none |
-| 1: Annie | 1 | False | none |
-| 2: Annie + Elise | 2 | False | none |
-| 2: Annie + Yunara | 2 | False | none |
-| 2: Annie + Elise + duplicate Annie | 2 | False | none |
-| 2: Annie 3★ + Elise 1★ (stars add nothing) | 2 | False | none |
-| 3: Annie + Elise + Yunara | 3 | False | tier3.gift_recipient_selection |
-| 5: three members + two emblems | 5 | False | tier5.gift_recipient_selection |
-| 7: three members + four emblems | 7 | False | tier7.reward_tables |
-| generic: an unknown trait on two champions | | | Made-up Trait breakpoints |
+Natural members (Riot): DA_Elise19, DA_Yunara19, DA_Annie19, DA_Lux19, DA_Briar19, DA_Tibbers19, DA_Aurora19, DA_Jinx19, DA_Shyvana19, DA_Gwen19.
+
+| Case | Prismatic Quest | Ionic count | Ionic effect | Ionic error |
+|---|---|---:|---|---|
+| 0 members | none | 0 | False | none |
+| 1: Annie | none | 1 | False | none |
+| 2: Annie + Elise | none | 2 | False | none |
+| 2: Annie + Yunara | none | 2 | False | none |
+| 2: Annie + Elise + duplicate Annie | none | 2 | False | none |
+| 2: Annie 3★ + Elise 1★ (stars add nothing) | none | 2 | False | none |
+| 3: Elise + Yunara + Annie | none | 3 | False | tier3.gift_recipient_selection |
+| 4: four natural members | none | 4 | False | tier3.gift_recipient_selection |
+| 5: five natural members | none | 5 | False | tier5.gift_recipient_selection |
+| 5: five natural members + duplicate Lux | none | 5 | False | tier5.gift_recipient_selection |
+| 6: six natural members | none | 6 | False | tier5.gift_recipient_selection |
+| 7: seven natural members | none | 7 | False | tier7.reward_tables |
+| 10: all natural members, quest absent | none | 10 | False | tier7.reward_tables |
+| 10: all natural members, quest complete | DA_IonicSpark19 | 10 | False | prismatic.quest_activation |
+| 3: three members, quest complete | DA_IonicSpark19 | 3 | False | prismatic.quest_activation |
+| 10: all natural members, another trait's quest | DA_KDA19 | 10 | False | tier7.reward_tables |
+| generic: an unknown trait on two champions | | | | Made-up Trait breakpoints |
 
 Direct fight Annie + Yunara vs Taric + Neeko, seed 0: `{"flex-v1-experimental": {"outcome": "refused", "end_reason": null, "reason": "- annie_yunara units[1]: 'DA_Yunara19' is not in profile flex-v1-experimental (roster DA_Taric19, DA_19_Ahri, DA_Karthus19, DA_Neeko19, DA_Annie19)"}, "flex-v2-experimental": {"outcome": "blue", "end_reason": "elimination", "reason": null}}`
 
@@ -284,8 +317,8 @@ Direct fight Annie + Yunara vs Taric + Neeko, seed 0: `{"flex-v1-experimental": 
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 13/51/0/0/0 | 14/50/0/0/0 | 31/33/0/0/0 | 35/29/0/0/0 | 65 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 62/2/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 3 / 128 |
-| mirror:taric_front | 35/29/0/0/0 |  | 29/35/0/0/0 |  | 26 / 64 |
-| mirror:annie_front | 31/33/0/0/0 |  | 25/39/0/0/0 |  | 24 / 64 |
+| mirror:taric_front | 35/29/0/0/0/0 |  | 29/35/0/0/0/0 |  | 26 / 64 |
+| mirror:annie_front | 31/33/0/0/0/0 |  | 25/39/0/0/0/0 |  | 24 / 64 |
 
 `flex-v2-experimental` → `flex-v2-experimental-step050` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -294,8 +327,18 @@ Direct fight Annie + Yunara vs Taric + Neeko, seed 0: `{"flex-v1-experimental": 
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
 | formation | 31/33/0/0/0 | 35/29/0/0/0 | 28/36/0/0/0 | 30/34/0/0/0 | 10 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 0 / 128 |
-| mirror:taric_front | 29/35/0/0/0 |  | 35/29/0/0/0 |  | 26 / 64 |
-| mirror:annie_front | 25/39/0/0/0 |  | 25/39/0/0/0 |  | 0 / 64 |
+| mirror:taric_front | 29/35/0/0/0/0 |  | 35/29/0/0/0/0 |  | 26 / 64 |
+| mirror:annie_front | 25/39/0/0/0/0 |  | 25/39/0/0/0/0 |  | 0 / 64 |
+
+`flex-v2-experimental` → `flex-v2-experimental-simultaneous` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
+
+| Matchup | Base on blue | Base on red | New on blue | New on red | Changed outcomes |
+|---|---|---|---|---|---:|
+| pair | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 64/0/0/0/0 | 0 / 128 |
+| formation | 31/33/0/0/0 | 35/29/0/0/0 | 29/33/2/0/0 | 33/31/0/0/0 | 8 / 128 |
+| trait_one_sided | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 61/3/0/0/0 | 0 / 128 |
+| mirror:taric_front | 29/35/0/0/0/0 |  | 26/30/8/0/0/0 |  | 8 / 64 |
+| mirror:annie_front | 25/39/0/0/0/0 |  | 17/23/24/0/0/0 |  | 24 / 64 |
 
 `flex-v2-experimental` → `flex-v2-strict` (W/L/D/U/unsupported for the first board; mirrors: blue/red/draw/U/unsupported)
 
@@ -304,33 +347,41 @@ Direct fight Annie + Yunara vs Taric + Neeko, seed 0: `{"flex-v1-experimental": 
 | pair | 64/0/0/0/0 | 64/0/0/0/0 | 0/0/0/0/64 | 0/0/0/0/64 | 128 / 128 |
 | formation | 31/33/0/0/0 | 35/29/0/0/0 | 0/0/0/0/64 | 0/0/0/0/64 | 128 / 128 |
 | trait_one_sided | 61/3/0/0/0 | 61/3/0/0/0 | 0/0/0/0/64 | 0/0/0/0/64 | 128 / 128 |
-| mirror:taric_front | 29/35/0/0/0 |  | 29/35/0/0/0 |  | 0 / 64 |
-| mirror:annie_front | 25/39/0/0/0 |  | 0/0/0/0/64 |  | 64 / 64 |
+| mirror:taric_front | 29/35/0/0/0/0 |  | 17/14/0/0/0/33 |  | 33 / 64 |
+| mirror:annie_front | 25/39/0/0/0/0 |  | 0/0/0/0/64/0 |  | 64 / 64 |
 
-Strict profile: unsupported fields reached `{"ability.burn_tick_schedule": 270, "ability.cone_shape": 114}`
+Census over every smoke record (three paired matchups × 64 seeds × 2 orientations, then two mirrors × 64 seeds); categories sum to the fights attempted:
+
+| Profile | Fights | Outcomes | Unsupported fields | Assumption-dependent by assumption | Cone casts |
+|---|---:|---|---|---|---:|
+| `flex-v2-x-none` | 512 | `{"blue": 256, "red": 256}` | `{}` | `{}` | 768 |
+| `flex-v2-experimental` | 512 | `{"blue": 242, "red": 270}` | `{}` | `{}` | 768 |
+| `flex-v2-strict` | 512 | `{"blue": 17, "red": 14, "unsupported": 448, "assumption_dependent": 33}` | `{"ability.burn_tick_schedule": 303, "ability.cone_shape": 145}` | `{"rules.step_seconds.value": 22, "rules.order_mode.value": 4, "rules.order_mode.value+rules.step_seconds.value": 7}` | 448 |
+
+Strict by matchup: `{"pair": {"unsupported": 128}, "formation": {"unsupported": 128}, "trait_one_sided": {"unsupported": 128}, "mirror:taric_front": {"blue": 17, "red": 14, "assumption_dependent": 33}, "mirror:annie_front": {"unsupported": 64}}`
 
 ## Hashes
 
 - v1 `flex-v1`: `09fabf3ec9eb0ebf7b63ecaa2fd66d96cc9bec8e9d4441ef278e303d0ef7eb8d`
 - v1 `flex-v1-experimental`: `d7f2b4702d663d73492d5fa13f2d61b70e6d3731d3d94fe1bff56f740f440649`
 - v1 `flex-v1-experimental-arcanist-off`: `295eba896d2e62f65354a9cfbb2cc526ea58005a6cb10aa9c2f5309c532d7cc7`
-- v2 `flex-v2-x-none`: `639af2e7d80a95761b3b7c5c0a35e698bc85e5ae0f81bc2e016c88ca8db79717`
-- v2 `flex-v2-x-movement`: `3d88e08435c97488c87f0a901e5d650cebad69707fb6abc29e6707f390847fe8`
-- v2 `flex-v2-x-annie`: `2b4caf3be65206b5cd85943ef69a33458324bedb9ef8fd63480e7893d9390bc7`
-- v2 `flex-v2-x-arcanist`: `ae6f68f8eff169d36abe1354db9a08de8f8316ed7be706e3bdfcffed7bdf3376`
-- v2 `flex-v2-x-arcanist-off`: `c5e518713c212bed2fdb46b5eb735a3b6ded136e2054d09e54ab2f33bd1f394b`
-- v2 `flex-v2-x-order`: `4776f8430b316bc31a938fa45cb648bf7c0536546a659290337fe5113233867e`
-- v2 `flex-v2-x-cone-sample`: `fb45ef48f7f0d3266a3b6e1419cf9403805e305ed4739f0d817e7951e9718501`
-- v2 `flex-v2-x-cone-sector60_d2_inclusive`: `1bd4899261f0e4d686a72aeddf4030d1670f2a3e97a1c66146dfc666c9cd1a59`
-- v2 `flex-v2-x-cone-sector60_d2_exclusive`: `1607dc7c5c42580668fed64f1245e88b4ddc04ebbf7a1fe0cb8bea9f1d621f66`
-- v2 `flex-v2-x-cone-sector120_d2_inclusive`: `d345bdf1609d28d830612af09d01bef24a42efd75e7d0bfb98d63d99870e7e47`
-- v2 `flex-v2-x-cone-sector60_d3_inclusive`: `d6821f5a98812ddba28fad971994bbc1ec6d247a67a9fdb30576b692b887f166`
-- v2 `flex-v2-experimental`: `c26e328be3894026889b9bc854df70af5967e57e0b5865b4c974542a264070b5`
-- v2 `flex-v2-experimental-arcanist-off`: `537a196bf1c894029177b2d14cb2f24d88c56c7f5385feb8485f590b7751c195`
-- v2 `flex-v2-experimental-step050`: `63140f7983c01d6a5222f1194f23532f94f7c30cba9eb72f24e7dbe7368191bb`
-- v2 `flex-v2-experimental-simultaneous`: `59e2a821332adca77028b2b0028f466db75a2c941dcf2be322e34ce4c22366c4`
-- v2 `flex-v2-strict`: `e1f414bb3e92c105566e7b1ed3a9182018286d7bd3fb1b1a59af2bdb9c7bf624`
-- v2 `flex-v2-open`: `67c105e8b1496206eef3f59a5152534c7fbf77548f0d9b694524aa80964f0055`
+- v2 `flex-v2-x-none`: `92d2dfb82132b251ce135f5dc8df46eb106dd40cf348bff41cbd5dd4ba17f60f`
+- v2 `flex-v2-x-movement`: `85bcd43515968672534698d1095bfb54afc004d6714116fa57d608ba28a812bf`
+- v2 `flex-v2-x-annie`: `0ed305888c4117915af42803b57237eb19f89d96ea4bccc63cecd8fed15e6f21`
+- v2 `flex-v2-x-arcanist`: `45011cb94a6cf7226fd7978af276bfb5c2e1c69b92763f14c2ace17526d8ba8a`
+- v2 `flex-v2-x-arcanist-off`: `1767935b68ba7661fae457bad2c6c06af44c126cf3bcfdc5b826e14ac6327b86`
+- v2 `flex-v2-x-order`: `c569ae1ce284bbc73d45d8bc923c2c03b7e79de7596a28cc3e509aa41d60a082`
+- v2 `flex-v2-x-cone-sample`: `d91219686801d9a86bac2383714ea5d3b91a3cd6723f868a04575229b346c25b`
+- v2 `flex-v2-x-cone-sector60_d2_inclusive`: `39547dec99ccbf043f9e8ca6d531dd431cd21ad5cf36a3b62e50d161b2c800ee`
+- v2 `flex-v2-x-cone-sector60_d2_exclusive`: `ac8332b43072529e76f1f1e0f0bbab288bace8e3df2311cafcfbb4c9c1186ef6`
+- v2 `flex-v2-x-cone-sector120_d2_inclusive`: `cd52c9b6f140065f9de1cefa70c5e061138fa049f52512034ce0dd39fe620e6b`
+- v2 `flex-v2-x-cone-sector60_d3_inclusive`: `d8ec197a6bb0ec33f18d2968c6b213ad99ae274e56f8cab128a8c747cddf1775`
+- v2 `flex-v2-experimental`: `3c37ac22c2b7d3d22d6b510f760bcb6813a4c648e0a81f9a017f6662cd44cdc2`
+- v2 `flex-v2-experimental-arcanist-off`: `8def16c94c995b2b1232eb347e761204b2d9af55736bfb5f513d37cf94a9b9ba`
+- v2 `flex-v2-experimental-step050`: `5ce81f6f8f0be38d10e730f8a47b8bf6b65c758f7352f03376a4bc5d85332753`
+- v2 `flex-v2-experimental-simultaneous`: `0b1d9d1bbeceff0ea9fc0c5ddc86b9f0289ddfd36f1c75ed71f8cb7e3bcdb81c`
+- v2 `flex-v2-strict`: `237caf6b95dab1f2cbab33b9c92d30038dcea30f6c7cfe483f9a451c068d359e`
+- v2 `flex-v2-open`: `e88c5eeaf3e6a72f7b565126aa2f5e1c9bca19b750baa4b7af33273df95b079a`
 - boards `taric_front`: `b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387`
 - boards `annie_front`: `0d3502debd31e82d525b3111f1314f62b9aa97e145804df25a5de20828fc91f5`
 

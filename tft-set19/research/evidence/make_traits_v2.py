@@ -26,7 +26,7 @@ T = {
 "DA_Heavenscale19": ([2, 3, 4], "units", "units/wukong", "2: per player level 2% AD/AP and 2 armor/MR; 3: +2% HP per level; 4: choose a scroll.", ["both scroll effects"]),
 "DA_Hitmaker19": ([2, 4], "units", "traits/hitmaker", "Members have 12% AD; at 2/4 designate 1/2 most-itemized Big Shots with 20/40% AD.", ["ties for most-itemized", "base/member stacking"]),
 "DA_Illbeats19": ([2, 3, 4], "units", "units/illaoi", "Assign 10/15/18 Decibels, team gets 50% of the mix, mix amplified 65% at 4.", ["per-slider stat coefficients"]),
-"DA_IonicSpark19": ([3, 5, 7], "units", "traits/ionic-spark", "Members Annie, Elise, Yunara (Riot). Bonus HP 100/225/400; gifts every 4 s; 3: letter heals 2% HP and grants 7% AS; 5: 22% AD or AP; 7: gold and a consumable every second player combat. Prismatic 10 is quest-gated.", ["first gift time", "recipient selection", "refresh/stacking", "reward tables", "count/quest interaction at 10"]),
+"DA_IonicSpark19": ([3, 5, 7], "units", "traits/ionic-spark", "Ten natural members (Riot): Elise, Yunara, Annie, Lux, Briar, Tibbers, Aurora, Jinx, Shyvana, Gwen. Bonus HP 100/225/400; gifts every 4 s; 3: letter heals 2% HP and grants 7% AS; 5: 22% AD or AP; 7: gold and a consumable every second player combat. Prismatic 10 is quest-gated.", ["first gift time", "recipient selection", "refresh/stacking", "reward tables", "count/quest interaction at 10", "prismatic effect"]),
 "DA_Janna19_UniqueTrait": (None, "units", "traits/windblessed", "Strongest Janna's opening tornado knocks enemies up for 1.25/1.75/99 s by star.", ["tornado path and width"]),
 "DA_Jazz19": ([2, 3, 4], "units", "units/lucian", "Pinned table: HP/amp per active nonunique trait at 2/3/4: 1/1%, 1.5/1.5%, 2/1.75%.", ["unpinned tactics table differs (conflict); resolve version before strict use"]),
 "DA_Juggernaut19": ([2, 4, 6], "units", "traits/juggernaut", "Durability 18-25%, 28-35%, 35-48%, increasing with missing HP.", ["interpolation curve", "HP sampling before or after the hit"]),
@@ -60,7 +60,7 @@ T = {
 names = json.load(open("research/riot-16.23.1/tft-trait.json"))["data"]
 assert set(names) == set(T), set(names) ^ set(T)
 first = json.load(open("combatdata/set19_units.json"))["traits"]["first_breakpoint"]
-MEMBERS = {"DA_IonicSpark19": ["DA_Annie19", "DA_Elise19", "DA_Yunara19"]}
+MEMBERS = {"DA_IonicSpark19": ["DA_Elise19", "DA_Yunara19", "DA_Annie19", "DA_Lux19", "DA_Briar19", "DA_Tibbers19", "DA_Aurora19", "DA_Jinx19", "DA_Shyvana19", "DA_Gwen19"]}  # Riot set overview (natural members)
 IMPL = {"DA_Arcanist19": "flex-v2: tiered team/member AP (build_transcription), additive formula (assumption)",
         "DA_Juggernaut19": "flex-v2: Durability endpoints (build_transcription); linear missing-HP curve and pre-hit sampling (assumptions)",
         "DA_IonicSpark19": "flex-v2: thresholds registered; any active tier raises a named unsupported-effect error"}
@@ -86,7 +86,8 @@ for tid in names:
     if tid in IMPL:
         e["implementation"] = IMPL[tid]
     if tid == "DA_IonicSpark19":
-        e["prismatic"] = {"count": 10, "quest_gated": True, "status": "build_transcription"}
+        e["prismatic"] = {"count": 10, "quest_gated": True, "status": "build_transcription",
+                          "activation": "a completed Prismatic Quest (Riot); the count requirement is unresolved"}
     out["traits"][tid] = e
 json.dump(out, open("combatdata/set19_traits_v2.json", "w"), indent=1, ensure_ascii=False)
 open("combatdata/set19_traits_v2.json", "a").write("\n")

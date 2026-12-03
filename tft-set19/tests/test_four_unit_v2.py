@@ -52,7 +52,10 @@ def test_evidence_file_is_offline_and_covers_the_six_questions():
     assert items["movement"]["observation"]["turn_to_stop_frames"] == 40
     assert items["annie"]["fields"]["cone_damage"]["conflict"]["wiki_extract"] == [325, 375, 525]
     assert items["annie"]["fields"]["wound"]["status"] == "inference"
-    assert items["ionic_spark"]["members"]["value"] == ["DA_Annie19", "DA_Elise19", "DA_Yunara19"]
+    assert items["ionic_spark"]["members"]["value"] == list(C.IONIC_NATURAL) and len(C.IONIC_NATURAL) == 10
+    assert items["ionic_spark"]["members"]["quote"] == "Elise, Yunara, Annie, Lux, Briar, Tibbers, Aurora, Jinx, Shyvana, Gwen"
+    champs = json.loads((ROOT / "research/riot-16.23.1/tft-champion.json").read_text(encoding="utf-8"))["data"]
+    assert all(c in champs for c in C.IONIC_NATURAL)
 
 
 def test_trait_catalog_gives_every_pinned_trait_id_a_status():
@@ -64,6 +67,7 @@ def test_trait_catalog_gives_every_pinned_trait_id_a_status():
     impl = set(V.profile(EXP)["traits"]["implementations"])
     assert {t for t, e in cat.items() if e["status"] != "identity_only"} == impl
     assert cat["DA_IonicSpark19"]["breakpoints"] == [3, 5, 7] and cat["DA_IonicSpark19"]["prismatic"]["quest_gated"]
+    assert cat["DA_IonicSpark19"]["members_known"] == list(C.IONIC_NATURAL)
 
 
 # ---- 1. movement ---------------------------------------------------------------------------------------
@@ -344,10 +348,38 @@ def test_ionic_spark_counts_members_once_and_needs_three():
         r = rows[case]
         assert r["ionic_count"] == n and r["ionic_error"] is None and not r["ionic_active_effect"]
         assert not r["other_errors"]
-    for case, fld in (("3: Annie + Elise + Yunara", "tier3.gift_recipient_selection"),
-                      ("5: three members + two emblems", "tier5.gift_recipient_selection"),
-                      ("7: three members + four emblems", "tier7.reward_tables")):
-        assert rows[case]["ionic_error"]["entity"] == "DA_IonicSpark19" and rows[case]["ionic_error"]["field"] == fld
+    assert rows["3: Elise + Yunara + Annie"]["ionic_error"]["field"] == "tier3.gift_recipient_selection"
+
+
+def test_ionic_spark_five_and_seven_natural_members_activate_without_emblems():
+    """Catches: the partial three-member roster (PR #10 review finding 3): Riot lists ten natural members."""
+    rows = {r["case"]: r for r in C.ionic_cases() if "ionic_count" in r}
+    for case, n, fld in (("4: four natural members", 4, "tier3.gift_recipient_selection"),
+                         ("5: five natural members", 5, "tier5.gift_recipient_selection"),
+                         ("5: five natural members + duplicate Lux", 5, "tier5.gift_recipient_selection"),
+                         ("6: six natural members", 6, "tier5.gift_recipient_selection"),
+                         ("7: seven natural members", 7, "tier7.reward_tables")):
+        r = rows[case]
+        assert r["ionic_count"] == n and r["ionic_error"]["entity"] == "DA_IonicSpark19" and r["ionic_error"]["field"] == fld
+        assert not r["other_errors"] and not any(c.startswith("TEST_") for c in C.IONIC_NATURAL)
+
+
+def test_ionic_spark_prismatic_tier_needs_the_quest_flag():
+    """Catches: ten members selecting the prismatic tier without a completed quest, or the quest ignored."""
+    rows = {r["case"]: r for r in C.ionic_cases() if "ionic_count" in r}
+    off = rows["10: all natural members, quest absent"]
+    assert off["ionic_count"] == 10 and off["ionic_error"]["field"] == "tier7.reward_tables"
+    on = rows["10: all natural members, quest complete"]
+    assert on["ionic_error"]["field"] == "prismatic.quest_activation" and "quest" in on["ionic_error"]["reason"].lower()
+    assert rows["3: three members, quest complete"]["ionic_error"]["field"] == "prismatic.quest_activation"
+    assert rows["10: all natural members, another trait's quest"]["ionic_error"]["field"] == "tier7.reward_tables"
+    # the flag reaches a real fight: two members are inactive without the quest and refused with it
+    blue = C.ionic_fight()["blue"]
+    red = {"name": "taric", "units": [{"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4}]}
+    assert V.fight(blue, red, seed=0)["outcome"] in ("blue", "red")
+    q = V.fight(blue, red, seed=0, prismatic_quests={"blue": ["DA_IonicSpark19"]})
+    assert q["outcome"] == "unsupported" and q["unsupported"]["field"] == "prismatic.quest_activation"
+    assert q["prismatic_quests"] == {"blue": ["DA_IonicSpark19"]}
 
 
 def test_generic_refusal_still_protects_an_unknown_trait():
@@ -383,3 +415,201 @@ def test_published_corrections_report_is_current(tmp_path):
     """Catches: stale paired tables, fixtures or hashes in examples/four_unit_v2."""
     for p in C.write(tmp_path):
         assert p.read_bytes() == (ROOT / "examples" / "four_unit_v2" / p.name).read_bytes(), p.name
+
+
+# ---- PR #10 review regressions ----------------------------------------------------------------------------
+
+@pytest.mark.parametrize("seed", [0, 2])
+def test_review_reciprocal_burn_ticks_due_together_both_resolve(seed):
+    """Catches (review 2): one of two equal-time lethal Burn ticks dropped once the first ends the fight."""
+    f = C.build(fixture("mutual_lethal"), "flex-v2-experimental-simultaneous", seed=seed)
+    blue, red = f.fighters
+    f.apply_burn(blue, red, 0.01, 4)
+    f.apply_burn(red, blue, 0.01, 4)
+    res = f.run()
+    assert res.winner is None and res.end_reason == "mutual_elimination" and res.duration == 1.0
+    assert [e["source"] for e in res.trace if e["kind"] == "damage"] == ["burn", "burn"]
+
+
+@pytest.mark.parametrize("name", ["mutual_burn", "burn_vs_impact"])
+@pytest.mark.parametrize("swap", [False, True])
+def test_equal_time_lethal_burn_and_impact_draw_under_simultaneous_damage(name, swap):
+    """Catches: Burn excluded from the simultaneous batch, or a side/kind bias in the sequential order."""
+    seq = _outcomes(name, "flex-v2-x-none", swap)
+    assert {r["outcome"] for r in seq} == {"blue", "red"}
+    for r in seq:  # sequentially the effect owned by the unit first in initiative resolves and ends the fight
+        assert r["outcome"] == r["initiative"][0].split(":")[0]
+    for p in ("flex-v2-x-order", "flex-v2-experimental-simultaneous"):
+        sim = _outcomes(name, p, swap)
+        assert all(r["outcome"] == "draw" and r["end_reason"] == "mutual_elimination" for r in sim)
+
+
+def test_true_burn_tick_bypasses_durability_by_default_and_strict_refuses_the_combination():
+    """Catches (review 2): a 10-point true Burn tick reduced to 8.2 by 18% Durability without a declared rule."""
+    b = C.burn_x_juggernaut()
+    assert b["exempt (default)"]["hp_lost"] == 10.0
+    assert b["reduced"]["hp_lost"] == pytest.approx(8.2)
+    assert b["strict"]["unsupported"]["field"] == "durability.true_damage"
+    assert V.profile(EXP)["rules"]["durability"]["value"]["true_damage"] == "exempt"
+
+
+@pytest.mark.parametrize("seed, deciding, profile_outcome, alt_outcome", [
+    (940003, "rules.step_seconds.value", "blue", "red"),
+    (940004, "rules.order_mode.value", "blue", "draw")])
+def test_strict_taric_mirror_labels_assumption_dependent_results(seed, deciding, profile_outcome, alt_outcome):
+    """Catches (review 1): strict awarding a confirmed win that a declared movement or order alternative flips."""
+    X = F1.load_board("taric_front")
+    o = V.fight(X, X, seed=seed, profile_name="flex-v2-strict")
+    assert o["outcome"] == "assumption_dependent" and o["winner"] is None and o["guarantee"] == "assumption_checked"
+    assert o["profile_outcome"] == profile_outcome
+    ac = o["assumption_check"]
+    assert ac["deciding_assumptions"] == [deciding]
+    single = next(v for v in ac["variants"] if list(v["changed"]) == [deciding])
+    assert single["outcome"] == alt_outcome
+    fast = V.fight(X, X, seed=seed, profile_name=EXP)  # the experimental profile keeps its fast, frozen label
+    assert fast["outcome"] == profile_outcome and fast["guarantee"] == "frozen_assumptions"
+    assert fast["assumption_check"] is None and fast["profile_outcome"] is None
+
+
+def test_strict_confirmed_wins_survive_every_declared_alternative():
+    """Catches: a confirmed strict label whose alternatives were never played."""
+    recs = C.records("flex-v2-strict")["mirror:taric_front"]
+    confirmed = [r for r in recs if r["outcome"] in ("blue", "red")]
+    assert confirmed and all(r["guarantee"] == "assumption_checked" for r in recs)
+    for r in confirmed:
+        vs = r["assumption_check"]["variants"]
+        assert len(vs) == 3 and all(v["outcome"] == r["outcome"] for v in vs)
+
+
+AHRI3 = {"name": "ahri3", "units": [{"champion": "DA_19_Ahri", "star": 3, "row": 1, "col": 4}]}
+
+
+@pytest.mark.parametrize("profile", ["flex-v2-strict", "flex-v2-x-none", "flex-v2-open"])
+def test_unsupported_legal_board_returns_one_record_shape_on_every_path(profile, tmp_path, capsys):
+    """Catches (review 5): construction-time refusal raising, the wrapper dropping hashes/trial/trace, or the legacy
+    resolver escaping as NotModeled."""
+    sha = F1.board_sha256(AHRI3)
+    direct = V.fight(AHRI3, AHRI3, seed=7, trial=3, profile_name=profile, trace=True)
+    wrapped = V.safe_fight(AHRI3, AHRI3, seed=7, trial=3, profile_name=profile, trace=True)
+    bf = tmp_path / "ahri3.json"
+    bf.write_text(json.dumps(AHRI3), encoding="utf-8")
+    V.main(["fight", str(bf), str(bf), "--seed", "7", "--profile", profile])
+    cli = json.loads(capsys.readouterr().out)
+    paths = [direct, wrapped, cli]
+    if profile == "flex-v2-open":  # no comparison budget: the validated path reaches the same record
+        paths.append(V.fight(AHRI3, AHRI3, seed=7, trial=3, profile_name=profile, validate=True))
+        assert V.comp(AHRI3, profile)["unsupported"]["errors"][0]["entity"] in ("DA_KDA19", "legacy_traits")
+    for o in paths:
+        assert set(o) - {"trace"} == set(V.RECORD_KEYS)
+        assert o["outcome"] == "unsupported" and o["end_reason"] == "unsupported" and o["winner"] is None
+        assert o["seed"] == 7 and o["profile_sha256"] == V.profile(profile)["sha256"]
+        assert o["blue"]["sha256"] == sha and o["red"]["sha256"] == sha
+        assert o["unsupported"]["stage"] == "construction" and o["unsupported"]["field"]
+    assert direct["trial"] == wrapped["trial"] == 3 and direct == wrapped
+    assert direct["trace"][-1]["kind"] == "unsupported"
+    expect = "active_trait_effect" if profile == "flex-v2-x-none" else "tier3.effect"
+    assert direct["unsupported"]["field"] == expect
+
+
+def test_a_batch_continues_past_unsupported_fights():
+    """Catches: one unsupported fight aborting a paired batch or losing its identifying fields."""
+    rows = V.paired(AHRI3, F1.load_board("taric_front"), seeds=[0, 1], profile_name="flex-v2-open")
+    assert len(rows) == 4 and all(r["a_result"] == "unsupported" for r in rows)
+    assert all(r["blue_sha256"] and r["red_sha256"] and r["profile_sha256"] and r["unsupported"]["field"] for r in rows)
+    mixed = C.records("flex-v2-strict")
+    assert {r["outcome"] for rs in mixed.values() for r in rs} >= {"unsupported", "blue", "red", "assumption_dependent"}
+
+
+def test_malformed_and_over_budget_boards_still_raise():
+    """Catches: caller errors hidden as unsupported results."""
+    with pytest.raises(F1.BoardError):
+        V.fight({"name": "x", "units": [{"champion": "DA_Nope", "star": 1, "row": 1, "col": 1}]}, AHRI3, seed=0)
+    with pytest.raises(F1.BoardError, match="units"):
+        V.fight(AHRI3, AHRI3, seed=0, profile_name=EXP, validate=True)
+    with pytest.raises(V.ProfileError):
+        V.fight(AHRI3, AHRI3, seed=0, profile_name="flex-v2-nope")
+
+
+def test_editing_the_returned_catalog_cannot_change_a_fight():
+    """Catches (review 6): the same board, seed and profile digest giving two outcomes in one process."""
+    first = V.fight(AHRI3, AHRI3, seed=0, profile_name=EXP)
+    cat = V.catalog()
+    cat["traits"]["DA_KDA19"]["breakpoints"] = [99]
+    again = V.fight(AHRI3, AHRI3, seed=0, profile_name=EXP)
+    assert first == again and again["outcome"] == "unsupported"
+    assert V.catalog()["traits"]["DA_KDA19"]["breakpoints"] == [3, 5, 7, 10, 13, 15, 21]
+    flex = V._engine(EXP)[3]
+    with pytest.raises(TypeError):
+        flex.catalog["DA_KDA19"]["breakpoints"] = (99,)
+    with pytest.raises(TypeError):
+        flex.cone_geometries["near_target_v1"]["radius"] = 9
+
+
+def test_every_profile_setting_reaches_the_engine():
+    """Catches (review 6): a profile field such as the Burn schedule or Durability sampling that the engine ignores."""
+    for name in V.profile_names():
+        rec = V.profile(name)
+        flex = V._engine(name)[3]
+        for path, (field, _) in V.ENGINE_FIELDS.items():
+            assert getattr(flex, field) == V._get_path(rec, path), (name, path)
+        for path in V._doc()["profiles"][name]["set"]:
+            assert (path in V.ENGINE_FIELDS or path in V.FIXED_FIELDS or path.startswith("traits.implementations.")
+                    or path in ("comparison_fixture", "assumption_check")), (name, path)
+    rules = V._doc()["defaults"]["rules"]
+    covered = {p.split(".")[1] for p in list(V.ENGINE_FIELDS) + list(V.FIXED_FIELDS) if p.startswith("rules.")}
+    assert set(rules) == covered | set(V.DOCUMENTED_RULES)
+
+
+@pytest.mark.parametrize("path, value", [("rules.burn.value", "three_ticks"),
+                                         ("rules.durability.value.curve", "quadratic"),
+                                         ("rules.durability.value.sampling", "midpoint"),
+                                         ("rules.durability.value.true_damage", "halved"),
+                                         ("rules.dash.value", 0.2),
+                                         ("annie.cone_geometry", "circle"),
+                                         ("rules.step_seconds.value", "fast")])
+def test_profile_values_the_engine_cannot_honour_are_rejected(path, value):
+    rec = V._resolved(EXP)
+    V._set_path(rec, path, value)
+    with pytest.raises(V.ProfileError):
+        V.engine_settings(EXP, rec)
+
+
+def test_declared_durability_sampling_changes_the_engine():
+    rec = V._resolved(EXP)
+    V._set_path(rec, "rules.durability.value.sampling", "after_hit")
+    assert V.engine_settings(EXP, rec)["durability_sampling"] == "after_hit"
+    f = C.build(fixture("mutual_lethal"), EXP)
+    f.flex = dataclasses.replace(f.flex, durability_sampling="after_hit")
+    blue, red = f.fighters
+    red.max_hp = red.hp = 1000.0
+    red.state["durability"] = ((0.18, 0.25), 1.0, "DA_Juggernaut19")
+    f.deal_damage(blue, red, 500.0, "physical", "attack")
+    assert ev(f.trace, "damage")[-1]["durability"] > 0.18
+
+
+def test_fingerprint_lists_every_loaded_module_and_changes_with_a_gameplay_dependency(monkeypatch):
+    """Catches (review 6): the Belt loader (lobby.py) or another loaded module missing from the profile hash."""
+    import subprocess
+    import sys
+    code = ("import sys, os; sys.path.insert(0, '.'); from tft_set19 import four_unit_v2 as v, four_unit as f;"
+            "b = f.load_board('taric_front'); v.fight(b, b, seed=0);"
+            "print('\\n'.join(sorted(os.path.relpath(m.__file__).replace(os.sep, '/') for n, m in sys.modules.items()"
+            " if n.startswith('tft_set19') and getattr(m, '__file__', None))))")
+    out = subprocess.run([sys.executable, "-I", "-c", code], cwd=ROOT, capture_output=True, text=True, check=True)
+    assert out.stdout.split() == sorted(V.SOURCES)
+    before = V.profile(EXP)["sha256"]
+    real = V._lf
+    monkeypatch.setattr(V, "_lf", lambda p: real(p) + (b"#" if p.name == "lobby.py" else b""))
+    assert V.profile(EXP)["sha256"] != before
+
+
+def test_report_counts_come_from_the_same_records_including_mirrors_and_trait_settings():
+    """Catches (review 4): totals that skip the Annie mirror or replay the one-sided matchup without its setting."""
+    cone = C.cone_audit_summary(C.CONTROL)
+    assert cone["casts"] == 768 and cone["casts_where_shapes_disagree"] == 281
+    assert cone["by_matchup"]["mirror:annie_front"]["casts"] == 128
+    strict = C.census("flex-v2-strict")
+    assert strict["fights"] == 512 and sum(strict["outcomes"].values()) == 512
+    assert strict["unsupported_fields"] == {"ability.burn_tick_schedule": 303, "ability.cone_shape": 145}
+    one_sided = C.records(C.CONTROL)["trait_one_sided"]
+    assert all(r["trait_teams"] == [r["a_side"]] for r in one_sided)

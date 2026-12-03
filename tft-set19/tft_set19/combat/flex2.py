@@ -13,10 +13,13 @@ and hash is unchanged. Each correction is a separate switch in ``V2Rules`` so it
   error naming the trait id and the missing field. ``trait_mode="legacy"`` keeps the v1 resolver.
 * **Event order.** ``order_mode="sequential"`` keeps v1 (time, kind, initiative). ``"simultaneous_damage"`` is a
   declared alternative: a unit killed at time t still resolves its own attacks, impacts and cast ends at t.
+* **Durability and true damage.** ``durability_true_damage="exempt"`` (default) lets true damage such as Burn
+  bypass Durability; ``"reduced"`` is the declared alternative. Neither is documented for 19.1.
 * **Strict.** ``strict=True`` raises ``Unsupported`` when a fight reaches a field whose value is missing or only
   inferred (Annie's burn tick schedule, cone shape where the candidate shapes disagree, the Wound percentage, the
-  Juggernaut curve off full HP, Yunara's disputed orb). Global movement and event-order rules are frozen profile
-  assumptions and are not re-checked per event.
+  Juggernaut curve off full HP, true damage against Durability, Yunara's disputed orb). Global movement and
+  event-order rules are not re-checked per event; the API (``four_unit_v2.fight``) replays the fight under each
+  declared alternative and labels a result that depends on them.
 """
 
 from __future__ import annotations
@@ -79,6 +82,7 @@ class V2Rules(FlexRules):
     burn_ticks: str = "four_complete_ticks"     # one tick per second, first at +1 s, duration ticks in total
     durability_curve: str = "linear_missing_hp"
     durability_sampling: str = "before_hit"     # "before_hit" | "after_hit"
+    durability_true_damage: str = "exempt"      # "exempt" | "reduced"
     strict: bool = False
 
 
@@ -87,9 +91,11 @@ class V2Rules(FlexRules):
 # ---------------------------------------------------------------------------
 
 def resolve_traits(units: list[dict[str, Any]], catalog: dict[str, Any], impls: dict[str, TraitImpl],
-                   unknown_max: int = 1) -> dict[str, Any]:
+                   unknown_max: int = 1, prismatic_quests: frozenset | tuple = ()) -> dict[str, Any]:
     """One side's trait state. ``units``: ``[{"uid", "champion", "star", "traits": [display names]}]``.
     A champion counts once (its highest star for star-level traits); stars never add unit-counted members.
+    ``prismatic_quests``: trait ids whose Prismatic Quest this player has completed. Riot: a completed quest
+    "grants the player the prismatic tier of a Trait"; without it the count selects an ordinary tier only.
     Returns counts, active tiers (implemented), inactive traits and structured errors."""
     by_name = {e["name"]: tid for tid, e in catalog.items()}
     best: dict[tuple[str, str], int] = {}
@@ -107,6 +113,18 @@ def resolve_traits(units: list[dict[str, Any]], catalog: dict[str, Any], impls: 
         tid = by_name.get(nm)
         ident = tid or nm
         out["counts"][ident] = n
+        prism = catalog[tid].get("prismatic") if tid else None
+        if tid and tid in prismatic_quests:
+            if not prism:
+                out["errors"].append({"entity": tid, "field": "prismatic.tier",
+                                      "reason": f"{nm}: a Prismatic Quest is marked complete but no prismatic tier "
+                                                "is recorded"})
+            else:
+                out["errors"].append({"entity": tid, "field": "prismatic.quest_activation",
+                                      "reason": f"{nm}: Prismatic Quest complete at {n} units; whether the prismatic "
+                                                f"tier ({prism['count']}) needs the count, and its effect, are in no "
+                                                "record"})
+            continue
         bps = catalog[tid]["breakpoints"] if tid else None
         if not bps:
             if n > unknown_max:
@@ -195,7 +213,9 @@ def cone_hits(geom: dict[str, Any], caster: tuple[int, int], target: tuple[int, 
 
 class FlexFight2(FlexFight):
     def __init__(self, blue: Board, red: Board, units: dict[str, UnitTemplate], rules: CombatRules, *,
-                 flex: V2Rules = V2Rules(), seed: int = 0, trial: int = 0, trace: bool = False):
+                 flex: V2Rules = V2Rules(), seed: int = 0, trial: int = 0, trace: bool = False,
+                 prismatic_quests: dict[str, Any] | None = None):
+        self.prismatic_quests = {k: tuple(v) for k, v in (prismatic_quests or {}).items()}
         self.dots: list[dict[str, Any]] = []
         self.trait_state: dict[str, Any] = {}
         self.cone_audit: list[dict[str, Any]] = []  # every candidate shape's victims at each cone (not in the trace)
@@ -214,14 +234,21 @@ class FlexFight2(FlexFight):
     def check_traits(self) -> None:
         fx: V2Rules = self.flex
         if fx.trait_mode == "legacy":
-            return super().check_traits()
+            try:
+                return super().check_traits()
+            except Unsupported:
+                raise
+            except NotModeled as exc:  # the v1 resolver refuses by message; keep one structured contract
+                raise Unsupported([{"entity": "legacy_traits", "field": "active_trait_effect",
+                                    "reason": str(exc)}]) from exc
         impls = {i.trait_id: i for i in fx.trait_impls}
         errors = []
         for team in ("blue", "red"):
             side = [f for f in self.fighters if f.team == team]
             res = resolve_traits([{"uid": f.uid, "champion": f.template.id, "star": f.star,
                                    "traits": f.template.traits} for f in side],
-                                 fx.catalog, impls, fx.unknown_breakpoint_max_units)
+                                 fx.catalog, impls, fx.unknown_breakpoint_max_units,
+                                 frozenset(self.prismatic_quests.get(team, ())))
             self.trait_state[team] = res
             errors += [{**e, "team": team} for e in res["errors"]]
             for a in res["active"]:
@@ -255,11 +282,19 @@ class FlexFight2(FlexFight):
             raise Unsupported(errors)
 
     # ---- damage, healing and periodic effects ----------------------------
-    def _durability(self, dst: Fighter, raw_post: float) -> float:
+    def _durability(self, dst: Fighter, raw_post: float, kind: str = "physical") -> float:
         d = dst.state.get("durability")
         if not d:
             return 0.0
         rng, max_at, tid = d
+        if kind == "true":
+            if self.flex.strict:
+                self.unsupported(tid, "durability.true_damage", f"true damage on {dst.uid}: no 19.1 record says "
+                                 "whether Durability reduces it")
+            if self.flex.durability_true_damage == "exempt":
+                return 0.0
+            if self.flex.durability_true_damage != "reduced":
+                raise ValueError(self.flex.durability_true_damage)
         hp = dst.hp if self.flex.durability_sampling == "before_hit" else max(dst.hp - raw_post, 0.0)
         missing = 1.0 - hp / dst.max_hp
         if self.flex.strict and missing > EPS:
@@ -283,7 +318,7 @@ class FlexFight2(FlexFight):
                 mult = 1.0
             else:
                 raise ValueError(kind)
-            dur = self._durability(dst, raw * mult)
+            dur = self._durability(dst, raw * mult, kind)
             post = raw * mult * (1.0 - dur)
             left, absorbed = post, 0.0
             for s in sorted(dst.shields, key=lambda s: s.expires):
@@ -419,8 +454,8 @@ class FlexFight2(FlexFight):
         out = []
         for item in self.pending:
             out.append((item[0], KIND_PRIORITY["impact"], self.rank[item[2].uid], "impact", item[2]))
-        for d in self.dots:
-            out.append((d["next"], KIND_PRIORITY["dot"], self.rank[d["target"].uid], "dot", d))
+        for d in self.dots:  # a tick takes its source's initiative, as an impact does; equal keys keep list order
+            out.append((d["next"], KIND_PRIORITY["dot"], self.rank[d["src"].uid], "dot", d))
         for f in self.fighters:
             dying = not f.alive and f.state.get("dying_at") is not None and abs(f.state["dying_at"] - self.t) <= EPS
             if not f.alive and not dying:
@@ -462,8 +497,10 @@ class FlexFight2(FlexFight):
         while True:
             cands = self._candidates()
             if self.winner() is not None:
-                # simultaneous damage: units killed at this instant still resolve their own events here
-                cands = [c for c in cands if c[3] in DYING_KINDS and c[0] <= self.t + EPS and not c[4].alive] \
+                # simultaneous damage: every effect due at this instant resolves before victory is evaluated:
+                # the own events of units killed now, and periodic damage due now on a unit still standing
+                cands = [c for c in cands if c[0] <= self.t + EPS and (
+                    (c[3] in DYING_KINDS and not c[4].alive) or (c[3] == "dot" and c[4]["target"].alive))] \
                     if self.flex.order_mode == "simultaneous_damage" else []
                 if not cands:
                     break
@@ -537,5 +574,7 @@ class FlexFight2(FlexFight):
 
 
 def run_flex2_fight(blue: Board, red: Board, units: dict[str, UnitTemplate], rules: CombatRules, *,
-                    flex: V2Rules = V2Rules(), seed: int = 0, trial: int = 0, trace: bool = False) -> FightResult:
-    return FlexFight2(blue, red, units, rules, flex=flex, seed=seed, trial=trial, trace=trace).run()
+                    flex: V2Rules = V2Rules(), seed: int = 0, trial: int = 0, trace: bool = False,
+                    prismatic_quests: dict[str, Any] | None = None) -> FightResult:
+    return FlexFight2(blue, red, units, rules, flex=flex, seed=seed, trial=trial, trace=trace,
+                      prismatic_quests=prismatic_quests).run()

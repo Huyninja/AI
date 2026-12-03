@@ -107,20 +107,26 @@
    "order_mode": {
     "status": "assumption",
     "value": "sequential",
-    "alternative": "simultaneous_damage: a unit killed at time t still resolves its own attacks, impacts and cast ends at t",
+    "alternative": "simultaneous_damage: every effect due at time t resolves before victory is evaluated: a unit killed at t still resolves its own attacks, impacts and cast ends at t, and periodic damage due at t still lands on a unit that is standing",
     "evidence": "no 19.1 source gives the server order (evidence-2026-12-03 items.event_order)"
    },
    "burn": {
     "status": "assumption",
     "value": "four_complete_ticks",
-    "note": "one tick per second, first at +1 s; reapplication restarts; one burn per target, larger magnitude kept; burn is true damage, absorbed by shields, and grants damage-taken mana like any damage"
+    "note": "one tick per second, first at +1 s; reapplication restarts; one burn per target, larger magnitude kept; burn is true damage, absorbed by shields, and grants damage-taken mana like any damage. A tick takes its source's initiative (as an impact does); ticks keep running after their source dies"
    },
    "durability": {
     "status": "assumption",
     "value": {
      "curve": "linear_missing_hp",
      "sampling": "before_hit",
-     "order": "after armor/MR, before shields"
+     "order": "after armor/MR, before shields",
+     "true_damage": "exempt"
+    },
+    "true_damage": {
+     "status": "assumption",
+     "alternative": "reduced",
+     "note": "the handoff gives a Burn tick of exactly 1% maximum HP (10 on 1,000 HP); no 19.1 record says whether Durability reduces true damage. Strict refuses the combination (durability.true_damage)."
     }
    }
   },
@@ -271,7 +277,7 @@
       "5": "tier5.gift_recipient_selection",
       "7": "tier7.reward_tables"
      },
-     "status": "thresholds 3/5/7 build_transcription; members Annie, Elise, Yunara (Riot); prismatic 10 quest-gated, not modelled"
+     "status": "thresholds 3/5/7 build_transcription; ten natural members (Riot set overview); prismatic 10 needs a completed Prismatic Quest and is refused by name (prismatic.quest_activation)"
     }
    }
   },
@@ -294,7 +300,9 @@
    },
    "unit_gold_ceiling": 17,
    "gold": "cost x 3^(star-1) per fielded copy"
-  }
+  },
+  "assumption_check": null,
+  "assumption_check_note": "null: the profile freezes its global movement and event-order assumptions (guarantee 'frozen_assumptions'); results are fast development replays. An object lists alternative values per profile path; the API replays the fight under every combination and returns outcome 'assumption_dependent' when any combination changes the result (guarantee 'assumption_checked')."
  },
  "profiles": {
   "flex-v2-x-none": {
@@ -397,12 +405,22 @@
    }
   },
   "flex-v2-strict": {
-   "purpose": "flex-v2-experimental values; any missing or inferred field the fight reaches is returned as unsupported",
+   "purpose": "flex-v2-experimental values; any missing or inferred field the fight reaches is returned as unsupported, and the fight is replayed at 0.5 s/hex and under simultaneous damage: a result any of those changes is returned as assumption_dependent",
    "set": {
     "rules.step_seconds.value": 0.3333333333333333,
     "annie.debuffs": true,
     "traits.mode": "catalog",
-    "strict": true
+    "strict": true,
+    "assumption_check": {
+     "rules.step_seconds.value": [
+      0.3333333333333333,
+      0.5
+     ],
+     "rules.order_mode.value": [
+      "sequential",
+      "simultaneous_damage"
+     ]
+    }
    }
   },
   "flex-v2-open": {

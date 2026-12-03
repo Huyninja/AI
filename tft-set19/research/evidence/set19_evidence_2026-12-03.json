@@ -117,9 +117,9 @@
     "riot_19_1": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
     "transcription": "https://tft.ninja/sets/19/traits/ionic-spark"
    },
-   "members": {"value": ["DA_Annie19", "DA_Elise19", "DA_Yunara19"], "status": "riot", "note": "Riot lists Annie, Elise and Yunara. Ids confirmed in research/riot-16.23.1/tft-champion.json (Elise and Yunara cost 1)."},
+   "members": {"value": ["DA_Elise19", "DA_Yunara19", "DA_Annie19", "DA_Lux19", "DA_Briar19", "DA_Tibbers19", "DA_Aurora19", "DA_Jinx19", "DA_Shyvana19", "DA_Gwen19"], "status": "riot", "quote": "Elise, Yunara, Annie, Lux, Briar, Tibbers, Aurora, Jinx, Shyvana, Gwen", "source": "riot_overview, section IONIC SPARK (3|5|7), read 2026-12-03", "note": "Ten natural members. Ids confirmed in research/riot-16.23.1/tft-champion.json (costs 1, 1, 2, 2, 3, 3, 4, 4, 4, 5). Corrected 2026-12-03 after review of PR #10: the first version listed only Annie, Elise and Yunara. Five or seven natural members activate those tiers without emblems. Only Annie and Yunara have combat records here."},
    "breakpoints": {"value": [3, 5, 7], "status": "build_transcription", "counts": "units"},
-   "prismatic": {"value": 10, "status": "build_transcription", "quest_gated": true, "note": "19.1 gates prismatic through a quest; the count/quest interaction is unresolved"},
+   "prismatic": {"value": 10, "status": "build_transcription", "quest_gated": true, "riot_quote": "Prismatic Quest is a rare, trait-specific quest that, when completed, grants the player the prismatic tier of a Trait. You can obtain a Prismatic Quest through Augments.", "note": "Riot's overview lists Ionic Spark as (3|5|7) and does not name its quest. Whether a completed quest needs 10 members, and the prismatic effect, are unresolved; without a completed quest 10 members select tier 7."},
    "member_bonus_hp": {"value": [100, 225, 400], "status": "build_transcription", "unit": "bonus HP per member by tier"},
    "gift_cadence_s": {"value": 4, "status": "build_transcription"},
    "tier_effects": {

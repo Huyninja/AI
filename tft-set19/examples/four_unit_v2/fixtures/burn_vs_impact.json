@@ -1,0 +1,11 @@
+{
+ "name": "burn_vs_impact",
+ "description": "Red Karthus 1★ starts with full mana, so Requiem (440 magic, 314.3 after Taric's 40 MR) lands on blue Taric 1★ (200 HP, no mana, no shield) at t=0.9. A Burn from Taric is already running on Karthus (60 HP) with its next tick due at t=0.9 for 100% of maximum HP, so both lethal effects are due at the same instant. Sequential order resolves one and ends the fight; the simultaneous-damage alternative resolves both and returns a mutual elimination.",
+ "blue": {"name": "blue-taric", "units": [{"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4}]},
+ "red": {"name": "red-karthus", "units": [{"champion": "DA_Karthus19", "star": 1, "row": 1, "col": 4}]},
+ "setup": {
+  "blue:DA_Taric19": {"hp": 200, "mana": 0},
+  "red:DA_Karthus19": {"mana": 50, "hp": 60,
+                       "burn": {"source": "blue:DA_Taric19", "fraction": 1.0, "ticks": 1, "first_tick": 0.9}}
+ }
+}

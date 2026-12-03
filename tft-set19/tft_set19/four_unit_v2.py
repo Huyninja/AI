@@ -2,10 +2,14 @@
 
 Boards use the v1 JSON format (``four_unit``). The API for other callers:
 
-* ``fight(blue, red, seed=..., profile_name=...)`` plays one orientation. ``outcome`` is ``blue``, ``red``,
-  ``draw`` (mutual elimination), ``unresolved`` (timeout or stalemate) or ``unsupported`` (the fight reached an
-  effect the profile cannot resolve; ``unsupported`` then names the entity and field). Invalid boards raise
-  ``BoardError`` before anything runs.
+* ``fight(blue, red, seed=..., profile_name=...)`` plays one orientation and always returns one record with the
+  same keys (``RECORD_KEYS``). ``outcome`` is ``blue``, ``red``, ``draw`` (mutual elimination), ``unresolved``
+  (timeout or stalemate), ``unsupported`` (a legal board reached an effect the profile cannot resolve, at
+  construction or in combat; ``unsupported`` names the entity, field and stage) or ``assumption_dependent`` (a
+  profile with an ``assumption_check`` found that a declared alternative movement speed or event order changes
+  the result; ``profile_outcome`` and ``assumption_check`` give both sides). ``guarantee`` says which kind of label
+  it is: ``frozen_assumptions`` (development replays) or ``assumption_checked``. Malformed boards, boards over a
+  comparison budget (``validate=True``) and unknown profiles raise ``BoardError`` before anything runs.
 * ``comp(doc, profile_name)`` validates a board against the profile's comparison fixture, when it has one, and
   returns its spend, Belt holders, coordinates and active traits.
 * ``paired(a, b, seeds=..., profile_name=...)`` plays every seed in both orientations.
@@ -19,28 +23,72 @@ import argparse
 import copy
 import dataclasses
 import hashlib
+import itertools
 import json
 from functools import cache
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 from .combat import abilities_v2, experimental  # noqa: F401  (register abilities)
 from .combat.board import COLS, ROWS_PER_SIDE, Board, Placement, to_global
 from .combat.data import MissingData, load_rules, load_trait_breakpoints, load_units
 from .combat.flex import TraitEffect
-from .combat.flex2 import FlexFight2, TraitImpl, Unsupported, V2Rules, run_flex2_fight
+from .combat.flex2 import FlexFight2, TraitImpl, Unsupported, V2Rules
 from .combat.sim import NotModeled, UnresolvedRule
 from .four_unit import BELT, BoardError, board_sha256, load_board
 from .lobby import ROOT, item_profile
 
 PROFILES_PATH = ROOT / "combatdata" / "set19_flex_v2.json"
 EXAMPLES = ROOT / "examples" / "four_unit_v2"
-SOURCES = ("tft_set19/combat/flex2.py", "tft_set19/combat/abilities_v2.py", "tft_set19/combat/flex.py",
-           "tft_set19/combat/sim.py", "tft_set19/combat/board.py", "tft_set19/combat/data.py",
-           "tft_set19/four_unit_v2.py")
+DEFAULT_PROFILE = "flex-v2-experimental"
+# Every tft_set19 module a v2 fight loads (the Belt loader lives in lobby.py); tests check this list against a fresh
+# interpreter, so editing any gameplay dependency changes every v2 profile hash.
+SOURCES = ("tft_set19/__init__.py", "tft_set19/combat/__init__.py", "tft_set19/combat/abilities_v2.py",
+           "tft_set19/combat/board.py", "tft_set19/combat/data.py", "tft_set19/combat/experimental.py",
+           "tft_set19/combat/flex.py", "tft_set19/combat/flex2.py", "tft_set19/combat/sim.py", "tft_set19/engine.py",
+           "tft_set19/episode.py", "tft_set19/four_unit.py", "tft_set19/four_unit_v2.py", "tft_set19/holdings.py",
+           "tft_set19/lobby.py", "tft_set19/opponent_policies.py", "tft_set19/quests.py", "tft_set19/ruleset.py",
+           "tft_set19/scenario.py")
 INPUTS = ("combatdata/set19_rules.json", "rulesets/item_profiles_v3.json", "combatdata/set19_traits_v2.json",
           "research/evidence/set19_evidence_2026-12-03.json")
-OUTCOMES = ("blue", "red", "draw", "unresolved", "unsupported")
+OUTCOMES = ("blue", "red", "draw", "unresolved", "unsupported", "assumption_dependent")
+RECORD_KEYS = ("profile", "profile_sha256", "guarantee", "seed", "trial", "blue", "red", "trait_teams",
+               "prismatic_quests", "winner", "outcome", "end_reason", "duration", "unsupported", "profile_outcome",
+               "assumption_check", "survivors", "initiative_draws", "traits", "cone_audit", "units")
+
+
+class ProfileError(BoardError):
+    """A profile sets a value the engine cannot honour."""
+
+
+# Profile path -> (V2Rules field, allowed values or a type). Every value reaches the engine through this table.
+ENGINE_FIELDS: dict[str, tuple[str, Any]] = {
+    "rules.step_seconds.value": ("step_seconds", float),
+    "rules.first_move_delay.value": ("first_move_delay", float),
+    "rules.order_mode.value": ("order_mode", ("sequential", "simultaneous_damage")),
+    "rules.burn.value": ("burn_ticks", ("four_complete_ticks",)),
+    "rules.durability.value.curve": ("durability_curve", ("linear_missing_hp",)),
+    "rules.durability.value.sampling": ("durability_sampling", ("before_hit", "after_hit")),
+    "rules.durability.value.true_damage": ("durability_true_damage", ("exempt", "reduced")),
+    "annie.debuffs": ("annie_debuffs", bool),
+    "annie.cone_geometry": ("cone_geometry", "cone_geometries"),
+    "annie.cone_sample": ("cone_sample", ("resolve", "cast_start")),
+    "traits.mode": ("trait_mode", ("legacy", "catalog")),
+    "traits.unknown_breakpoint_max_units": ("unknown_breakpoint_max_units", int),
+    "strict": ("strict", bool),
+}
+# Values the engine implements in code and cannot vary: a profile may only restate them.
+FIXED_FIELDS: dict[str, Any] = {
+    "rules.dash.value": None,
+    "rules.speed_buffs.value": None,
+    "rules.durability.value.order": "after armor/MR, before shields",
+    "traits.catalog": "combatdata/set19_traits_v2.json",
+}
+# Rule entries that document behaviour implemented in flex.py / flex2.py (prose, not switches).
+DOCUMENTED_RULES = ("occupancy", "targeting", "target_tie", "unreachable_target", "movement",
+                    "attack_timer_while_moving", "spell_range", "waiting", "simultaneous_events", "initiative_stream",
+                    "time_limit")
 
 
 def _lf(path: Path) -> bytes:
@@ -49,6 +97,15 @@ def _lf(path: Path) -> bytes:
 
 def _canon(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+
+
+def _freeze(x: Any) -> Any:
+    """A read-only copy: dicts become mapping proxies and lists tuples, so engine state cannot be edited in place."""
+    if isinstance(x, dict):
+        return MappingProxyType({k: _freeze(v) for k, v in x.items()})
+    if isinstance(x, (list, tuple)):
+        return tuple(_freeze(v) for v in x)
+    return x
 
 
 @cache
@@ -60,22 +117,32 @@ def profile_names() -> list[str]:
     return list(_doc()["profiles"])
 
 
+def _get_path(d: dict[str, Any], path: str) -> Any:
+    for k in path.split("."):
+        d = d[k]
+    return d
+
+
 def _set_path(d: dict[str, Any], path: str, value: Any) -> None:
     keys = path.split(".")
     for k in keys[:-1]:
         if k not in d or not isinstance(d[k], dict):
-            raise BoardError(f"profile path {path!r}: no key {k!r}")
+            raise ProfileError(f"profile path {path!r}: no key {k!r}")
         d = d[k]
     if keys[-1] not in d:
-        raise BoardError(f"profile path {path!r}: no key {keys[-1]!r}")
+        raise ProfileError(f"profile path {path!r}: no key {keys[-1]!r}")
     d[keys[-1]] = value
 
 
-@cache
 def _resolved(name: str) -> dict[str, Any]:
+    return copy.deepcopy(_resolved_cached(name))
+
+
+@cache
+def _resolved_cached(name: str) -> dict[str, Any]:
     doc = _doc()
     if name not in doc["profiles"]:
-        raise BoardError(f"unknown profile {name!r}; known: {', '.join(doc['profiles'])}")
+        raise ProfileError(f"unknown profile {name!r}; known: {', '.join(doc['profiles'])}")
     rec = copy.deepcopy(doc["defaults"])
     for path, value in doc["profiles"][name]["set"].items():
         _set_path(rec, path, value)
@@ -83,28 +150,79 @@ def _resolved(name: str) -> dict[str, Any]:
     return rec
 
 
-def profile(name: str = "flex-v2-experimental") -> dict[str, Any]:
+def guarantee(rec: dict[str, Any]) -> str:
+    return "assumption_checked" if rec.get("assumption_check") else "frozen_assumptions"
+
+
+def profile(name: str = DEFAULT_PROFILE) -> dict[str, Any]:
     """The resolved profile with its hash over the resolved entry, its data files and the engine sources."""
-    rec = copy.deepcopy(_resolved(name))
+    rec = _resolved(name)
     files = list(rec["unit_files"]) + list(INPUTS) + list(SOURCES)
     rec["id"] = name
+    rec["guarantee"] = guarantee(rec)
     rec["input_sha256"] = {f: hashlib.sha256(_lf(ROOT / f)).hexdigest() for f in files}
     rec["sha256"] = hashlib.sha256(_canon({"profile": _resolved(name), "inputs": rec["input_sha256"]})).hexdigest()
     return rec
 
 
 @cache
+def _catalog_doc() -> MappingProxyType:
+    return _freeze(json.loads((ROOT / "combatdata" / "set19_traits_v2.json").read_text(encoding="utf-8")))
+
+
+def _thaw(x: Any) -> Any:
+    if isinstance(x, MappingProxyType):
+        return {k: _thaw(v) for k, v in x.items()}
+    if isinstance(x, tuple):
+        return [_thaw(v) for v in x]
+    return x
+
+
 def catalog() -> dict[str, Any]:
-    return json.loads((ROOT / "combatdata" / "set19_traits_v2.json").read_text(encoding="utf-8"))
+    """A fresh, editable copy of the trait catalog. Editing it never reaches a fight: the engine holds its own
+    read-only copy, fingerprinted by the profile hash."""
+    return _thaw(_catalog_doc())
 
 
 def trait_impls(rec: dict[str, Any]) -> tuple[TraitImpl, ...]:
     out = []
     for tid, e in rec["traits"]["implementations"].items():
-        out.append(TraitImpl(trait_id=tid, kind=e["kind"], tiers=tuple(e.get("tiers", ())), enabled=e.get("enabled", True),
-                             formula=e.get("formula", "additive"),
+        out.append(TraitImpl(trait_id=tid, kind=e["kind"], tiers=_freeze(list(e.get("tiers", ()))),
+                             enabled=e.get("enabled", True), formula=e.get("formula", "additive"),
                              missing=tuple((int(k), v) for k, v in e.get("missing", {}).items())))
     return tuple(out)
+
+
+def _check_value(name: str, rec: dict[str, Any], path: str, value: Any) -> Any:
+    field, allowed = ENGINE_FIELDS[path]
+    if allowed == "cone_geometries":
+        allowed = tuple(rec["cone_geometries"])
+    if isinstance(allowed, tuple):
+        if value not in allowed:
+            raise ProfileError(f"profile {name}: {path} = {value!r}; the engine implements {', '.join(map(str, allowed))}")
+        return value
+    if allowed is bool:
+        if not isinstance(value, bool):
+            raise ProfileError(f"profile {name}: {path} must be true or false")
+        return value
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ProfileError(f"profile {name}: {path} must be a number")
+    return allowed(value)
+
+
+def engine_settings(name: str, rec: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The V2Rules field values a profile selects, each checked against what the engine implements."""
+    rec = _resolved(name) if rec is None else rec
+    for path, want in FIXED_FIELDS.items():
+        if _get_path(rec, path) != want:
+            raise ProfileError(f"profile {name}: {path} = {_get_path(rec, path)!r}; the engine implements only {want!r}")
+    out = {ENGINE_FIELDS[p][0]: _check_value(name, rec, p, _get_path(rec, p)) for p in ENGINE_FIELDS}
+    for path, values in (rec.get("assumption_check") or {}).items():
+        if path not in ENGINE_FIELDS:
+            raise ProfileError(f"profile {name}: assumption_check path {path!r} is not an engine setting")
+        for v in values:
+            _check_value(name, rec, path, v)
+    return out
 
 
 @cache
@@ -117,18 +235,13 @@ def _engine(name: str):
     tr = rec["traits"]
     legacy = tuple(TraitEffect(trait=t, **{k: v for k, v in e.items() if k in (
         "breakpoint", "counts", "recipients", "stat", "amount", "enabled")}) for t, e in tr["legacy_effects"].items())
-    rr = rec["rules"]
-    flex = V2Rules(step_seconds=float(rr["step_seconds"]["value"]), trait_effects=legacy,
-                   unknown_breakpoint_max_units=int(tr["unknown_breakpoint_max_units"]),
-                   breakpoints=load_trait_breakpoints(), first_move_delay=float(rr["first_move_delay"]["value"]),
-                   trait_mode=tr["mode"], catalog=catalog()["traits"], trait_impls=trait_impls(rec),
-                   order_mode=rr["order_mode"]["value"], cone_geometry=rec["annie"]["cone_geometry"],
-                   cone_geometries=rec["cone_geometries"], cone_sample=rec["annie"]["cone_sample"],
-                   annie_debuffs=bool(rec["annie"]["debuffs"]), strict=bool(rec["strict"]))
+    flex = V2Rules(trait_effects=legacy, breakpoints=_freeze(load_trait_breakpoints()),
+                   catalog=_catalog_doc()["traits"], trait_impls=trait_impls(rec),
+                   cone_geometries=_freeze(rec["cone_geometries"]), **engine_settings(name, rec))
     return rec, units, rules, flex
 
 
-def board(doc: dict[str, Any], profile_name: str = "flex-v2-experimental") -> Board:
+def board(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> Board:
     """A Board from a JSON board, checked against the profile's roster, the hex grid and item names."""
     rec, units, _, _ = _engine(profile_name)
     belt = item_profile("belt-v3")
@@ -166,9 +279,11 @@ def unit_gold(b: Board, units: dict) -> int:
     return sum(units[u.champion].cost * 3 ** (u.star - 1) for u in b.units)
 
 
-def comp(doc: dict[str, Any], profile_name: str = "flex-v2-experimental") -> dict[str, Any]:
-    """Validate a board against the profile's comparison fixture (if any) and its trait support; return its
-    accounting. Each violated limit is named. A profile without a fixture accepts any legal formation."""
+def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, Any]:
+    """Validate a board against the profile's comparison fixture (if any); return its accounting. Each violated
+    limit is named in a ``BoardError``. A legal board whose traits need an effect the profile cannot resolve is not
+    an error: ``unsupported`` names it (``None`` when every active trait is supported). A profile without a fixture
+    accepts any legal formation."""
     rec, units, rules, flex = _engine(profile_name)
     fx = rec["comparison_fixture"]
     b = board(doc, profile_name)
@@ -187,13 +302,7 @@ def comp(doc: dict[str, Any], profile_name: str = "flex-v2-experimental") -> dic
             problems.append(f"{len(holders)} Belts; at most {fx['belt']['max_per_board']}")
         if spend > fx["unit_gold_ceiling"]:
             problems.append(f"unit spend {spend} gold exceeds the ceiling {fx['unit_gold_ceiling']}")
-    probe = None
-    try:
-        probe = FlexFight2(b, b, units, rules, flex=flex, seed=0)
-    except Unsupported as exc:
-        problems += [f"{e['entity']} {e['field']}: {e['reason']}" for e in exc.errors if e.get("team") == "blue"]
-    except (NotModeled, UnresolvedRule, MissingData) as exc:
-        problems.append(str(exc))
+    probe, unsupported = _construct(b, b, units, rules, flex, seed=0, trial=0, trace=False, quests=None)
     if problems:
         raise BoardError(f"{doc.get('name', 'board')} is not a legal {profile_name} comp:\n  - " + "\n  - ".join(problems))
     return {"name": b.name, "profile": profile_name, "profile_sha256": rec["sha256"], "sha256": board_sha256(doc),
@@ -204,14 +313,70 @@ def comp(doc: dict[str, Any], profile_name: str = "flex-v2-experimental") -> dic
             "coordinates": {u.slot: {"row": u.row, "col": u.col, "global": list(to_global("blue", u.row, u.col))}
                             for u in b.units},
             "active_traits": [{k: t.get(k) for k in ("trait", "trait_id", "count", "breakpoint", "enabled")}
-                              for t in probe.trait_log if t["team"] == "blue"],
-            "trait_counts": (probe.trait_state.get("blue") or {}).get("counts")}
+                              for t in getattr(probe, "trait_log", []) if t["team"] == "blue"],
+            "trait_counts": (getattr(probe, "trait_state", {}).get("blue") or {}).get("counts"),
+            "unsupported": None if unsupported is None else {
+                **unsupported, "errors": [e for e in unsupported["errors"] if e.get("team") in (None, "blue")]}}
 
 
-def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name: str = "flex-v2-experimental",
+def _unsupported(exc: Exception, stage: str) -> dict[str, Any]:
+    if isinstance(exc, Unsupported):
+        d = exc.to_dict()
+    else:  # an engine refusal without a structured field (e.g. an ability kind that is not implemented)
+        d = {"entity": "engine", "field": type(exc).__name__, "errors": [
+            {"entity": "engine", "field": type(exc).__name__, "reason": str(exc)}]}
+    return {**d, "stage": stage}
+
+
+def _construct(bb: Board, rb: Board, units, rules, flex, *, seed: int, trial: int, trace: bool, quests):
+    """Build a fight; a legal board that needs an unresolvable effect returns ``(partial fight, unsupported)``."""
+    fx = object.__new__(FlexFight2)
+    try:
+        FlexFight2.__init__(fx, bb, rb, units, rules, flex=flex, seed=seed, trial=trial, trace=trace,
+                            prismatic_quests=quests)
+    except (NotModeled, UnresolvedRule, MissingData) as exc:
+        return fx, _unsupported(exc, "construction")
+    return fx, None
+
+
+def _play(bb: Board, rb: Board, units, rules, flex, *, seed: int, trial: int, trace: bool, quests) -> dict[str, Any]:
+    fx, unsupported = _construct(bb, rb, units, rules, flex, seed=seed, trial=trial, trace=trace, quests=quests)
+    res = None
+    if unsupported is None:
+        try:
+            res = fx.run()
+        except (NotModeled, UnresolvedRule, MissingData) as exc:
+            unsupported = _unsupported(exc, "combat")
+    if unsupported is not None:
+        out = {"winner": None, "outcome": "unsupported", "end_reason": "unsupported",
+               "duration": round(getattr(fx, "t", 0.0), 4), "unsupported": unsupported, "survivors": None,
+               "initiative_draws": getattr(fx, "initiative_draws", None), "traits": getattr(fx, "trait_log", None),
+               "cone_audit": getattr(fx, "cone_audit", None), "units": None}
+        if trace:
+            out["trace"] = list(getattr(fx, "trace", None) or [])
+            if unsupported["stage"] == "construction":
+                out["trace"].append({"t": 0.0, "kind": "unsupported", "stage": "construction",
+                                     "errors": unsupported["errors"]})
+        return out
+    outcome = (res.winner if res.winner in ("blue", "red") else
+               "draw" if res.end_reason == "mutual_elimination" else "unresolved")
+    out = {"winner": res.winner, "outcome": outcome, "end_reason": res.end_reason, "duration": res.duration,
+           "unsupported": None, "survivors": res.survivors, "initiative_draws": res.deciding[0]["initiative_draws"],
+           "traits": res.deciding[0]["traits"], "cone_audit": res.deciding[0]["cone_audit"], "units": res.units}
+    if trace:
+        out["trace"] = res.trace
+    return out
+
+
+def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name: str = DEFAULT_PROFILE,
           trial: int = 0, trace: bool = False, trait_teams: tuple[str, ...] | None = None,
-          validate: bool = False) -> dict[str, Any]:
-    """One orientation. ``validate=True`` checks both boards with ``comp`` first."""
+          validate: bool = False, prismatic_quests: dict[str, Any] | None = None) -> dict[str, Any]:
+    """One orientation; always one record with ``RECORD_KEYS`` (plus ``trace`` when requested).
+
+    ``validate=True`` first checks both boards against the comparison fixture (a ``BoardError`` names each
+    violated limit). ``prismatic_quests``: ``{"blue": [trait ids], "red": [...]}`` whose Prismatic Quest is
+    complete. Under a profile with an ``assumption_check`` the fight is replayed under every combination of the
+    listed alternative values; any different result makes the outcome ``assumption_dependent``."""
     rec, units, rules, flex = _engine(profile_name)
     if validate:
         comp(blue, profile_name)
@@ -219,56 +384,75 @@ def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name:
     if trait_teams is not None:
         flex = dataclasses.replace(flex, trait_teams=tuple(trait_teams))
     bb, rb = board(blue, profile_name), board(red, profile_name)
-    out = {"profile": profile_name, "profile_sha256": rec["sha256"], "seed": seed, "trial": trial,
-           "blue": {"name": blue.get("name"), "sha256": board_sha256(blue)},
-           "red": {"name": red.get("name"), "sha256": board_sha256(red)}, "trait_teams": list(flex.trait_teams)}
-    fx = FlexFight2(bb, rb, units, rules, flex=flex, seed=seed, trial=trial, trace=trace)
-    try:
-        res = fx.run()
-    except Unsupported as exc:
-        out.update(winner=None, outcome="unsupported", end_reason="unsupported", duration=round(fx.t, 4),
-                   unsupported=exc.to_dict(), survivors=None, units=None)
-        if trace:
-            out["trace"] = fx.trace
-        return out
-    outcome = (res.winner if res.winner in ("blue", "red") else
-               "draw" if res.end_reason == "mutual_elimination" else "unresolved")
-    out.update(winner=res.winner, outcome=outcome, end_reason=res.end_reason, duration=res.duration,
-               survivors=res.survivors, initiative_draws=res.deciding[0]["initiative_draws"],
-               traits=res.deciding[0]["traits"], cone_audit=res.deciding[0]["cone_audit"], units=res.units)
+    quests = {k: sorted(v) for k, v in (prismatic_quests or {}).items() if v}
+    out: dict[str, Any] = {
+        "profile": profile_name, "profile_sha256": rec["sha256"], "guarantee": rec["guarantee"], "seed": seed,
+        "trial": trial, "blue": {"name": blue.get("name"), "sha256": board_sha256(blue)},
+        "red": {"name": red.get("name"), "sha256": board_sha256(red)}, "trait_teams": list(flex.trait_teams),
+        "prismatic_quests": quests or None, "profile_outcome": None, "assumption_check": None}
+    kw = dict(seed=seed, trial=trial, quests=quests)
+    out.update(_play(bb, rb, units, rules, flex, trace=trace, **kw))
+    check = rec.get("assumption_check")
+    if check and out["outcome"] != "unsupported":
+        paths = list(check)
+        current = {p: getattr(flex, ENGINE_FIELDS[p][0]) for p in paths}
+        variants = []
+        for combo in itertools.product(*(check[p] for p in paths)):
+            changed = {p: v for p, v in zip(paths, combo) if v != current[p]}
+            if not changed:
+                continue
+            alt = dataclasses.replace(flex, **{ENGINE_FIELDS[p][0]: v for p, v in changed.items()})
+            r = _play(bb, rb, units, rules, alt, trace=False, **kw)
+            variants.append({"changed": changed, "outcome": r["outcome"], "end_reason": r["end_reason"],
+                             "duration": r["duration"],
+                             "unsupported": None if r["unsupported"] is None else
+                             {k: r["unsupported"][k] for k in ("entity", "field", "stage")}})
+        differ = [v for v in variants if v["outcome"] != out["outcome"]]
+        single = [v for v in differ if len(v["changed"]) == 1]
+        deciding = sorted({p for v in (single or differ) for p in v["changed"]})
+        out["assumption_check"] = {"paths": paths, "profile_values": current, "variants": variants,
+                                   "deciding_assumptions": deciding}
+        if differ:
+            out["profile_outcome"] = out["outcome"]
+            out["winner"] = None
+            out["outcome"] = "assumption_dependent"
+    ordered = {k: out[k] for k in RECORD_KEYS}
     if trace:
-        out["trace"] = res.trace
-    return out
+        ordered["trace"] = out["trace"]
+    return ordered
 
 
 def safe_fight(blue: dict[str, Any], red: dict[str, Any], **kw: Any) -> dict[str, Any]:
-    """``fight``, but an unsupported trait at construction time is also returned as ``outcome: unsupported``."""
-    try:
-        return fight(blue, red, **kw)
-    except Unsupported as exc:
-        rec = profile(kw.get("profile_name", "flex-v2-experimental"))
-        return {"profile": rec["id"], "profile_sha256": rec["sha256"], "seed": kw.get("seed"), "winner": None,
-                "outcome": "unsupported", "end_reason": "unsupported", "duration": 0.0, "unsupported": exc.to_dict()}
+    """Kept for callers of the first version: identical to ``fight``, which now returns every unsupported case."""
+    return fight(blue, red, **kw)
 
 
-def paired(a: dict[str, Any], b: dict[str, Any], *, seeds, profile_name: str, trait_teams_a: bool | None = None) -> list[dict]:
-    """Every seed in both orientations; ``a_result`` is a's result (win/loss/draw/unresolved/unsupported).
-    ``trait_teams_a``: True applies implemented trait effects to ``a`` only (matched one-sided comparison)."""
+def paired(a: dict[str, Any], b: dict[str, Any], *, seeds, profile_name: str, trait_teams_a: bool | None = None,
+           records: list | None = None) -> list[dict]:
+    """Every seed in both orientations; ``a_result`` is a's result (win/loss/draw/unresolved/unsupported/
+    assumption_dependent). ``trait_teams_a``: True applies implemented trait effects to ``a`` only (matched one-sided
+    comparison). Each row carries the identifying fields of the full record; ``records`` collects the records."""
     rows = []
     for sd in seeds:
         for a_side in ("blue", "red"):
             teams = None if trait_teams_a is None else ((a_side,) if trait_teams_a else ())
-            o = safe_fight(a, b, seed=sd, profile_name=profile_name, trait_teams=teams) if a_side == "blue" else \
-                safe_fight(b, a, seed=sd, profile_name=profile_name, trait_teams=teams)
+            o = fight(a, b, seed=sd, profile_name=profile_name, trait_teams=teams) if a_side == "blue" else \
+                fight(b, a, seed=sd, profile_name=profile_name, trait_teams=teams)
+            if records is not None:
+                records.append({"a_side": a_side, **o})
             res = {"blue": "win" if a_side == "blue" else "loss", "red": "win" if a_side == "red" else "loss"}.get(
                 o["outcome"], o["outcome"])
-            rows.append({"seed": sd, "a_side": a_side, "a_result": res, "end_reason": o["end_reason"],
-                         "duration": o["duration"], **({"unsupported": o["unsupported"]} if "unsupported" in o else {})})
+            rows.append({"seed": sd, "trial": o["trial"], "a_side": a_side, "a_result": res, "outcome": o["outcome"],
+                         "end_reason": o["end_reason"], "duration": o["duration"],
+                         "profile_sha256": o["profile_sha256"], "blue_sha256": o["blue"]["sha256"],
+                         "red_sha256": o["red"]["sha256"], "unsupported": o["unsupported"],
+                         "profile_outcome": o["profile_outcome"],
+                         "deciding_assumptions": (o["assumption_check"] or {}).get("deciding_assumptions")})
     return rows
 
 
 def tally(rows: list[dict]) -> dict[str, dict[str, int]]:
-    keys = ("win", "loss", "draw", "unresolved", "unsupported")
+    keys = ("win", "loss", "draw", "unresolved", "unsupported", "assumption_dependent")
     out = {}
     for side in ("blue", "red"):
         rs = [r["a_result"] for r in rows if r["a_side"] == side]
@@ -284,7 +468,7 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("blue", type=Path)
     f.add_argument("red", type=Path)
     f.add_argument("--seed", type=int, default=0)
-    f.add_argument("--profile", default="flex-v2-experimental")
+    f.add_argument("--profile", default=DEFAULT_PROFILE)
     f.add_argument("--trace", action="store_true")
     f.add_argument("--comp", action="store_true", help="validate both boards against the comparison fixture first")
     sub.add_parser("profiles", help="list profiles with their hashes")
@@ -293,8 +477,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "fight":
         load = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
-        print(json.dumps(safe_fight(load(args.blue), load(args.red), seed=args.seed, profile_name=args.profile,
-                                    trace=args.trace, validate=args.comp), indent=1))
+        print(json.dumps(fight(load(args.blue), load(args.red), seed=args.seed, profile_name=args.profile,
+                               trace=args.trace, validate=args.comp), indent=1))
     elif args.cmd == "profiles":
         for n in profile_names():
             print(n, profile(n)["sha256"])
