@@ -15,7 +15,9 @@ and hash is unchanged. Each correction is a separate switch in ``V2Rules`` so it
   declared alternative: a unit killed at time t still resolves its own attacks, impacts and cast ends at t, and once
   a side is eliminated every resolution already due at t settles in the ordinary order before victory is evaluated.
   "Already due" is fixed when it happens: a unit killed at t keeps only the actions that were eligible at the moment
-  it died (a cast ending at t, an impact landing at t, an attack due at t on a target in range), and once a side is
+  it died (a cast ending at t, an impact landing at t, an attack due at t on a target in range, never during a move
+  in progress), read before death cleanup releases its hex and move lock; a due attack goes to the target it had
+  at that moment and is dropped if that target has died since. Once a side is
   eliminated only the events eligible at that moment settle. An action that becomes possible during settlement (an
   attack unlocked by a cast that ended at t, a new cast) does not start.
 * **Durability and true damage.** ``durability_true_damage="exempt"`` (default) lets true damage such as Burn
@@ -144,6 +146,9 @@ def resolve_traits(units: list[dict[str, Any]], catalog: dict[str, Any], impls: 
         tid = by_name.get(nm)
         mode = catalog[tid]["counts"] if tid else "units"
         counts[nm] = counts.get(nm, 0) + (star if mode == "star_levels" else 1)
+    for tid in prismatic_quests:  # a completed quest is resolved even with no member fielded: what the prismatic
+        if tid in catalog:        # tier does at zero (or any) members is in no record, so it is refused by name
+            counts.setdefault(catalog[tid]["name"], 0)
     out: dict[str, Any] = {"counts": {}, "active": [], "inactive": [], "errors": []}
     for nm, n in sorted(counts.items()):
         tid = by_name.get(nm)
@@ -156,10 +161,11 @@ def resolve_traits(units: list[dict[str, Any]], catalog: dict[str, Any], impls: 
                                       "reason": f"{nm}: a Prismatic Quest is marked complete but no prismatic tier "
                                                 "is recorded"})
             else:
-                out["errors"].append({"entity": tid, "field": "prismatic.quest_activation",
-                                      "reason": f"{nm}: Prismatic Quest complete at {n} units; whether the prismatic "
-                                                f"tier ({prism['count']}) needs the count, and its effect, are in no "
-                                                "record"})
+                why = (f"{nm}: Prismatic Quest complete with no member fielded; what the prismatic tier "
+                       f"({prism['count']}) does at zero members is in no record") if n == 0 else (
+                       f"{nm}: Prismatic Quest complete at {n} units; whether the prismatic tier ({prism['count']}) "
+                       "needs the count, and its effect, are in no record")
+                out["errors"].append({"entity": tid, "field": "prismatic.quest_activation", "reason": why})
             continue
         bps = catalog[tid]["breakpoints"] if tid else None
         if not bps:
@@ -268,6 +274,7 @@ class FlexFight2(FlexFight):
             f.state["move_ready"] = flex.first_move_delay
             f.state["dying_at"] = None
             f.state["due_at_death"] = None
+            f.state["target_at_death"] = None
             f.combat_id = ids[f.uid]
             f.canon = k
         if self.board_state:
@@ -307,6 +314,11 @@ class FlexFight2(FlexFight):
     def check_traits(self) -> None:
         fx: V2Rules = self.flex
         if fx.trait_mode == "legacy":
+            quests = sorted((team, tid) for team, ids in self.prismatic_quests.items() for tid in ids)
+            if quests:  # the v1 resolver has no quest input; a declared quest is refused, never ignored
+                raise Unsupported([{"entity": tid, "field": "prismatic.quest_activation", "team": team,
+                                    "reason": "a completed Prismatic Quest is declared; the legacy trait resolver "
+                                              "has no record of its activation"} for team, tid in quests])
             try:
                 return super().check_traits()
             except Unsupported:
@@ -418,15 +430,18 @@ class FlexFight2(FlexFight):
                 dst.alive = False
                 dst.died_at = self.t
                 simultaneous = self.flex.order_mode == "simultaneous_damage"
-                if not simultaneous:  # a unit killed at t still finishes a cast ending at t under the alternative
+                if simultaneous:  # read what was eligible at the instant of death before any cleanup (a move in
+                    # progress, a cast, the target, impacts in flight); _release below clears the move lock
+                    dst.state["dying_at"] = self.t
+                    dst.state["due_at_death"] = self._due_now(dst)
+                    tgt = dst.target if dst.target is not None and dst.target.alive else None
+                    dst.state["target_at_death"] = tgt
+                else:  # a unit killed at t still finishes a cast ending at t under the alternative
                     dst.casting = False
                 self.log("death", dst, killed_by=src.label, source=what)
                 sim.ABILITIES[src.template.ability_kind].on_kill(self, src, dst)
                 self._release(dst)
                 self.dots = [d for d in self.dots if d["target"] is not dst]
-                if simultaneous:
-                    dst.state["dying_at"] = self.t
-                    dst.state["due_at_death"] = self._due_now(dst)
             return post
         finally:
             self._ctx = prev
@@ -636,7 +651,11 @@ class FlexFight2(FlexFight):
                 if r.cast_time <= EPS:
                     self.finish_cast(f)
             elif kind == "attack":
-                tgt = self.acquire_target(f)
+                if f.alive:
+                    tgt = self.acquire_target(f)
+                else:  # a dying unit's due attack goes to the target it had when it died, or not at all
+                    tgt = f.state.get("target_at_death")
+                    tgt = tgt if tgt is not None and tgt.alive else None
                 if tgt is not None and self.in_range(f, tgt):
                     self._as_living(f, self.attack)
             else:

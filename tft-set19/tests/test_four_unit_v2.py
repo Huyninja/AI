@@ -1022,6 +1022,76 @@ def test_a_unit_killed_while_cast_locked_cannot_start_an_attack_during_settlemen
     assert seen == {True, False}  # both initiatives occur over the 16 seeds
 
 
+def killed_mid_step(seed, swap, moving):
+    """Follow-up 1: mutual_burn; the burned unit v has its first attack due at t = 1/AS and 1 HP; a Burn tick due at
+    t kills it. With ``moving`` it is mid-step at t (arrives t + 0.3), so no attack is eligible when it dies."""
+    fx = fixture("mutual_burn")
+    if swap:
+        fx = C.swap_fixture(fx)
+    f = C.build(fx, "flex-v2-experimental-simultaneous", seed=seed)
+    k, v = f.fighters
+    if swap:
+        k, v = v, k
+    t = 1 / v.attack_speed
+    for u in (k, v):
+        u.mana, u.mana_blocked_until = 0, 99.0
+    v.hp = 1.0
+    f.dots = [d for d in f.dots if d["target"] is v]
+    for d in f.dots:
+        d["next"] = t
+    if moving:
+        dest = next(p for p in ((v.pos[0], v.pos[1] + 1), (v.pos[0], v.pos[1] - 1)) if p not in f.occupied)
+        v.state["moving"] = {"origin": v.pos, "dest": dest, "arrive": t + 0.3}
+        f.occupied[dest] = v
+    return f, f.run(), k, v, t
+
+
+@pytest.mark.parametrize("swap", (False, True))
+def test_a_unit_killed_mid_step_starts_no_attack_but_a_due_attack_still_resolves(swap):
+    """Catches (follow-up 1): deal_damage released the dying unit's hex and move lock before reading what was due,
+    so a unit killed mid-step started an attack at its death instant (draw instead of elimination). Control: the
+    same unit standing still keeps its genuinely due reciprocal attack (mutual elimination)."""
+    seen = set()
+    for seed in range(8):
+        for moving in (True, False):
+            f, res, k, v, t = killed_mid_step(seed, swap, moving)
+            death = ev(res.trace, "death", unit=v.uid)
+            assert death and death[0]["t"] == round(t, 4) and death[0]["source"] == "burn"
+            attacks = ev(res.trace, "attack", unit=v.uid)
+            if moving:
+                assert not attacks and res.winner == k.team and res.end_reason == "elimination"
+            else:
+                assert [e["target_unit"] for e in attacks] == [k.uid]
+                assert res.end_reason == "mutual_elimination"
+        seen.add(f.rank[v.uid] < f.rank[k.uid])
+    assert seen == {True, False}  # both initiative orders
+
+
+@pytest.mark.parametrize("seats", ("back_carry_blue", "back_carry_red"))
+def test_shipped_boards_seed_950061_no_attack_from_a_unit_killed_mid_step(seats):
+    """Catches (follow-up 1): eight_back_carry (blue) vs six_front_wall (red), seed 950061: blue Yunara_1 started a
+    step at 15.6619 (due 15.9952), Requiem killed her at 15.9 (event 784) and she then attacked (786) for 38.462 +
+    7.585 orb damage. No unit attacks or casts after its death while a step it started is unfinished."""
+    X, Y = FB.load("eight_back_carry"), FB.load("six_front_wall")
+    b, r = (X, Y) if seats == "back_carry_blue" else (Y, X)
+    o = V.fight(b, r, seed=950061, profile_name="flex-v2-experimental-simultaneous", trace=True)
+    moving, dead = {}, {}
+    for e in o["trace"]:
+        u = e.get("unit")
+        if e["kind"] == "move_start":
+            moving[u] = e["arrive"]
+        elif e["kind"] == "move" and u in moving:
+            moving.pop(u)
+        elif e["kind"] == "death":
+            dead[u] = moving.get(u)
+        elif e["kind"] in ("attack", "cast_start") and u in dead:
+            assert dead[u] is None, (u, e)
+    if seats == "back_carry_blue":
+        assert not ev(o["trace"], "attack", unit="blue:Yunara_1", t=15.9)
+        assert ev(o["trace"], "death", unit="blue:Yunara_1")[0]["t"] == 15.9
+        assert (o["outcome"], o["duration"]) == ("blue", 30.2286)
+
+
 def test_genuine_same_instant_lethals_still_settle_as_draws():
     """Catches: the due-at-death rule dropping a reciprocal lethal that was eligible when its unit died."""
     for name in ("mutual_lethal", "mutual_burn", "burn_vs_impact"):
@@ -1130,6 +1200,51 @@ def test_completed_prismatic_quests_have_a_full_board_route():
     for bad in ({"blue": ["DA_NotATrait"]}, {"green": ["DA_IonicSpark19"]}, {"blue": "DA_IonicSpark19"}):
         with pytest.raises(F1.BoardError):
             FB.fight(A, B, seed=950000, prismatic_quests=bad)
+
+
+def _solo(champion):
+    return {"name": f"solo {champion}", "level": 1, "units": [{"champion": champion, "star": 1, "row": 1, "col": 4}]}
+
+
+@pytest.mark.parametrize("profile_name", (BOARD, FB.CHECKED, EXP, "flex-v2-x-none"))
+def test_a_completed_quest_is_refused_with_zero_one_or_opposite_seat_members(profile_name):
+    """Catches (follow-up 2): a lone 1-star Taric vs a lone 1-star Karthus (level 1, r1c4), seed 950000, with blue's
+    Ionic Spark quest complete returned blue at 16.9231 with unsupported=None: resolve_traits only visited traits
+    on the board. Zero-member semantics are in no record, so the quest is refused by name; no quest, no change."""
+    T, K, A = _solo("DA_Taric19"), _solo("DA_Karthus19"), _solo("DA_Annie19")  # Annie is an Ionic Spark member
+    plain = V.fight(T, K, seed=950000, profile_name=profile_name)
+    assert plain["unsupported"] is None and plain["prismatic_quests"] is None
+    if profile_name in (BOARD, FB.CHECKED):
+        assert (plain["outcome"], plain["duration"]) == ("blue", 16.9231)
+    cases = {"zero members": (T, K, "blue"), "zero, red seat": (K, T, "red"), "one member": (A, K, "blue"),
+             "member on the opposite seat": (T, A, "blue")}
+    for why, (b, r, side) in cases.items():
+        q = {side: ["DA_IonicSpark19"]}
+        o = V.fight(b, r, seed=950000, profile_name=profile_name, prismatic_quests=q)
+        assert o["outcome"] == "unsupported" and o["prismatic_quests"] == q, why
+        u = o["unsupported"]
+        assert (u["entity"], u["field"], u["errors"][0]["team"]) == ("DA_IonicSpark19", "prismatic.quest_activation",
+                                                                      side), why
+        assert o["duration"] == 0.0 and o["winner"] is None, why
+        if "member" in why and profile_name != "flex-v2-x-none":
+            assert ("no member fielded" in u["errors"][0]["reason"]) == (why != "one member"), why
+
+
+def test_a_zero_member_quest_is_refused_by_both_command_lines(tmp_path):
+    import subprocess
+    import sys
+    t, k = tmp_path / "taric.json", tmp_path / "karthus.json"
+    t.write_text(json.dumps(_solo("DA_Taric19")))
+    k.write_text(json.dumps(_solo("DA_Karthus19")))
+    for mod, extra in (("tft_set19.full_board", []), ("tft_set19.four_unit_v2", ["--profile", BOARD])):
+        for quest in (["--quest", "blue:DA_IonicSpark19"], []):
+            r = subprocess.run([sys.executable, "-m", mod, "fight", str(t), str(k), "--seed", "950000", *extra, *quest],
+                               cwd=ROOT, capture_output=True, text=True, check=True)
+            o = json.loads(r.stdout[:r.stdout.rindex("}") + 1]) if mod.endswith("full_board") else json.loads(r.stdout)
+            if quest:
+                assert o["unsupported"]["field"] == "prismatic.quest_activation", mod
+            else:
+                assert (o["outcome"], o["duration"], o["unsupported"]) == ("blue", 16.9231, None), mod
 
 
 # ---- D: labels describe the executed inputs ------------------------------------------------------------
