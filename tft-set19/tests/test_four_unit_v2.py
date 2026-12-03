@@ -1266,3 +1266,58 @@ def test_every_public_operation_reads_one_snapshot():
         V.reload()
         assert V._snapshot() is snap and V.profile(EXP)["sha256"] == V.profile(EXP)["sha256"]
     assert V._snapshot() is not snap and V._snapshot()["identity"] == snap["identity"]
+
+
+# ---- milestone 2, checkpoint 2: eight units ------------------------------------------------------------
+
+def test_eight_unit_boards_are_legal_and_budget_matched():
+    """The checkpoint-2 matchup: two level-8 boards of eight units at the same level, unit-gold ceiling, star counts
+    and Belt allowance; the 23-vs-13-gold checkpoint-1 pair is not budget-matched and stays a replay benchmark."""
+    X, Y = (FB.load(n) for n in FB.EIGHT)
+    acc = FB.matched_budget([X, Y])
+    assert all(a["level"] == 8 and a["unit_gold"] == 20 and a["belts"] == 2 for a in acc.values())
+    for d in (X, Y):
+        assert len(d["units"]) == 8 and V.check_legal(d, BOARD)
+        assert V.comp(d, BOARD)["unsupported"] is None
+    assert {u["champion"] for u in X["units"]} == {u["champion"] for u in Y["units"]}  # same six champions
+    with pytest.raises(F1.BoardError, match="not budget-matched"):
+        FB.matched_budget([FB.load(n) for n in FB.FORMATIONS])
+
+
+def test_eight_unit_fights_complete_and_replay_the_published_digest():
+    pub = json.loads((FB.OUT / "results.json").read_text())["eight"]
+    X, Y = (FB.load(n) for n in FB.EIGHT)
+    o = FB.fight(X, Y, seed=FB.SEEDS[0], trace=True)
+    assert o["outcome"] in ("blue", "red") and FB.digest(o) == pub["replay"]["digest"]
+    for p, res in pub["counts"].items():
+        for k, c in res.items():
+            assert c == {"fights": 64, "completed": 64, "refused": 0}, (p, k)
+            assert sum(pub["tallies"][p][k].values()) == 64
+
+
+def test_eight_distinct_champions_are_refused_by_name_on_every_path():
+    """Catches: a Set 19 champion without a combat record crashing, being silently dropped or refused with a
+    different first blocker depending on seat or unit order."""
+    D, X = FB.load(FB.DISTINCT), FB.load(FB.EIGHT[0])
+    assert len({u["champion"] for u in D["units"]}) == 8 and V.check_legal(D, BOARD)
+    recs = [FB.fight(D, X, seed=950000, trace=True), FB.fight(X, D, seed=950000),
+            FB.fight(dict(D, units=list(reversed(D["units"]))), X, seed=950000),
+            V.fight(D, X, seed=950000, profile_name=FB.CHECKED)]
+    for r in recs:
+        u = r["unsupported"]
+        assert r["outcome"] == "unsupported" and u["stage"] == "roster" and r["duration"] == 0.0
+        assert (u["entity"], u["field"]) == ("DA_Elise19", "combat_record")
+        assert [(e["entity"], e["field"]) for e in u["errors"]][:2] == [("DA_Elise19", "combat_record"),
+                                                                      ("DA_Syndra19", "ability.bounce_target")]
+    assert ev(recs[0]["trace"], "unsupported", stage="roster")
+    rows = V.paired(D, X, seeds=[950000], profile_name=BOARD)
+    assert [r["a_result"] for r in rows] == ["unsupported", "unsupported"]
+    assert V.comp(D, BOARD)["unsupported"]["entity"] == "DA_Elise19"
+    bad = copy.deepcopy(D)
+    bad["units"][2]["champion"] = "DA_NotAChampion19"
+    with pytest.raises(F1.BoardError, match="DA_NotAChampion19"):
+        FB.fight(bad, X, seed=950000)
+    four = copy.deepcopy(F1.load_board("taric_front"))
+    four["units"][0]["champion"] = "DA_Elise19"
+    with pytest.raises(F1.BoardError, match="not in profile"):
+        V.fight(four, four, seed=0)

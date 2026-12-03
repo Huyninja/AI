@@ -32,6 +32,13 @@ BOARDS = OUT / "boards"
 FORMATIONS = ("six_front_wall", "seven_corner_stack")
 UNSUPPORTED_BOARD = "kda_three"
 SEEDS = tuple(range(950000, 950064))
+# Checkpoint 2: the largest executable matchup under bundled evidence, compared at a matched budget.
+EIGHT = ("eight_front_anchor", "eight_back_carry")
+DISTINCT = "eight_distinct"
+BUDGET = {"level": 8, "unit_gold_ceiling": 20, "stars": {"1": 6, "2": 2, "3": 0}, "belts": 2,
+          "note": "matched budget for comp ranking: the same player level, unit-gold ceiling, star counts and item "
+                  "allowance (Giant's Belt is the only modelled item). The six_front_wall (23 gold, level 6) vs "
+                  "seven_corner_stack (13 gold, level 7) matchup is not budget-matched and stays a replay benchmark."}
 
 
 def load(name: str) -> dict[str, Any]:
@@ -64,6 +71,64 @@ def parse_quests(items: list[str] | None) -> dict[str, list[str]] | None:
     return out
 
 
+def budget_of(doc: dict[str, Any], profile_name: str = PROFILE) -> dict[str, Any]:
+    c = V.comp(doc, profile_name)
+    stars = {str(k): sum(u.get("star") == k for u in doc["units"]) for k in (1, 2, 3)}
+    return {"level": c["level"], "unit_gold": c["unit_gold"], "stars": stars, "belts": len(c["belt_holders"])}
+
+
+def matched_budget(docs: list[dict[str, Any]], budget: dict[str, Any] = BUDGET) -> dict[str, dict[str, Any]]:
+    """Each board's accounting; a ``BoardError`` names every board that breaks the shared budget."""
+    acc = {d["name"]: budget_of(d) for d in docs}
+    problems = []
+    for n, a in acc.items():
+        if a["level"] != budget["level"]:
+            problems.append(f"{n}: level {a['level']}, budget level {budget['level']}")
+        if a["unit_gold"] > budget["unit_gold_ceiling"]:
+            problems.append(f"{n}: {a['unit_gold']} unit gold over the {budget['unit_gold_ceiling']} ceiling")
+        if a["stars"] != budget["stars"]:
+            problems.append(f"{n}: stars {a['stars']}, budget {budget['stars']}")
+        if a["belts"] > budget["belts"]:
+            problems.append(f"{n}: {a['belts']} Belts, at most {budget['belts']}")
+    if problems:
+        raise BoardError("boards are not budget-matched:\n  - " + "\n  - ".join(problems))
+    return acc
+
+
+def mechanics_sources(names: tuple[str, ...], profile_name: str = PROFILE) -> list[dict[str, Any]]:
+    """File, field and evidence status of every value a fight between these boards reads: each fielded champion's
+    stats, role and ability, the active trait tiers, the item, and the profile's movement and order rules."""
+    rec, units, rules, flex = V.fight_inputs(profile_name)
+    snap = V._snapshot()
+    by_file = {f: snap["units"][f] for f in rec["unit_files"]}
+    raw = {f: json.loads((V.ROOT / f).read_text(encoding="utf-8"))["units"] for f in rec["unit_files"]}
+    champs = sorted({u["champion"] for n in names for u in load(n)["units"]})
+    rows = []
+    for c in champs:
+        f = [f for f in rec["unit_files"] if c in by_file[f]][-1]  # the overlay wins, as in the engine
+        r = raw[f][c]
+        for k, v in r["stats"].items():
+            rows.append({"mechanic": f"{c} {k}", "file": f, "field": f"units.{c}.stats.{k}", "status": v["status"]})
+        rows.append({"mechanic": f"{c} role", "file": f, "field": f"units.{c}.role", "status": r["role"]["status"]})
+        ab = r["ability"]
+        rows.append({"mechanic": f"{c} ability {ab['name']} ({ab['kind']})", "file": f, "field": f"units.{c}.ability",
+                     "status": ab.get("status", "see fields")})
+    for t in sorted({(x["trait_id"], x["breakpoint"]) for n in names for x in V.comp(load(n), profile_name)["active_traits"]}):
+        impl = rec["traits"]["implementations"][t[0]]
+        rows.append({"mechanic": f"{t[0]} tier {t[1]}", "file": "combatdata/set19_flex_v2.json",
+                     "field": f"traits.implementations.{t[0]}.tiers", "status": impl["status"]})
+    rows.append({"mechanic": "Giant's Belt +HP", "file": "rulesets/item_profiles_v3.json",
+                 "field": "profiles.belt-v3.bonus.hp", "status": snap["belt"].get("status", "item profile")})
+    for k in ("step_seconds", "first_move_delay", "order_mode", "unit_identity", "durability"):
+        rows.append({"mechanic": f"rules.{k}", "file": "combatdata/set19_flex_v2.json", "field": f"rules.{k}.value",
+                     "status": rec["rules"][k]["status"]})
+    for k, st in sorted(rules.statuses.items()):
+        rows.append({"mechanic": k, "file": "combatdata/set19_rules.json", "field": f"rules.{k}", "status": st})
+    rows.append({"mechanic": "level cap and three-of-a-kind combine", "file": "combatdata/set19_flex_v2.json",
+                 "field": f"profiles.{profile_name}.set.board_legality", "status": rec["board_legality"]["status"]})
+    return [{k: (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)) for k, v in r.items()} for r in rows]
+
+
 def _row(o: dict[str, Any], traced: dict[str, Any]) -> dict[str, Any]:
     return {"seed": o["seed"], "outcome": o["outcome"], "end_reason": o["end_reason"], "duration": o["duration"],
             "survivors": None if o["survivors"] is None else len(o["survivors"]),
@@ -71,6 +136,12 @@ def _row(o: dict[str, Any], traced: dict[str, Any]) -> dict[str, Any]:
             "sensitivity": (o["assumption_check"] or {}).get("sensitivity"),
             "unsupported": None if o["unsupported"] is None else o["unsupported"]["field"],
             "digest": digest(traced)}
+
+
+def _counts(rows: list[dict[str, Any]]) -> dict[str, int]:
+    """Completed fights (any resolved outcome, assumption-dependent included) and refusals, kept apart."""
+    refused = sum(r["outcome"] == "unsupported" for r in rows)
+    return {"fights": len(rows), "completed": len(rows) - refused, "refused": refused}
 
 
 def matchup(blue: str, red: str, profile_name: str, seeds=SEEDS) -> list[dict[str, Any]]:
@@ -129,7 +200,34 @@ def collect() -> dict[str, Any]:
     except BoardError as exc:
         rejected = str(exc).split("\n")[-1].strip(" -")
     kda = fight(load(UNSUPPORTED_BOARD), load(A), seed=SEEDS[0])
-    return {"schema": "tft-full-board-m2/v1", "profile": PROFILE, "profile_sha256": V.profile(PROFILE)["sha256"],
+    return {**_collect_first(boards, results, first, again, rejected, kda), "eight": collect_eight()}
+
+
+def collect_eight() -> dict[str, Any]:
+    X, Y = EIGHT
+    acc = matched_budget([load(X), load(Y)])
+    boards = {n: V.comp(load(n), PROFILE) for n in (X, Y, DISTINCT)}
+    pairs = {"X_blue": (X, Y), "Y_blue": (Y, X), "X_mirror": (X, X), "Y_mirror": (Y, Y)}
+    results = {p: {k: matchup(x, y, p) for k, (x, y) in pairs.items()} for p in (PROFILE, CHECKED)}
+    first = fight(load(X), load(Y), seed=SEEDS[0], trace=True)
+    refusal = fight(load(DISTINCT), load(X), seed=SEEDS[0])
+    nxt = [{"entity": e["entity"], "field": e["field"], "why": e["reason"]} for e in refusal["unsupported"]["errors"]]
+    return {"budget": BUDGET, "accounting": acc, "boards": boards, "board_sha256": {n: b["sha256"] for n, b in boards.items()},
+            "results": results,
+            "tallies": {p: {k: _tally(rows) for k, rows in r.items()} for p, r in results.items()},
+            "counts": {p: {k: _counts(rows) for k, rows in r.items()} for p, r in results.items()},
+            "replay": {"seed": SEEDS[0], "digest": digest(first), "outcome": first["outcome"],
+                       "duration": first["duration"], "mechanics": _mechanics(first)},
+            "distinct_refusal": {k: refusal[k] for k in ("outcome", "end_reason", "unsupported", "blue", "red", "seed",
+                                                         "profile_sha256")},
+            "distinct_counts": _counts([refusal]),
+            "next_missing_evidence": nxt,
+            "mechanics_sources": mechanics_sources(EIGHT)}
+
+
+def _collect_first(boards, results, first, again, rejected, kda) -> dict[str, Any]:
+    A, B = FORMATIONS
+    return {"schema": "tft-full-board-m2/v2", "profile": PROFILE, "profile_sha256": V.profile(PROFILE)["sha256"],
             "checked_profile": CHECKED, "checked_profile_sha256": V.profile(CHECKED)["sha256"],
             "seeds": [SEEDS[0], SEEDS[-1]], "boards": boards,
             "board_sha256": {n: b["sha256"] for n, b in boards.items()},
@@ -187,7 +285,56 @@ def render(d: dict[str, Any]) -> str:
         st = a["status"] if isinstance(a["status"], str) else json.dumps(a["status"], ensure_ascii=False)
         L.append(f"| `{a['rule']}` | {st.replace('|', '/')} |")
     L.append("")
-    return "\n".join(L)
+    return "\n".join(L + render_eight(d["eight"]))
+
+
+def render_eight(e: dict[str, Any]) -> list[str]:
+    X, Y = EIGHT
+    b = e["budget"]
+    L = ["## Checkpoint 2: eight units at a matched budget", "",
+         f"Budget: level {b['level']}, at most {b['unit_gold_ceiling']} unit gold, stars {_j(b['stars'])}, at most "
+         f"{b['belts']} Giant's Belts. {b['note']}", "",
+         "| Board | Level | Units | Distinct | Unit gold | Stars | Belts | Active traits | Refusal | sha256 |",
+         "|---|---:|---:|---:|---:|---|---:|---|---|---|"]
+    for n, c in e["boards"].items():
+        a = e["accounting"].get(n) or budget_of(load(n))
+        distinct = len({u["champion"] for u in load(n)["units"]})
+        traits = ", ".join(f"{t['trait']} {t['breakpoint']}" for t in c["active_traits"]) or "none"
+        ref = f"`{c['unsupported']['entity']} {c['unsupported']['field']}`" if c["unsupported"] else "-"
+        L.append(f"| {n} | {a['level']} | {len(c['coordinates'])} | {distinct} | {a['unit_gold']} | {_j(a['stars'])} | "
+                 f"{a['belts']} | {traits} | {ref} | `{c['sha256'][:16]}…` |")
+    names = {"X_blue": f"{X} (blue) vs {Y}", "Y_blue": f"{Y} (blue) vs {X}", "X_mirror": f"{X} mirror",
+             "Y_mirror": f"{Y} mirror"}
+    L += ["", "| Profile | Matchup | Completed | Refused | Outcomes (64 seeds) | Mean duration | Sensitivity |",
+          "|---|---|---:|---:|---|---:|---|"]
+    for p, res in e["results"].items():
+        for k, rows in res.items():
+            sens: dict[str, int] = {}
+            for r in rows:
+                if r["sensitivity"]:
+                    sens[r["sensitivity"]] = sens.get(r["sensitivity"], 0) + 1
+            c = e["counts"][p][k]
+            mean = round(sum(r["duration"] for r in rows) / len(rows), 2)
+            L.append(f"| `{p}` | {names[k]} | {c['completed']} | {c['refused']} | {_j(e['tallies'][p][k])} | {mean} | "
+                     f"{_j(sens) if sens else '-'} |")
+    rp = e["replay"]
+    L += ["", f"Replay: seed {rp['seed']}, {X} (blue) vs {Y}: {rp['outcome']} at {rp['duration']} s, digest "
+          f"`{rp['digest']}`; {rp['mechanics']['events']} events, {rp['mechanics']['deaths']} deaths, damage sources "
+          f"{_j(rp['mechanics']['damage_sources'])}.", "",
+          f"### Eight distinct champions: refused ({e['distinct_counts']['refused']} refusal, "
+          f"{e['distinct_counts']['completed']} completed)", "",
+          f"`{DISTINCT}` (level 8) against {X}: `{e['distinct_refusal']['outcome']}` at stage "
+          f"`{e['distinct_refusal']['unsupported']['stage']}`; first blocker "
+          f"`{e['distinct_refusal']['unsupported']['entity']} {e['distinct_refusal']['unsupported']['field']}`.", "",
+          "| Next missing evidence | Field | Why |", "|---|---|---|"]
+    for m in e["next_missing_evidence"]:
+        L.append(f"| `{m['entity']}` | `{m['field']}` | {m['why'].replace('|', '/')} |")
+    L += ["", "### Where each mechanic of the eight-unit fight comes from", "", "| Mechanic | File | Field | Status |",
+          "|---|---|---|---|"]
+    for m in e["mechanics_sources"]:
+        L.append(f"| {m['mechanic']} | `{m['file']}` | `{m['field']}` | {m['status'].replace('|', '/')} |")
+    L.append("")
+    return L
 
 
 @V.operation

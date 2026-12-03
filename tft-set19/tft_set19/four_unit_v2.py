@@ -4,12 +4,15 @@ Boards use the v1 JSON format (``four_unit``). The API for other callers:
 
 * ``fight(blue, red, seed=..., profile_name=...)`` plays one orientation and always returns one record with the
   same keys (``RECORD_KEYS``). ``outcome`` is ``blue``, ``red``, ``draw`` (mutual elimination), ``unresolved``
-  (timeout or stalemate), ``unsupported`` (a legal board reached an effect the profile cannot resolve, at
-  construction or in combat; ``unsupported`` names the entity, field and stage) or ``assumption_dependent`` (a
+  (timeout or stalemate), ``unsupported`` (a legal board fields a Set 19 champion the profile cannot fight (stage
+  ``roster``) or reached an effect the profile cannot resolve (``construction`` or ``combat``); ``unsupported``
+  names the entity, field and stage) or ``assumption_dependent`` (a
   profile with an ``assumption_check`` found that a declared alternative movement speed or event order changes
   the result; ``profile_outcome`` and ``assumption_check`` give both sides). ``guarantee`` says which kind of label
   it is: ``frozen_assumptions`` (development replays) or ``assumption_checked``. Malformed boards, boards over a
-  comparison budget (``validate=True``) and unknown profiles raise ``BoardError`` before anything runs.
+  comparison budget (``validate=True``), boards that break a profile's mandatory ``board_legality`` and unknown
+  profiles raise ``BoardError`` before anything runs. Units are identified by board state (``combat_id``), so the order
+  of a board's ``units`` and its slot labels never change a fight under a ``board_state`` profile.
   ``OUTCOMES`` lists all six outcome classes.
 * ``comp(doc, profile_name)`` validates a board against the profile's comparison fixture, when it has one, and
   returns its spend, Belt holders, coordinates and active traits.
@@ -19,8 +22,9 @@ Boards use the v1 JSON format (``four_unit``). The API for other callers:
 
 Every public record is detached JSON-native data: ``json.loads(json.dumps(r)) == r``, and editing it never reaches
 a later fight. Fights use one input snapshot pinned per process (``profile()`` reports its hash, ``stale_inputs()``
-lists files edited on disk since, ``reload()`` pins a new snapshot with a new hash), and every fight gets private
-copies of the mutable rules and unit templates (``fight_inputs``).
+lists files edited on disk since, ``reload()`` pins a new snapshot of changed data with a new hash and refuses
+changed engine sources, which need a fresh interpreter). Every public operation reads one snapshot (``pinned()``),
+and every fight gets private copies of the mutable rules and unit templates (``fight_inputs``).
 
 ``python -m tft_set19.four_unit_v2 corrections`` writes the paired correction replays to ``examples/four_unit_v2/``.
 """
@@ -45,7 +49,7 @@ from .combat import abilities_v2, experimental  # noqa: F401  (register abilitie
 from .combat.board import COLS, ROWS_PER_SIDE, Board, Placement, to_global
 from .combat.data import MissingData, load_rules, load_trait_breakpoints, load_units
 from .combat.flex import TraitEffect
-from .combat.flex2 import FlexFight2, TraitImpl, Unsupported, V2Rules
+from .combat.flex2 import FlexFight2, TraitImpl, Unsupported, V2Rules, canonical_key, resolve_traits
 from .combat.sim import NotModeled, UnresolvedRule
 from .four_unit import BELT, BoardError, board_sha256, load_board
 from .lobby import ROOT, item_profile
@@ -61,7 +65,9 @@ SOURCES = ("tft_set19/__init__.py", "tft_set19/combat/__init__.py", "tft_set19/c
            "tft_set19/episode.py", "tft_set19/four_unit.py", "tft_set19/four_unit_v2.py", "tft_set19/holdings.py",
            "tft_set19/lobby.py", "tft_set19/opponent_policies.py", "tft_set19/quests.py", "tft_set19/ruleset.py",
            "tft_set19/scenario.py")
+DDRAGON_CHAMPIONS = "research/riot-16.23.1/tft-champion.json"
 INPUTS = ("combatdata/set19_rules.json", "rulesets/item_profiles_v3.json", "combatdata/set19_traits_v2.json",
+          DDRAGON_CHAMPIONS,
           "research/evidence/set19_evidence_2026-12-03.json")
 OUTCOMES = ("blue", "red", "draw", "unresolved", "unsupported", "assumption_dependent")
 RECORD_KEYS = ("profile", "profile_sha256", "guarantee", "seed", "trial", "blue", "red", "trait_teams",
@@ -168,13 +174,15 @@ def _load_snapshot() -> dict[str, Any]:
         units = {f: load_units(ROOT / f) for f in unit_files}
         rules = {tp: load_rules().with_timing_profile(tp) for tp in sorted({r["timing_profile"] for r in resolved.values()})}
         belt = _freeze(item_profile("belt-v3"))
+        dd = json.loads((ROOT / DDRAGON_CHAMPIONS).read_text(encoding="utf-8"))["data"]
+        ddragon = _freeze({k: {"name": v["name"], "cost": v["cost"]} for k, v in dd.items()})
         cat = _freeze(json.loads((ROOT / "combatdata" / "set19_traits_v2.json").read_text(encoding="utf-8")))
         bps = _freeze(load_trait_breakpoints())
         if {f: _sha(ROOT / f) for f in data} == {f: before[f] for f in data} and _lf(PROFILES_PATH) == doc_bytes:
             doc_sha = hashlib.sha256(doc_bytes).hexdigest()
             files_map = {f: before[f] for f in files}
             return {"doc": doc, "doc_sha256": doc_sha, "resolved": resolved, "files": files_map, "units": units,
-                    "rules": rules, "belt": belt, "catalog": cat, "breakpoints": bps, "engines": {},
+                    "rules": rules, "belt": belt, "catalog": cat, "breakpoints": bps, "engines": {}, "ddragon": ddragon,
                     "identity": hashlib.sha256(_canon({"doc": doc_sha, "files": files_map})).hexdigest()}
     raise InputsChanged("input files kept changing while the v2 snapshot was loading")
 
@@ -407,7 +415,10 @@ def board(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> Board:
             continue
         champ, star, row, col = u.get("champion"), u.get("star"), u.get("row"), u.get("col")
         slot = u.get("slot", champ)
-        if not isinstance(champ, str) or champ not in rec["roster"]:
+        if isinstance(champ, str) and champ not in rec["roster"] and rec.get("board_legality") is not None \
+                and champ in _snapshot()["ddragon"]:
+            pass  # a Set 19 champion with no fieldable record: legal on the board, refused by name when fought
+        elif not isinstance(champ, str) or champ not in rec["roster"]:
             problems.append(f"{where}: {champ!r} is not in profile {profile_name} (roster {', '.join(rec['roster'])})")
             continue
         if not isinstance(slot, str):
@@ -436,6 +447,45 @@ def board(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> Board:
     return Board(doc.get("name", "board"), placements)
 
 
+def roster_refusal(sides: list[tuple[str, Board]], rec: dict[str, Any], units: dict, flex: V2Rules,
+                   quests: dict[str, list[str]] | None = None) -> dict[str, Any] | None:
+    """The structured refusal for boards that field a Set 19 champion the profile cannot fight (``None`` when every
+    unit is fieldable). Errors list each such unit (``combat_record`` when no bundled 19.1 record has its stats and
+    ability; the profile's named field for an excluded unit), then the trait tiers those units would activate as far
+    as membership is recorded (unit records, or a trait's Riot-listed ``members_known``). Errors are ordered by side
+    and board state, so the first error is the same however the board is written."""
+    dd, excluded, fields = _snapshot()["ddragon"], rec.get("excluded") or {}, rec.get("excluded_fields") or {}
+    files = ", ".join(rec["unit_files"])
+    errors, trait_errors = [], []
+    for team, b in sides:
+        gaps = sorted((u for u in b.units if u.champion not in rec["roster"]), key=canonical_key)
+        for u in gaps:
+            if u.champion in excluded:
+                errors.append({"entity": u.champion, "field": fields.get(u.champion, "excluded"), "team": team,
+                               "reason": f"{dd[u.champion]['name']}: {excluded[u.champion]}"})
+            else:
+                errors.append({"entity": u.champion, "field": "combat_record", "team": team,
+                               "reason": f"{dd[u.champion]['name']} ({dd[u.champion]['cost']}-cost in Data Dragon): no "
+                                         "bundled 19.1 stats, role, ability or trait list; the unit records "
+                                         f"({files}) cover only {', '.join(sorted(rec['roster']))} (fieldable)"
+                                         f"{' and ' + ', '.join(sorted(excluded)) + ' (excluded)' if excluded else ''}"})
+        if gaps:
+            members = []
+            for u in b.units:
+                if u.champion in units:
+                    traits = list(units[u.champion].traits)
+                else:
+                    traits = [e["name"] for e in flex.catalog.values() if u.champion in (e.get("members_known") or ())]
+                members.append({"uid": u.slot, "champion": u.champion, "star": u.star, "traits": traits})
+            res = resolve_traits(members, flex.catalog, {i.trait_id: i for i in flex.trait_impls},
+                                 flex.unknown_breakpoint_max_units, frozenset((quests or {}).get(team, ())))
+            trait_errors += [{**e, "team": team, "membership": "recorded members only"} for e in res["errors"]]
+    if not errors:
+        return None
+    errors += trait_errors
+    return {"entity": errors[0]["entity"], "field": errors[0]["field"], "errors": errors, "stage": "roster"}
+
+
 def unit_gold(b: Board, units: dict) -> int:
     return sum(units[u.champion].cost * 3 ** (u.star - 1) for u in b.units)
 
@@ -450,7 +500,9 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
     fx = rec["comparison_fixture"]
     b = board(doc, profile_name)
     problems = []
-    spend = unit_gold(b, units)
+    dd = _snapshot()["ddragon"]
+    spend = sum((units[u.champion].cost if u.champion in units else dd[u.champion]["cost"]) * 3 ** (u.star - 1)
+                for u in b.units)
     holders = [u.slot for u in b.units if u.bonus_hp]
     if fx is not None:
         if len(b.units) != fx["units"]:
@@ -466,14 +518,16 @@ def comp(doc: dict[str, Any], profile_name: str = DEFAULT_PROFILE) -> dict[str, 
             problems.append(f"unit spend {spend} gold exceeds the ceiling {fx['unit_gold_ceiling']}")
     level = doc.get("level")
     problems += legality_problems(doc, b, rec)
-    probe, unsupported = _construct(b, b, units, rules, flex, seed=0, trial=0, trace=False, quests=None)
+    refusal = roster_refusal([("blue", b)], rec, units, flex)
+    probe, unsupported = (None, refusal) if refusal else _construct(b, b, units, rules, flex, seed=0, trial=0,
+                                                                    trace=False, quests=None)
     if problems:
         raise BoardError(f"{doc.get('name', 'board')} is not a legal {profile_name} comp:\n  - " + "\n  - ".join(problems))
     return _plain({"name": b.name, "profile": profile_name, "profile_sha256": rec["sha256"], "sha256": board_sha256(doc),
             "unit_gold": spend, "level": level, "comparison_fixture": None if fx is None else {
                 k: fx[k] for k in ("units", "level", "unit_gold_ceiling")},
             "belt_holders": holders,
-            "frontline": [u.slot for u in b.units if units[u.champion].role_category == "Tank"],
+            "frontline": [u.slot for u in b.units if u.champion in units and units[u.champion].role_category == "Tank"],
             "coordinates": {u.slot: {"row": u.row, "col": u.col, "global": list(to_global("blue", u.row, u.col))}
                             for u in b.units},
             "active_traits": [{k: t.get(k) for k in ("trait", "trait_id", "count", "breakpoint", "enabled")}
@@ -614,7 +668,15 @@ def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name:
         "red": {"name": red.get("name"), "sha256": board_sha256(red)}, "trait_teams": list(flex.trait_teams),
         "prismatic_quests": quests or None, "profile_outcome": None, "assumption_check": None}
     kw = dict(seed=seed, trial=trial, quests=quests)
-    out.update(_play(bb, rb, units, rules, flex, trace=trace, **kw))
+    refusal = roster_refusal([("blue", bb), ("red", rb)], rec, units, flex, quests)
+    if refusal is not None:
+        out.update({"winner": None, "outcome": "unsupported", "end_reason": "unsupported", "duration": 0.0,
+                    "unsupported": refusal, "survivors": None, "initiative_draws": None, "traits": None,
+                    "cone_audit": None, "units": None})
+        if trace:
+            out["trace"] = [{"t": 0.0, "kind": "unsupported", "stage": "roster", "errors": refusal["errors"]}]
+    else:
+        out.update(_play(bb, rb, units, rules, flex, trace=trace, **kw))
     check = rec.get("assumption_check")
     if check and out["outcome"] != "unsupported":
         paths = list(check)

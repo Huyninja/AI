@@ -1,0 +1,15 @@
+{
+ "name": "eight_distinct",
+ "description": "Level 8, eight distinct champions: the six with combat records, plus Syndra (record present, but her bounce target 'behind' is undefined) and Elise (a Riot-listed Ionic Spark member with no bundled stats or ability). Expected: a structured refusal naming the missing records.",
+ "level": 8,
+ "units": [
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 3},
+  {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 4},
+  {"champion": "DA_Elise19", "star": 1, "row": 1, "col": 5},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 4},
+  {"champion": "DA_Syndra19", "star": 1, "row": 4, "col": 2},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 3},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 5},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6}
+ ]
+}

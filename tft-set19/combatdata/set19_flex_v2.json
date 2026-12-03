@@ -28,6 +28,9 @@
   "excluded": {
    "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved"
   },
+  "excluded_fields": {
+   "DA_Syndra19": "ability.bounce_target"
+  },
   "rules": {
    "occupancy": {
     "status": "assumption",

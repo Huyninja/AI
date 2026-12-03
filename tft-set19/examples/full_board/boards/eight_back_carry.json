@@ -1,0 +1,15 @@
+{
+ "name": "eight_back_carry",
+ "description": "Level 8, eight units, 20 unit-gold, the same star and Belt allowance as eight_front_anchor but spent on the carries: 2-star Karthus and 2-star Yunara (both with a Belt) with a 1-star Karthus and Yunara in the back corners; Taric and Annie at 1 star in front, Neeko and Ahri at 1 star in the middle. Arcanist 2 (Karthus, Annie) and Juggernaut 2 (Taric, Annie) are active; K/DA has 2 star levels, Ionic Spark 2 members.",
+ "level": 8,
+ "units": [
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4},
+  {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 5},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 3},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 3, "col": 5},
+  {"champion": "DA_Karthus19", "star": 2, "row": 4, "col": 1, "slot": "Karthus_2", "item": "DA_Component_GiantsBelt"},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 2, "slot": "Karthus_1"},
+  {"champion": "DA_Yunara19", "star": 2, "row": 4, "col": 7, "slot": "Yunara_2", "item": "DA_Component_GiantsBelt"},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6, "slot": "Yunara_1"}
+ ]
+}
