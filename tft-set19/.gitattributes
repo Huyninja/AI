@@ -7,3 +7,17 @@ boards/*.json text eol=lf
 matchups/*.json text eol=lf
 combatdata/*.json text eol=lf
 decisions/*.json text eol=lf
+# The published v3 collector manifests fingerprint these exact source bytes.
+tft_set19/coach_collect_v3.py text eol=lf
+tft_set19/coach_data_v3.py text eol=lf
+tft_set19/coach_lab.py text eol=lf
+tft_set19/lobby.py text eol=lf
+tft_set19/opponent_policies.py text eol=lf
+tft_set19/paired_policy.py text eol=lf
+tft_set19/planning_checkpoint.py text eol=lf
+tft_set19/two_stage_rollout.py text eol=lf
+tft_set19/combat/board.py text eol=lf
+tft_set19/combat/sim.py text eol=lf
+# The frozen GPU report fingerprints the bytes of these JSON artifacts.
+examples/comp_tournament_v1/*.json text eol=lf
+examples/comp_tournament_v1/net/*.json text eol=lf
