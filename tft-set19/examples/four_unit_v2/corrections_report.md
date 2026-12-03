@@ -380,7 +380,7 @@ Strict by matchup: `{"pair": {"unsupported": 128}, "formation": {"unsupported": 
 - v2 `flex-v2-experimental-arcanist-off`: `8def16c94c995b2b1232eb347e761204b2d9af55736bfb5f513d37cf94a9b9ba`
 - v2 `flex-v2-experimental-step050`: `5ce81f6f8f0be38d10e730f8a47b8bf6b65c758f7352f03376a4bc5d85332753`
 - v2 `flex-v2-experimental-simultaneous`: `0b1d9d1bbeceff0ea9fc0c5ddc86b9f0289ddfd36f1c75ed71f8cb7e3bcdb81c`
-- v2 `flex-v2-strict`: `237caf6b95dab1f2cbab33b9c92d30038dcea30f6c7cfe483f9a451c068d359e`
+- v2 `flex-v2-strict`: `4763445cf81bc4849934c4c32c4d98577238fcabbf380fb70bfb6c179492821d`
 - v2 `flex-v2-open`: `e88c5eeaf3e6a72f7b565126aa2f5e1c9bca19b750baa4b7af33273df95b079a`
 - boards `taric_front`: `b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387`
 - boards `annie_front`: `0d3502debd31e82d525b3111f1314f62b9aa97e145804df25a5de20828fc91f5`
