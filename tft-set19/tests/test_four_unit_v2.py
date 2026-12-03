@@ -552,9 +552,14 @@ def test_every_profile_setting_reaches_the_engine():
         flex = V._engine(name)[3]
         for path, (field, _) in V.ENGINE_FIELDS.items():
             assert getattr(flex, field) == V._get_path(rec, path), (name, path)
+        units = V._engine(name)[1]
         for path in V._doc()["profiles"][name]["set"]:
             assert (path in V.ENGINE_FIELDS or path in V.FIXED_FIELDS or path.startswith("traits.implementations.")
-                    or path in ("comparison_fixture", "assumption_check", "board_legality")), (name, path)
+                    or path in ("comparison_fixture", "assumption_check", "board_legality", "unit_files", "roster",
+                                "excluded", "excluded_fields")), (name, path)
+        # the roster set (board profiles add Xayah from their own unit file) is what the engine loads and refuses
+        assert set(rec["roster"]) <= set(units) and set(rec["excluded"]) <= set(units)
+        assert set(rec["excluded_fields"]) == set(rec["excluded"])
     rules = V._doc()["defaults"]["rules"]
     covered = {p.split(".")[1] for p in list(V.ENGINE_FIELDS) + list(V.FIXED_FIELDS) if p.startswith("rules.")}
     assert set(rules) == covered | set(V.DOCUMENTED_RULES)
@@ -1578,8 +1583,9 @@ def test_eight_unit_fights_complete_and_replay_the_published_digest():
 
 
 def test_eight_distinct_champions_are_refused_by_name_on_every_path():
-    """Catches: a Set 19 champion without a combat record crashing, being silently dropped or refused with a
-    different first blocker depending on seat or unit order."""
+    """Catches: a recorded-but-unexecutable champion crashing, being silently dropped or refused with a different
+    first blocker depending on seat or unit order. Elise has a record since the eight-distinct follow-up; her first
+    undefined ability field is the blocker."""
     D, X = FB.load(FB.DISTINCT), FB.load(FB.EIGHT[0])
     assert len({u["champion"] for u in D["units"]}) == 8 and V.check_legal(D, BOARD)
     recs = [FB.fight(D, X, seed=950000, trace=True), FB.fight(X, D, seed=950000),
@@ -1588,8 +1594,8 @@ def test_eight_distinct_champions_are_refused_by_name_on_every_path():
     for r in recs:
         u = r["unsupported"]
         assert r["outcome"] == "unsupported" and u["stage"] == "roster" and r["duration"] == 0.0
-        assert (u["entity"], u["field"]) == ("DA_Elise19", "combat_record")
-        assert [(e["entity"], e["field"]) for e in u["errors"]][:2] == [("DA_Elise19", "combat_record"),
+        assert (u["entity"], u["field"]) == ("DA_Elise19", "ability.spider_form_health")
+        assert [(e["entity"], e["field"]) for e in u["errors"]][:2] == [("DA_Elise19", "ability.spider_form_health"),
                                                                       ("DA_Syndra19", "ability.bounce_target")]
     assert ev(recs[0]["trace"], "unsupported", stage="roster")
     rows = V.paired(D, X, seeds=[950000], profile_name=BOARD)
@@ -1690,9 +1696,10 @@ def test_eight_distinct_shows_its_recorded_traits_not_none():
     assert [(t["name"], t["tier"]) for t in dt["active"]] == [("Arcanist", 2), ("Juggernaut", 2)]
     assert [(e["entity"], e["field"]) for e in dt["refused"]] == [("DA_Choreographer19", "tier2.effect"),
                                                                  ("DA_IonicSpark19", "tier3.gift_recipient_selection")]
-    assert [m["champion"] for m in dt["membership_incomplete"]] == ["DA_Elise19"]
+    assert dt["membership_incomplete"] == []  # Elise's traits now come from her unit record
+    assert dt["counts"]["DA_Frontman19"] == 1 and dt["counts"]["DA_IonicSpark19"] == 3
     line = next(x for x in (FB.OUT / "report.md").read_text(encoding="utf-8").splitlines() if x.startswith(f"| {FB.DISTINCT} |"))
-    assert "Arcanist 2, Juggernaut 2 (recorded members)" in line and "membership incomplete: DA_Elise19" in line
+    assert "Arcanist 2, Juggernaut 2 (recorded members)" in line and "membership incomplete: none" in line
     assert "| none |" not in line
 
 
@@ -2113,3 +2120,113 @@ def test_draws_count_as_not_a_win_for_the_win_rate():
     w = T.compare_win_rate([_row(1, "draw", "loss"), _row(2, "win", "draw"), _row(3, "draw", "draw")])
     assert (w["eligible_pairs"], w["favours_base"], w["favours_variant"], w["neither_win_with_draw"]) == (3, 1, 0, 2)
     assert (w["base_draws"], w["variant_draws"]) == (2, 2) and "not a win" in w["draw_rule"]
+
+
+# ---- eight distinct champions: Elise's record, Xayah, the replacement board ---------------------------------------
+
+def _xayah_fixture(armor=40, star=1, xayah_seat="blue"):
+    other = "red" if xayah_seat == "blue" else "blue"
+    return {xayah_seat: {"name": "x", "level": 1, "units": [{"champion": "DA_Xayah19", "star": star, "row": 1, "col": 4}]},
+            other: {"name": "k", "level": 1, "units": [{"champion": "DA_Karthus19", "star": 1, "row": 1, "col": 4,
+                                                        "slot": "near"}]},
+            "setup": {f"{xayah_seat}:DA_Xayah19": {"mana": 60},
+                      f"{other}:near": {"armor": armor, "max_hp": 10000, "hp": 10000}}}
+
+
+@pytest.mark.parametrize("seat", ["blue", "red"])
+def test_xayah_lands_thirty_feathers_and_strips_one_armor_after_each(seat):
+    """Hand check: 1-star Xayah (55 AD, 100 AP) -> 0.23 x 55 + 3 x 100/100 = 15.65 raw per feather. Against 40
+    Armor the k-th feather (k = 0..29) deals 15.65 x 100 / (140 - k): 11.179, 11.259, ... 14.099; Armor ends at 10.
+    Catches: OP.GG's combined 26 used as AD%, the reduction applied before the hit, or a seat-dependent result."""
+    other = "red" if seat == "blue" else "blue"
+    t = C.run(C.build(_xayah_fixture(xayah_seat=seat), BOARD))["trace"]
+    cast = ev(t, "ability", unit=f"{seat}:DA_Xayah19")[0]
+    assert cast["t"] == 0.5 and cast["per_hit"] == 15.65 and cast["armor_before"] == 40
+    hits = [e for e in ev(t, "damage", source="feather") if e["t"] == cast["t"]]
+    assert len(hits) == 30 and all(h["raw"] == 15.65 and h["target_unit"] == f"{other}:near" for h in hits)
+    assert [h["post"] for h in hits] == [round(15.65 * 100 / (140 - k), 3) for k in range(30)]
+    assert hits[0]["post"] == 11.179 and hits[-1]["post"] == 14.099
+    end = ev(t, "ability_state", unit=f"{seat}:DA_Xayah19")[0]
+    assert end["feathers_landed"] == 30 and end["armor_after"] == 10
+
+
+@pytest.mark.parametrize("seat", ["blue", "red"])
+def test_xayah_refuses_a_feather_that_would_take_armor_below_zero(seat):
+    """Catches: Armor clamped at 0 or allowed to go negative, either of which no source states."""
+    r = C.run(C.build(_xayah_fixture(armor=20, xayah_seat=seat), BOARD))
+    assert r["outcome"] == "unsupported"
+    assert (r["unsupported"]["entity"], r["unsupported"]["field"]) == ("DA_Xayah19", "ability.armor_floor")
+    assert len(ev(r["trace"], "damage", source="feather")) == 21  # 20 reductions to 0, then the 21st hit lands
+
+
+def test_three_star_xayah_is_refused_on_the_conflicting_feather_count():
+    r = C.run(C.build(_xayah_fixture(star=3), BOARD))
+    assert (r["unsupported"]["entity"], r["unsupported"]["field"]) == ("DA_Xayah19", "ability.feathers")
+
+
+def test_elise_and_xayah_records_label_each_value_by_source():
+    """Catches: a single-source value presented as corroborated, or Elise fielded on a guessed ability."""
+    rec, units, *_ = V.fight_inputs(BOARD)
+    doc = json.loads((ROOT / "combatdata" / "set19_units_board_v3.json").read_text(encoding="utf-8"))["units"]
+    e, x = doc["DA_Elise19"], doc["DA_Xayah19"]
+    assert {k: v["status"] for k, v in e["stats"].items()} == {
+        "hp": "agree", "ad": "single_source", "attack_speed": "agree", "armor": "agree", "mr": "agree",
+        "range": "single_source", "mana_start": "agree", "mana_max": "agree"}
+    assert [e["stats"][k]["value"] for k in ("hp", "ad", "attack_speed", "armor", "mr", "range", "mana_start",
+                                             "mana_max")] == [700, 50, 0.6, 40, 40, 1, 60, 120]
+    assert e["traits"]["value"] == ["Ionic Spark", "Frontman"] and e["traits"]["status"] == "agree"
+    assert [k for k, v in e["ability"]["fields"].items() if v["status"] == "missing"] == [
+        "spider_form_health", "webbing_target", "webbing_path"]
+    assert x["ability"]["fields"]["armor_floor"]["status"] == "missing"
+    assert x["ability"]["params"]["feathers"] == [30, 30, None]
+    assert [a + p for a, p in zip([23, 35, 150], x["ability"]["params"]["feather_ap"])] == [26, 40, 166]  # OP.GG
+    assert "DA_Xayah19" in rec["roster"] and "DA_Elise19" not in rec["roster"]
+    assert rec["excluded_fields"]["DA_Elise19"] == "ability.spider_form_health"
+    assert units["DA_Elise19"].traits == ("Ionic Spark", "Frontman") and units["DA_Xayah19"].cost == 4
+    for name in ("flex-v2-experimental", "flex-v2-strict", "flex-v2-open"):  # only the board profiles field them
+        assert "DA_Xayah19" not in V.profile(name)["roster"]
+    src = json.loads((ROOT / "research" / "combat-19.1" / "eight_distinct_extract.json").read_text(encoding="utf-8"))
+    assert src["wiki"]["raw_sha256"] == json.loads((ROOT / "research" / "combat-19.1" /
+                                                   "wiki_unitdata_set19_extract.json").read_text(encoding="utf-8"))["raw_sha256"]
+
+
+def test_replacement_board_reaches_elise_then_ionic_spark_three_from_both_seats():
+    """Catches: the replacement board resolving by dropping Elise, or a first blocker that depends on seat or on
+    unit order. Duplicates never count toward the eight."""
+    D = FB.load("eight_distinct_xayah")
+    assert len({u["champion"] for u in D["units"]}) == len(D["units"]) == 8 and V.check_legal(D, BOARD)
+    for opp in FB.EIGHT:
+        O = FB.load(opp)
+        for r in (FB.fight(D, O, seed=950000), FB.fight(O, D, seed=950000),
+                  FB.fight(dict(D, units=list(reversed(D["units"]))), O, seed=950000),
+                  V.fight(O, D, seed=950000, profile_name=FB.CHECKED)):
+            u = r["unsupported"]
+            assert r["outcome"] == "unsupported" and u["stage"] == "roster"
+            assert [(e["entity"], e["field"]) for e in u["errors"]] == [
+                ("DA_Elise19", "ability.spider_form_health"), ("DA_IonicSpark19", "tier3.gift_recipient_selection")]
+
+
+@pytest.mark.parametrize("seat", ["blue", "red"])
+def test_xayah_fights_a_full_board_from_either_seat_and_unit_order(seat):
+    """Catches: Xayah only working in one seat, or the result depending on how the board file lists its units."""
+    S, O = FB.load(FB.XAYAH_BOARD), FB.load(FB.EIGHT[0])
+    R = dict(S, units=list(reversed(S["units"])))
+    pair = (lambda x, sd, **k: FB.fight(x, O, seed=sd, **k)) if seat == "blue" else \
+        (lambda x, sd, **k: FB.fight(O, x, seed=sd, **k))
+    a, b = pair(S, 950001, trace=True), pair(R, 950001)
+    assert a["outcome"] in ("blue", "red") and ev(a["trace"], "ability", unit=f"{seat}:DA_Xayah19")
+    assert (a["outcome"], a["duration"], a["survivors"]) == (b["outcome"], b["duration"], b["survivors"])
+    if seat == "red":  # seed 950000 from the red seat reaches the Armor floor; reversing the list changes nothing
+        for r in (pair(S, 950000), pair(R, 950000)):
+            assert (r["outcome"], r["unsupported"]["field"]) == ("unsupported", "ability.armor_floor")
+
+
+def test_published_distinct_section_matches_a_fresh_run():
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]["distinct"]
+    S, O = FB.load(FB.XAYAH_BOARD), FB.load(FB.EIGHT[0])
+    again = FB.fight(S, O, seed=950000, trace=True)
+    assert pub["xayah_replay"]["digest"] == FB.digest(again)
+    assert pub["xayah_replay"]["cast"]["per_hit"] == pytest.approx(0.23 * 55 + 3 * 1.12)  # Arcanist 2: 112 AP
+    assert set(pub["probes"]) == set(FB.DISTINCT_PROBES)
+    md = (FB.OUT / "report.md").read_text(encoding="utf-8")
+    assert "### Eight distinct champions: which gate each board reaches" in md and "ability.armor_floor" in md

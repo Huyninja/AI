@@ -86,21 +86,40 @@ The eight-distinct probe below adds one refusal, counted separately. The checkpo
 
 The head-to-head changes units, duplicates, positions, stars and Belt holders at once, so on its own it says nothing about which choice matters. The controlled trials below separate them.
 
-**Eight distinct champions: refused.** `eight_distinct` is a legal level-8 board: the six, Syndra and Elise (a Riot-listed Ionic Spark member, 1 cost). It returns one structured refusal, counted apart from the 512 primary eight-unit records. The first blocker is `DA_Elise19 combat_record`; the error list continues with:
-- `DA_Syndra19 ability.bounce_target`
-- the tiers the board would activate as far as membership is recorded: `DA_Choreographer19 tier2.effect` (Ahri, Syndra) and `DA_IonicSpark19 tier3.gift_recipient_selection` (Annie, Yunara, Elise)
+**Eight distinct champions: still refused, now at a named ability field.** No legal level-8 board of eight distinct champion IDs resolves under the bundled evidence, so the checkpoint stays open. Each board is probed at seed 950000 against both eight-unit boards, from both seats and with its unit list reversed. Every probe reaches the same gate (`eight.distinct.probes` in `results.json`):
 
-The first error is the same from either seat and in any unit order.
+| Board | Champions | Gate | First blocker | Remaining errors |
+|---|---|---|---|---|
+| `eight_distinct` (original, kept as its own probe) | the six, Syndra, Elise | roster | `DA_Elise19 ability.spider_form_health` | `DA_Syndra19 ability.bounce_target`, `DA_Choreographer19 tier2.effect` (Ahri, Syndra), `DA_IonicSpark19 tier3.gift_recipient_selection` (Annie, Yunara, Elise) |
+| `eight_distinct_xayah` (replacement) | the six, Xayah, Elise | roster | `DA_Elise19 ability.spider_form_health` | `DA_IonicSpark19 tier3.gift_recipient_selection` |
 
-The report shows the board's traits as far as membership is recorded, instead of "none":
-- **Would run:** Arcanist 2 and Juggernaut 2.
-- **Refused by name:** Choreographer 2 and Ionic Spark 3.
-- **Incomplete membership:** Elise. Only her Ionic Spark membership is recorded.
+The replacement swaps Syndra for Xayah: no source defines the "behind" that Syndra's bounce needs. Elise keeps her slot because no other champion has complete 19.1 evidence (below). With Elise's ability refused, the replacement board's only other blocker is the trait tier Ionic Spark 3. Duplicates never count toward the eight.
 
-**Elise: what the bundle has and what it lacks.**
-- **Has:** her Data Dragon id, name and cost (`DA_Elise19`, 1 cost) and Riot's Ionic Spark member list.
-- **Lacks:** stats, role, a complete trait list and an ability, in every bundled source: the wiki and OP.GG extracts cover only the six fieldable champions plus Syndra, and `conflict-verification.md` does not mention her.
-- **What an executable eight-distinct matchup needs:** the report lists each missing field with its required source (`record_requirements`). In short, a patch-19.1 build-labelled card (or a pinned wiki revision with a Set 19 record) for her 1-star HP, AD, attack speed, armor, MR, range, starting and maximum mana, role and complete trait list. It also needs her ability text and every per-star value, checked against a second source, with any unresolved behaviour recorded as missing.
+**Elise: inventory (wiki revision 4098926 and an OP.GG fetch of 2026-12-03, bundled in `research/combat-19.1/eight_distinct_extract.json`; record in `combatdata/set19_units_board_v3.json`).**
+
+| Field | Value | Status |
+|---|---|---|
+| HP, attack speed, armor, MR | 700, 0.6, 40, 40 | agree (wiki and OP.GG) |
+| Starting / maximum mana | 60 / 120 | agree |
+| AD, range | 50, 1 | wiki only (OP.GG's stats omit AD, and range for melee units) |
+| Role | Magic Tank | wiki only |
+| Traits | Ionic Spark, Frontman | agree (Frontman 1 is inactive; with Annie and Yunara she makes Ionic Spark 3) |
+| Cocoon values per star | Spider Form 280/330/400% AP Health; web 90/135/200% AP magic damage; 1.5 s stun; later casts heal 230/300/350% AP | agree |
+| `ability.spider_form_health` (first blocker) | "gaining ... Health": maximum, current or both? Renekton's Set 19 text says "max Health"; Elise's does not | missing |
+| `ability.webbing_target` | "the enemy that dealt the most damage this round": no tie-break, no rule when no enemy has dealt damage | missing |
+| `ability.webbing_path` | "Stunning the first enemy hit": no path or width between Elise and that enemy | missing |
+| Stun | 1.5 s in both sources | the engine has no stun state |
+
+The refusal follows her ability's cast order, so the first undefined step is named first. Neither tft.ninja nor a build-labelled card could be fetched (the proxy refused tft.ninja).
+
+**Xayah: the distinct champion with the strongest usable evidence.**
+- **Agreeing values:** wiki and OP.GG agree on HP 850, attack speed 0.8, armor and MR 40, range 4, mana 0/60, Gu Feng + Hitmaker (both inactive alone) and the ability text. OP.GG prints one 26/40/166 per feather; that equals the wiki's AD% + AP% at every star (23+3, 35+5, 150+16). The wiki alone gives the split and AD 55.
+- **Refused:** a 3-star cast, because the feather count conflicts (30 vs 60, `ability.feathers`). Also any feather that would take a unit's Armor below 0 (`ability.armor_floor`): no source says whether Armor can go negative.
+- **Conventions:** feathers land in sequence when the cast resolves, as Neeko's streams and Ahri's fox-fires do. Each hit that leaves the target alive removes 1 Armor for the rest of combat; the text gives no duration.
+- **Hand check:** 1-star, 55 AD, 100 AP → 0.23 × 55 + 3 = 15.65 raw per feather. Against 40 Armor the k-th feather deals 15.65 × 100 / (140 − k), from 11.179 to 14.099, and Armor ends at 10. It is tested from both seats.
+- **On a full board:** `seven_distinct_xayah` (level 7) runs through the real loader, roster check and fight path from both seats. With the unit list reversed it gives the same outcome, duration and survivors. Against the two eight-unit boards (64 seeds each, both seats) it is refused at `ability.armor_floor` in 1, 5, 3 and 3 fights under `flex-v2-board`. Every other fight completes. It is not an eight-distinct result.
+
+**Other champions checked and not used** (wiki revision 4098926, and OP.GG where it has a record): Gnar (passive only; nothing says whether the rock can crit, gains mana or counts as an attack), Shyvana (`stats.hp` missing in both sources; Ionic Spark 3), Zoe ("first enemy hit" has no path, like Elise's web), Galio (OP.GG only, no Set 19 wiki record; Elise's most-damage target rule plus stun), Samira, Katarina and Thresh (Captivate is undefined). Champions whose singleton trait activates at 1 (Heartsteel, Emo, Country, 8-Bit, Tango) would reach an unsupported tier, but their abilities are not specified fully either.
 
 **Evidence pointers.** The report's last table has one row per value the eight-unit fight reads. Each row gives a JSON pointer that resolves in the file the fight runs on, the value, and an evidence status at the parameter level where the record states one. Each row also counts the primary fights in which the effect ran. Examples:
 - Taric's ally-shield radius: 2 hexes, an **assumption** per the record's own interpretation note. It ran in 187 of 256 `flex-v2-board` fights.
@@ -184,10 +203,10 @@ These are development replays under assumed movement, order and Annie/Yunara val
 
 ## Remaining evidence gaps
 
-1. **Champion records.** Six of 94 champions are fieldable.
-   - To field an eighth distinct champion, the bundle needs that champion's 19.1 HP, AD, attack speed, armor, MR, range, starting and maximum mana, role, trait list and ability values.
-   - Elise is the first such champion on the refused board.
+1. **Champion records.** Seven of 94 champions are fieldable on the board profiles (the six plus Xayah; Xayah refuses 3-star casts and sub-zero Armor).
+   - Elise is recorded but refused at `ability.spider_form_health`, then `webbing_target`, `webbing_path` and stun.
    - Syndra needs a definition of "behind".
+   - An eighth fieldable champion needs a complete 19.1 record and ability; none of those checked has one.
 2. **Traits.**
    - Arcanist 2 and Juggernaut 2 run, with an additive AP formula, a linear Durability curve and HP sampling that are all assumptions.
    - Every other active tier is refused by name. The next ones a larger board hits are Ionic Spark 3 (`tier3.gift_recipient_selection`), Choreographer 2, K/DA 3, Beach Pop 3 and Pentakill 3.
@@ -218,4 +237,4 @@ These are development replays under assumed movement, order and Annie/Yunara val
 
 ## Next checkpoint
 
-The next step is to bundle 19.1 records for two more champions (Elise first), from the same sources and with per-field status. Acceptance test: a legal level-8 board of eight distinct fieldable champions either completes, or returns a refusal whose first blocker is a trait tier, never a missing record. Every new value carries an evidence status, and no ability is invented.
+Open: a legal level-8 board of eight distinct fieldable champions. Elise's four ability gaps are listed above. Closing the first one (maximum or current Health) still leaves the webbing target, its path and stun. A build-labelled 19.1 card or a second source that defines them would let `eight_distinct_xayah` advance to its trait blocker, Ionic Spark 3. Every new value carries an evidence status, and no ability is invented.

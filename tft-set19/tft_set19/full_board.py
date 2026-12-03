@@ -36,16 +36,23 @@ SEEDS = tuple(range(950000, 950064))
 # Checkpoint 2: the largest executable matchup under bundled evidence, compared at a matched budget.
 EIGHT = ("eight_front_anchor", "eight_back_carry")
 DISTINCT = "eight_distinct"
+# The eight-distinct question: the original board (Syndra + Elise) stays a probe. Syndra's bounce target cannot be
+# established, so the replacement swaps her for Xayah, the distinct champion with the strongest usable 19.1 evidence.
+# Elise keeps her slot: she now has a record, but her ability is refused, and no other champion has complete evidence
+# (research/combat-19.1/eight_distinct_extract.json lists the ones checked). Xayah's own fights use a seven-distinct
+# board, which is not counted as an eight-distinct result.
+DISTINCT_PROBES = (DISTINCT, "eight_distinct_xayah")
+XAYAH_BOARD = "seven_distinct_xayah"
+BOARD_OVERLAY = "combatdata/set19_units_board_v3.json"
 BUDGET = {"level": 8, "unit_gold_ceiling": 20, "stars": {"1": 6, "2": 2, "3": 0}, "belts": 2,
           "note": "matched budget for comp ranking: the same player level, unit-gold ceiling, star counts and item "
                   "allowance (Giant's Belt is the only modelled item). The six_front_wall (23 gold, level 6) vs "
                   "seven_corner_stack (13 gold, level 7) matchup is not budget-matched and stays a replay benchmark."}
 
 
-# What a champion's combat record must carry before it can be fielded, and the source that would supply it. The
-# bundle has none of these for Elise (Data Dragon gives only id, name and cost; Riot's overview lists her as an Ionic
-# Spark member). research/combat-19.1/conflict-verification.md transcribes partial stats for eight other units
-# (attack speed, armor, MR, mana, range), not Elise, and no ability values for any of them.
+# What a champion's combat record must carry before it can be fielded, and the source that would supply it. Elise's
+# and Xayah's records (combatdata/set19_units_board_v3.json) were built this way from the pinned wiki revision and an
+# OP.GG fetch (research/combat-19.1/eight_distinct_extract.json); Elise's ability still has undefined fields.
 RECORD_REQUIREMENTS = [
     {"field": "stats.hp, stats.ad (1-star; 2/3-star by the star multipliers)",
      "source": "a patch-19.1 build-labelled unit card (as research/combat-19.1/launch-build.md establishes for build "
@@ -54,8 +61,8 @@ RECORD_REQUIREMENTS = [
      "source": "the same; OP.GG's embedded Set 19 record carries these but no attack damage"},
     {"field": "stats.mana_start, stats.mana_max", "source": "the same build-labelled card or OP.GG initialMana/mana"},
     {"field": "role", "source": "the build-labelled card (role category sets targeting tie-breaks and damage mana)"},
-    {"field": "traits (complete list)", "source": "Riot's Set 19 overview or the build card; only Ionic Spark "
-                                                  "membership is bundled"},
+    {"field": "traits (complete list)", "source": "Riot's Set 19 overview, the build card, or the wiki and OP.GG "
+                                                  "records agreeing"},
     {"field": "ability: name, effect text, every numeric parameter per star, targeting, timing",
      "source": "the build card's ability text and values, checked against a second source (wiki or OP.GG) as for "
                "the six fieldable champions; an unresolved behaviour is recorded as missing, never invented"},
@@ -424,8 +431,69 @@ def collect_eight() -> dict[str, Any]:
             "distinct_counts": _counts([refusal]),
             "distinct_traits": V.recorded_traits(load(DISTINCT), PROFILE),
             "next_missing_evidence": nxt,
+            "distinct": collect_distinct(),
             "record_requirements": RECORD_REQUIREMENTS,
             "mechanics_sources": mechanics_sources(EIGHT, ran=ran)}
+
+
+def _gate(o: dict[str, Any]) -> dict[str, Any]:
+    """Which gate one fight reached: its outcome, the stage and first blocker of a refusal, and every error."""
+    u = o["unsupported"]
+    return {"outcome": o["outcome"], "duration": o["duration"], "stage": u["stage"] if u else None,
+            "first": {"entity": u["entity"], "field": u["field"]} if u else None,
+            "errors": [{"entity": e["entity"], "field": e["field"], "team": e.get("team")} for e in u["errors"]]
+            if u else []}
+
+
+def _xayah_cast(traced: dict[str, Any]) -> dict[str, Any] | None:
+    """Xayah's first cast in a traced fight: the logged per-feather figure, the feather damage events and the Armor
+    change, so the numbers can be checked by hand."""
+    t = traced["trace"]
+    k = next((i for i, e in enumerate(t) if e["kind"] == "ability" and e.get("unit", "").endswith("DA_Xayah19")), None)
+    if k is None:
+        return None
+    a = t[k]
+    hits, j = [], k + 1
+    while j < len(t) and t[j]["kind"] in ("damage", "death") and t[j]["t"] == a["t"]:
+        if t[j]["kind"] == "damage" and t[j]["source"] == "feather":
+            hits.append({x: t[j][x] for x in ("raw", "post", "hp_after", "durability") if x in t[j]})
+        j += 1
+    end = next(e for e in t[k:] if e["kind"] == "ability_state" and e.get("unit") == a["unit"])
+    return {"t": a["t"], "caster": a["unit"], "target": a["target"], "per_hit": a["per_hit"],
+            "armor_before": a["armor_before"], "armor_after": end["armor_after"],
+            "feathers_landed": end["feathers_landed"], "first_hits": hits[:3]}
+
+
+def collect_distinct() -> dict[str, Any]:
+    """The eight-distinct probes from both seats (and with the unit list reversed) against both eight-unit boards,
+    then Xayah's own fights on the seven-distinct board under both board profiles."""
+    probes = {}
+    for n in DISTINCT_PROBES:
+        b = load(n)
+        rev = dict(b, units=list(reversed(b["units"])))
+        seats = {opp: {"blue": _gate(fight(b, load(opp), seed=SEEDS[0])),
+                       "red": _gate(fight(load(opp), b, seed=SEEDS[0])),
+                       "blue_units_reversed": _gate(fight(rev, load(opp), seed=SEEDS[0]))} for opp in EIGHT}
+        probes[n] = {"level": b["level"], "distinct": len({u["champion"] for u in b["units"]}),
+                     "units": len(b["units"]), "seats": seats, "traits": V.recorded_traits(b, PROFILE)}
+    xb = XAYAH_BOARD
+    pairs = {**{f"xayah_blue_vs_{o}": (xb, o) for o in EIGHT}, **{f"{o}_blue_vs_xayah": (o, xb) for o in EIGHT}}
+    results = {p: {k: matchup(a, c, p) for k, (a, c) in pairs.items()} for p in (PROFILE, CHECKED)}
+    first = fight(load(xb), load(EIGHT[0]), seed=SEEDS[0], trace=True)
+    overlay = V._snapshot()["docs"][BOARD_OVERLAY]["units"]
+    return {"probes": probes, "xayah_board": V.comp(load(xb), PROFILE),
+            "xayah_pairs": {k: list(v) for k, v in pairs.items()},
+            "xayah_results": results,
+            "xayah_aggregates": {p: {k: aggregate(rows) for k, rows in r.items()} for p, r in results.items()},
+            "xayah_refusals": {p: {k: sorted({r["unsupported"] for r in rows if r["unsupported"]})
+                                   for k, rows in r.items()} for p, r in results.items()},
+            "xayah_replay": {"seed": SEEDS[0], "blue": xb, "red": EIGHT[0], "outcome": first["outcome"],
+                             "duration": first["duration"], "digest": digest(first), "cast": _xayah_cast(first)},
+            "records": {u: {"stats": {k: {"value": v["value"], "status": v["status"]} for k, v in r["stats"].items()},
+                            "traits": r["traits"]["value"], "role": r["role"]["value"],
+                            "ability": r["ability"]["name"], "ability_status": r["ability"]["status"],
+                            "ability_fields": {k: v["status"] for k, v in r["ability"]["fields"].items()}}
+                        for u, r in overlay.items()}}
 
 
 def _collect_first(boards, results, first, again, rejected, kda) -> dict[str, Any]:
@@ -511,7 +579,7 @@ def render_eight(e: dict[str, Any]) -> list[str]:
             dt = e["distinct_traits"]
             traits = (", ".join(f"{t['name']} {t['tier']}" for t in dt["active"]) + " (recorded members); refused: "
                       + ", ".join(f"`{x['entity']} {x['field']}`" for x in dt["refused"]) + "; membership incomplete: "
-                      + ", ".join(m["champion"] for m in dt["membership_incomplete"]))
+                      + (", ".join(m["champion"] for m in dt["membership_incomplete"]) or "none"))
         ref = f"`{c['unsupported']['entity']} {c['unsupported']['field']}`" if c["unsupported"] else "-"
         L.append(f"| {n} | {a['level']} | {len(c['coordinates'])} | {distinct} | {a['unit_gold']} | {_j(a['stars'])} | "
                  f"{a['belts']} | {traits} | {ref} | `{c['sha256'][:16]}…` |")
@@ -551,11 +619,13 @@ def render_eight(e: dict[str, Any]) -> list[str]:
     L += ["", f"Traits of `{DISTINCT}` as far as membership is recorded: counts {_j(dt['counts'])}; would run "
           + (", ".join(f"{t['name']} {t['tier']}" for t in dt["active"]) or "none") + "; refused "
           + ", ".join(f"`{x['entity']} {x['field']}`" for x in dt["refused"]) + ". Incomplete membership: "
-          + "; ".join(f"{m['champion']} (known: {', '.join(m['known_traits']) or 'none'})" for m in dt["membership_incomplete"])
+          + ("; ".join(f"{m['champion']} (known: {', '.join(m['known_traits']) or 'none'})"
+                       for m in dt["membership_incomplete"]) or "none (every fielded champion has a unit record)")
           + ".", "", "What a missing combat record must carry before the champion can be fielded:", "",
           "| Field | Required source |", "|---|---|"]
     for r in e["record_requirements"]:
         L.append(f"| {r['field']} | {r['source']} |")
+    L += render_distinct(e["distinct"])
     ran = e["effects_ran"]
     L += ["", "### Where each mechanic of the eight-unit fight comes from", "",
           f"Pointers resolve in the snapshot's copy of each file. *Ran* counts the `{ran['profile']}` primary fights "
@@ -569,6 +639,53 @@ def render_eight(e: dict[str, Any]) -> list[str]:
         L.append(f"| {m['mechanic']} | `{m['file']}#{m['pointer']}` | `{val.replace('|', '/')}` | {st.replace('|', '/')} | "
                  f"{'`' + m['evidence'] + '`' if m['evidence'] else '-'} | {'-' if m['ran'] is None else m['ran']} |")
     L.append("")
+    return L
+
+
+def render_distinct(d: dict[str, Any]) -> list[str]:
+    X = EIGHT[0]
+    L = ["", "### Eight distinct champions: which gate each board reaches", "",
+         f"Seed {SEEDS[0]}, `{PROFILE}`. Each probe is fought from both seats against both eight-unit boards, and once "
+         "more with its unit list reversed. A refusal is reported at its first blocker; every error follows.", "",
+         "| Board | Distinct IDs | Against | Seat | Outcome | Stage | First blocker | All errors |",
+         "|---|---:|---|---|---|---|---|---|"]
+    for n, pr in d["probes"].items():
+        for opp, seats in pr["seats"].items():
+            for seat, g in seats.items():
+                first = f"`{g['first']['entity']} {g['first']['field']}`" if g["first"] else "-"
+                errs = ", ".join(f"`{x['entity']} {x['field']}`" for x in g["errors"]) or "-"
+                L.append(f"| {n} | {pr['distinct']} | {opp} | {seat.replace('_', ' ')} | {g['outcome']} | "
+                         f"{g['stage'] or '-'} | {first} | {errs} |")
+    L += ["", "`eight_distinct` keeps Syndra and Elise. `eight_distinct_xayah` replaces Syndra (no source defines the "
+          "'behind' her bounce needs) with Xayah. Elise keeps her slot because no other champion has complete 19.1 "
+          "evidence. Both boards stop at Elise's first undefined ability field. After it, the replacement board's only "
+          "remaining blocker is the trait tier Ionic Spark 3 (Annie, Yunara and Elise). The eight-distinct checkpoint "
+          "stays open: no legal level-8 board of eight distinct champion IDs resolves under the bundled evidence.", "",
+          "Champion records added for this checkpoint (`" + BOARD_OVERLAY + "`):", "",
+          "| Champion | Traits | Role | Stats (value, status) | Ability | Ability fields |", "|---|---|---|---|---|---|"]
+    for u, r in d["records"].items():
+        st = ", ".join(f"{k} {v['value']} ({v['status']})" for k, v in r["stats"].items())
+        fl = ", ".join(f"{k}: {v}" for k, v in r["ability_fields"].items())
+        L.append(f"| {u} | {', '.join(r['traits'])} | {r['role']} | {st} | {r['ability']} ({r['ability_status']}) | {fl} |")
+    c = d["xayah_replay"]["cast"]
+    rp = d["xayah_replay"]
+    L += ["", f"Xayah through the real loader, roster check and fight path, on `{XAYAH_BOARD}` (level 7, seven distinct "
+          "IDs, so it is not an eight-distinct result):", "",
+          "| Profile | Matchup | Fights | Blue | Red | Draw | Timeout | Assumption-dependent | Refused | Refusal fields |",
+          "|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for p, res in d["xayah_aggregates"].items():
+        for k, g in res.items():
+            a, b = d["xayah_pairs"][k]
+            ref = ", ".join(f"`{x}`" for x in d["xayah_refusals"][p][k]) or "-"
+            L.append(f"| `{p}` | {a} (blue) vs {b} | {g['fights']} | {g['blue']} | {g['red']} | {g['draw']} | "
+                     f"{g['timeout']} | {g['assumption_dependent']} | {g['refused']} | {ref} |")
+    L += ["", f"Replay: seed {rp['seed']}, {rp['blue']} (blue) vs {rp['red']}: {rp['outcome']} at {rp['duration']} s, "
+          f"digest `{rp['digest']}`. Xayah's first cast (t = {c['t']}) targets {c['target']}: {c['feathers_landed']} "
+          f"feathers land at {c['per_hit']} raw each (23% x AD + 3 x AP/100), Armor {c['armor_before']} -> "
+          f"{c['armor_after']} (one point per feather that leaves the target alive). First hits: "
+          + "; ".join(f"raw {h['raw']}, post {h['post']}, HP after {h['hp_after']}" for h in c["first_hits"]) + ".",
+          "", "`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a "
+          "fight in which a feather would take a unit below 0 ends `unsupported` at that event."]
     return L
 
 

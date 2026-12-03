@@ -5,7 +5,7 @@ Both need a ``FlexFight2`` (they read its profile switches)."""
 from __future__ import annotations
 
 from . import sim
-from .sim import Ability, Fight, Fighter
+from .sim import EPS, Ability, Fight, Fighter
 
 
 class AnnieV2(Ability):
@@ -53,6 +53,49 @@ class YunaraV2(Ability):
         fight.deal_damage(f, target, dmg, "physical", "orb")
 
 
-V2_ABILITIES = {"annie_v2": AnnieV2(), "yunara_v2": YunaraV2()}
+class XayahV2(Ability):
+    """'Summon 30 feathers that strike the target, each dealing (23/35/150% AD + 3/5/16% AP) physical damage and
+    reducing Armor by 1' (wiki; OP.GG's single 26/40/166 equals the sum at every star). The feathers land in
+    sequence when the cast resolves, as Neeko's streams do; each surviving hit then lowers the target's Armor by 1
+    for the rest of combat. No source says whether Armor can fall below 0, so a reduction that would do so is
+    refused (``ability.armor_floor``); the 3-star feather count conflicts (30 vs 60) and is refused too."""
+
+    def cast(self, fight: Fight, f: Fighter, target: Fighter | None) -> None:
+        p = f.template.ability_params
+        i = f.star - 1
+        n = p["feathers"][i]
+        if n is None:
+            fight.unsupported(f.template.id, "ability.feathers", "3-star feather count: wiki 30, OP.GG 60")
+        per = p["feather_ad"][i] * f.ad + p["feather_ap"][i] * f.ap / 100.0
+        cut = p["armor_per_feather"]
+        fight.log("ability", f, detail=f"{n} feathers", target=target.uid, per_hit=round(per, 3),
+                  armor_before=round(target.armor, 3))
+        landed = 0
+        for _ in range(n):
+            if not target.alive:
+                break
+            fight.deal_damage(f, target, per, "physical", "feather")
+            landed += 1
+            if target.alive:
+                if target.armor - cut < -EPS:
+                    fight.unsupported(f.template.id, "ability.armor_floor",
+                                      f"{target.uid} at {target.armor:g} Armor: no source says whether a feather can "
+                                      "take Armor below 0")
+                target.armor -= cut
+        fight.log("ability_state", f, target=target.uid, feathers_landed=landed, armor_after=round(target.armor, 3))
+
+
+class EliseV2(Ability):
+    """Recorded (stats, traits, role and ability values agree across the wiki and OP.GG) but not executable: the
+    profile excludes her before a fight starts; this refusal guards any path that reaches a cast."""
+
+    needs_target = False
+
+    def cast(self, fight: Fight, f: Fighter, target: Fighter | None) -> None:
+        fight.unsupported(f.template.id, "ability.spider_form_health",
+                          "Cocoon: 'gaining 280/330/400% AP Health' does not say maximum or current Health")
+
+
+V2_ABILITIES = {"annie_v2": AnnieV2(), "yunara_v2": YunaraV2(), "xayah_v2": XayahV2(), "elise_v2": EliseV2()}
 for _kind, _ability in V2_ABILITIES.items():
     sim.ABILITIES.setdefault(_kind, _ability)

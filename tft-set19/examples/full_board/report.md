@@ -2,8 +2,8 @@
 
 Development replays on fresh seeds 950000-950063, not training or certification results. Regenerate with `python -m tft_set19.full_board publish`.
 
-Profile `flex-v2-board` (`42ae7bc869197b7e9c4aee3ca9024c9fc7ae5f4c1d1bf015e0edca78c299f1b5`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
-Assumption-checked companion `flex-v2-board-checked` (`2da335545803be6a1e4bfec56aa828650e99ffe42335b21a3f522905d8ecbd6e`).
+Profile `flex-v2-board` (`9abe131f8fb95742f3ea8984ec925833a518f0ccbc859fb63916295d96b1c8a8`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
+Assumption-checked companion `flex-v2-board-checked` (`dc9ccbced82783926bc407be531d6f62188c1f9d673e50c7aa44908ec3cae946`).
 
 ## Boards
 
@@ -30,14 +30,14 @@ Primary records: 512 fights; 474 resolved by elimination (blue 250, red 224, dra
 
 ## Deterministic replay
 
-Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `72ccb8d8ed35d2dd0b886230bf4ebc68cc8e2b0809fb4e06587e75a7d3372875`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
+Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `25a63cd0fbf69af336f7a1ba881d2df84a3b5c287a26a1ee5efbf2ac218ea630`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
 
 Exercised: 1054 events, 9 deaths; damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "heart", "orb", "requiem", "requiem recast x0.49", "requiem recast x0.7"]`; event kinds `["ability", "ability_state", "action_unlock", "attack", "burn", "cast_resolve", "cast_start", "combat_end", "combat_start", "damage", "death", "impact", "mana", "move", "move_start", "shield", "target", "trait", "wound"]`.
 
 ## Refusals
 
 - Over the level cap (six_front_wall declared at level 5): rejected before anything runs: 6 units fielded at level 5; at most 5
-- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "42ae7bc869197b7e9c4aee3ca9024c9fc7ae5f4c1d1bf015e0edca78c299f1b5"}`
+- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "9abe131f8fb95742f3ea8984ec925833a518f0ccbc859fb63916295d96b1c8a8"}`
 
 ## Assumptions these fights rely on
 
@@ -94,7 +94,7 @@ Budget: level 8, at most 20 unit gold, stars `{"1": 6, "2": 2, "3": 0}`, at most
 |---|---:|---:|---:|---:|---|---:|---|---|---|
 | eight_front_anchor | 8 | 8 | 6 | 20 | `{"1": 6, "2": 2, "3": 0}` | 2 | Arcanist 2, Juggernaut 2 | - | `013e9c4a16a0e497…` |
 | eight_back_carry | 8 | 8 | 6 | 20 | `{"1": 6, "2": 2, "3": 0}` | 2 | Arcanist 2, Juggernaut 2 | - | `6f887c6165504aad…` |
-| eight_distinct | 8 | 8 | 8 | 15 | `{"1": 8, "2": 0, "3": 0}` | 0 | Arcanist 2, Juggernaut 2 (recorded members); refused: `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection`; membership incomplete: DA_Elise19 | `DA_Elise19 combat_record` | `263d772d66aeab97…` |
+| eight_distinct | 8 | 8 | 8 | 15 | `{"1": 8, "2": 0, "3": 0}` | 0 | Arcanist 2, Juggernaut 2 (recorded members); refused: `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection`; membership incomplete: none | `DA_Elise19 ability.spider_form_health` | `263d772d66aeab97…` |
 
 Primary records: 512 fights (2 profiles x 4 pairings x 64 seeds): 477 resolved by elimination (blue 248, red 229, draw 0), 0 timeouts, 35 assumption-dependent, 0 refused. The eight-distinct probe below adds one refusal, counted separately.
 
@@ -109,20 +109,20 @@ Primary records: 512 fights (2 profiles x 4 pairings x 64 seeds): 477 resolved b
 | `flex-v2-board-checked` | eight_front_anchor mirror | 64 | 29 | 27 | 0 | 0 | 8 | 0 | 35.33 | `{"rules.step_seconds.value_only": 5, "rules.order_mode.value_only": 3}` |
 | `flex-v2-board-checked` | eight_back_carry mirror | 64 | 21 | 16 | 0 | 0 | 27 | 0 | 24.08 | `{"rules.step_seconds.value_only": 21, "rules.order_mode.value_only": 1, "each_alone": 4, "joint_only": 1}` |
 
-Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `8571edfe7dd80f4f5082fdddac7f071bc0de486c2743f82614bcc566b2b19350`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
+Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `0538d0e8773fbeb5b7f6ce26d8f3a4b72704b8b577874440ccb2ad5dee4a3d01`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
 
 ### Eight distinct champions: refused (1 refusal, 0 completed)
 
-`eight_distinct` (level 8) against eight_front_anchor: `unsupported` at stage `roster`; first blocker `DA_Elise19 combat_record`.
+`eight_distinct` (level 8) against eight_front_anchor: `unsupported` at stage `roster`; first blocker `DA_Elise19 ability.spider_form_health`.
 
 | Next missing evidence | Field | Why |
 |---|---|---|
-| `DA_Elise19` | `combat_record` | Elise (1-cost in Data Dragon): no bundled 19.1 stats, role, ability or trait list; the unit records (combatdata/set19_units.json, combatdata/set19_units_experimental_v2.json) cover only DA_19_Ahri, DA_Annie19, DA_Karthus19, DA_Neeko19, DA_Taric19, DA_Yunara19 (fieldable) and DA_Syndra19 (excluded) |
+| `DA_Elise19` | `ability.spider_form_health` | Elise: Cocoon is recorded (wiki revision 4098926 and OP.GG agree on stats, traits and values) but its first step is undefined: 'gaining 280/330/400% AP Health' does not say maximum or current Health; then the webbing target ('the enemy that dealt the most damage this round') has no tie or zero-damage rule, 'the first enemy hit' has no path, and stun is not modelled |
 | `DA_Syndra19` | `ability.bounce_target` | Syndra: her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved |
 | `DA_Choreographer19` | `tier2.effect` | Choreographer active at 2 (tier 2); effect not implemented |
 | `DA_IonicSpark19` | `tier3.gift_recipient_selection` | Ionic Spark active at 3 (tier 3); needs tier3.gift_recipient_selection, which no record supplies |
 
-Traits of `eight_distinct` as far as membership is recorded: counts `{"DA_Arcanist19": 2, "DA_OceanSong19": 2, "DA_Choreographer19": 2, "DA_Encore19": 1, "DA_IonicSpark19": 3, "DA_Juggernaut19": 2, "DA_KDA19": 2, "DA_Pentakill19": 1, "DA_Prodigy19": 1, "DA_Swiftstriker19": 1}`; would run Arcanist 2, Juggernaut 2; refused `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection`. Incomplete membership: DA_Elise19 (known: Ionic Spark).
+Traits of `eight_distinct` as far as membership is recorded: counts `{"DA_Arcanist19": 2, "DA_OceanSong19": 2, "DA_Choreographer19": 2, "DA_Encore19": 1, "DA_Frontman19": 1, "DA_IonicSpark19": 3, "DA_Juggernaut19": 2, "DA_KDA19": 2, "DA_Pentakill19": 1, "DA_Prodigy19": 1, "DA_Swiftstriker19": 1}`; would run Arcanist 2, Juggernaut 2; refused `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection`. Incomplete membership: none (every fielded champion has a unit record).
 
 What a missing combat record must carry before the champion can be fielded:
 
@@ -132,8 +132,53 @@ What a missing combat record must carry before the champion can be fielded:
 | stats.attack_speed, stats.armor, stats.mr, stats.range | the same; OP.GG's embedded Set 19 record carries these but no attack damage |
 | stats.mana_start, stats.mana_max | the same build-labelled card or OP.GG initialMana/mana |
 | role | the build-labelled card (role category sets targeting tie-breaks and damage mana) |
-| traits (complete list) | Riot's Set 19 overview or the build card; only Ionic Spark membership is bundled |
+| traits (complete list) | Riot's Set 19 overview, the build card, or the wiki and OP.GG records agreeing |
 | ability: name, effect text, every numeric parameter per star, targeting, timing | the build card's ability text and values, checked against a second source (wiki or OP.GG) as for the six fieldable champions; an unresolved behaviour is recorded as missing, never invented |
+
+### Eight distinct champions: which gate each board reaches
+
+Seed 950000, `flex-v2-board`. Each probe is fought from both seats against both eight-unit boards, and once more with its unit list reversed. A refusal is reported at its first blocker; every error follows.
+
+| Board | Distinct IDs | Against | Seat | Outcome | Stage | First blocker | All errors |
+|---|---:|---|---|---|---|---|---|
+| eight_distinct | 8 | eight_front_anchor | blue | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_Syndra19 ability.bounce_target`, `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct | 8 | eight_front_anchor | red | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_Syndra19 ability.bounce_target`, `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct | 8 | eight_front_anchor | blue units reversed | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_Syndra19 ability.bounce_target`, `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct | 8 | eight_back_carry | blue | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_Syndra19 ability.bounce_target`, `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct | 8 | eight_back_carry | red | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_Syndra19 ability.bounce_target`, `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct | 8 | eight_back_carry | blue units reversed | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_Syndra19 ability.bounce_target`, `DA_Choreographer19 tier2.effect`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct_xayah | 8 | eight_front_anchor | blue | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct_xayah | 8 | eight_front_anchor | red | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct_xayah | 8 | eight_front_anchor | blue units reversed | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct_xayah | 8 | eight_back_carry | blue | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct_xayah | 8 | eight_back_carry | red | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct_xayah | 8 | eight_back_carry | blue units reversed | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+
+`eight_distinct` keeps Syndra and Elise. `eight_distinct_xayah` replaces Syndra (no source defines the 'behind' her bounce needs) with Xayah. Elise keeps her slot because no other champion has complete 19.1 evidence. Both boards stop at Elise's first undefined ability field. After it, the replacement board's only remaining blocker is the trait tier Ionic Spark 3 (Annie, Yunara and Elise). The eight-distinct checkpoint stays open: no legal level-8 board of eight distinct champion IDs resolves under the bundled evidence.
+
+Champion records added for this checkpoint (`combatdata/set19_units_board_v3.json`):
+
+| Champion | Traits | Role | Stats (value, status) | Ability | Ability fields |
+|---|---|---|---|---|---|
+| DA_Elise19 | Ionic Spark, Frontman | Magic Tank | hp 700 (agree), ad 50 (single_source), attack_speed 0.6 (agree), armor 40 (agree), mr 40 (agree), range 1 (single_source), mana_start 60 (agree), mana_max 120 (agree) | Cocoon (refused) | spider_form_health: missing, webbing_target: missing, webbing_path: missing, stun: agree, web_damage: agree, subsequent_heal: agree |
+| DA_Xayah19 | Gu Feng, Hitmaker | Attack Caster | hp 850 (agree), ad 55 (single_source), attack_speed 0.8 (agree), armor 40 (agree), mr 40 (agree), range 4 (agree), mana_start 0 (agree), mana_max 60 (agree) | Feathers Flying Like Leaves on the Wind (experimental) | feathers: agree, feather_damage: agree, armor_reduction: agree, armor_reduction_duration: text, armor_floor: missing, feather_timing: engine_convention, dead_target: text |
+
+Xayah through the real loader, roster check and fight path, on `seven_distinct_xayah` (level 7, seven distinct IDs, so it is not an eight-distinct result):
+
+| Profile | Matchup | Fights | Blue | Red | Draw | Timeout | Assumption-dependent | Refused | Refusal fields |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `flex-v2-board` | seven_distinct_xayah (blue) vs eight_front_anchor | 64 | 0 | 63 | 0 | 0 | 0 | 1 | `ability.armor_floor` |
+| `flex-v2-board` | seven_distinct_xayah (blue) vs eight_back_carry | 64 | 0 | 59 | 0 | 0 | 0 | 5 | `ability.armor_floor` |
+| `flex-v2-board` | eight_front_anchor (blue) vs seven_distinct_xayah | 64 | 61 | 0 | 0 | 0 | 0 | 3 | `ability.armor_floor` |
+| `flex-v2-board` | eight_back_carry (blue) vs seven_distinct_xayah | 64 | 61 | 0 | 0 | 0 | 0 | 3 | `ability.armor_floor` |
+| `flex-v2-board-checked` | seven_distinct_xayah (blue) vs eight_front_anchor | 64 | 0 | 55 | 0 | 0 | 8 | 1 | `ability.armor_floor` |
+| `flex-v2-board-checked` | seven_distinct_xayah (blue) vs eight_back_carry | 64 | 0 | 55 | 0 | 0 | 4 | 5 | `ability.armor_floor` |
+| `flex-v2-board-checked` | eight_front_anchor (blue) vs seven_distinct_xayah | 64 | 54 | 0 | 0 | 0 | 7 | 3 | `ability.armor_floor` |
+| `flex-v2-board-checked` | eight_back_carry (blue) vs seven_distinct_xayah | 64 | 52 | 0 | 0 | 0 | 9 | 3 | `ability.armor_floor` |
+
+Replay: seed 950000, seven_distinct_xayah (blue) vs eight_front_anchor: red at 20.9 s, digest `967db94d5c359e02439152befd3864d19143a6ccc596ddb6655284e9194b6b76`. Xayah's first cast (t = 9.25) targets red:Taric_1: 3 feathers land at 16.01 raw each (23% x AD + 3 x AP/100), Armor 40 -> 38 (one point per feather that leaves the target alive). First hits: raw 16.01, post 8.604, HP after 15.44; raw 16.01, post 8.656, HP after 6.784; raw 16.01, post 8.709, HP after 0.0.
+
+`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a fight in which a feather would take a unit below 0 ends `unsupported` at that event.
 
 ### Where each mechanic of the eight-unit fight comes from
 

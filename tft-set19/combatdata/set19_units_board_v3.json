@@ -1,0 +1,337 @@
+{
+ "schema": "tft-combat-units/v1",
+ "patch": "19.1",
+ "note": "Board overlay for the flex-v2-board profiles only (the eight-distinct checkpoint). Elise is recorded but refused at her first undefined ability field; Xayah is fieldable.",
+ "sources": {
+  "extract": "research/combat-19.1/eight_distinct_extract.json (wiki revision 4098926; OP.GG page fetched 2026-12-03)",
+  "ddragon": "research/riot-16.23.1/tft-champion.json (DA_Elise19: cost 1; DA_Xayah19: cost 4)"
+ },
+ "units": {
+  "DA_Elise19": {
+   "name": "Elise",
+   "cost": 1,
+   "cost_sources": {
+    "ddragon": 1,
+    "opgg": 1,
+    "wiki_tier": 1
+   },
+   "traits": {
+    "value": [
+     "Ionic Spark",
+     "Frontman"
+    ],
+    "status": "agree",
+    "wiki": {
+     "origin": [
+      "Ionic Spark"
+     ],
+     "class": [
+      "Frontman"
+     ]
+    },
+    "opgg": [
+     "Ionic Spark",
+     "Frontman"
+    ]
+   },
+   "role": {
+    "value": "Magic Tank",
+    "status": "single_source",
+    "wiki": "Magic Tank",
+    "opgg": null
+   },
+   "stats": {
+    "hp": {
+     "value": 700,
+     "status": "agree",
+     "wiki": 700,
+     "opgg": 700
+    },
+    "ad": {
+     "value": 50,
+     "status": "single_source",
+     "wiki": 50,
+     "opgg": null
+    },
+    "attack_speed": {
+     "value": 0.6,
+     "status": "agree",
+     "wiki": 0.6,
+     "opgg": 0.6
+    },
+    "armor": {
+     "value": 40,
+     "status": "agree",
+     "wiki": 40,
+     "opgg": 40
+    },
+    "mr": {
+     "value": 40,
+     "status": "agree",
+     "wiki": 40,
+     "opgg": 40
+    },
+    "range": {
+     "value": 1,
+     "status": "single_source",
+     "wiki": 1,
+     "opgg": null
+    },
+    "mana_start": {
+     "value": 60,
+     "status": "agree",
+     "wiki": 60,
+     "opgg": 60
+    },
+    "mana_max": {
+     "value": 120,
+     "status": "agree",
+     "wiki": 120,
+     "opgg": 120
+    }
+   },
+   "ability": {
+    "name": "Cocoon",
+    "kind": "elise_v2",
+    "status": "refused",
+    "text": {
+     "wiki": "Transform into Spider Form, gaining 280/330/400/470% AP Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200/345% AP magic damage. Subsequent casts heal 230/300/350/400% AP, then fire webbing.",
+     "opgg": "Transform into Spider Form, gaining 280/330/400 %i:scaleAP% Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200 %i:scaleAP% magic damage.\n\nSubsequent casts heal 230/300/350 %i:scaleAP%, then fire webbing."
+    },
+    "fields": {
+     "spider_form_health": {
+      "status": "missing",
+      "values_agree": [
+       280,
+       330,
+       400
+      ],
+      "missing": "whether 'gaining ... Health' raises maximum Health, current Health or both (Renekton's Set 19 text says 'max Health'; Elise's does not)"
+     },
+     "webbing_target": {
+      "status": "missing",
+      "text": "the enemy that dealt the most damage this round",
+      "missing": "the tie-break, the case where no enemy has dealt damage yet, and whether damage absorbed by shields counts"
+     },
+     "webbing_path": {
+      "status": "missing",
+      "text": "Stunning the first enemy hit",
+      "missing": "the web's path and width between Elise and the chosen enemy, so the 'first enemy hit' is undefined whenever another enemy stands near that line"
+     },
+     "stun": {
+      "status": "agree",
+      "value": 1.5,
+      "engine": "not implemented: the engine has no stun (crowd-control) state"
+     },
+     "web_damage": {
+      "status": "agree",
+      "value": [
+       90,
+       135,
+       200
+      ]
+     },
+     "subsequent_heal": {
+      "status": "agree",
+      "value": [
+       230,
+       300,
+       350
+      ]
+     }
+    },
+    "refused_field": "ability.spider_form_health",
+    "params": {
+     "spider_form_health": [
+      280,
+      330,
+      400
+     ],
+     "web_damage": [
+      90,
+      135,
+      200
+     ],
+     "heal": [
+      230,
+      300,
+      350
+     ],
+     "stun_seconds": 1.5
+    }
+   }
+  },
+  "DA_Xayah19": {
+   "name": "Xayah",
+   "cost": 4,
+   "cost_sources": {
+    "ddragon": 4,
+    "opgg": 4,
+    "wiki_tier": 4
+   },
+   "traits": {
+    "value": [
+     "Gu Feng",
+     "Hitmaker"
+    ],
+    "status": "agree",
+    "wiki": {
+     "origin": [
+      "Gu Feng"
+     ],
+     "class": [
+      "Hitmaker"
+     ]
+    },
+    "opgg": [
+     "Gu Feng",
+     "Hitmaker"
+    ]
+   },
+   "role": {
+    "value": "Attack Caster",
+    "status": "single_source",
+    "wiki": "Attack Caster",
+    "opgg": null
+   },
+   "stats": {
+    "hp": {
+     "value": 850,
+     "status": "agree",
+     "wiki": 850,
+     "opgg": 850
+    },
+    "ad": {
+     "value": 55,
+     "status": "single_source",
+     "wiki": 55,
+     "opgg": null
+    },
+    "attack_speed": {
+     "value": 0.8,
+     "status": "agree",
+     "wiki": 0.8,
+     "opgg": 0.8
+    },
+    "armor": {
+     "value": 40,
+     "status": "agree",
+     "wiki": 40,
+     "opgg": 40
+    },
+    "mr": {
+     "value": 40,
+     "status": "agree",
+     "wiki": 40,
+     "opgg": 40
+    },
+    "range": {
+     "value": 4,
+     "status": "agree",
+     "wiki": 4,
+     "opgg": 4
+    },
+    "mana_start": {
+     "value": 0,
+     "status": "agree",
+     "wiki": 0,
+     "opgg": 0
+    },
+    "mana_max": {
+     "value": 60,
+     "status": "agree",
+     "wiki": 60,
+     "opgg": 60
+    }
+   },
+   "ability": {
+    "name": "Feathers Flying Like Leaves on the Wind",
+    "kind": "xayah_v2",
+    "status": "experimental",
+    "text": {
+     "wiki": "Summon 30 feathers that strike the target, each dealing (23/35/150% AD + 3/5/16% AP) physical damage and reducing Armor by 1.",
+     "opgg": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 %i:scaleAD% %i:scaleAP% physical damage and reducing Armor by 1."
+    },
+    "fields": {
+     "feathers": {
+      "status": "agree",
+      "value": [
+       30,
+       30,
+       null
+      ],
+      "wiki": 30,
+      "opgg": [
+       30,
+       30,
+       60
+      ],
+      "note": "3-star conflict (wiki 30, OP.GG 60): a 3-star Xayah is refused (ability.feathers)"
+     },
+     "feather_damage": {
+      "status": "agree",
+      "value": {
+       "ad": [
+        0.23,
+        0.35,
+        1.5
+       ],
+       "ap": [
+        3,
+        5,
+        16
+       ]
+      },
+      "opgg": [
+       26,
+       40,
+       166
+      ],
+      "note": "OP.GG prints one AD-and-AP figure per star; it equals the wiki's AD% + AP% at every star (23+3, 35+5, 150+16). The split comes from the wiki alone."
+     },
+     "armor_reduction": {
+      "status": "agree",
+      "value": 1,
+      "per": "feather, after its damage"
+     },
+     "armor_reduction_duration": {
+      "status": "text",
+      "value": "rest of combat",
+      "note": "neither source gives a duration"
+     },
+     "armor_floor": {
+      "status": "missing",
+      "refusal": "ability.armor_floor",
+      "missing": "whether Armor can fall below 0; a reduction that would take a unit's Armor below 0 is refused"
+     },
+     "feather_timing": {
+      "status": "engine_convention",
+      "value": "every feather lands, in sequence, when the cast resolves (the convention Neeko's three streams and Ahri's fox-fires already use); neither source gives a duration"
+     },
+     "dead_target": {
+      "status": "text",
+      "value": "the feathers strike the target only; once it dies the rest are lost"
+     }
+    },
+    "params": {
+     "feathers": [
+      30,
+      30,
+      null
+     ],
+     "feather_ad": [
+      0.23,
+      0.35,
+      1.5
+     ],
+     "feather_ap": [
+      3,
+      5,
+      16
+     ],
+     "armor_per_feather": 1
+    }
+   }
+  }
+ }
+}

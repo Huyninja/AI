@@ -2,7 +2,7 @@
 
 Development replays on seeds 950000-950063 (64 seeds), both seats, paired by seed, seat, opponent and rules profile. Each trial keeps the roster, stars, opponent and every other hex or item fixed and changes one thing. Not training data and not certification. Regenerate with `python -m tft_set19.full_board_trials`.
 
-Profiles: `flex-v2-board` (`42ae7bc869197b7e…`), `flex-v2-board-checked` (`2da335545803be6a…`). Settings replayed under `flex-v2-board-checked`: baseline, order_mode=simultaneous_damage, step_seconds=0.5, step_seconds=0.5 + order_mode=simultaneous_damage.
+Profiles: `flex-v2-board` (`9abe131f8fb95742…`), `flex-v2-board-checked` (`dc9ccbced8278392…`). Settings replayed under `flex-v2-board-checked`: baseline, order_mode=simultaneous_damage, step_seconds=0.5, step_seconds=0.5 + order_mode=simultaneous_damage.
 
 **How to read this.** `trials.json` keeps gameplay records (`rows`) apart from the analysis.
 - *Win rate*: a pair counts only when both builds resolve to win, loss or draw. Assumption-dependent, timeout and refused results are excluded with their reason, and each seed counts once among the paired seeds. For this metric, a draw (mutual elimination) counts as not a win. Two-sided exact sign test on the eligible pairs where exactly one build wins.
