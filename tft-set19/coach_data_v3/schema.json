@@ -1,0 +1,434 @@
+{
+ "schema": "tft-coach-data/v3",
+ "encoder": "tft_set19.coach_data_v3.encode(stage, observation, history=None)",
+ "features": [
+  {
+   "index": 0,
+   "name": "hp",
+   "scale": 100,
+   "description": "HP / 100"
+  },
+  {
+   "index": 1,
+   "name": "gold",
+   "scale": 50,
+   "description": "gold / 50"
+  },
+  {
+   "index": 2,
+   "name": "level",
+   "scale": 10,
+   "description": "level / 10"
+  },
+  {
+   "index": 3,
+   "name": "xp_fraction",
+   "scale": 1,
+   "description": "XP / XP to next level (0 when no bar)"
+  },
+  {
+   "index": 4,
+   "name": "missing_xp",
+   "scale": 100,
+   "description": "XP missing to next level / 100"
+  },
+  {
+   "index": 5,
+   "name": "xp_gold_shortfall",
+   "scale": 50,
+   "description": "gold short of buying the missing XP / 50"
+  },
+  {
+   "index": 6,
+   "name": "bench_free",
+   "scale": 9,
+   "description": "free bench slots / 9"
+  },
+  {
+   "index": 7,
+   "name": "streak_length",
+   "scale": 6,
+   "description": "streak length / 6"
+  },
+  {
+   "index": 8,
+   "name": "streak_is_win",
+   "scale": 1,
+   "description": "1 when the streak is a win streak"
+  },
+  {
+   "index": 9,
+   "name": "DA_Taric19.is_keep",
+   "scale": 1,
+   "description": "1 when this is the fielded carry to keep"
+  },
+  {
+   "index": 10,
+   "name": "DA_Taric19.is_alternate",
+   "scale": 1,
+   "description": "1 when this is the visible alternative carry"
+  },
+  {
+   "index": 11,
+   "name": "DA_Taric19.fielded_star",
+   "scale": 3,
+   "description": "highest star on the board / 3"
+  },
+  {
+   "index": 12,
+   "name": "DA_Taric19.copies",
+   "scale": 9,
+   "description": "owned copies / 9"
+  },
+  {
+   "index": 13,
+   "name": "DA_Taric19.copies_needed",
+   "scale": 9,
+   "description": "copies to the next star (3, then 9) / 9"
+  },
+  {
+   "index": 14,
+   "name": "DA_Taric19.affordable_offers",
+   "scale": 5,
+   "description": "affordable shop offers of it / 5"
+  },
+  {
+   "index": 15,
+   "name": "DA_Taric19.buyable_offers",
+   "scale": 5,
+   "description": "buyable shop offers of it / 5"
+  },
+  {
+   "index": 16,
+   "name": "DA_Taric19.gold_after_cheapest",
+   "scale": 50,
+   "description": "gold after the cheapest buyable offer / 50 (0 when none)"
+  },
+  {
+   "index": 17,
+   "name": "DA_19_Ahri.is_keep",
+   "scale": 1,
+   "description": "1 when this is the fielded carry to keep"
+  },
+  {
+   "index": 18,
+   "name": "DA_19_Ahri.is_alternate",
+   "scale": 1,
+   "description": "1 when this is the visible alternative carry"
+  },
+  {
+   "index": 19,
+   "name": "DA_19_Ahri.fielded_star",
+   "scale": 3,
+   "description": "highest star on the board / 3"
+  },
+  {
+   "index": 20,
+   "name": "DA_19_Ahri.copies",
+   "scale": 9,
+   "description": "owned copies / 9"
+  },
+  {
+   "index": 21,
+   "name": "DA_19_Ahri.copies_needed",
+   "scale": 9,
+   "description": "copies to the next star (3, then 9) / 9"
+  },
+  {
+   "index": 22,
+   "name": "DA_19_Ahri.affordable_offers",
+   "scale": 5,
+   "description": "affordable shop offers of it / 5"
+  },
+  {
+   "index": 23,
+   "name": "DA_19_Ahri.buyable_offers",
+   "scale": 5,
+   "description": "buyable shop offers of it / 5"
+  },
+  {
+   "index": 24,
+   "name": "DA_19_Ahri.gold_after_cheapest",
+   "scale": 50,
+   "description": "gold after the cheapest buyable offer / 50 (0 when none)"
+  },
+  {
+   "index": 25,
+   "name": "DA_Karthus19.is_keep",
+   "scale": 1,
+   "description": "1 when this is the fielded carry to keep"
+  },
+  {
+   "index": 26,
+   "name": "DA_Karthus19.is_alternate",
+   "scale": 1,
+   "description": "1 when this is the visible alternative carry"
+  },
+  {
+   "index": 27,
+   "name": "DA_Karthus19.fielded_star",
+   "scale": 3,
+   "description": "highest star on the board / 3"
+  },
+  {
+   "index": 28,
+   "name": "DA_Karthus19.copies",
+   "scale": 9,
+   "description": "owned copies / 9"
+  },
+  {
+   "index": 29,
+   "name": "DA_Karthus19.copies_needed",
+   "scale": 9,
+   "description": "copies to the next star (3, then 9) / 9"
+  },
+  {
+   "index": 30,
+   "name": "DA_Karthus19.affordable_offers",
+   "scale": 5,
+   "description": "affordable shop offers of it / 5"
+  },
+  {
+   "index": 31,
+   "name": "DA_Karthus19.buyable_offers",
+   "scale": 5,
+   "description": "buyable shop offers of it / 5"
+  },
+  {
+   "index": 32,
+   "name": "DA_Karthus19.gold_after_cheapest",
+   "scale": 50,
+   "description": "gold after the cheapest buyable offer / 50 (0 when none)"
+  },
+  {
+   "index": 33,
+   "name": "DA_Neeko19.is_keep",
+   "scale": 1,
+   "description": "1 when this is the fielded carry to keep"
+  },
+  {
+   "index": 34,
+   "name": "DA_Neeko19.is_alternate",
+   "scale": 1,
+   "description": "1 when this is the visible alternative carry"
+  },
+  {
+   "index": 35,
+   "name": "DA_Neeko19.fielded_star",
+   "scale": 3,
+   "description": "highest star on the board / 3"
+  },
+  {
+   "index": 36,
+   "name": "DA_Neeko19.copies",
+   "scale": 9,
+   "description": "owned copies / 9"
+  },
+  {
+   "index": 37,
+   "name": "DA_Neeko19.copies_needed",
+   "scale": 9,
+   "description": "copies to the next star (3, then 9) / 9"
+  },
+  {
+   "index": 38,
+   "name": "DA_Neeko19.affordable_offers",
+   "scale": 5,
+   "description": "affordable shop offers of it / 5"
+  },
+  {
+   "index": 39,
+   "name": "DA_Neeko19.buyable_offers",
+   "scale": 5,
+   "description": "buyable shop offers of it / 5"
+  },
+  {
+   "index": 40,
+   "name": "DA_Neeko19.gold_after_cheapest",
+   "scale": 50,
+   "description": "gold after the cheapest buyable offer / 50 (0 when none)"
+  },
+  {
+   "index": 41,
+   "name": "history_plan.keep_free",
+   "scale": 1,
+   "description": "5-1 only: the opening plan was this"
+  },
+  {
+   "index": 42,
+   "name": "history_plan.keep_now",
+   "scale": 1,
+   "description": "5-1 only: the opening plan was this"
+  },
+  {
+   "index": 43,
+   "name": "history_plan.keep_later",
+   "scale": 1,
+   "description": "5-1 only: the opening plan was this"
+  },
+  {
+   "index": 44,
+   "name": "history_plan.switch_free",
+   "scale": 1,
+   "description": "5-1 only: the opening plan was this"
+  },
+  {
+   "index": 45,
+   "name": "history_plan.switch_now",
+   "scale": 1,
+   "description": "5-1 only: the opening plan was this"
+  },
+  {
+   "index": 46,
+   "name": "history_plan.switch_later",
+   "scale": 1,
+   "description": "5-1 only: the opening plan was this"
+  },
+  {
+   "index": 47,
+   "name": "history_target.DA_19_Ahri",
+   "scale": 1,
+   "description": "5-1 only: the opening target was this"
+  },
+  {
+   "index": 48,
+   "name": "history_target.DA_Karthus19",
+   "scale": 1,
+   "description": "5-1 only: the opening target was this"
+  },
+  {
+   "index": 49,
+   "name": "history_target.DA_Neeko19",
+   "scale": 1,
+   "description": "5-1 only: the opening target was this"
+  },
+  {
+   "index": 50,
+   "name": "stage_is_5_1",
+   "scale": 1,
+   "description": "1 at the 5-1 decision, 0 at the 4-5 opening"
+  },
+  {
+   "index": 51,
+   "name": "item.profile_active",
+   "scale": 1,
+   "description": "1 when the lobby runs an item profile (the observation has an 'equipment' block)"
+  },
+  {
+   "index": 52,
+   "name": "item.loose",
+   "scale": 1,
+   "description": "loose supported components on the item bench (0 or 1)"
+  },
+  {
+   "index": 53,
+   "name": "item.equipped",
+   "scale": 1,
+   "description": "1 when an owned unit holds the supported component"
+  },
+  {
+   "index": 54,
+   "name": "item.holder_fielded",
+   "scale": 1,
+   "description": "1 when that holder is on the board"
+  },
+  {
+   "index": 55,
+   "name": "item.holder_frontline",
+   "scale": 1,
+   "description": "1 when that holder is the frontline (Taric)"
+  },
+  {
+   "index": 56,
+   "name": "item.holder_bonus_hp",
+   "scale": 1000,
+   "description": "flat HP the profile gives the holder in combat / 1000 (0 under an inert or no profile)"
+  },
+  {
+   "index": 57,
+   "name": "item.inert_items",
+   "scale": 5,
+   "description": "other loot on the item bench (inert labels, no effect) / 5, capped at 1"
+  }
+ ],
+ "stages": {
+  "4-5": {
+   "actions": [
+    "keep_free",
+    "keep_now",
+    "keep_later",
+    "switch_free",
+    "switch_now",
+    "switch_later"
+   ],
+   "history": null,
+   "reference": "canonical of switch_now when a visible alternative exists, else keep_now"
+  },
+  "5-1": {
+   "actions": [
+    "continue",
+    "keep_free",
+    "keep_roll",
+    "switch_free",
+    "switch_roll"
+   ],
+   "history": "[opening plan, opening target]",
+   "reference": "continue (index 0)"
+  }
+ },
+ "row": {
+  "stage": "4-5 or 5-1",
+  "x": "the visible feature vector (features, in order, already scaled)",
+  "mask": "1 = canonical legal action; 0 = illegal or a legal alias (see provenance)",
+  "reference": "index of the fixed fallback action",
+  "alive": "per action: 1/0 = the coach reached 6-1 alive or won earlier with this action; null for every masked action (illegal or alias). One simulation label per canonical action."
+ },
+ "provenance": {
+  "row_id": "start|seed|stage[|opening] -- the row's key",
+  "start": "start id",
+  "family": "economy-situation family",
+  "split": "train or validation",
+  "seed": "gameplay seed",
+  "history": "5-1: [plan, target] of the opening that produced the checkpoint",
+  "profile": "simulator item profile id",
+  "state_hash": "starting-state hash",
+  "exposure": "assigned item exposure group",
+  "equipped": "the coach's actual equip actions so far",
+  "alias_of": "legal alias -> canonical action (shares its label and weight)",
+  "illegal": "actions not legal in this view",
+  "arms": "what each canonical action simulates (plan, target)"
+ },
+ "zero_features": {
+  "parent": "no item profile: every item.* feature is 0 except item.inert_items (loot is inert)",
+  "belt-v3": "item.profile_active is 1; item.holder_bonus_hp is 0.15 once the Belt is equipped",
+  "belt-v3-inert": "the same mechanics with no combat bonus: item.holder_bonus_hp stays 0"
+ },
+ "item_profiles": {
+  "parent": "historical rules: items are inert labels on the item bench",
+  "belt-v3": {
+   "component": "DA_Component_GiantsBelt",
+   "bonus": {
+    "hp": 150
+   },
+   "status": "draft",
+   "rule": "auto-equip a loose pilot Belt to the fielded frontline at the seat's first eligible turn; equip keeps the turn, costs 0 gold, draws no RNG"
+  },
+  "belt-v3-inert": {
+   "component": "DA_Component_GiantsBelt",
+   "bonus": {
+    "hp": 0
+   },
+   "rule": "identical give and equip; no combat bonus (matched control)"
+  }
+ },
+ "network_inputs": [
+  "x",
+  "mask"
+ ],
+ "evaluator_only": [
+  "provenance (ids, seeds, hashes, history labels)",
+  "alive",
+  "future draws",
+  "other seats' private state"
+ ]
+}
