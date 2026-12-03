@@ -1,0 +1,63 @@
+{
+ "schema": "tft-coach-data-manifest/v3",
+ "data_schema": "tft-coach-data/v3",
+ "schema_sha256": "0ae736fb9046ce58e201e9a51a3c21aff12b26aca2f8b77ccf33546a1bde6232",
+ "profiles": [
+  "parent"
+ ],
+ "splits": [
+  "sample"
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "starts_expected": 2,
+ "shards_complete": 2,
+ "missing": [],
+ "totals": {
+  "rows": 12,
+  "rows_4_5": 4,
+  "rows_5_1": 8,
+  "episodes": 8
+ },
+ "sources": {
+  "coach_data_v3.py": "0ad9832988423164a47a000c39739376d55076a402b0795d31cd0082837a202a",
+  "coach_lab.py": "a233bfffdd5c411785b1c0606bbadef40a02c44e55aca3c05694fa9081df156c",
+  "lobby.py": "695461f670cc5d21dda2668a0741cf5ec24703e26ce8bd792d6b824dd00e370c",
+  "opponent_policies.py": "65ccce775b7bf7bdfbd83bc4b7865c8e6e1a0d1778852c36750bdf5de496e6f1",
+  "paired_policy.py": "7e7307681cb2134ba7ad034478c9f3e18768f17049fbf8fe9c0f96f96dbb7424",
+  "planning_checkpoint.py": "b945dca5204068243d89625e591f5855653f386b0c704098b1a1ff25530597c1",
+  "two_stage_rollout.py": "98f95d1fc00a28c27fddbe183f3d5bc4ffed416c14ef185d15d3eb207d0d5020",
+  "sim.py": "ca6e8077662a3eb14dbcea8aa6895a07ae41b0f9881b27573233c977d35606d7",
+  "board.py": "f8606742f23a2f4f42a0835c90007387457b518144e7a3f5cb033ac476664767",
+  "coach_collect_v3.py": "43b6a683c9b3d079bacbc056069d966b3821715e84c2887fff9d848d0dd3d27f"
+ },
+ "shards": [
+  {
+   "start": "dev-020",
+   "split": "sample",
+   "path": "shards/sample/dev-020.json.gz",
+   "sha256": "aafe17bf09e4f06d56d88039ebfb0a87b2b8e177bcb18d9b1dbf1579d4687c9e",
+   "rows": 6,
+   "rows_4_5": 2,
+   "rows_5_1": 4,
+   "episodes": 4
+  },
+  {
+   "start": "dev-026",
+   "split": "sample",
+   "path": "shards/sample/dev-026.json.gz",
+   "sha256": "a3a3a1235efd9fe04c854647d0c5b5b66141069a5bf86e3e8d762c4f52a07665",
+   "rows": 6,
+   "rows_4_5": 2,
+   "rows_5_1": 4,
+   "episodes": 4
+  }
+ ],
+ "timing": {
+  "wall_seconds": 1.2,
+  "cpu_seconds": 1.1
+ },
+ "digest": "ea439094f540452ddb190c9e113ac2777f44e441be8e2f0d74c7851d8dd4b6f4"
+}

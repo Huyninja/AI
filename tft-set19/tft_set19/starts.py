@@ -61,7 +61,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from .lobby import COMBAT_ROSTER, KDA, Lobby, LobbyError, LobbySpec, load_lobby, norm_result
+from .lobby import COMBAT_ROSTER, KDA, Lobby, LobbyError, LobbySpec, item_profile, load_lobby, norm_result
 from .lobby import ROOT
 from .lobby import SCHEMA as LOBBY_SCHEMA
 from .opponent_policies import SEATS, SeatConfig, make_policy
@@ -599,6 +599,8 @@ def canonical_state(doc: dict[str, Any], base: Path) -> dict[str, Any]:
                       "streak": {"type": s["streak"]["type"], "length": int(s["streak"]["length"])},
                       "bench_free_slots": int(s["bench_free_slots"]), "holdings": _norm_holdings(s["holdings"]),
                       "shop": None if s.get("shop") is None else list(s["shop"])})
+        if s.get("item_bench"):  # opt-in item profiles only; historical fixtures have none (hashes unchanged)
+            seats[-1]["item_bench"] = sorted(s["item_bench"])
     state: dict[str, Any] = {"schema": STATE_SCHEMA, "coach_seat": int(doc["coach_seat"]),
                              "field_mode": doc.get("field_mode", "auto_lineup"),
                              "timing_profile": doc.get("timing_profile", "live"), "seats": seats}
@@ -623,6 +625,9 @@ def canonical_state(doc: dict[str, Any], base: Path) -> dict[str, Any]:
     else:
         state["rounds"] = list(doc["rounds"])
         state["cutoff"] = doc["cutoff"]
+    if doc.get("item_profile"):
+        prof = item_profile(doc["item_profile"])  # the rule itself, so editing the profile changes the hash
+        state["item_profile"] = {k: prof[k] for k in ("id", "component", "bonus", "max_equipped_per_seat", "auto_equip")}
     state["settlement_rules"] = {k: v["value"] for k, v in sorted(rules_doc["rules"].items())}
     state["shop_ruleset"] = {"patch": rs_doc.get("patch"), "data_version": rs_doc.get("data_version"),
                              "data_sha256": {k: v.get("sha256") for k, v in sorted(rs_doc["files"].items())},

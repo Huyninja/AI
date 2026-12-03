@@ -1,0 +1,23 @@
+{
+ "schema": "tft-item-source/v1",
+ "item": {"id": "DA_Component_GiantsBelt", "name": "Giant's Belt"},
+ "claim": {"stat": "max_hp", "flat": 150, "applies": "added to the holder's base and maximum HP when combat starts; not multiplied by star level"},
+ "patch": "19.1 (Set 19: Prismatic Tour, live 2026-12-02)",
+ "accessed": "2026-12-03",
+ "evidence": [
+  {"source": "League of Legends Wiki, TFT:Giant's Belt", "url": "https://wiki.leagueoflegends.com/en-us/TFT:Giant%27s_Belt",
+   "kind": "community wiki, set-labelled item infobox", "quote": "Set 19: Prismatic Tour ACTIVE / Giant's Belt / Health / +150",
+   "note": "Every set block shown (Set 15 to Set 19) reads Health +150; the page gives no 19.1 patch label."},
+  {"source": "Riot Games, Teamfight Tactics patch 19.1 notes (2026-12-01, with the December 2nd mid-patch update)",
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1",
+   "kind": "official patch notes", "quote": null,
+   "note": "The items section changes Bloodthirster, Blue Buff, Crownguard, Deathblade, Evenshroud, Ionic Spark, Protector's Vow, Rabadon's Deathcap, Spear of Shojin and Titan's Resolve; Giant's Belt and Chain Vest are not mentioned. The notes list changes only, so they do not state the flat value."},
+  {"source": "OP.GG Giant's Belt statistics", "url": "https://op.gg/tft/meta-trends/item/DA_Component_GiantsBelt.md",
+   "kind": "usage statistics labelled patch 19.1", "quote": null, "note": "Confirms the component exists in 19.1; no stat line."},
+  {"source": "research/riot-16.23.1/tft-item.json (Data Dragon in this repository)", "url": null,
+   "kind": "Riot data, earlier client version", "quote": null, "note": "Lists DA_Component_GiantsBelt with name and image only; no stats."}
+ ],
+ "confidence": "medium: set-matched (Set 19 block) but from a community wiki; no Riot or in-game tooltip states the number. Riot's 19.1 notes list no change.",
+ "fallback": {"item": "Chain Vest", "claim": "+20 Armor", "quote": "Set 19: Prismatic Tour ACTIVE / Chain Vest / Armor / +20", "confidence": "the same as the Belt"},
+ "not_verified": ["an in-game tooltip or Riot statement of +150 for 19.1", "the timing (the engine adds it at combat start, as for every item stat)"]
+}

@@ -29,12 +29,13 @@ class Placement:
     row: int
     col: int
     slot: str
+    bonus_hp: float = 0.0  # flat HP from an equipped item (lobby item profile); 0 = no item effect
 
     def with_star(self, star: int) -> "Placement":
-        return Placement(self.champion, star, self.row, self.col, self.slot)
+        return Placement(self.champion, star, self.row, self.col, self.slot, self.bonus_hp)
 
     def with_champion(self, champion: str) -> "Placement":
-        return Placement(champion, self.star, self.row, self.col, self.slot)
+        return Placement(champion, self.star, self.row, self.col, self.slot, self.bonus_hp)
 
 
 @dataclass

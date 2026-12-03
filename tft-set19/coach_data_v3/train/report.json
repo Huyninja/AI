@@ -1,0 +1,82 @@
+{
+ "splits": [
+  "train"
+ ],
+ "digest": "33642d7bee2227faad4559f53c3582eedc85170672b29e27a2ba553eda1391d6",
+ "shards_complete": 192,
+ "missing": 0,
+ "distinct_starts": 192,
+ "seeds": 12,
+ "cases": 2304,
+ "rows": {
+  "4-5": 2304,
+  "5-1": 3975
+ },
+ "checkpoint_attempts": {
+  "reached": 3975,
+  "early_exit": 633
+ },
+ "distinct_visible_vectors": 2951,
+ "belt_equipped_at_decision_pct": {
+  "4-5": 33.3,
+  "5-1": 66.5
+ },
+ "rows_with_a_masked_action": {
+  "4-5": 1992,
+  "5-1": 3975
+ },
+ "rows_with_an_alias": {
+  "4-5": 372,
+  "5-1": 3975
+ },
+ "rows_with_an_illegal_action": {
+  "4-5": 1620,
+  "5-1": 2403
+ },
+ "rows_with_one_canonical_action": {
+  "4-5": 0,
+  "5-1": 1449
+ },
+ "rows_where_canonical_actions_disagree_on_survival": {
+  "4-5": [
+   363,
+   15.8
+  ],
+  "5-1": [
+   521,
+   13.1
+  ]
+ },
+ "by_exposure": {
+  "loot-4-7 4-5": {
+   "rows": 768,
+   "belt_equipped": 0
+  },
+  "loot-4-7 5-1": {
+   "rows": 1336,
+   "belt_equipped": 1336
+  },
+  "none 4-5": {
+   "rows": 768,
+   "belt_equipped": 0
+  },
+  "none 5-1": {
+   "rows": 1332,
+   "belt_equipped": 0
+  },
+  "start 4-5": {
+   "rows": 768,
+   "belt_equipped": 768
+  },
+  "start 5-1": {
+   "rows": 1307,
+   "belt_equipped": 1307
+  }
+ },
+ "timing": {
+  "wall_seconds": 165.0,
+  "cpu_seconds": 654.1
+ },
+ "cases_per_cpu_second": 3.52,
+ "cases_per_wall_second": 13.96
+}

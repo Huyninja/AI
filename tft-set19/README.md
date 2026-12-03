@@ -2,6 +2,8 @@
 
 The headless coach can choose an opening at 4-5 and reconsider at 5-1. See the [paired evaluation on 48 fresh starts, training commands and replay examples](research/TWO_STAGE_COACH.md).
 
+An opt-in Giant's Belt pilot and the v3 coach training data (192 train, 48 validation and 96 blind starts) are described in [the v3 simulator note](research/COMPONENT_SIMULATOR_V3.md).
+
 A TFT strategy research app, used offline. It answers three kinds of question:
 
 * **Shop and economy (milestone 1):** from this exact spot, what is the chance I can actually buy the
