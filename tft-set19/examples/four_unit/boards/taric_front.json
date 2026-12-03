@@ -1,0 +1,31 @@
+{
+ "name": "taric_front",
+ "description": "Taric 2★ holding the pilot Belt in the front centre; Karthus 2★ back; Ahri and Neeko 1★ on the flanks. No trait is active (K/DA 2 of 3 star levels; Arcanist, Juggernaut, Beach Pop, Pentakill, Encore, Prodigy, Choreographer 1 each).",
+ "units": [
+  {
+   "champion": "DA_Taric19",
+   "star": 2,
+   "row": 1,
+   "col": 4,
+   "item": "DA_Component_GiantsBelt"
+  },
+  {
+   "champion": "DA_Neeko19",
+   "star": 1,
+   "row": 2,
+   "col": 2
+  },
+  {
+   "champion": "DA_Karthus19",
+   "star": 2,
+   "row": 4,
+   "col": 3
+  },
+  {
+   "champion": "DA_19_Ahri",
+   "star": 1,
+   "row": 4,
+   "col": 6
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "schema": "tft-combat-units/v1",
+ "patch": "19.1",
+ "note": "Experimental overlay for flex-v1-experimental only. Never loaded by the legacy engine, the 2v2 tournament, the lobby or flex-v1. Annie's stats are as well supported as Taric's, but her ability needs one disputed value (cone damage) and two missing ones (cone shape, Burn/Wound semantics); the values below are labelled choices.",
+ "sources": {
+  "wiki": "research/combat-19.1/wiki_unitdata_set19_extract.json (League of Legends Wiki Module:TFTUnitData/data, revision 4098926)",
+  "opgg": "research/combat-19.1/opgg_set19_extract.json (op.gg/tft/set/19, embedded champion records)",
+  "ddragon": "research/riot-16.23.1/tft-champion.json (DA_Annie19: cost 2)",
+  "conflict_note": "research/COMBAT_SOURCES_19_1.md: 'the wiki also contradicts OP.GG on some ability values (for example, Annie's damage repeats her shield values)'"
+ },
+ "units": {
+  "DA_Annie19": {
+   "name": "Annie",
+   "cost": 2,
+   "cost_sources": {"ddragon": 2, "opgg": 2, "wiki_tier": 2},
+   "traits": {"value": ["Ionic Spark", "Arcanist", "Juggernaut"], "status": "agree",
+              "wiki": {"origin": ["Ionic Spark"], "class": ["Arcanist", "Juggernaut"]},
+              "opgg": ["Ionic Spark", "Arcanist", "Juggernaut"]},
+   "role": {"value": "Magic Tank", "status": "single_source", "wiki": "Magic Tank", "opgg": null},
+   "stats": {
+    "hp": {"value": 900, "status": "agree", "wiki": 900, "opgg": 900},
+    "ad": {"value": 50, "status": "single_source", "wiki": 50, "opgg": null},
+    "attack_speed": {"value": 0.6, "status": "agree", "wiki": 0.6, "opgg": 0.6},
+    "armor": {"value": 45, "status": "agree", "wiki": 45, "opgg": 45},
+    "mr": {"value": 45, "status": "agree", "wiki": 45, "opgg": 45},
+    "range": {"value": 1, "status": "single_source", "wiki": 1, "opgg": null, "note": "wiki behavior 'Melee'"},
+    "mana_start": {"value": 20, "status": "agree", "wiki": 20, "opgg": 20},
+    "mana_max": {"value": 80, "status": "agree", "wiki": 80, "opgg": 80}
+   },
+   "ability": {
+    "name": "We DID Start the Fire",
+    "kind": "annie_we_did_start_the_fire",
+    "status": "experimental",
+    "text": {
+     "wiki": "Gain 325/375/525 (AP) Shield for 4 seconds. Unleash a cone of fire, dealing 325/375/525 (AP) magic damage to enemies. 1% Burn and Wound them for 4 seconds.",
+     "opgg": "Gain 325/375/525 (AP) Shield for 4 seconds. Unleash a cone of fire, dealing 80/120/180 (AP) magic damage to enemies. 1% Burn and Wound them for 4 seconds."
+    },
+    "fields": {
+     "shield": {"status": "agree", "value": [325, 375, 525]},
+     "shield_duration": {"status": "agree", "value": 4.0},
+     "cone_damage": {"status": "conflict", "value": [80, 120, 180], "alternatives": [[325, 375, 525]],
+                     "choice": "experimental: OP.GG; the wiki repeats the shield values, which the source audit flags as a likely copy error"},
+     "cone_shape": {"status": "missing", "value": {"length_hexes": 2, "radius_around_target_hexes": 1},
+                    "choice": "experimental: the target plus every other enemy adjacent to it and within 2 hexes of Annie"},
+     "burn": {"status": "missing", "value": null,
+              "choice": "not applied: '1% Burn' has no bundled definition (per second? of maximum health? true damage?)"},
+     "wound": {"status": "missing", "value": null,
+               "choice": "not applied: no healing exists in these fights, so Wound would change nothing; its magnitude is not bundled either"}
+    },
+    "params": {"shield": [325, 375, 525], "duration": 4.0, "cone_damage": [80, 120, 180],
+               "cone_length_hexes": 2, "cone_radius_hexes": 1}
+   }
+  }
+ }
+}

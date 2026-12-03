@@ -1,0 +1,45 @@
+{
+ "description": "Blue Taric 1★ (melee) starts directly behind its own Karthus and must route around it to reach red Neeko. Blue Ahri 1★ (range 4) attacks from her starting hex. When Neeko dies, every blue unit acquires red Karthus.",
+ "profile": "flex-v1",
+ "seed": 0,
+ "blue": {
+  "name": "blue-route",
+  "units": [
+   {
+    "champion": "DA_Taric19",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "DA_Karthus19",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   },
+   {
+    "champion": "DA_19_Ahri",
+    "star": 1,
+    "row": 2,
+    "col": 2
+   }
+  ]
+ },
+ "red": {
+  "name": "red-pair",
+  "units": [
+   {
+    "champion": "DA_Neeko19",
+    "star": 1,
+    "row": 2,
+    "col": 4
+   },
+   {
+    "champion": "DA_Karthus19",
+    "star": 1,
+    "row": 3,
+    "col": 3
+   }
+  ]
+ }
+}
