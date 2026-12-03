@@ -117,20 +117,40 @@ A test resolves every pointer against the JSON on disk.
 - the cross board from the published matchup, which is lopsided
 - the trial's own base board, a near-even mirror
 
-Each fight records the surviving-HP margin. A direction needs an exact sign test at p < 0.05, first on the seeds the two boards decide differently, otherwise on the paired margins. A recommendation needs the same direction from both seats under the frozen profile, and the checked profile must not contradict it.
+The two builds are paired by seed, seat, opponent and rules profile.
+
+**How a pair is read** (since the review of `6fa1a08`):
+- **Win rate.** A pair counts only when both builds resolve to a win, loss or draw.
+  - Assumption-dependent, timeout and refused results are excluded, with their reason.
+  - Each seed counts once among the 64 paired seeds, even when both builds are excluded.
+  - A draw (mutual elimination) counts as not a win, because it damages both players. So a draw/loss pair is concordant, and a win/draw pair favours the winner.
+  - The exact two-sided sign test runs on the eligible pairs in which exactly one build wins.
+- **Surviving-HP margin.** Compared only where both fights have measured survivor data.
+  - A disputed fight's margin comes from the profile's baseline-assumption run. It is reported apart and never used for a conclusion.
+  - A refused fight has no margin. It is never counted as zero.
+- **Conclusion per seat and profile**, at p < 0.05, checked in this order:
+  1. A supported win-rate preference.
+  2. A margin-only preference. A better margin in fights that are still lost is called a *smaller loss*.
+  3. Identical observed outcomes.
+  4. Inconclusive on these 64 seeds, with the observed counts shown.
+- **Recommendation.** It needs the same direction from both seats under `flex-v2-board`, and no `flex-v2-board-checked` cell may point the other way. When the cells disagree, the report names them.
 
 **Results.**
-- **Belts on the front-anchor board.**
-  - Against the back-carry board, every fight is won either way, and the margins do not differ.
-  - Against its own shipped version, moving the Belts from the 2-star Taric/Annie to the 1-star Karthus/Yunara loses: blue 25 vs 32 wins, red 21 vs 32.
-  - Scoped preference: keep the Belts on the 2-star front pair, at this budget, against this opponent.
-- **Belts on the back-carry board.**
-  - Against the front anchor, moving the Belts to the 1-star Taric/Annie still loses almost every fight, but leaves about 940 more HP on the board (both seats p < 0.0001). This is a margin-only preference; outcomes do not change.
-  - Against its own shipped version the result depends on the seat (red 47 vs 26 wins, blue even), so there is no recommendation.
-- **Positioning on the back-carry board.**
-  - Centring the 2-star Belted carries (r4c3, r4c5 instead of the corners) loses about 360 more HP against the front anchor (both seats p < 0.001). Outcomes do not change.
-  - Against its own shipped version, no difference is significant.
-- **Checksum.** Moving both boards' Belts at once, under the frozen profile, the anchor formation still wins 125/128 (63 as blue, 62 as red), as Codex reported.
+
+| Trial (opponent) | At `6fa1a08` | Now | Why it changed |
+|---|---|---|---|
+| Front-anchor Belts (vs back carry) | No recommendation: "no difference in wins or margins" | No recommendation: identical observed outcomes (64/64 wins for both builds, every seat and profile); margins not separated (p = 0.06 and 0.38) | Wording only |
+| Front-anchor Belts (vs own base board) | Prefer Belts on 2★ Taric/Annie. Checked blue: 8 vs 1 discordant pairs, p = 0.0391 | Prefer Belts on 2★ Taric/Annie, with a split basis. Red: win rate (frozen 12 vs 1, p = 0.0034; checked 6 vs 0 on 51 eligible pairs, p = 0.0312). Blue: margin only, not a win-rate result (frozen wins 9 vs 2, p = 0.0654; checked 5 vs 0 on 51 eligible pairs, p = 0.0625). The blue margin favours 2★ Belts on 47 of 64 measured pairs (p = 0.0002), over 24 wins and 23 losses | The old count scored wins against assumption-dependent results (checked blue 8 vs 1 → 5 vs 0; checked red 9 vs 0 → 6 vs 0). Blue's win-rate preference under the checked profile no longer holds, and the frozen-profile blue cell was always margin only |
+| Back-carry Belts (vs front anchor) | Prefer Belts on 1★ Taric/Annie, margin only | The same preference. Blue: a *smaller loss* (−3411 → −2474 HP, every fight lost). Red under the frozen profile: a better margin over 1 win and 58 losses. Red under the checked profile: a smaller loss on 63 measured pairs, with the one disputed pair reported apart | Wording: the margin claim is a smaller loss, not an improvement in results |
+| Back-carry Belts (vs own base board) | No recommendation: "the two seats or the two rule sets disagree" | No recommendation: supported in some cells only. Red: a win-rate preference for 1★ Belts under both profiles (26 vs 5, p = 0.0002; checked 13 vs 0 on 30 eligible pairs). Blue: inconclusive (38 → 36 wins, p = 0.80; checked 26 eligible pairs, p = 1.0) | The report now names the disagreeing cells |
+| Back-carry positioning (vs front anchor) | Prefer the corners, margin only | Prefer the corners. Centring is a *larger loss*: −3411 → −3773 and −3415 → −3783 HP (p = 0.0006 and 0.0002). Outcomes are identical on every seed | Wording: "smaller loss" with the corners |
+| Back-carry positioning (vs own base board) | "No difference in wins or margins" | Inconclusive on these 64 seeds. Frozen: wins 38 → 47 (p = 0.1221) and 26 → 34 (p = 0.2153). Checked: 21 and 24 eligible pairs, p = 0.45 and 1.0 | The observed differences are shown and are not called "no difference" |
+
+Every conclusion is scoped to its two boards, its opponent, the level-8 / 20-unit-gold / two-Belt budget, both seats, these two rules profiles, and seeds 950000–950063.
+
+**Checksum.** Moving both boards' Belts at once, under the frozen profile, the anchor formation still wins 125/128 (63 as blue, 62 as red), as Codex reported.
+
+The interpretation change left every per-seed result, margin, baseline-assumption result and tally in the 1,536 paired rows unchanged.
 
 These are development replays under assumed movement, order and Annie/Yunara values. They are not training data or certification results.
 
