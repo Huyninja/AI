@@ -1,0 +1,1973 @@
+{
+ "schema": "tft-coach-data-manifest/v3",
+ "data_schema": "tft-coach-data/v3",
+ "schema_sha256": "0ae736fb9046ce58e201e9a51a3c21aff12b26aca2f8b77ccf33546a1bde6232",
+ "profiles": [
+  "belt-v3"
+ ],
+ "splits": [
+  "train"
+ ],
+ "seeds": [
+  61000,
+  61001,
+  61002,
+  61003,
+  61004,
+  61005,
+  61006,
+  61007,
+  61008,
+  61009,
+  61010,
+  61011
+ ],
+ "starts_expected": 192,
+ "shards_complete": 192,
+ "missing": [],
+ "totals": {
+  "rows": 6279,
+  "rows_4_5": 2304,
+  "rows_5_1": 3975,
+  "episodes": 4608
+ },
+ "sources": {
+  "coach_data_v3.py": "0ad9832988423164a47a000c39739376d55076a402b0795d31cd0082837a202a",
+  "coach_lab.py": "a233bfffdd5c411785b1c0606bbadef40a02c44e55aca3c05694fa9081df156c",
+  "lobby.py": "695461f670cc5d21dda2668a0741cf5ec24703e26ce8bd792d6b824dd00e370c",
+  "opponent_policies.py": "65ccce775b7bf7bdfbd83bc4b7865c8e6e1a0d1778852c36750bdf5de496e6f1",
+  "paired_policy.py": "7e7307681cb2134ba7ad034478c9f3e18768f17049fbf8fe9c0f96f96dbb7424",
+  "planning_checkpoint.py": "b945dca5204068243d89625e591f5855653f386b0c704098b1a1ff25530597c1",
+  "two_stage_rollout.py": "98f95d1fc00a28c27fddbe183f3d5bc4ffed416c14ef185d15d3eb207d0d5020",
+  "sim.py": "ca6e8077662a3eb14dbcea8aa6895a07ae41b0f9881b27573233c977d35606d7",
+  "board.py": "f8606742f23a2f4f42a0835c90007387457b518144e7a3f5cb033ac476664767",
+  "coach_collect_v3.py": "43b6a683c9b3d079bacbc056069d966b3821715e84c2887fff9d848d0dd3d27f"
+ },
+ "shards": [
+  {
+   "start": "v3-train-42001-001",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-001.json.gz",
+   "sha256": "c880b3593c259c0b4377cdf1585a1e0a907267d449b5c544e5a88c7789c98106",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-002",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-002.json.gz",
+   "sha256": "f182b6fd93cf2bd93337a4f0f0a25ef2903ce0733c553e2f721eef935e984643",
+   "rows": 15,
+   "rows_4_5": 12,
+   "rows_5_1": 3,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-003",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-003.json.gz",
+   "sha256": "0c7f475fd6a1c5e2beae791d7c1c6b5d6ba10fb762904ae6e85520a755b998ef",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-004",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-004.json.gz",
+   "sha256": "ccbcba896fe761a75b2fc96c52414ed61e575887e36d71bc166a2bf89f10f273",
+   "rows": 18,
+   "rows_4_5": 12,
+   "rows_5_1": 6,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-005",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-005.json.gz",
+   "sha256": "45f6f17b74d2d8383dba1888436f2190a61dc0f1f2c14d9cb8edcd47b07e194e",
+   "rows": 32,
+   "rows_4_5": 12,
+   "rows_5_1": 20,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-006",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-006.json.gz",
+   "sha256": "c3f34c81cc4d366984f801c6cd5245745c4740687a283d121d1084723aaa221c",
+   "rows": 28,
+   "rows_4_5": 12,
+   "rows_5_1": 16,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-007",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-007.json.gz",
+   "sha256": "37b4178cf5685ea3e4b95416c20d07985e919d9100697336c5c4254f096db952",
+   "rows": 15,
+   "rows_4_5": 12,
+   "rows_5_1": 3,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-008",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-008.json.gz",
+   "sha256": "3b4e57743668c841a02b6b6c52a26a509dacdd49a1962b43595331bf49822853",
+   "rows": 18,
+   "rows_4_5": 12,
+   "rows_5_1": 6,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-009",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-009.json.gz",
+   "sha256": "63152052c4db548fca0aab606efca73c4f92f41432a4e33ecab3218cbec148cf",
+   "rows": 15,
+   "rows_4_5": 12,
+   "rows_5_1": 3,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-010",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-010.json.gz",
+   "sha256": "477a227df54e50c95b5f4ef7ea125d1acacc2b9998f6fb0386d0662ccc8b4f72",
+   "rows": 21,
+   "rows_4_5": 12,
+   "rows_5_1": 9,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-011",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-011.json.gz",
+   "sha256": "9d68e0ca90ea25ee161ac489295e6e26a024c869b2df2cea365e1a8f272aeb8e",
+   "rows": 30,
+   "rows_4_5": 12,
+   "rows_5_1": 18,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-012",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-012.json.gz",
+   "sha256": "21a126b81497f016623e8b53a9d801ee7b337c810ce55283227ca9775ebaa896",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-013",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-013.json.gz",
+   "sha256": "80dbe9dfa2de1c843b77730dbaa6621905a9cc3d90ded9e11ca95e00625ca27a",
+   "rows": 13,
+   "rows_4_5": 12,
+   "rows_5_1": 1,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-014",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-014.json.gz",
+   "sha256": "96065025046ab2cb16f8afa7abc5b985d5a9946f95d86f68de3658adc23b7558",
+   "rows": 12,
+   "rows_4_5": 12,
+   "rows_5_1": 0,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-015",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-015.json.gz",
+   "sha256": "6c5ac9be322b30fa93f137be11f7d8ba66cd1a7c596d83f764e1c9b79d1d6dab",
+   "rows": 30,
+   "rows_4_5": 12,
+   "rows_5_1": 18,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-016",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-016.json.gz",
+   "sha256": "2d56920bdc8e43a6abf7271bf8a78620f9f50aeab1d1edb7c8e1315a907f2130",
+   "rows": 34,
+   "rows_4_5": 12,
+   "rows_5_1": 22,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-017",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-017.json.gz",
+   "sha256": "ab9f3db9b65acdd9ef36d00fadc49f75e7cd0dad302a2fd7f27db8f104e77c27",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-018",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-018.json.gz",
+   "sha256": "d27dc7646dfb387f97237078deec66181369a4d20685cdf2b1aee565075605c1",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-019",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-019.json.gz",
+   "sha256": "d06999638efbfe1ef493c3494765c45d7e1ab27d86420fa6174af451ea599277",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-020",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-020.json.gz",
+   "sha256": "ec7591f374c3c8b712cbbbe800f69ef65e97d444073a816dfaccfb861e1229fb",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-021",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-021.json.gz",
+   "sha256": "eb70eb25938b3c71c0ac967da4e92f56dc92266c25bc92e8e75593aec893b933",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-022",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-022.json.gz",
+   "sha256": "444a5bb3548041ab6f783ac14936e0458fda09a3102d02e04ddcca100bac4e19",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-023",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-023.json.gz",
+   "sha256": "d23d08e42e48dbd16ddf9a16f612e95d9324260721e45b578984e2e3bdbdadaf",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-024",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-024.json.gz",
+   "sha256": "38c87f598c7e3c50e3c137723f98cd82ca49f4cbf4f3c47c2bda6d7f485e64e8",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-025",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-025.json.gz",
+   "sha256": "d76c5f31cf42d390e9ef7598c731f0e9dfd997df48ee961244cf710299d20a43",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-026",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-026.json.gz",
+   "sha256": "aee4ceeea52c9f47d616c972d35e20042f1575cacdb2c2f5d4a0f4fdeba0700c",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-027",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-027.json.gz",
+   "sha256": "9b07fedf32dc639cd357736800ac6e688c3fe80bb15520e5d222dfe8e4f13c60",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-028",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-028.json.gz",
+   "sha256": "3f88fa3e9b8d0aab4134a7c764681708e8613932da36202c9210cfe074fed65c",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-029",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-029.json.gz",
+   "sha256": "414def3b3959a878f90e8854cddbfe589dddebdbd0f8106e4d597858708945e8",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-030",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-030.json.gz",
+   "sha256": "cb2614209a360b83848916a86417b60767bccf843b916c6d6ae83fa33601409f",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-031",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-031.json.gz",
+   "sha256": "a77f7e1bc985e30827540e72e1721ee58a2acc0a94f2e529cdfda35e976d4ee9",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-032",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-032.json.gz",
+   "sha256": "74ed718beaea6a9a877148497ed19797bc8c1787dc6c9ce2a5aa53f7e6ed6563",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-033",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-033.json.gz",
+   "sha256": "392eac4177487dd345727457762abd0457a7f0d98b4f1520567193ced4b29445",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-034",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-034.json.gz",
+   "sha256": "ac95320f4e41569e276ebbfba802147c82bcc94f8d489590042a03112d0d5c6f",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-035",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-035.json.gz",
+   "sha256": "c2e77127564282dbdc0c6b96d162136166c7f9597f191ea8ec19ad79e71156f2",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-036",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-036.json.gz",
+   "sha256": "4f6bc45c7c83b919ed8d4a534514ddfce10466550efe165efcb26026bf5248b4",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-037",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-037.json.gz",
+   "sha256": "affd0cf0e0eae0017e0a6d574aa3bd80d93c97c762e50af1b2581b3747008c31",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-038",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-038.json.gz",
+   "sha256": "290bf9e974aec9663aff5933da021ed81262e4ac7a45360dd4a2f97a2555a0e6",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-039",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-039.json.gz",
+   "sha256": "d479461ea6d40c925c7165b2b39f31a64dd5ec8efcf7a52bd6e6df2cafacd323",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-040",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-040.json.gz",
+   "sha256": "94eadc42cd5e79e5b64cc1413a077d5ff9cf221ea43a7ce9cdf30e2a7e9ecd2b",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-041",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-041.json.gz",
+   "sha256": "8e921ff9d866dda7ef49284c88f9ed60f33e60afa3c27c4d1cd2cf70c7f032f4",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-042",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-042.json.gz",
+   "sha256": "dc836cd775056b1cb5ec05dd10822fedbab54a4e91dcce878ed3dc6bdd7ab285",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-043",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-043.json.gz",
+   "sha256": "90080023a8d8fd0467818718cb1621b37cea4754f56ddfd7ec5f40f431537936",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-044",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-044.json.gz",
+   "sha256": "dde7b6c9cb0c60750ac90eed5c209c9a807c0765c98d9076f772a8b438c7ee31",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-045",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-045.json.gz",
+   "sha256": "0cbcb69a8b094fc3e78c2270cf188e535c2fdb949bccafe88c0b0ed6b91ebe7c",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-046",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-046.json.gz",
+   "sha256": "8be5761cd91f9e0ffaf8ec4fa191a3ab0e2e629299d6fa0840503da88e10b95a",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-047",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-047.json.gz",
+   "sha256": "e711cd164a4a40e77c47a594cfc229887a5bfe341d47e6ee79b9b693881ff781",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42001-048",
+   "split": "train",
+   "path": "shards/train/v3-train-42001-048.json.gz",
+   "sha256": "bde25daf7e2f8f006d66102df2b353f6acd76ba782a0116d8df467275b3b3f21",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-001",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-001.json.gz",
+   "sha256": "852b2f8021a4f05af6fed02a63926b3890591a6a80d3b7fa0a8673fd14ec2859",
+   "rows": 32,
+   "rows_4_5": 12,
+   "rows_5_1": 20,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-002",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-002.json.gz",
+   "sha256": "14ca492187a6dc5c514c2c8150d289295ed69e540b95c148a5cc9cc4f0cb47e2",
+   "rows": 17,
+   "rows_4_5": 12,
+   "rows_5_1": 5,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-003",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-003.json.gz",
+   "sha256": "e7e9a88279ef54fbc95f6f1145ad0cfb55974dcf41be59b865d9806aaf968670",
+   "rows": 24,
+   "rows_4_5": 12,
+   "rows_5_1": 12,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-004",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-004.json.gz",
+   "sha256": "e9258565ecb905ae1303548ab4539799e6e787e49eb8548a8e38975e9478e916",
+   "rows": 33,
+   "rows_4_5": 12,
+   "rows_5_1": 21,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-005",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-005.json.gz",
+   "sha256": "b03476ad6d90ee0ff4aed4146569da351b07bccc9b102633871ae868b1802a7b",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-006",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-006.json.gz",
+   "sha256": "4109321af26ebdb5323fbedb1ea0316a27deebacfdb7d2bc67858ed7c05b6b24",
+   "rows": 32,
+   "rows_4_5": 12,
+   "rows_5_1": 20,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-007",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-007.json.gz",
+   "sha256": "41f5da5f5018c9e2476fb6909724aaa815c8abb78d21607a2e34324b584eeaa8",
+   "rows": 12,
+   "rows_4_5": 12,
+   "rows_5_1": 0,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-008",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-008.json.gz",
+   "sha256": "60174700e4d25f87632d2a5172fc6d0be5d51260c056bc6e1c894b660554685f",
+   "rows": 26,
+   "rows_4_5": 12,
+   "rows_5_1": 14,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-009",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-009.json.gz",
+   "sha256": "9b0e390fd54943899068b4175c5b974b58ed557b94fe4d35bd70a74c6d9937d5",
+   "rows": 26,
+   "rows_4_5": 12,
+   "rows_5_1": 14,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-010",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-010.json.gz",
+   "sha256": "1d0c7c91bac98c57edb7f509b87263548b123142dea03d6770d7c1f6f82f81c9",
+   "rows": 26,
+   "rows_4_5": 12,
+   "rows_5_1": 14,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-011",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-011.json.gz",
+   "sha256": "f8635f948ccf9c610f19f3d8a72b75f777ce2eb8dc5998218e1811ef42f907fa",
+   "rows": 34,
+   "rows_4_5": 12,
+   "rows_5_1": 22,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-012",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-012.json.gz",
+   "sha256": "e666d0af55c7efb2c9e22b9d0a728b63f65c6ac4836d04a2e9df32c629dee159",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-013",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-013.json.gz",
+   "sha256": "75c91510aa51b627c8f29b55ff8c1ce1a4ce8b787d0e8c6ff779374bcb564d5a",
+   "rows": 31,
+   "rows_4_5": 12,
+   "rows_5_1": 19,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-014",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-014.json.gz",
+   "sha256": "13cb9bf011745f2c5195a4962fdcc1faf24448f743e8cdb22c792bd7df42a1fd",
+   "rows": 12,
+   "rows_4_5": 12,
+   "rows_5_1": 0,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-015",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-015.json.gz",
+   "sha256": "f9adfe6f39c2848e32da2e3092a7069f5595a7bf0654e4af0a5fd51eaaf7671c",
+   "rows": 33,
+   "rows_4_5": 12,
+   "rows_5_1": 21,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-016",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-016.json.gz",
+   "sha256": "958eebd37a70ebbfe0f88e936edb30653226ca03ca80291a3822a9637d4be515",
+   "rows": 32,
+   "rows_4_5": 12,
+   "rows_5_1": 20,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-017",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-017.json.gz",
+   "sha256": "3737bd201c0dc07908739bbff607e45f90f9df418a705e4529a456ecca88029a",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-018",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-018.json.gz",
+   "sha256": "51b5ca485816202d699c3546023240d12043d685895c4bc1c2d22c2fff8fdd82",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-019",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-019.json.gz",
+   "sha256": "6ce8f14aa2fd1db1d4a96402cd0f42ab1cfcbcbaeedbb5bc8931b9e7f1728ea3",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-020",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-020.json.gz",
+   "sha256": "2f90d34c8f06e9f6e1bf5707ececaf716dbb7080a7095f44cc7b4e8e18a3f9f7",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-021",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-021.json.gz",
+   "sha256": "3456f89687cd9edba05d526b9291bda55f05de7b921de2205af015acbe517e45",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-022",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-022.json.gz",
+   "sha256": "e852e6e45b64791f33f349e6e58aee060c2334ff5839c8a30a806acbbcc42973",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-023",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-023.json.gz",
+   "sha256": "45c4c37de24f0beb4258691d8dbfb04bb7c763e36250a9b14fd5568bd60a8b40",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-024",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-024.json.gz",
+   "sha256": "8262d20d6f3b358a4ffaec9e74cb140d3a02e57e362aae7cf34e77b15abbde3b",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-025",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-025.json.gz",
+   "sha256": "40aba0ad43846b7f0190faf27b1f42ba458a83afe3034ec5ee4c64a6c66c50f6",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-026",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-026.json.gz",
+   "sha256": "386ed0c109ee1d70045a7673167ba8d7f9b337bee57753c040b5ac59807df577",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-027",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-027.json.gz",
+   "sha256": "c51ebf3f28f148b6374c27558b3054e84e930c543f38224703c07660600340e1",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-028",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-028.json.gz",
+   "sha256": "fdb32a0804d153f13c41089b8709b028884d5dff94b18a9a276aa4fbcb0ff202",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-029",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-029.json.gz",
+   "sha256": "46bf69c8b3dd9e716c2d75bda3c6cd44c88f9bf7b9e033dd41d65218f3b28d38",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-030",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-030.json.gz",
+   "sha256": "5aeb16abeadb454ee6a014004ba927017c8df709c1fbe818698d244d5f25f3fd",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-031",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-031.json.gz",
+   "sha256": "6608fe7d637bb4dac1f897206e99caaebdebcd594b5f03c7eb75c3298cd23b39",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-032",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-032.json.gz",
+   "sha256": "ac4cabe5b1976bdd611971adad341009124c6686bb0378a44c637618278c387a",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-033",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-033.json.gz",
+   "sha256": "ea4f48e9983da245b82a70ede811ee25ffefc0b961ebc47c7842ce5929eb5ea5",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-034",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-034.json.gz",
+   "sha256": "83a0f53cdc619605bfe16c8ef7536eeb4c5f2e8fb0cb0e5eeb815e83984aac87",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-035",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-035.json.gz",
+   "sha256": "446fab1a9a5772a23d85f6ed9e05666402a58631764a96b2f8d1612fdcf4e353",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-036",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-036.json.gz",
+   "sha256": "e90adc9f665d9f952e0fb1210f6c7157dc55327476ba3a12a5149ada307e9dd6",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-037",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-037.json.gz",
+   "sha256": "e0260b7426f9627e678f7b3f4cf02a9ac7123cb3a33f3bcf7f1842708e95eea7",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-038",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-038.json.gz",
+   "sha256": "e324035e0137d207b3061824e3aa8043840b3832b2dbc848bb0c14bcb93d8ad9",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-039",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-039.json.gz",
+   "sha256": "ee0bf774e39409d6cf7232ceba82c128571f75ad46bad30803ded480fa4e5ec1",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-040",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-040.json.gz",
+   "sha256": "57128f3b539743cbdaa220597acf103d7609c6d840060cc85dd8176043970cc1",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-041",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-041.json.gz",
+   "sha256": "faba6dc6329d23d307844906736bad31cd2b43459443d832e224d28ec76f0802",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-042",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-042.json.gz",
+   "sha256": "ed1a0e734d039162b8152d3390a9031e5109adb859ac698256bfdba011a33dcb",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-043",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-043.json.gz",
+   "sha256": "cb6f26f7912dff3a8bbd1ec5aaa0fdb8c46119dcec8d2cde6894d8e31a654600",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-044",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-044.json.gz",
+   "sha256": "89850b9c269f4e0ac633198f7b384ec95c9be195d64730be9bcce0a2b7a684c3",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-045",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-045.json.gz",
+   "sha256": "1d386134a36117a6950d734d3f943954bf973f99f95d209fdc3a439763090170",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-046",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-046.json.gz",
+   "sha256": "70bfbe39caa080b6b8e61622bf71b4c5f7a24e4115905cfcc1f73c63c00c5264",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-047",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-047.json.gz",
+   "sha256": "37efd64921c19d44f19138a0d7e7c49a5804aca32767d136ee79513ac13aaaf5",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42002-048",
+   "split": "train",
+   "path": "shards/train/v3-train-42002-048.json.gz",
+   "sha256": "66288bf03342c94172ac3c26421dc9bdc3d33542f9823ce2b4570c170c55716e",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-001",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-001.json.gz",
+   "sha256": "d1cc1dad3bf1544ed85b2010fec5c7c7bb6c359f5c57f1b4d252fc4f8b413eb7",
+   "rows": 30,
+   "rows_4_5": 12,
+   "rows_5_1": 18,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-002",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-002.json.gz",
+   "sha256": "fed8fbc340230aa9bc3ec0fc9bebc0d1f5dbeecd4a584ff4b7eaffc8187d53c6",
+   "rows": 17,
+   "rows_4_5": 12,
+   "rows_5_1": 5,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-003",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-003.json.gz",
+   "sha256": "8967d0921db0a4254e738476f523b73e30982c849a318a26eae4b266022da4d9",
+   "rows": 26,
+   "rows_4_5": 12,
+   "rows_5_1": 14,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-004",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-004.json.gz",
+   "sha256": "18780f7c816f8a35943e250a106b5cc6c8048714de7ad7fb7c127256a16c2ca5",
+   "rows": 30,
+   "rows_4_5": 12,
+   "rows_5_1": 18,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-005",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-005.json.gz",
+   "sha256": "b3bf50338ade93ba38998150291159f75de02ed69922e42d4ab8ca8890929564",
+   "rows": 30,
+   "rows_4_5": 12,
+   "rows_5_1": 18,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-006",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-006.json.gz",
+   "sha256": "50448e5a649350c8122046ebd12395972b1232238e23c0fcb28f2fb7c0b680c4",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-007",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-007.json.gz",
+   "sha256": "3fb4548cb5c184caca094c7f7e96df9f164497e1ffadda1483bb67b218b2cb7f",
+   "rows": 12,
+   "rows_4_5": 12,
+   "rows_5_1": 0,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-008",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-008.json.gz",
+   "sha256": "fc77b68ebd0e6b986eb4e8f04dc308de2a11bc9e0418b68ac4aa529bb1ccfec2",
+   "rows": 34,
+   "rows_4_5": 12,
+   "rows_5_1": 22,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-009",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-009.json.gz",
+   "sha256": "fcf31b3219826ba8aaf0e2511f9feb2c6257f38c81ec21fa1bfa7e35f9959289",
+   "rows": 22,
+   "rows_4_5": 12,
+   "rows_5_1": 10,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-010",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-010.json.gz",
+   "sha256": "e10e54d6b6eec1b9eefa2427d6a0243458568eccd02683bf7d1c080f355028c2",
+   "rows": 16,
+   "rows_4_5": 12,
+   "rows_5_1": 4,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-011",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-011.json.gz",
+   "sha256": "9722ba1a82858915d3ced020307ea87467499538eb379fbbe50912924ddc4ea0",
+   "rows": 34,
+   "rows_4_5": 12,
+   "rows_5_1": 22,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-012",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-012.json.gz",
+   "sha256": "58202ad4b2b0e9b2bad7366f82a3ab30139352446aa30f0577ec9492776f51f2",
+   "rows": 32,
+   "rows_4_5": 12,
+   "rows_5_1": 20,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-013",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-013.json.gz",
+   "sha256": "181b4ef76872fae21d43e72eb9d0f19fa573fac651974d8b41f5b70a45dbd121",
+   "rows": 16,
+   "rows_4_5": 12,
+   "rows_5_1": 4,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-014",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-014.json.gz",
+   "sha256": "bac89b5cb969b0a710325ae5b81abb89a0a789863e875601c48a4f2538f42621",
+   "rows": 32,
+   "rows_4_5": 12,
+   "rows_5_1": 20,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-015",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-015.json.gz",
+   "sha256": "85b59b48a81afd28941ae4d084d5650a441427fd772a8db175d580a5cba9d409",
+   "rows": 33,
+   "rows_4_5": 12,
+   "rows_5_1": 21,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-016",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-016.json.gz",
+   "sha256": "d174f1a844b9dc10002c9b271945549d22b8a1c3113e70d8b4d77cda58e8cefe",
+   "rows": 12,
+   "rows_4_5": 12,
+   "rows_5_1": 0,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-017",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-017.json.gz",
+   "sha256": "297646e824a80e58216e5824a67a7047f244cd6a1b1db7fa0d249962a676b391",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-018",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-018.json.gz",
+   "sha256": "1bfeee2871e77b171739690dc588e7b49f13389d3b939afb99dc6c9cf4349672",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-019",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-019.json.gz",
+   "sha256": "a447c4dc5f7ed95f39590c2f26b5da5a4c712c6d67bd506f801d5dcbb4d3f088",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-020",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-020.json.gz",
+   "sha256": "b3d5e6bd917b1fcca86201e2dbc16a5d2ef155dce701ff0d61e464e138dd6b56",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-021",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-021.json.gz",
+   "sha256": "21141e940362c347da91fc08574192c96a33e2d0ad831a470109d1d70a997050",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-022",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-022.json.gz",
+   "sha256": "d399104534e9e03f2b48815879f17db76b6727a75138654638b9c8e1dcb4fe43",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-023",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-023.json.gz",
+   "sha256": "ff553e57bb062c6c7284e2f37f64ef4493a357353a4f4bc381355270cb6733f9",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-024",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-024.json.gz",
+   "sha256": "7db3833259cc8d7f5b34122c70b40c4f540ea4b2761253b79748e4eded73c87e",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-025",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-025.json.gz",
+   "sha256": "6182d1b84a8ccd5c786a35026a9c64d47fec106a0ed3072bab8dc0800abda2cc",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-026",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-026.json.gz",
+   "sha256": "8ed281f1404bf278b4da1a12c14114f9f7ca6ed5b3bf14203a994800bdc12256",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-027",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-027.json.gz",
+   "sha256": "f312a78c772e7c3adf951aeef2bbe9eaa15ba8e92ff2fef2ab04ed60c4d7057c",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-028",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-028.json.gz",
+   "sha256": "1e31865b133d5229334209dfc056dbf40534ff3f426ca315d5b11409a47813ae",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-029",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-029.json.gz",
+   "sha256": "e065d232fbaf5a3f398f9dbb0c47e4f8153fd94c117a7db562df9766a6026ebc",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-030",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-030.json.gz",
+   "sha256": "6ee6a376d17360289dba665d194a3b888ef79bc06408f79d9b1906d5c0a7683e",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-031",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-031.json.gz",
+   "sha256": "bee1b7e6f31e253c8a197a945ace42eec59b79f6a20a290f7f948518387f004e",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-032",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-032.json.gz",
+   "sha256": "64769fa633b5f1d2bd3e4b8660cc217ef5aeca1c5c0aabab76b08fe027c4db98",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-033",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-033.json.gz",
+   "sha256": "daa42fc6a018d66edc76e295420b095474a9c106907306eb8771f3c6a5bb32fe",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-034",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-034.json.gz",
+   "sha256": "57277321bbc9a7a2317b859fa6a11e5968bb492786007c1d3d78d2c569d4ef28",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-035",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-035.json.gz",
+   "sha256": "daa7cae9e6ccd6eec6681364858b149fda223b46b3eca27c68d3bf0c7b78dfe8",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-036",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-036.json.gz",
+   "sha256": "298bf4ff5b7e111a829762a7cf6ef81d8b75c4f3b56356351a9059b1497172fc",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-037",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-037.json.gz",
+   "sha256": "1cb24c72899b32549e0874da126c5d40946a6b916e974649c273b8385fc6ff46",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-038",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-038.json.gz",
+   "sha256": "7ec6a48f97a5bbeed17fb6cc85b92387de2773fcfd06d8a2d354c401e40e1ae1",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-039",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-039.json.gz",
+   "sha256": "ca491f43276d8a0385f4b4622c3f8c71e2c51b2cf71dd73cfe2fba599bbd4ff4",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-040",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-040.json.gz",
+   "sha256": "43b9677dc000f078b93385a4334abedea055261216dda70588f08e97b437a373",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-041",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-041.json.gz",
+   "sha256": "7ae68a9b3cc2e21854d3674e2e38bbfd638ffce202fc461c8a8b0dfa0672db04",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-042",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-042.json.gz",
+   "sha256": "0d95209f03871f15dcff09eadf68b9bdc9abfc8de02ac1a20e51ea67d647671a",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-043",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-043.json.gz",
+   "sha256": "590ce8da93ad206129e4cf30e918b22b4f6e55f8930e19cfcc38caf8c30657b8",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-044",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-044.json.gz",
+   "sha256": "765001ff2611571a3d0cdf72decd5dcaef769030a41fef06ca4955f303fc2285",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-045",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-045.json.gz",
+   "sha256": "99ac22f8392d579385b8cc972ef0f213fab2e237ea3e8b8a851d6092291ff672",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-046",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-046.json.gz",
+   "sha256": "1cfdd427094e9fa345893dbb4a9551f462db8c94a15f401166f77669d9fb2566",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-047",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-047.json.gz",
+   "sha256": "c25b7ec0fb59f19c93f1c987370231538d8c772b73f7d9e90206b9bddfa12264",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42003-048",
+   "split": "train",
+   "path": "shards/train/v3-train-42003-048.json.gz",
+   "sha256": "96bf0650ace45e5e29f1a2344899b55f9ba6ab6d1e3d2efeb60777e5c27d1a59",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-001",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-001.json.gz",
+   "sha256": "ac798de39a421042202ae8b0933901796d039bab359dfdcba3728f3e70607769",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-002",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-002.json.gz",
+   "sha256": "d3afe917c9c9a9982d36575d268f89124bd3416dd70e5d87d1b3d85f21fb61bb",
+   "rows": 29,
+   "rows_4_5": 12,
+   "rows_5_1": 17,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-003",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-003.json.gz",
+   "sha256": "3fa4bdd1ab28e195751109977747aa72a74a807f583200ee7565032d6aebbc8c",
+   "rows": 35,
+   "rows_4_5": 12,
+   "rows_5_1": 23,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-004",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-004.json.gz",
+   "sha256": "2eb0e0e0b1a6ba1d7c80a3516540fb89eadac48c38a1da3ed5d5e1dabc335724",
+   "rows": 34,
+   "rows_4_5": 12,
+   "rows_5_1": 22,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-005",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-005.json.gz",
+   "sha256": "9962d6795deb21d511ef0a450b0ba4599a3e1fc2bb169f6ed3efc6f5b4b16377",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-006",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-006.json.gz",
+   "sha256": "19b236a0522c3ea8a51b3ffe9f608268bf79dd22b4dcd81951c6c9925032437a",
+   "rows": 27,
+   "rows_4_5": 12,
+   "rows_5_1": 15,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-007",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-007.json.gz",
+   "sha256": "b7a1de9ae69b4fe302adbb1d8fde157e5fcbf485d77c7fd97bfbbe1e6924ba73",
+   "rows": 23,
+   "rows_4_5": 12,
+   "rows_5_1": 11,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-008",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-008.json.gz",
+   "sha256": "e381fed1f72b6fd4edafb1e95d2f8e84acd68a183e9d6fedb92886cd8bd18773",
+   "rows": 22,
+   "rows_4_5": 12,
+   "rows_5_1": 10,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-009",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-009.json.gz",
+   "sha256": "837e4a53c60ab502fac6880a09be3eaab39e1297e4df3735872272dfb83856d2",
+   "rows": 24,
+   "rows_4_5": 12,
+   "rows_5_1": 12,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-010",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-010.json.gz",
+   "sha256": "ffd71296ab7d7cb3707be2198076c03edb4ca67504a8a9f4f454223ab243b753",
+   "rows": 16,
+   "rows_4_5": 12,
+   "rows_5_1": 4,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-011",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-011.json.gz",
+   "sha256": "4dd6814bfa9faec5adf88bd01a5b20f1751c41ee306aca37f5be4dcc6664b6b1",
+   "rows": 20,
+   "rows_4_5": 12,
+   "rows_5_1": 8,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-012",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-012.json.gz",
+   "sha256": "b027f33fb0301423d75e9b1fbee9a1e2be0a63539893c99d2c23a0499f5ac076",
+   "rows": 23,
+   "rows_4_5": 12,
+   "rows_5_1": 11,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-013",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-013.json.gz",
+   "sha256": "df1351372f9896ec1a6eb512c2e45ab0464cfc32835d1db2d16114e5a696f17e",
+   "rows": 26,
+   "rows_4_5": 12,
+   "rows_5_1": 14,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-014",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-014.json.gz",
+   "sha256": "9e503b8cf15f274c7254a381f3f1294dfe645008965c139bb774f85881adf5ea",
+   "rows": 30,
+   "rows_4_5": 12,
+   "rows_5_1": 18,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-015",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-015.json.gz",
+   "sha256": "fcb47a96be83a56896c2496db4737078ec5374d75d2df9ba2f45bd61fcf952ed",
+   "rows": 35,
+   "rows_4_5": 12,
+   "rows_5_1": 23,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-016",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-016.json.gz",
+   "sha256": "101375b8c7ed40f6f4c1b481210852da6a57476295d2027698fc32892344cffe",
+   "rows": 12,
+   "rows_4_5": 12,
+   "rows_5_1": 0,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-017",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-017.json.gz",
+   "sha256": "6c3803eacf1c9c3f64e67e9ba8c035cf589dc02c178021e36ab9f3b8e917f543",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-018",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-018.json.gz",
+   "sha256": "b1e4ac8cf85a11eb33611175067c622118615b9758d2cd063b1d6035a94afe5f",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-019",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-019.json.gz",
+   "sha256": "954f73fbeb509d8672dfe6a8523589ee96f8df3f4bf0a002558a6d24a81a2c65",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-020",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-020.json.gz",
+   "sha256": "9f585298032c9c7e78097e619655efdfeb3025706243abbdf02ee989d177a159",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-021",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-021.json.gz",
+   "sha256": "d836b3f535ef5e81b0cc8fa17a497597972d7e6eb4fa984391cd5f949c635728",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-022",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-022.json.gz",
+   "sha256": "79dfc42170ece08a31afdcce81ff940d7b44928ce9a8b1da00e77a492968cb52",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-023",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-023.json.gz",
+   "sha256": "6bc24585a8683de4a6c56b0727b759485b850572b7028704daaac2442fa0de20",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-024",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-024.json.gz",
+   "sha256": "df81a79b8206f19279397fbb5a76ea241b0cb31063fda71d55f768ed709d110d",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-025",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-025.json.gz",
+   "sha256": "cf99e1f48568bfe69534dd362720eb6a57e56799b375d82e7ce7b6daf7b1b34d",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-026",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-026.json.gz",
+   "sha256": "9bb40405438130728a887dc5a5afc20a3032e43cd127d1d36a5ae66cebf108a7",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-027",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-027.json.gz",
+   "sha256": "0c07b43e9f2b4bb8ddbe7f1c6c5c6a3d8ecd874b11b29917b555327ba2570a5d",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-028",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-028.json.gz",
+   "sha256": "01fadc1fe25c05b68e7bebf820f184affc2ee86c96bf4029edac1676e758e5f3",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-029",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-029.json.gz",
+   "sha256": "a9949dbdc5c0309f0c841b42abb6fcc485a0bee891533e8435f19ad0891fd65e",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-030",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-030.json.gz",
+   "sha256": "97a9fd8a10d998849adcc5f61a13995c928159fdf4b4b30a84955738dcf9f7cc",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-031",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-031.json.gz",
+   "sha256": "69e2eec968bb32fb82f7e7b07ad4f9d342f2e025345275a5f7e470ca706b2d50",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-032",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-032.json.gz",
+   "sha256": "0e16d57515465d9694cda8138b6764ddaaf3944e30e6795362972b1c1c497f3e",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-033",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-033.json.gz",
+   "sha256": "70f0d557428e6d49fc82a657c9b33d69cadf71400791d3813fdd0132c751e7b7",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-034",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-034.json.gz",
+   "sha256": "cedf56390635749042869d205e575de4af0db228e24ea3aa55ddfb6f1fde1781",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-035",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-035.json.gz",
+   "sha256": "6b55c8aa5a071d93673b60de07f5cc8dff1e054e87d48b4328ed89be5ebcc1c5",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-036",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-036.json.gz",
+   "sha256": "0d0525cc2b43c574b2fc689ffe952ed442b84c5473754903924c2d680fc60f67",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-037",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-037.json.gz",
+   "sha256": "53d009c740107023657f41801dcc4bad7a325bda02db5a10cbe859abeb7a88e5",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-038",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-038.json.gz",
+   "sha256": "c546295e9ebd828a9593c8cc0ac15da608304d74bd1637d96103a26e91a974b6",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-039",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-039.json.gz",
+   "sha256": "e7f39a6fadeb1ee5ffcbb8828e059864f1c6b082a6b8b5a23dd79877afbdd961",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-040",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-040.json.gz",
+   "sha256": "cebe2b9f1954dd054eb643be38697881099a69a659182784abe3e08de89e38bd",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-041",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-041.json.gz",
+   "sha256": "342f524771dbba6e46f0b787d521ae3f3354a2638b8366bbe32dae3a30c03908",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-042",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-042.json.gz",
+   "sha256": "675a47f25c8dc887f565bdf709fc2bf4c7c62a269794ee9f6c7828362c1a2e19",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-043",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-043.json.gz",
+   "sha256": "936539d6c1acc72d4152e0d4db836ab8ceb6f08926e4d36dffe4154a5f124ead",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-044",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-044.json.gz",
+   "sha256": "96df010d8669d7cc79826e8d736a3c6947e92441b4c4c5aebdb54de4740ba071",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-045",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-045.json.gz",
+   "sha256": "3b3901dc2318d57148aeab842f9437e73563d6eb67e4e74a5e5d770d860d62f5",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-046",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-046.json.gz",
+   "sha256": "6573bee614575b36c74e84a3d04a7ebb596e3e294df041d480768aaa871828e7",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-047",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-047.json.gz",
+   "sha256": "d84d3b58a801ba05732b2f94c330fcd8dd28bd604ceae70fc6e7fde463bb3639",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  },
+  {
+   "start": "v3-train-42004-048",
+   "split": "train",
+   "path": "shards/train/v3-train-42004-048.json.gz",
+   "sha256": "08af4f046c33c746ce832d8819035ad523f4f55676e75739035d7bde46c644a6",
+   "rows": 36,
+   "rows_4_5": 12,
+   "rows_5_1": 24,
+   "episodes": 24
+  }
+ ],
+ "timing": {
+  "wall_seconds": 165.0,
+  "cpu_seconds": 654.1
+ },
+ "digest": "33642d7bee2227faad4559f53c3582eedc85170672b29e27a2ba553eda1391d6"
+}

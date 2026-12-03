@@ -179,3 +179,23 @@ def test_published_schema_file_matches_the_code():
     doc = json.loads((ROOT / "coach_data_v3" / "schema.json").read_text(encoding="utf-8"))
     assert doc == D.schema()
     assert [f["name"] for f in doc["features"]] == [f["name"] for f in D.feature_names()]
+
+
+@pytest.mark.parametrize("split,starts,seeds", [("train", 192, 12), ("validation", 48, 12)])
+def test_published_split_data_is_complete_current_and_consistent(split, starts, seeds):
+    """Catches: a truncated or edited shard, data collected by an older simulator (regenerate with
+    `python -m tft_set19.coach_collect_v3 collect --split <split>`), a masked action with a label, or a
+    control-group row holding a Belt."""
+    out = ROOT / "coach_data_v3" / split
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert m["shards_complete"] == starts and not m["missing"] and len(m["seeds"]) == seeds
+    assert m["sources"] == C.source_hashes() and m["schema_sha256"] == D.schema_hash()
+    eq = [f["name"] for f in D.feature_names()].index("item.equipped")
+    n = 0
+    for row, prov in C.iter_rows(out):  # checks every shard's SHA-256
+        n += 1
+        assert prov["split"] == split and row["mask"][row["reference"]] == 1
+        assert all((a is None) == (k == 0) for a, k in zip(row["alive"], row["mask"]))
+        if prov["exposure"] == "none":
+            assert row["x"][eq] == 0 and prov["equipped"] == []
+    assert n == m["totals"]["rows"]
