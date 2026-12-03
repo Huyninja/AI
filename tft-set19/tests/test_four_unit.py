@@ -1,6 +1,7 @@
 """Flexible-formation combat (flex-v1): movement, blocking, retargeting, tie-breaks, determinism and side
 neutrality. Each test names the regression it catches."""
 
+import copy
 import json
 import random
 
@@ -145,3 +146,110 @@ def test_legacy_engine_and_profile_files_are_untouched():
     from tft_set19 import coach_collect_v3 as C
     m = json.loads((ROOT / "coach_data_v3" / "train" / "manifest.json").read_text(encoding="utf-8"))
     assert m["sources"] == C.source_hashes()
+
+
+# ---- checkpoint 2: second frontline, trait effect, comps ------------------------------------------
+
+EXP, OFF = "flex-v1-experimental", "flex-v1-experimental-arcanist-off"
+
+
+def test_annie_is_experimental_only_and_her_disputed_fields_are_labelled():
+    """Catches: Annie leaking into the supported roster, or an unlabelled disputed value."""
+    with pytest.raises(F.BoardError, match="DA_Annie19"):
+        F.board(F.load_board("annie_front"), "flex-v1")
+    doc = json.loads((ROOT / "combatdata" / "set19_units_experimental.json").read_text(encoding="utf-8"))
+    fields = doc["units"]["DA_Annie19"]["ability"]["fields"]
+    assert {k: v["status"] for k, v in fields.items()} == {
+        "shield": "agree", "shield_duration": "agree", "cone_damage": "conflict", "cone_shape": "missing",
+        "burn": "missing", "wound": "missing"}
+    legacy = json.loads((ROOT / "combatdata" / "set19_units.json").read_text(encoding="utf-8"))
+    assert "DA_Annie19" not in legacy["units"]
+
+
+def test_annie_shields_herself_then_burns_the_target_and_adjacent_enemies_in_reach():
+    """Catches: a cone that misses adjacent enemies, hits distant ones, or forgets the agreed shield."""
+    blue = {"name": "a", "units": [{"champion": "DA_Annie19", "star": 1, "row": 1, "col": 4}]}
+    red = {"name": "r", "units": [{"champion": "DA_Neeko19", "star": 1, "row": 1, "col": 4, "slot": "n1"},
+                                  {"champion": "DA_Neeko19", "star": 1, "row": 1, "col": 3, "slot": "n2"},
+                                  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 1}]}
+    res = F.fight(blue, red, seed=3, profile_name=EXP, trace=True)
+    t = res["trace"]
+    cone = next(e for e in t if e["kind"] == "ability" and e["unit"] == "blue:DA_Annie19")
+    shield = next(e for e in t if e["kind"] == "shield" and e["unit"] == "blue:DA_Annie19")
+    assert shield["amount"] == 325 and shield["t"] == cone["t"]
+    assert cone["per_hit"] == 80 and "red:DA_19_Ahri" not in cone["targets"]
+    assert set(cone["targets"]) <= {"red:n1", "red:n2"} and len(cone["targets"]) == 2
+
+
+def test_arcanist_counts_units_once_and_applies_only_at_its_breakpoint():
+    """Catches: a duplicate champion counted twice, an effect below the breakpoint, or a missing recipient."""
+    cases = {c["case"]: c for c in F.breakpoint_cases()}
+    assert not cases["below: Karthus"]["active"]
+    dup = cases["below: Karthus + duplicate Karthus"]
+    assert not dup["active"] and dup["count"] == 1 and set(dup["ap"].values()) == {100.0}
+    at = cases["at: Karthus + Annie"]
+    assert at["active"] and at["count"] == 2 and set(at["ap"].values()) == {120.0}
+    both = cases["at: Karthus + duplicate Karthus + Annie"]
+    assert both["count"] == 2 and set(both["ap"].values()) == {120.0} and len(both["ap"]) == 3
+
+
+def test_toggling_only_the_trait_effect_changes_nothing_before_the_first_buffed_spell():
+    """Catches: the trait toggle changing initiative, crits or anything else besides the effect."""
+    tr = F.trait_replay()
+    on, off = tr["first_changed_stat"]["on"], tr["first_changed_stat"]["off"]
+    assert on["t"] == 0 and on["enabled"] and not off["enabled"]
+    assert {v[1] for v in on["values"].values()} == {120.0} and {v[1] for v in off["values"].values()} == {100.0}
+    assert tr["events_identical_before_it"]
+    dmg = tr["first_changed_damage"]
+    assert dmg["on"]["source"] == "requiem" and dmg["on"]["raw"] == pytest.approx(dmg["off"]["raw"] * 1.2)
+
+
+def test_unsupported_traits_are_refused_by_name_under_the_experimental_profile():
+    """Catches: Juggernaut (Taric + Annie) running without an implemented effect, or a two-unit trait with no
+    breakpoint record slipping through."""
+    jug = {"name": "j", "units": [{"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4},
+                                  {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 3},
+                                  {"champion": "DA_Neeko19", "star": 1, "row": 4, "col": 1},
+                                  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 2}]}
+    with pytest.raises(F.BoardError, match="Juggernaut"):
+        F.comp(jug, EXP)
+    with pytest.raises(Exception, match="Juggernaut"):
+        F.fight(jug, F.load_board("taric_front"), seed=0, profile_name=EXP)
+    two_annies = {"name": "aa", "units": [{"champion": "DA_Annie19", "star": 1, "row": 1, "col": 4, "slot": "a1"},
+                                          {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 3, "slot": "a2"}]}
+    # one champion fielded twice: Ionic Spark and Arcanist each count 1, so nothing is active and nothing is refused
+    res = F.fight(two_annies, {"name": "n", "units": [{"champion": "DA_Neeko19", "star": 1, "row": 4, "col": 4}]},
+                  seed=0, profile_name=EXP)
+    assert res["traits"] == [] and res["winner"] in ("blue", "red")
+
+
+def test_comps_share_one_allowance_and_report_their_accounting():
+    """Catches: a board over the gold ceiling, star or Belt allowance, or with the wrong unit count."""
+    a, b = F.comp(F.load_board("taric_front"), EXP), F.comp(F.load_board("annie_front"), EXP)
+    assert (a["unit_gold"], b["unit_gold"], a["unit_gold_ceiling"]) == (14, 17, 17)
+    assert a["belt_holders"] == ["DA_Taric19"] and b["belt_holders"] == ["DA_Annie19"]
+    assert a["frontline"] != b["frontline"]
+    assert [t["trait"] for t in b["active_traits"]] == ["Arcanist"] and a["active_traits"] == []
+    bad = copy.deepcopy(F.load_board("annie_front"))
+    bad["units"][3]["star"] = 2  # Ahri 2★: a third two-star unit and 12 gold
+    with pytest.raises(F.BoardError, match="two-star units.*\n.*exceeds the ceiling"):
+        F.comp(bad, EXP)
+    three = {**F.load_board("taric_front"), "units": F.load_board("taric_front")["units"][:3]}
+    with pytest.raises(F.BoardError, match="exactly 4"):
+        F.comp(three, EXP)
+
+
+def test_comp_fight_api_returns_outcome_reason_and_optional_trace():
+    """Catches: an API that hides unresolved fights or always returns a trace."""
+    A, B = F.load_board("taric_front"), F.load_board("annie_front")
+    o = F.comp_fight(A, B, seed=940000, profile_name=EXP)
+    assert o["outcome"] in ("blue", "red", "draw", "unresolved") and "trace" not in o
+    assert o["profile_sha256"] == F.profile(EXP)["sha256"]
+    assert "trace" in F.comp_fight(A, B, seed=940000, profile_name=EXP, trace=True)
+
+
+def test_published_comps_report_is_current(tmp_path):
+    """Catches: stale boards, trait replay, smoke counts or annotated fight in examples/four_unit."""
+    F.write_comps(tmp_path)
+    for p in tmp_path.iterdir():
+        assert p.read_bytes() == (ROOT / "examples" / "four_unit" / p.name).read_bytes(), p.name

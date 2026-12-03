@@ -1,0 +1,31 @@
+{
+ "name": "annie_front",
+ "description": "Annie 2★ holding the pilot Belt one row back on the left (she must walk); Karthus 2★ back right; Ahri 1★ back-left corner; Neeko 1★ on the right. Arcanist (Annie + Karthus) is active; Ionic Spark appears once.",
+ "units": [
+  {
+   "champion": "DA_Annie19",
+   "star": 2,
+   "row": 2,
+   "col": 3,
+   "item": "DA_Component_GiantsBelt"
+  },
+  {
+   "champion": "DA_Neeko19",
+   "star": 1,
+   "row": 3,
+   "col": 6
+  },
+  {
+   "champion": "DA_Karthus19",
+   "star": 2,
+   "row": 4,
+   "col": 5
+  },
+  {
+   "champion": "DA_19_Ahri",
+   "star": 1,
+   "row": 4,
+   "col": 1
+  }
+ ]
+}

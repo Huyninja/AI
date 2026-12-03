@@ -79,6 +79,7 @@ class FlexRules:
     trait_effects: tuple[TraitEffect, ...] = ()
     unknown_breakpoint_max_units: int = 1   # a trait with no breakpoint record may appear on one unit only
     breakpoints: dict[str, dict[str, Any]] | None = None
+    trait_teams: tuple[str, ...] = ("blue", "red")  # sides whose implemented effects apply (others: counted only)
 
     def effect(self, trait: str) -> TraitEffect | None:
         return next((e for e in self.trait_effects if e.trait == trait), None)
@@ -136,12 +137,13 @@ class FlexFight(Fight):
                     refused.append(f"{team} {tr} ({n} {(bps[tr]['counts']).replace('_', ' ')}, breakpoint {need})")
                     continue
                 members = [f for f in self.fighters if f.team == team and tr in f.template.traits]
-                rec = {"team": team, "trait": tr, "count": n, "breakpoint": need, "enabled": eff.enabled,
-                       "stat": eff.stat, "amount": eff.amount if eff.enabled else 0,
+                on = eff.enabled and team in self.flex.trait_teams
+                rec = {"team": team, "trait": tr, "count": n, "breakpoint": need, "enabled": on,
+                       "stat": eff.stat, "amount": eff.amount if on else 0,
                        "recipients": [f.uid for f in members]}
                 for f in members:
                     before = getattr(f, eff.stat)
-                    if eff.enabled:
+                    if on:
                         setattr(f, eff.stat, before + eff.amount)
                     rec.setdefault("values", {})[f.uid] = [before, getattr(f, eff.stat)]
                 self.trait_log.append(rec)

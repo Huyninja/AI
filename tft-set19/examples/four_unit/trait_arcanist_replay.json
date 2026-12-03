@@ -1,0 +1,173 @@
+{
+ "schema": "tft-four-unit-trait-replay/v1",
+ "seed": 940000,
+ "blue": "annie_front",
+ "red": "taric_front",
+ "profiles": {
+  "on": "flex-v1-experimental",
+  "off": "flex-v1-experimental-arcanist-off"
+ },
+ "trait": {
+  "name": "Arcanist",
+  "breakpoint": 2,
+  "counts": "units (a duplicate champion counts once)",
+  "recipients": "every fielded Arcanist on the side",
+  "magnitude": "+20 Ability Power (experimental)",
+  "timing": "combat start",
+  "stacking": "once per unit"
+ },
+ "first_changed_stat": {
+  "on": {
+   "t": 0.0,
+   "kind": "trait",
+   "team": "blue",
+   "trait": "Arcanist",
+   "count": 2,
+   "breakpoint": 2,
+   "enabled": true,
+   "stat": "ap",
+   "amount": 20,
+   "recipients": [
+    "blue:DA_Annie19",
+    "blue:DA_Karthus19"
+   ],
+   "values": {
+    "blue:DA_Annie19": [
+     100.0,
+     120.0
+    ],
+    "blue:DA_Karthus19": [
+     100.0,
+     120.0
+    ]
+   }
+  },
+  "off": {
+   "t": 0.0,
+   "kind": "trait",
+   "team": "blue",
+   "trait": "Arcanist",
+   "count": 2,
+   "breakpoint": 2,
+   "enabled": false,
+   "stat": "ap",
+   "amount": 0,
+   "recipients": [
+    "blue:DA_Annie19",
+    "blue:DA_Karthus19"
+   ],
+   "values": {
+    "blue:DA_Annie19": [
+     100.0,
+     100.0
+    ],
+    "blue:DA_Karthus19": [
+     100.0,
+     100.0
+    ]
+   }
+  }
+ },
+ "first_changed_event": {
+  "index": 205,
+  "on": {
+   "t": 6.9,
+   "kind": "mana",
+   "actor": "red:Taric2*",
+   "gain": 24.891,
+   "source": "damage taken",
+   "mana": 113.077,
+   "unit": "red:DA_Taric19"
+  },
+  "off": {
+   "t": 6.9,
+   "kind": "mana",
+   "actor": "red:Taric2*",
+   "gain": 20.743,
+   "source": "damage taken",
+   "mana": 108.929,
+   "unit": "red:DA_Taric19"
+  }
+ },
+ "events_identical_before_it": true,
+ "first_changed_damage": {
+  "on": {
+   "t": 6.9,
+   "kind": "damage",
+   "actor": "blue:Karthus2*",
+   "target": "red:Taric2*",
+   "source": "requiem",
+   "damage_type": "magic",
+   "raw": 792.0,
+   "post": 565.714,
+   "absorbed": 0.0,
+   "hp_after": 0.0,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Taric19"
+  },
+  "off": {
+   "t": 6.9,
+   "kind": "damage",
+   "actor": "blue:Karthus2*",
+   "target": "red:Taric2*",
+   "source": "requiem",
+   "damage_type": "magic",
+   "raw": 660.0,
+   "post": 471.429,
+   "absorbed": 0.0,
+   "hp_after": 70.714,
+   "unit": "blue:DA_Karthus19",
+   "target_unit": "red:DA_Taric19"
+  }
+ },
+ "result": {
+  "on": {
+   "outcome": "blue",
+   "end_reason": "elimination",
+   "duration": 17.3
+  },
+  "off": {
+   "outcome": "red",
+   "end_reason": "elimination",
+   "duration": 29.9667
+  }
+ },
+ "breakpoint_cases": [
+  {
+   "case": "below: Karthus",
+   "active": false,
+   "count": 1,
+   "ap": {
+    "blue:k1": 100.0
+   }
+  },
+  {
+   "case": "below: Karthus + duplicate Karthus",
+   "active": false,
+   "count": 1,
+   "ap": {
+    "blue:k1": 100.0,
+    "blue:k2": 100.0
+   }
+  },
+  {
+   "case": "at: Karthus + Annie",
+   "active": true,
+   "count": 2,
+   "ap": {
+    "blue:k1": 120.0,
+    "blue:annie": 120.0
+   }
+  },
+  {
+   "case": "at: Karthus + duplicate Karthus + Annie",
+   "active": true,
+   "count": 2,
+   "ap": {
+    "blue:k1": 120.0,
+    "blue:k2": 120.0,
+    "blue:annie": 120.0
+   }
+  }
+ ]
+}

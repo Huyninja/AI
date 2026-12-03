@@ -1,0 +1,330 @@
+{
+ "schema": "tft-four-unit-smoke/v1",
+ "seeds": [
+  940000,
+  940063
+ ],
+ "n_seeds": 64,
+ "comps": {
+  "taric_front": {
+   "name": "taric_front",
+   "profile": "flex-v1-experimental",
+   "sha256": "b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387",
+   "unit_gold": 14,
+   "unit_gold_ceiling": 17,
+   "level": 4,
+   "belt_holders": [
+    "DA_Taric19"
+   ],
+   "frontline": [
+    "DA_Taric19"
+   ],
+   "coordinates": {
+    "DA_Taric19": {
+     "row": 1,
+     "col": 4,
+     "global": [
+      3,
+      3
+     ]
+    },
+    "DA_Neeko19": {
+     "row": 2,
+     "col": 2,
+     "global": [
+      2,
+      1
+     ]
+    },
+    "DA_Karthus19": {
+     "row": 4,
+     "col": 3,
+     "global": [
+      0,
+      2
+     ]
+    },
+    "DA_19_Ahri": {
+     "row": 4,
+     "col": 6,
+     "global": [
+      0,
+      5
+     ]
+    }
+   },
+   "active_traits": []
+  },
+  "annie_front": {
+   "name": "annie_front",
+   "profile": "flex-v1-experimental",
+   "sha256": "0d3502debd31e82d525b3111f1314f62b9aa97e145804df25a5de20828fc91f5",
+   "unit_gold": 17,
+   "unit_gold_ceiling": 17,
+   "level": 4,
+   "belt_holders": [
+    "DA_Annie19"
+   ],
+   "frontline": [
+    "DA_Annie19"
+   ],
+   "coordinates": {
+    "DA_Annie19": {
+     "row": 2,
+     "col": 3,
+     "global": [
+      2,
+      2
+     ]
+    },
+    "DA_Neeko19": {
+     "row": 3,
+     "col": 6,
+     "global": [
+      1,
+      5
+     ]
+    },
+    "DA_Karthus19": {
+     "row": 4,
+     "col": 5,
+     "global": [
+      0,
+      4
+     ]
+    },
+    "DA_19_Ahri": {
+     "row": 4,
+     "col": 1,
+     "global": [
+      0,
+      0
+     ]
+    }
+   },
+   "active_traits": [
+    {
+     "trait": "Arcanist",
+     "count": 2,
+     "breakpoint": 2,
+     "enabled": true,
+     "stat": "ap",
+     "amount": 20
+    }
+   ]
+  }
+ },
+ "pair": {
+  "challenger": "annie_front",
+  "opponent": "taric_front",
+  "profile": "flex-v1-experimental",
+  "trait_effects": "both sides",
+  "challenger_on": {
+   "blue": {
+    "win": 64,
+    "loss": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "red": {
+    "win": 64,
+    "loss": 0,
+    "draw": 0,
+    "unresolved": 0
+   }
+  },
+  "total": {
+   "win": 128,
+   "loss": 0,
+   "draw": 0,
+   "unresolved": 0
+  },
+  "win_rate": 1.0
+ },
+ "mirrors": {
+  "taric_front": {
+   "blue": 35,
+   "red": 29,
+   "draw": 0,
+   "unresolved": 0
+  },
+  "annie_front": {
+   "blue": 31,
+   "red": 33,
+   "draw": 0,
+   "unresolved": 0
+  }
+ },
+ "isolated": {
+  "units: Annie side vs Taric side in the same (taric) formation, Arcanist off": {
+   "challenger": "annie_units_in_taric_formation",
+   "opponent": "taric_front",
+   "profile": "flex-v1-experimental-arcanist-off",
+   "trait_effects": "both sides",
+   "challenger_on": {
+    "blue": {
+     "win": 64,
+     "loss": 0,
+     "draw": 0,
+     "unresolved": 0
+    },
+    "red": {
+     "win": 64,
+     "loss": 0,
+     "draw": 0,
+     "unresolved": 0
+    }
+   },
+   "total": {
+    "win": 128,
+    "loss": 0,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "win_rate": 1.0
+  },
+  "trait: annie_front with Arcanist vs annie_front without (mirror, effect on one side)": {
+   "challenger": "annie_front",
+   "opponent": "annie_front (Arcanist off)",
+   "profile": "flex-v1-experimental",
+   "trait_effects": "challenger only",
+   "challenger_on": {
+    "blue": {
+     "win": 61,
+     "loss": 3,
+     "draw": 0,
+     "unresolved": 0
+    },
+    "red": {
+     "win": 62,
+     "loss": 2,
+     "draw": 0,
+     "unresolved": 0
+    }
+   },
+   "total": {
+    "win": 123,
+    "loss": 5,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "win_rate": 0.9609
+  },
+  "formation: annie units, annie formation vs taric formation (Arcanist on both)": {
+   "challenger": "annie_front",
+   "opponent": "annie_units_in_taric_formation",
+   "profile": "flex-v1-experimental",
+   "trait_effects": "both sides",
+   "challenger_on": {
+    "blue": {
+     "win": 13,
+     "loss": 51,
+     "draw": 0,
+     "unresolved": 0
+    },
+    "red": {
+     "win": 14,
+     "loss": 50,
+     "draw": 0,
+     "unresolved": 0
+    }
+   },
+   "total": {
+    "win": 27,
+    "loss": 101,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "win_rate": 0.2109
+  },
+  "formation: taric units, taric formation vs annie formation": {
+   "challenger": "taric_front",
+   "opponent": "taric_units_in_annie_formation",
+   "profile": "flex-v1",
+   "trait_effects": "both sides",
+   "challenger_on": {
+    "blue": {
+     "win": 1,
+     "loss": 63,
+     "draw": 0,
+     "unresolved": 0
+    },
+    "red": {
+     "win": 3,
+     "loss": 61,
+     "draw": 0,
+     "unresolved": 0
+    }
+   },
+   "total": {
+    "win": 4,
+    "loss": 124,
+    "draw": 0,
+    "unresolved": 0
+   },
+   "win_rate": 0.0312
+  }
+ },
+ "variant_boards": {
+  "annie_units_in_taric_formation": {
+   "name": "annie_units_in_taric_formation",
+   "units": [
+    {
+     "champion": "DA_Annie19",
+     "star": 2,
+     "row": 1,
+     "col": 4,
+     "item": "DA_Component_GiantsBelt"
+    },
+    {
+     "champion": "DA_Neeko19",
+     "star": 1,
+     "row": 2,
+     "col": 2
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 2,
+     "row": 4,
+     "col": 3
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "row": 4,
+     "col": 6
+    }
+   ]
+  },
+  "taric_units_in_annie_formation": {
+   "name": "taric_units_in_annie_formation",
+   "units": [
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 2,
+     "col": 3,
+     "item": "DA_Component_GiantsBelt"
+    },
+    {
+     "champion": "DA_Neeko19",
+     "star": 1,
+     "row": 3,
+     "col": 6
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 2,
+     "row": 4,
+     "col": 5
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "row": 4,
+     "col": 1
+    }
+   ]
+  }
+ }
+}

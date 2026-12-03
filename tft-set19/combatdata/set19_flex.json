@@ -11,25 +11,309 @@
   "flex-v1": {
    "status": "supported mechanics; movement and tie-break rules are assumptions",
    "timing_profile": "live",
-   "unit_files": ["combatdata/set19_units.json"],
-   "roster": ["DA_Taric19", "DA_19_Ahri", "DA_Karthus19", "DA_Neeko19"],
-   "excluded": {"DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved"},
+   "unit_files": [
+    "combatdata/set19_units.json"
+   ],
+   "roster": [
+    "DA_Taric19",
+    "DA_19_Ahri",
+    "DA_Karthus19",
+    "DA_Neeko19"
+   ],
+   "excluded": {
+    "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved"
+   },
    "rules": {
-    "occupancy": {"status": "assumption", "value": "one unit per hex; a stepping unit holds its origin and reserves its destination until it arrives"},
-    "targeting": {"status": "documented", "value": "nearest enemy by hex distance, equal distance broken by role (Tank first, Assassin last); keep the target until it dies"},
-    "target_tie": {"status": "assumption", "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"},
-    "unreachable_target": {"status": "assumption", "value": "if no free path reaches a hex within range of the target, switch to the nearest reachable enemy (logged 'unreachable'); if none is reachable, wait"},
-    "movement": {"status": "assumption", "value": "one adjacent free hex per step along a shortest free path to any free hex within range of the target; prefer the step nearer the target, then an initiative draw"},
-    "step_seconds": {"status": "assumption", "value": 0.5, "note": "no bundled source gives a movement speed"},
-    "attack_timer_while_moving": {"status": "assumption", "value": "keeps running; attacks happen only from the current hex and within range"},
-    "spell_range": {"status": "assumption", "value": "a spell that needs a target starts only when the target is in range; self-cast spells start anywhere"},
-    "waiting": {"status": "assumption", "value": "a blocked unit retries only after the occupancy changes (an arrival or a death)"},
-    "simultaneous_events": {"status": "assumption", "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"},
-    "initiative_stream": {"status": "assumption", "value": "sha256('tft-set19-flex-initiative|<seed>|<trial>'), separate from the crit streams keyed by side and starting hex"},
-    "time_limit": {"status": "assumption", "value": "60 s from combatdata/set19_rules.json; a timeout and a stalemate (every unit waiting) are unresolved"}
+    "occupancy": {
+     "status": "assumption",
+     "value": "one unit per hex; a stepping unit holds its origin and reserves its destination until it arrives"
+    },
+    "targeting": {
+     "status": "documented",
+     "value": "nearest enemy by hex distance, equal distance broken by role (Tank first, Assassin last); keep the target until it dies"
+    },
+    "target_tie": {
+     "status": "assumption",
+     "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"
+    },
+    "unreachable_target": {
+     "status": "assumption",
+     "value": "if no free path reaches a hex within range of the target, switch to the nearest reachable enemy (logged 'unreachable'); if none is reachable, wait"
+    },
+    "movement": {
+     "status": "assumption",
+     "value": "one adjacent free hex per step along a shortest free path to any free hex within range of the target; prefer the step nearer the target, then an initiative draw"
+    },
+    "step_seconds": {
+     "status": "assumption",
+     "value": 0.5,
+     "note": "no bundled source gives a movement speed"
+    },
+    "attack_timer_while_moving": {
+     "status": "assumption",
+     "value": "keeps running; attacks happen only from the current hex and within range"
+    },
+    "spell_range": {
+     "status": "assumption",
+     "value": "a spell that needs a target starts only when the target is in range; self-cast spells start anywhere"
+    },
+    "waiting": {
+     "status": "assumption",
+     "value": "a blocked unit retries only after the occupancy changes (an arrival or a death)"
+    },
+    "simultaneous_events": {
+     "status": "assumption",
+     "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"
+    },
+    "initiative_stream": {
+     "status": "assumption",
+     "value": "sha256('tft-set19-flex-initiative|<seed>|<trial>'), separate from the crit streams keyed by side and starting hex"
+    },
+    "time_limit": {
+     "status": "assumption",
+     "value": "60 s from combatdata/set19_rules.json; a timeout and a stalemate (every unit waiting) are unresolved"
+    }
    },
    "trait_effects": {},
-   "unknown_breakpoint_max_units": 1
+   "unknown_breakpoint_max_units": 1,
+   "board_rules": {
+    "status": "assumption: a fixed allowance shared by both comps, not a Set 19 rule",
+    "units": 4,
+    "level": 4,
+    "stars": {
+     "allowed": [
+      1,
+      2
+     ],
+     "max_two_star_units": 2
+    },
+    "belt": {
+     "item": "DA_Component_GiantsBelt",
+     "profile": "belt-v3",
+     "max_per_board": 1
+    },
+    "unit_gold_ceiling": 17,
+    "gold": "purchase cost of the fielded copies: cost x 3^(star-1); leftover gold has no combat effect",
+    "duplicates": "allowed with distinct slots; a duplicate champion counts once for a trait"
+   }
+  },
+  "flex-v1-experimental": {
+   "status": "experimental: adds Annie (disputed cone damage, missing cone shape) and an Arcanist effect with no bundled magnitude",
+   "timing_profile": "live",
+   "unit_files": [
+    "combatdata/set19_units.json",
+    "combatdata/set19_units_experimental.json"
+   ],
+   "roster": [
+    "DA_Taric19",
+    "DA_19_Ahri",
+    "DA_Karthus19",
+    "DA_Neeko19",
+    "DA_Annie19"
+   ],
+   "excluded": {
+    "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved"
+   },
+   "rules": {
+    "occupancy": {
+     "status": "assumption",
+     "value": "one unit per hex; a stepping unit holds its origin and reserves its destination until it arrives"
+    },
+    "targeting": {
+     "status": "documented",
+     "value": "nearest enemy by hex distance, equal distance broken by role (Tank first, Assassin last); keep the target until it dies"
+    },
+    "target_tie": {
+     "status": "assumption",
+     "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"
+    },
+    "unreachable_target": {
+     "status": "assumption",
+     "value": "if no free path reaches a hex within range of the target, switch to the nearest reachable enemy (logged 'unreachable'); if none is reachable, wait"
+    },
+    "movement": {
+     "status": "assumption",
+     "value": "one adjacent free hex per step along a shortest free path to any free hex within range of the target; prefer the step nearer the target, then an initiative draw"
+    },
+    "step_seconds": {
+     "status": "assumption",
+     "value": 0.5,
+     "note": "no bundled source gives a movement speed"
+    },
+    "attack_timer_while_moving": {
+     "status": "assumption",
+     "value": "keeps running; attacks happen only from the current hex and within range"
+    },
+    "spell_range": {
+     "status": "assumption",
+     "value": "a spell that needs a target starts only when the target is in range; self-cast spells start anywhere"
+    },
+    "waiting": {
+     "status": "assumption",
+     "value": "a blocked unit retries only after the occupancy changes (an arrival or a death)"
+    },
+    "simultaneous_events": {
+     "status": "assumption",
+     "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"
+    },
+    "initiative_stream": {
+     "status": "assumption",
+     "value": "sha256('tft-set19-flex-initiative|<seed>|<trial>'), separate from the crit streams keyed by side and starting hex"
+    },
+    "time_limit": {
+     "status": "assumption",
+     "value": "60 s from combatdata/set19_rules.json; a timeout and a stalemate (every unit waiting) are unresolved"
+    }
+   },
+   "trait_effects": {
+    "Arcanist": {
+     "breakpoint": 2,
+     "counts": "units",
+     "recipients": "trait_members",
+     "stat": "ap",
+     "amount": 20,
+     "enabled": true,
+     "status": {
+      "breakpoint": "documented (combatdata/set19_units.json traits.first_breakpoint, wiki_traits)",
+      "counts": "documented: units; a duplicate champion counts once (engine rule shared with the legacy refusal)",
+      "recipients": "assumption: every fielded Arcanist on that side, duplicates included",
+      "magnitude": "experimental: +20 Ability Power; no bundled record states any Arcanist effect",
+      "timing": "assumption: applied once at combat start, before the first event",
+      "stacking": "only the first breakpoint exists here; the effect is applied once per unit and does not stack with itself"
+     }
+    }
+   },
+   "unknown_breakpoint_max_units": 1,
+   "board_rules": {
+    "status": "assumption: a fixed allowance shared by both comps, not a Set 19 rule",
+    "units": 4,
+    "level": 4,
+    "stars": {
+     "allowed": [
+      1,
+      2
+     ],
+     "max_two_star_units": 2
+    },
+    "belt": {
+     "item": "DA_Component_GiantsBelt",
+     "profile": "belt-v3",
+     "max_per_board": 1
+    },
+    "unit_gold_ceiling": 17,
+    "gold": "purchase cost of the fielded copies: cost x 3^(star-1); leftover gold has no combat effect",
+    "duplicates": "allowed with distinct slots; a duplicate champion counts once for a trait"
+   },
+   "unknown_breakpoint_note": "Ionic Spark (Annie) has no breakpoint record; one unit is allowed (assumption: no Set 19 trait activates at one unit), two or more are refused"
+  },
+  "flex-v1-experimental-arcanist-off": {
+   "status": "matched control for flex-v1-experimental: identical except the Arcanist effect is counted but not applied",
+   "timing_profile": "live",
+   "unit_files": [
+    "combatdata/set19_units.json",
+    "combatdata/set19_units_experimental.json"
+   ],
+   "roster": [
+    "DA_Taric19",
+    "DA_19_Ahri",
+    "DA_Karthus19",
+    "DA_Neeko19",
+    "DA_Annie19"
+   ],
+   "excluded": {
+    "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved"
+   },
+   "rules": {
+    "occupancy": {
+     "status": "assumption",
+     "value": "one unit per hex; a stepping unit holds its origin and reserves its destination until it arrives"
+    },
+    "targeting": {
+     "status": "documented",
+     "value": "nearest enemy by hex distance, equal distance broken by role (Tank first, Assassin last); keep the target until it dies"
+    },
+    "target_tie": {
+     "status": "assumption",
+     "value": "remaining ties: one draw from the fight's initiative stream among the tied units sorted by stable id"
+    },
+    "unreachable_target": {
+     "status": "assumption",
+     "value": "if no free path reaches a hex within range of the target, switch to the nearest reachable enemy (logged 'unreachable'); if none is reachable, wait"
+    },
+    "movement": {
+     "status": "assumption",
+     "value": "one adjacent free hex per step along a shortest free path to any free hex within range of the target; prefer the step nearer the target, then an initiative draw"
+    },
+    "step_seconds": {
+     "status": "assumption",
+     "value": 0.5,
+     "note": "no bundled source gives a movement speed"
+    },
+    "attack_timer_while_moving": {
+     "status": "assumption",
+     "value": "keeps running; attacks happen only from the current hex and within range"
+    },
+    "spell_range": {
+     "status": "assumption",
+     "value": "a spell that needs a target starts only when the target is in range; self-cast spells start anywhere"
+    },
+    "waiting": {
+     "status": "assumption",
+     "value": "a blocked unit retries only after the occupancy changes (an arrival or a death)"
+    },
+    "simultaneous_events": {
+     "status": "assumption",
+     "value": "time, then kind (impact, cast end, arrival; cast start; attack; step), then a per-fight initiative permutation of all units"
+    },
+    "initiative_stream": {
+     "status": "assumption",
+     "value": "sha256('tft-set19-flex-initiative|<seed>|<trial>'), separate from the crit streams keyed by side and starting hex"
+    },
+    "time_limit": {
+     "status": "assumption",
+     "value": "60 s from combatdata/set19_rules.json; a timeout and a stalemate (every unit waiting) are unresolved"
+    }
+   },
+   "trait_effects": {
+    "Arcanist": {
+     "breakpoint": 2,
+     "counts": "units",
+     "recipients": "trait_members",
+     "stat": "ap",
+     "amount": 20,
+     "enabled": false,
+     "status": {
+      "breakpoint": "documented (combatdata/set19_units.json traits.first_breakpoint, wiki_traits)",
+      "counts": "documented: units; a duplicate champion counts once (engine rule shared with the legacy refusal)",
+      "recipients": "assumption: every fielded Arcanist on that side, duplicates included",
+      "magnitude": "experimental: +20 Ability Power; no bundled record states any Arcanist effect",
+      "timing": "assumption: applied once at combat start, before the first event",
+      "stacking": "only the first breakpoint exists here; the effect is applied once per unit and does not stack with itself"
+     }
+    }
+   },
+   "unknown_breakpoint_max_units": 1,
+   "board_rules": {
+    "status": "assumption: a fixed allowance shared by both comps, not a Set 19 rule",
+    "units": 4,
+    "level": 4,
+    "stars": {
+     "allowed": [
+      1,
+      2
+     ],
+     "max_two_star_units": 2
+    },
+    "belt": {
+     "item": "DA_Component_GiantsBelt",
+     "profile": "belt-v3",
+     "max_per_board": 1
+    },
+    "unit_gold_ceiling": 17,
+    "gold": "purchase cost of the fielded copies: cost x 3^(star-1); leftover gold has no combat effect",
+    "duplicates": "allowed with distinct slots; a duplicate champion counts once for a trait"
+   },
+   "unknown_breakpoint_note": "Ionic Spark (Annie) has no breakpoint record; one unit is allowed (assumption: no Set 19 trait activates at one unit), two or more are refused"
   }
  }
 }

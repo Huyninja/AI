@@ -3,7 +3,7 @@
  "fixture": "blocked_then_open",
  "description": "Blue Taric 2\u2605 starts in the back corner; both neighbouring hexes hold its own casters, so it has no free path and waits. When red kills blue Ahri the path opens and Taric walks to red Neeko.",
  "profile": "flex-v1",
- "profile_sha256": "09ab67cb3e78a23927a499f4962b8f2dc05582e951f5e442d1fd7e880ddbd7ff",
+ "profile_sha256": "09fabf3ec9eb0ebf7b63ecaa2fd66d96cc9bec8e9d4441ef278e303d0ef7eb8d",
  "seed": 0,
  "boards": {
   "blue": {
