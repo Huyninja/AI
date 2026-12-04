@@ -33,6 +33,7 @@ class PolicyArena:
         self._limit = decision_limit
         self._counts = [0] * 8
         self._stop = None
+        self._refusal = None
         self._update_stop()
 
     def _update_stop(self) -> None:
@@ -71,7 +72,10 @@ class PolicyArena:
                 return False
             try:
                 lb.step(action, seat)
-            except CombatRefused:
+            except CombatRefused as exc:
+                self._refusal = {"stage": exc.record["stage"],
+                                 "fights": [{"label": f["label"], "reason": f["reason"]}
+                                            for f in exc.record["fights"] if f.get("reason")]}
                 self._stop = "unsupported"
                 return False
             self._memory[seat].acted()
@@ -95,7 +99,8 @@ class PolicyArena:
         return {"schema": "tft-set19-policy-arena/1", "fixture_sha256": lb.spec.sha256,
                 "patch_sha256": hashlib.sha256(patch).hexdigest(), "seed": self._seed,
                 "stop": self._stop, "stage": lb.stage, "stop_before": self._stop_before,
-                "decision_limit": self._limit, "scouts_per_decision": self._memory[0].budget, "seats": seats}
+                "decision_limit": self._limit, "scouts_per_decision": self._memory[0].budget, "seats": seats,
+                **({"refusal": copy.deepcopy(self._refusal)} if self._refusal is not None else {})}
 
 
 def run_arena(spec: FullBoardSpec, seed: int, policies: Mapping[int, Policy], *,

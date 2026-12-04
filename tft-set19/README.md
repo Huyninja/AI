@@ -71,6 +71,16 @@ python -m tft_set19.arena lobbies/full_board_dev_4-5_to_5-1.json --seed 19 --pol
 
 For stepwise training, `PolicyArena.actor` names the seat to call. Pass that policy's index from `decision_actions(arena.observation())` to `arena.step(seat, index)`. At the end, `arena.result()` contains each seat's HP, actual placement when known, and the reason play stopped. A surviving player at a planning checkpoint, fixture boundary, safety limit or unsupported fight has a null placement. The optional `record=True` parameter of `run_arena` records a separate observation and action history for every controlled seat.
 
+### Comparing a decision policy across seats
+
+```bash
+python -m tft_set19.seat_comparison lobbies/full_board_dev_4-5_to_5-1.json --candidate seat6_ahri_contest --first-seed 983000 --seeds 32 --workers 4 --stop-before 5-1 --json paired.json
+```
+
+Each policy plays each starting seat on the same seed against the same seven opponents. When the fixture's coach is outside the focal seat it holds in both arms. The report includes the result for every seat and seed, unsupported pairs, changes in survival and remaining HP, and bounds on placement. An eliminated player has an exact rank. A survivor with five places open has possible rank 1–5. Comparing these intervals can prove a placement improvement before the game ends, or leave the comparison unresolved. Refusals include a diagnostic fight and reason outside all player observations.
+
+On seeds 983000–983031, the Ahri-contest script survived to 5-1 in six cases where holding failed. Of 256 pairs, 245 reached the comparison horizon in both arms. Eleven candidate runs reached unsupported combat. Among the comparable pairs, 44 had equal known ranks and 201 had unresolved rank differences. This experiment measures a scripted policy in one development fixture.
+
 ## Quick start
 
 ```bash
