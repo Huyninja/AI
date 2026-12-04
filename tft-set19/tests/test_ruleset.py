@@ -68,20 +68,20 @@ def test_overrides_are_labelled(rs):
 
 
 def test_hash_mismatch_is_rejected(tmp_path):
-    m = json.loads(REAL_MANIFEST.read_text())
+    m = json.loads(REAL_MANIFEST.read_text(encoding="utf-8"))
     m["data_dir"] = str((REAL_MANIFEST.parent / m["data_dir"]).resolve())
     m["files"]["champions"]["sha256"] = "0" * 64
     p = tmp_path / "bad.json"
-    p.write_text(json.dumps(m))
+    p.write_text(json.dumps(m), encoding="utf-8")
     with pytest.raises(RulesetError, match="sha256"):
         load_ruleset(p)
 
 
 def test_expectation_mismatch_is_rejected(tmp_path):
-    m = json.loads(REAL_MANIFEST.read_text())
+    m = json.loads(REAL_MANIFEST.read_text(encoding="utf-8"))
     m["data_dir"] = str((REAL_MANIFEST.parent / m["data_dir"]).resolve())
     m["expected"]["champion_count"] = 95
     p = tmp_path / "bad.json"
-    p.write_text(json.dumps(m))
+    p.write_text(json.dumps(m), encoding="utf-8")
     with pytest.raises(RulesetError, match="95"):
         load_ruleset(p)

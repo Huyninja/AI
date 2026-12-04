@@ -39,8 +39,8 @@ def test_replay_rejects_purchase_label_from_a_different_shop(mode):
 
 def test_published_replay_and_checkpoint_survive_checkout_line_endings():
     examples = ROOT / "examples" / "lobby"
-    rec = json.loads((examples / "ahri_lobby_seed19.json").read_text())
-    checkpoint = json.loads((examples / "ahri_lobby_seed19_save_after_50.json").read_text())
+    rec = json.loads((examples / "ahri_lobby_seed19.json").read_text(encoding="utf-8"))
+    checkpoint = json.loads((examples / "ahri_lobby_seed19_save_after_50.json").read_text(encoding="utf-8"))
     restored = Lobby.restore(checkpoint)
     assert restored.spec.sha256 == rec["fixture_sha256"]
     assert norm_result(replay(load_lobby(FIXTURE), rec["seed"], rec["actions"])) == rec

@@ -24,7 +24,7 @@ TEST_UNITS = ROOT / "tests" / "fixtures" / "combat_test_units.json"
 
 def write_decision(tmp_path, edit=None, name="d.json"):
     """Copy the shipped decision with absolute paths, apply ``edit(doc)``, and write it to tmp_path."""
-    doc = json.loads(DECISION.read_text())
+    doc = json.loads(DECISION.read_text(encoding="utf-8"))
     base = DECISION.parent
     doc["scenario"] = str((base / doc["scenario"]).resolve())
     doc["opponent"]["board"] = str((base / doc["opponent"]["board"]).resolve())
@@ -34,7 +34,7 @@ def write_decision(tmp_path, edit=None, name="d.json"):
     if edit:
         edit(doc)
     p = tmp_path / name
-    p.write_text(json.dumps(doc))
+    p.write_text(json.dumps(doc), encoding="utf-8")
     return p
 
 
@@ -170,13 +170,13 @@ def test_hand_checkable_upgrade_probability_is_not_win_probability(tmp_path):
     n = 4000
     tol = Z_TOL * math.sqrt(0.25 / n)
     p = tmp_path / "hand.json"
-    p.write_text(json.dumps(decision("TEST_Dummy", "TEST_Hitter")))
+    p.write_text(json.dumps(decision("TEST_Dummy", "TEST_Hitter")), encoding="utf-8")
     r = plan(run_decision(load_decision(p), trials=n, seed=3), "base", "L")
     assert abs(r["upgrade"]["p"] - 0.51) <= tol
     assert abs(r["win"]["p"] - 0.49) <= tol
     assert r["win"]["k"] + r["upgrade"]["k"] == n  # win exactly on the misses
     assert r["on_hit"]["win"]["p"] == 0.0 and r["on_miss"]["win"]["p"] == 1.0
-    p.write_text(json.dumps(decision("TEST_Hitter", "TEST_Hitter")))
+    p.write_text(json.dumps(decision("TEST_Hitter", "TEST_Hitter")), encoding="utf-8")
     r = plan(run_decision(load_decision(p), trials=n, seed=3), "base", "L")
     assert r["win"]["p"] == 1.0 and abs(r["upgrade"]["p"] - 0.51) <= tol
 
@@ -202,7 +202,7 @@ def test_cli_advise(tmp_path, capsys):
     for s in ("Verdict (base)", "Verdict (ahri_contested)", "no combat credit", "Declared fallback",
               "win next fight [95% CI]", "board on hit -> on miss", "Taric 1* + Syndra 2*", "One fight only"):
         assert s in text, s
-    doc = json.loads(out_json.read_text())
+    doc = json.loads(out_json.read_text(encoding="utf-8"))
     assert doc["trials_per_plan"] == 300 and [v["name"] for v in doc["variants"]] == ["base", "ahri_contested"]
     # existing commands still work
     assert main(["upgrade", str(ROOT / "matchups" / "ahri_upgrade_vs_karthus2.json"), "--trials", "20",

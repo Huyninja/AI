@@ -88,11 +88,11 @@ def test_training_and_reloaded_evaluation_are_reproducible(splits):
 def test_edited_start_rejected_at_the_coach_entry_point(tmp_path):
     build(tmp_path)
     manifest = tmp_path / "development.json"
-    entry = json.loads(manifest.read_text())["starts"][0]
+    entry = json.loads(manifest.read_text(encoding="utf-8"))["starts"][0]
     fixture = tmp_path / entry["fixture"]
-    doc = json.loads(fixture.read_text())
+    doc = json.loads(fixture.read_text(encoding="utf-8"))
     doc["seats"][0]["gold"] += 1
-    fixture.write_text(json.dumps(doc))
+    fixture.write_text(json.dumps(doc), encoding="utf-8")
     with pytest.raises(ValueError, match="manifest state hash"):
         read_manifest(manifest, "development")
 

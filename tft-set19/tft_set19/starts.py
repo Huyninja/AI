@@ -954,7 +954,7 @@ def _git_commit() -> str | None:
     import subprocess
     try:
         return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
-                              check=True).stdout.strip() or None
+                              encoding="utf-8", check=True).stdout.strip() or None
     except Exception:
         return None
 

@@ -600,7 +600,8 @@ def test_fingerprint_lists_every_loaded_module_and_changes_with_a_gameplay_depen
             "b = f.load_board('taric_front'); v.fight(b, b, seed=0);"
             "print('\\n'.join(sorted(os.path.relpath(m.__file__).replace(os.sep, '/') for n, m in sys.modules.items()"
             " if n.startswith('tft_set19') and getattr(m, '__file__', None))))")
-    out = subprocess.run([sys.executable, "-I", "-c", code], cwd=ROOT, capture_output=True, text=True, check=True)
+    out = subprocess.run([sys.executable, "-I", "-c", code], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                         check=True)
     assert out.stdout.split() == sorted(V.SOURCES)
     before = V.profile(EXP)["sha256"]
     real = V._lf
@@ -648,7 +649,7 @@ def _cli(*args):
     import subprocess
     import sys
     out = subprocess.run([sys.executable, "-m", "tft_set19.four_unit_v2", "fight", *args], cwd=ROOT,
-                         capture_output=True, text=True)
+                         capture_output=True, text=True, encoding="utf-8")
     assert out.returncode == 0, out.stderr[-2000:]
     return json.loads(out.stdout)
 
@@ -779,7 +780,8 @@ def test_item_data_edited_mid_process_cannot_change_a_fight_under_the_old_finger
     import subprocess
     import sys
     pkg = _copy_repo(tmp_path)
-    out = subprocess.run([sys.executable, "-I", "-c", _REPRO_A], cwd=pkg, capture_output=True, text=True)
+    out = subprocess.run([sys.executable, "-I", "-c", _REPRO_A], cwd=pkg, capture_output=True, text=True,
+                         encoding="utf-8")
     assert out.returncode == 0, out.stderr[-2000:]
     d = json.loads(out.stdout)
     assert d["a"] == d["b"]  # pinned: same data, same fingerprint
@@ -854,7 +856,7 @@ def test_full_board_fight_command_replays_the_published_digest_in_a_fresh_proces
         out = subprocess.run([sys.executable, "-m", "tft_set19.full_board", "fight",
                               str(FB.BOARDS / "six_front_wall.json"), str(FB.BOARDS / "seven_corner_stack.json"),
                               "--seed", str(sd)], cwd=ROOT, capture_output=True, text=True,
-                             env={**__import__("os").environ, "PYTHONHASHSEED": str(sd % 97)})
+                             env={**__import__("os").environ, "PYTHONHASHSEED": str(sd % 97)}, encoding="utf-8")
         assert out.returncode == 0, out.stderr[-2000:]
         rec = json.loads(out.stdout)
         assert rec["digest"] == row["digest"] and rec["outcome"] == row["outcome"] and rec["duration"] == row["duration"]
@@ -964,7 +966,8 @@ def test_normalized_gameplay_is_identical_across_hash_seeds_and_permutations():
     outs = set()
     for hs, perm in (("0", "1"), ("1", "2"), ("12345", "3")):
         env = {**os.environ, "PYTHONHASHSEED": hs}
-        r = subprocess.run([sys.executable, "-c", _HASHSEED, perm], cwd=ROOT, env=env, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-c", _HASHSEED, perm], cwd=ROOT, env=env, capture_output=True, text=True,
+                           encoding="utf-8")
         assert r.returncode == 0, r.stderr[-2000:]
         outs.add(r.stdout.strip())
     assert len(outs) == 1, outs
@@ -1136,11 +1139,11 @@ def test_both_command_lines_refuse_an_illegal_full_board(tmp_path):
     import subprocess
     import sys
     bad = tmp_path / "level1.json"
-    bad.write_text(json.dumps(_level(FB.load("six_front_wall"), 1)))
+    bad.write_text(json.dumps(_level(FB.load("six_front_wall"), 1)), encoding="utf-8")
     good = FB.BOARDS / "seven_corner_stack.json"
     for cmd in (["tft_set19.four_unit_v2", "fight", str(bad), str(good), "--profile", BOARD, "--seed", "950000"],
                 ["tft_set19.full_board", "fight", str(bad), str(good), "--seed", "950000"]):
-        r = subprocess.run([sys.executable, "-m", *cmd], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-m", *cmd], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         assert r.returncode != 0 and "6 units fielded at level 1" in r.stderr and not r.stdout
 
 
@@ -1200,7 +1203,7 @@ def test_completed_prismatic_quests_have_a_full_board_route():
     assert plain["outcome"] == published["outcome"] and plain["duration"] == published["duration"]
     r = subprocess.run([sys.executable, "-m", "tft_set19.full_board", "fight", str(FB.BOARDS / "six_front_wall.json"),
                         str(FB.BOARDS / "seven_corner_stack.json"), "--seed", "950000", "--quest",
-                        "blue:DA_IonicSpark19"], cwd=ROOT, capture_output=True, text=True, check=True)
+                        "blue:DA_IonicSpark19"], cwd=ROOT, capture_output=True, text=True, check=True, encoding="utf-8")
     assert json.loads(r.stdout)["unsupported"]["field"] == "prismatic.quest_activation"
     for bad in ({"blue": ["DA_NotATrait"]}, {"green": ["DA_IonicSpark19"]}, {"blue": "DA_IonicSpark19"}):
         with pytest.raises(F1.BoardError):
@@ -1239,12 +1242,12 @@ def test_a_zero_member_quest_is_refused_by_both_command_lines(tmp_path):
     import subprocess
     import sys
     t, k = tmp_path / "taric.json", tmp_path / "karthus.json"
-    t.write_text(json.dumps(_solo("DA_Taric19")))
-    k.write_text(json.dumps(_solo("DA_Karthus19")))
+    t.write_text(json.dumps(_solo("DA_Taric19")), encoding="utf-8")
+    k.write_text(json.dumps(_solo("DA_Karthus19")), encoding="utf-8")
     for mod, extra in (("tft_set19.full_board", []), ("tft_set19.four_unit_v2", ["--profile", BOARD])):
         for quest in (["--quest", "blue:DA_IonicSpark19"], []):
             r = subprocess.run([sys.executable, "-m", mod, "fight", str(t), str(k), "--seed", "950000", *extra, *quest],
-                               cwd=ROOT, capture_output=True, text=True, check=True)
+                               cwd=ROOT, capture_output=True, text=True, check=True, encoding="utf-8")
             o = json.loads(r.stdout[:r.stdout.rindex("}") + 1]) if mod.endswith("full_board") else json.loads(r.stdout)
             if quest:
                 assert o["unsupported"]["field"] == "prismatic.quest_activation", mod
@@ -1348,7 +1351,8 @@ def _run_copy(tmp_path, script):
     import subprocess
     import sys
     pkg = _copy_repo(tmp_path)
-    out = subprocess.run([sys.executable, "-I", "-c", script], cwd=pkg, capture_output=True, text=True)
+    out = subprocess.run([sys.executable, "-I", "-c", script], cwd=pkg, capture_output=True, text=True,
+                         encoding="utf-8")
     assert out.returncode == 0, out.stderr[-3000:]
     return json.loads(out.stdout.strip().splitlines()[-1])
 

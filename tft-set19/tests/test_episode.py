@@ -118,11 +118,11 @@ def test_cli_run_save_restore_and_replay(tmp_path, capsys):
     assert main(["episode", str(MAIN), "--policy", "roll", "--episode", "1", "--json", str(out_full)]) == 0
     assert main(["episode", str(MAIN), "--policy", "roll", "--episode", "1", "--stop-after", "2", "--save", str(save)]) == 0
     assert main(["episode", "--restore", str(save), "--policy", "roll", "--json", str(out_rest)]) == 0
-    a, b = json.loads(out_full.read_text()), json.loads(out_rest.read_text())
+    a, b = json.loads(out_full.read_text(encoding="utf-8")), json.loads(out_rest.read_text(encoding="utf-8"))
     assert a == b
     out_replay = tmp_path / "replay.json"
     assert main(["episode", str(MAIN), "--episode", "1", "--actions", str(out_full), "--json", str(out_replay)]) == 0
-    assert json.loads(out_replay.read_text()) == a
+    assert json.loads(out_replay.read_text(encoding="utf-8")) == a
     out = capsys.readouterr().out
     assert "4-5: 30 -2 refresh -2 refresh -2 refresh -4 buy +1 pvp_win_gold +2 interest +5 passive_income = 28 (balanced)" in out
     assert "4-6: 28 +1 pvp_win_gold +2 interest +5 passive_income +1 streak_gold = 37 (balanced)" in out

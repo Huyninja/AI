@@ -29,11 +29,11 @@ def rs():
 
 
 def midgame_raw():
-    return json.loads(MIDGAME.read_text())
+    return json.loads(MIDGAME.read_text(encoding="utf-8"))
 
 
 def tibbers_raw():
-    return json.loads(TIBBERS.read_text())
+    return json.loads(TIBBERS.read_text(encoding="utf-8"))
 
 
 def make(raw, rs=None, **kw):
@@ -59,7 +59,7 @@ def base_raw(**player):
 
 def synthetic_ruleset(champs, bags, odds, *, slots=1, refresh_cost=1, rules=None, unlocks=None):
     """champs: list of (id, tier, price). bags: {tier: copies}. odds: {level: [t1..t5]}."""
-    manifest = json.loads(TINY_RULESET.read_text())
+    manifest = json.loads(TINY_RULESET.read_text(encoding="utf-8"))
     r = manifest["rules"]
     for t in range(1, 6):
         r[f"bag_size.tier_{t}"] = {"value": bags.get(t, 1), "status": "assumption", "source": "test"}

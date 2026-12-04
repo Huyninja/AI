@@ -13,7 +13,7 @@ def test_compare_runs_all_variants_and_writes_json(tmp_path, capsys):
               "C_roll7_syndra", "ahri_contested", "95% CI", "FIXTURE", "Combat is not simulated",
               "Mechanics overrides : none", "assumption", "1/160"):
         assert s in text, s
-    res = json.loads(out.read_text())
+    res = json.loads(out.read_text(encoding="utf-8"))
     assert res["seed"] == 3 and res["trials_per_run"] == 400 and res["patch"] == "19.1"
     names = [v["name"] for v in res["variants"]]
     assert names == ["base", "ahri_contested"]

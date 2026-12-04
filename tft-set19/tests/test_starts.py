@@ -97,7 +97,7 @@ def test_every_seat_respects_bench_capacity_board_rules_and_copy_counts(corpus):
     out, _ = corpus
     rs = S.ruleset()
     for fx in sorted((out / "fixtures").glob("*.json")):
-        doc = json.loads(fx.read_text())
+        doc = json.loads(fx.read_text(encoding="utf-8"))
         used = Counter()
         for s in doc["seats"]:
             bench = sum(h.get("count", 1) for h in s["holdings"] if h["location"] == "bench")
@@ -214,7 +214,7 @@ def test_count_merging_is_a_normalization(tmp_path):
 def test_corpus_matches_frozen_record_counts_families_and_heldout_combinations(corpus):
     out, rep = corpus
     assert rep["counts"] == {"development": 48, "heldout": 24}
-    alloc = json.loads((out / "allocation.json").read_text())
+    alloc = json.loads((out / "allocation.json").read_text(encoding="utf-8"))
     dev = {(r["economy"], r["carry"], r["pressure"]) for r in alloc["starts"]["development"]}
     held = {(r["economy"], r["carry"], r["pressure"]) for r in alloc["starts"]["heldout"]}
     assert set(S.HELDOUT_ONLY) <= held and not set(S.HELDOUT_ONLY) & dev
@@ -258,13 +258,13 @@ def test_validation_catches_tampering_duplicates_and_bad_entries(corpus, tmp_pat
     out, _ = corpus
     work = tmp_path / "w"
     shutil.copytree(out, work)
-    m = json.loads((work / "development.json").read_text())
+    m = json.loads((work / "development.json").read_text(encoding="utf-8"))
     m["starts"].append({**m["starts"][0], "id": "dev-999"})  # same game state under a new id
-    (work / "development.json").write_text(json.dumps(m))
+    (work / "development.json").write_text(json.dumps(m), encoding="utf-8")
     fx = work / "fixtures" / "dev-002.json"
-    d = json.loads(fx.read_text())
+    d = json.loads(fx.read_text(encoding="utf-8"))
     d["seats"][2]["hp"] += 1  # hidden opponent HP changes; the recorded hash no longer matches
-    fx.write_text(json.dumps(d))
+    fx.write_text(json.dumps(d), encoding="utf-8")
     with pytest.raises(S.StartError) as e:
         S.validate_manifests([work / "development.json", work / "heldout.json"])
     msg = str(e.value)
@@ -274,8 +274,8 @@ def test_validation_catches_tampering_duplicates_and_bad_entries(corpus, tmp_pat
 def test_tiny_examples_are_exact_corpus_entries(corpus):
     out, _ = corpus
     for split, ids in D.EXAMPLE_IDS.items():
-        m = json.loads((EX / f"{split}.json").read_text())
-        full = {r["id"]: r for r in json.loads((out / f"{split}.json").read_text())["starts"]}
+        m = json.loads((EX / f"{split}.json").read_text(encoding="utf-8"))
+        full = {r["id"]: r for r in json.loads((out / f"{split}.json").read_text(encoding="utf-8"))["starts"]}
         assert [r["id"] for r in m["starts"]] == sorted(ids)
         for r in m["starts"]:
             assert r == full[r["id"]]
@@ -328,7 +328,7 @@ def test_contested_last_copy_is_never_offered_twice(tmp_path):
 
 def test_elimination_releases_copies_before_the_next_draw(monkeypatch):
     spec = load_lobby(EX / "fixtures" / "dev-041.json")
-    doc = json.loads((EX / "fixtures" / "dev-041.json").read_text())
+    doc = json.loads((EX / "fixtures" / "dev-041.json").read_text(encoding="utf-8"))
     seen = []
     real = Lobby._eliminate
 
@@ -355,7 +355,7 @@ def test_elimination_releases_copies_before_the_next_draw(monkeypatch):
 
 def test_counts_and_tier_stock_hold_after_every_action():
     path = EX / "fixtures" / "dev-020.json"
-    spec, doc = load_lobby(path), json.loads(path.read_text())
+    spec, doc = load_lobby(path), json.loads(path.read_text(encoding="utf-8"))
     rs = S.ruleset()
     bag = {c: rs.bag_size(c) for c in rs.natural_ids()}
     steps = 0
@@ -383,7 +383,7 @@ def test_pending_pivot_checkpoint_and_both_demo_replays_restore_identically():
         ok, text = D.replay_record(EX / "replays" / f"{demo['name']}.json")
         assert ok, text
         assert text.count("same final result: True") == 2
-    rec = json.loads((EX / "replays" / "carry_switch_dev-020_seed0.json").read_text())
+    rec = json.loads((EX / "replays" / "carry_switch_dev-020_seed0.json").read_text(encoding="utf-8"))
     k = rec["checkpoint"]["after_actions"]
     assert rec["actions"][k - 1] == {**rec["actions"][k - 1], "seat": 0, "type": "buy"}
     field = next(a for a in rec["actions"][k:] if a["seat"] == 0)
@@ -391,7 +391,7 @@ def test_pending_pivot_checkpoint_and_both_demo_replays_restore_identically():
 
 
 def test_carry_switch_demo_really_switches_and_changes_the_outcome():
-    rec = json.loads((EX / "replays" / "carry_switch_dev-020_seed0.json").read_text())
+    rec = json.loads((EX / "replays" / "carry_switch_dev-020_seed0.json").read_text(encoding="utf-8"))
     s = rec["summary"]
     assert s["first_board_change"]["fielded"] == {"champion": "DA_19_Ahri", "star": 2, "hex": [1, 3]}
     assert s["first_board_change"]["replaced"] == {"champion": "DA_Karthus19", "star": 1}
@@ -401,7 +401,7 @@ def test_carry_switch_demo_really_switches_and_changes_the_outcome():
 
 
 def test_contested_upgrade_demo_shows_the_contest():
-    rec = json.loads((EX / "replays" / "contested_upgrade_dev-041_seed0.json").read_text())
+    rec = json.loads((EX / "replays" / "contested_upgrade_dev-041_seed0.json").read_text(encoding="utf-8"))
     c = rec["summary"]["contest"]
     assert c["coach_refreshes_at_4_5"] == 18 and not c["upgrade_completed_at_4_5"]
     assert c["opponent_purchases_of_the_carry"][0] == {"action_index": 11, "stage": "4-5", "seat": 3}
@@ -425,7 +425,7 @@ def _coach_views(spec, doc, seed):
 
 def test_hidden_opponent_fact_leaves_the_coach_view_identical_while_its_state_is():
     pa, pb = EX / "pairs" / "dev-026_reserved_a.json", EX / "pairs" / "dev-026_reserved_b.json"
-    da = json.loads(pa.read_text())
+    da = json.loads(pa.read_text(encoding="utf-8"))
     sa, sb = load_lobby(pa), load_lobby(pb)
     assert Lobby(sa, 0).pool != Lobby(sb, 0).pool
     assert coach_obs(sa) == coach_obs(sb)
@@ -441,7 +441,7 @@ def test_hidden_opponent_fact_leaves_the_coach_view_identical_while_its_state_is
 
 def test_policy_pair_changes_only_the_policy_and_keeps_the_opening_view():
     pa, pb = EX / "pairs" / "dev-026_policy_a.json", EX / "pairs" / "dev-026_policy_b.json"
-    a, b = json.loads(pa.read_text()), json.loads(pb.read_text())
+    a, b = json.loads(pa.read_text(encoding="utf-8")), json.loads(pb.read_text(encoding="utf-8"))
     diff = [(i, k) for i, (x, y) in enumerate(zip(a["seats"], b["seats"])) for k in x if x[k] != y[k]]
     assert diff == [(a["matched_pair"]["seat"], "policy")]
     assert coach_obs(load_lobby(pa)) == coach_obs(load_lobby(pb))
@@ -451,7 +451,7 @@ def test_policy_pair_changes_only_the_policy_and_keeps_the_opening_view():
 
 def test_observation_carries_no_scenario_policy_or_future_reward_information():
     path = EX / "fixtures" / "dev-020.json"
-    doc = json.loads(path.read_text())
+    doc = json.loads(path.read_text(encoding="utf-8"))
     spec = load_lobby(path)
     obs = coach_obs(spec)
     assert set(obs) == OBS_KEYS and set(OBSERVATION_KEYS) <= set(obs)
@@ -516,7 +516,7 @@ def test_reward_whose_last_copy_is_held_is_unavailable_and_full_bench_is_not_tak
 # ---- launch-day observations, applied to the lobby's own code paths --------------------------------
 
 def test_launch_observations_constrain_lobby_xp_refresh_and_boundary_gold():
-    rec = json.loads((ROOT / "research" / "rounds-19.1" / "launch-round-transitions.json").read_text())
+    rec = json.loads((ROOT / "research" / "rounds-19.1" / "launch-round-transitions.json").read_text(encoding="utf-8"))
     spec = load_lobby(EX / "fixtures" / "dev-026.json")
     # Buy XP: 4 gold for 4 XP, the shop is untouched. Paid refresh: 2 gold, five new offers.
     lb = Lobby(spec, 0)

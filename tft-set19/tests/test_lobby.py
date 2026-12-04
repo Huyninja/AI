@@ -258,10 +258,10 @@ def test_cli_run_replay_save_restore(tmp_path, capsys):
     assert main(["lobby", str(FIXTURE), "--coach-policy", "seat6_ahri_contest", "--stop-after", "50",
                  "--save", str(save)]) == 0
     assert main(["lobby", "--restore", str(save), "--coach-policy", "seat6_ahri_contest", "--json", str(rest)]) == 0
-    assert json.loads(rest.read_text()) == json.loads(run.read_text())
+    assert json.loads(rest.read_text(encoding="utf-8")) == json.loads(run.read_text(encoding="utf-8"))
     again = tmp_path / "again.json"
     assert main(["lobby", str(FIXTURE), "--coach-actions", str(coach), "--json", str(again)]) == 0
-    assert json.loads(again.read_text()) == json.loads(run.read_text())
+    assert json.loads(again.read_text(encoding="utf-8")) == json.loads(run.read_text(encoding="utf-8"))
 
 
 # ---- an opponent's purchase and the coach's shop -----------------------------------------------

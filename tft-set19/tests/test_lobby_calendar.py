@@ -216,7 +216,7 @@ def test_replay_of_a_calendar_run():
 
 
 def test_legacy_two_round_fixture_and_sample_replay_are_unchanged():
-    rec = json.loads((ROOT / "examples" / "lobby" / "ahri_lobby_seed19.json").read_text())
+    rec = json.loads((ROOT / "examples" / "lobby" / "ahri_lobby_seed19.json").read_text(encoding="utf-8"))
     lb = replay(load_lobby(LEGACY), rec["seed"], rec["actions"], rec.get("policy_overrides"))
     out = norm(lb.result())
     assert out == rec and "calendar" not in out and "type" not in out["rounds"][0]
@@ -252,4 +252,4 @@ def test_cli_choice_and_calendar_lobby(tmp_path, capsys):
     capsys.readouterr()
     assert main(["lobby", "--restore", str(save), "--coach-policy", "ahri_roll_4_5", "--json",
                  str(tmp_path / "r.json")]) == 0
-    assert json.loads((tmp_path / "r.json").read_text())["stopped_at"] == "6-1"
+    assert json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))["stopped_at"] == "6-1"

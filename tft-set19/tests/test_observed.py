@@ -13,7 +13,7 @@ RECORD = ROOT / "tests" / "fixtures" / "observed_economy_format_test.json"
 
 
 def rows():
-    return {(r["transition"], r["field"]): r for r in compare_record(json.loads(RECORD.read_text()))["rows"]}
+    return {(r["transition"], r["field"]): r for r in compare_record(json.loads(RECORD.read_text(encoding="utf-8")))["rows"]}
 
 
 def test_components_and_hud_totals_are_separate_facts():

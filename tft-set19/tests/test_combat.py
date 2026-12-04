@@ -279,7 +279,7 @@ def test_cli_fight_and_upgrade(tmp_path, capsys):
                  "--seed", "19", "--trace", "--trace-json", str(trace)]) == 0
     out = capsys.readouterr().out
     assert "Winner: blue | duration 10.7692 s" in out and "Surviving units:" in out and "Full event trace" in out
-    doc = json.loads(trace.read_text())
+    doc = json.loads(trace.read_text(encoding="utf-8"))
     assert doc["winner"] == "blue" and any(e["kind"] == "death" for e in doc["trace"])
     assert main(["upgrade", str(MATCHUPS / "ahri_upgrade_vs_neeko2.json"), "--trials", "40"]) == 0
     out = capsys.readouterr().out

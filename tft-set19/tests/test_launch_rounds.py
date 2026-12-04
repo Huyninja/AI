@@ -75,8 +75,8 @@ def test_cli_and_record_check(tmp_path, capsys):
     out = tmp_path / "checks.json"
     assert main(["rounds-observed", "--json", str(out)]) == 0
     assert "Direct checks: 82 of 82 match" in capsys.readouterr().out
-    assert json.loads(out.read_text())["direct"] == {"match": 82, "total": 82}
+    assert json.loads(out.read_text(encoding="utf-8"))["direct"] == {"match": 82, "total": 82}
     bad = tmp_path / "bad.json"
-    bad.write_text(json.dumps({**load_record(DEFAULT_RECORD), "mode": "other"}))
+    bad.write_text(json.dumps({**load_record(DEFAULT_RECORD), "mode": "other"}), encoding="utf-8")
     with pytest.raises(EpisodeError):
         load_record(bad)
