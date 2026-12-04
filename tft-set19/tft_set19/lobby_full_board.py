@@ -45,6 +45,7 @@ from typing import Any, Callable
 
 from . import four_unit_v2 as V
 from . import full_board as FB
+from . import kda_three as KDA
 from . import lobby as L
 from . import opponent_positioning as OP
 from .four_unit import BELT, BoardError
@@ -102,6 +103,7 @@ class FullBoardSpec(L.LobbySpec):
     formations0: dict[int, list[dict[str, Any]]] = dataclasses.field(default_factory=dict)
     combat_profile: str = FB.PROFILE
     positioning: dict[str, Any] | None = None  # opt-in opponent positioning behaviours (opponent_positioning.py)
+    kda_three: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -132,6 +134,9 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
     profile = doc.get("combat_profile", FB.PROFILE)
     if profile not in V.profile_names() or V.profile(profile).get("board_legality") is None:
         raise L.LobbyError(f"{p.name}: combat_profile {profile!r} is not a full-board profile")
+    song = doc.get("experimental_kda_three")
+    if song is not None and (type(song) is not str or song not in KDA.MODES or profile != FB.PROFILE):
+        raise L.LobbyError(f"{p.name}: experimental_kda_three needs {FB.PROFILE} and one of {KDA.MODES}")
     for s in doc["seats"]:
         for k, h in enumerate(s.get("holdings") or []):
             bad = [f"{f}={h[f]!r}" for f in ("star", "count", "items", "row", "col") if f in h and not _is_int(h[f])]
@@ -167,7 +172,7 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
             raise L.LobbyError(f"{p.name}: {exc}") from exc
     fields = {f.name: getattr(base, f.name) for f in dataclasses.fields(L.LobbySpec)}
     fields["field_mode"] = "fielded"
-    return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning)
+    return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning, kda_three=song)
 
 
 # ---------------------------------------------------------------------------
@@ -459,7 +464,9 @@ class FullBoardLobby(L.Lobby):
                     "duration": 0.0, "blue_left": [u["star"] for u in bd["units"]] if w == "blue" else [],
                     "red_left": [u["star"] for u in rd["units"]] if w == "red" else [], "digest": None}
         try:
-            rec = FB.fight(bd, rd, seed=seed, profile_name=self.profile_name, trace=True)  # digest as the CLI's
+            rec = _standalone_fight(bd, rd, seed, self.profile_name, self.spec.kda_three)
+            if "experiment" in rec:
+                out["experimental_kda_three"] = self.spec.kda_three
         except BoardError as exc:
             return {**out, "outcome": "refused", "reason": f"illegal board: {exc}"}
         left = {"blue": [], "red": []}
@@ -531,6 +538,8 @@ class FullBoardLobby(L.Lobby):
         r["combat"] = {"mode": COMBAT_MODE, "profile": self.profile_name,
                        "profile_sha256": V.profile(self.profile_name)["sha256"], "fieldable": list(self.fieldable)}
         r["formations"] = copy.deepcopy(self.formations)
+        if self.spec.kda_three is not None:
+            r["combat"]["experimental_kda_three"] = self.spec.kda_three
         if self.spec.positioning is not None:
             r["positioning"] = {**copy.deepcopy(self.spec.positioning),
                                 "behaviors": {str(i): b for i, b in sorted(self.behaviors.items())}}
@@ -620,6 +629,12 @@ def settled_round(lb: FullBoardLobby, stage: str) -> dict[str, Any]:
     return entry["settlement"]
 
 
+def _standalone_fight(blue: dict, red: dict, seed: int, profile: str, song: str | None) -> dict:
+    if song is None:
+        return FB.fight(blue, red, seed=seed, profile_name=profile, trace=True)
+    return KDA.fight(blue, red, seed=seed, profile_name=profile, variant=song, trace=True)
+
+
 def cross_check(settlement: dict[str, Any], boards_dir: Path | None = None) -> list[dict[str, Any]]:
     """Each fought pairing again through the standalone resolver (``full_board.fight``) on the same concrete board
     documents and seed; with ``boards_dir`` the documents are written there and read back first (the CLI path).
@@ -636,7 +651,7 @@ def cross_check(settlement: dict[str, Any], boards_dir: Path | None = None) -> l
             pb.write_text(json.dumps(bd, indent=1) + "\n", encoding="utf-8")
             pr.write_text(json.dumps(rd, indent=1) + "\n", encoding="utf-8")
             bd, rd = V.read_board(pb), V.read_board(pr)
-        rec = FB.fight(bd, rd, seed=f["seed"], profile_name=f["profile"], trace=True)
+        rec = _standalone_fight(bd, rd, f["seed"], f["profile"], f.get("experimental_kda_three"))
         rows.append({"label": f["label"], "fought": True, "seed": f["seed"], "lobby_digest": f["digest"],
                      "standalone_digest": FB.digest(rec), "match": FB.digest(rec) == f["digest"],
                      "outcome": rec["outcome"]})

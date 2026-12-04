@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 from .arena import Policy, run_arena
+from .kda_three import MODES as KDA_MODES
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .opponent_policies import SEATS, make_policy
 
@@ -116,9 +117,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seeds", type=int, default=4)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--stop-before")
+    ap.add_argument("--experimental-kda-three", choices=KDA_MODES)
     ap.add_argument("--json", type=Path)
     args = ap.parse_args(argv)
-    result = compare_seats(load_full_board_lobby(args.fixture), range(args.first_seed, args.first_seed + args.seeds),
+    patch = {"experimental_kda_three": args.experimental_kda_three} if args.experimental_kda_three else None
+    result = compare_seats(load_full_board_lobby(args.fixture, patch), range(args.first_seed, args.first_seed + args.seeds),
                            args.baseline, args.candidate, stop_before=args.stop_before, workers=args.workers)
     if args.json:
         args.json.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8")
