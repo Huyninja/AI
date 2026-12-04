@@ -1,0 +1,201 @@
+{
+ "schema": "tft-set19-evidence/v1",
+ "topic": "Tank mana from damage taken",
+ "checked": "2026-12-04",
+ "rules_record": "combatdata/set19_rules.json rules.mana_from_damage_taken (unchanged; fingerprinted)",
+ "engines": {
+  "core": "tft_set19/combat/sim.py Fight.deal_damage, gain_mana, start_cast",
+  "full_board": "tft_set19/combat/flex2.py FlexFight2.deal_damage (same formula; post includes Durability)"
+ },
+ "sources": {
+  "riot_14_15": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
+   "published": "2024-07-30T18:00:00Z",
+   "publisher": "Riot Games",
+   "heading": "MANA"
+  },
+  "riot_14_23": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-23-notes/",
+   "published": "2024-11-19T19:00:00Z",
+   "publisher": "Riot Games",
+   "heading": "MANA GAIN CHANGES"
+  },
+  "riot_roles_preview": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/roles-revamped-and-item-changes/",
+   "published": "2025-07-15T15:00:00Z",
+   "publisher": "Riot Games",
+   "heading": "ROLES REVAMPED",
+   "note": "preview; 'Numbers are subject to change before live'"
+  },
+  "riot_15_1": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025/",
+   "published": "2025-07-29T18:00:00Z",
+   "publisher": "Riot Games",
+   "heading": "MANA REGERATION (sic); ROLES REVAMPED"
+  },
+  "riot_17_1": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-17-1",
+   "published": "2026-04-14T18:00:00Z",
+   "publisher": "Riot Games",
+   "finding": "no line on damage mana, Tank mana, mana lock, overflow or shield mana"
+  },
+  "riot_18_1": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-1/",
+   "published": "2026-08-25T18:00:00Z",
+   "publisher": "Riot Games",
+   "finding": "no such line"
+  },
+  "riot_19_1": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+   "published": "2026-12-01T19:00:00Z",
+   "publisher": "Riot Games",
+   "finding": "no such line (nearest: a bug fix making Adaptive Helm and Promised Protection mana generation multiplicative)"
+  },
+  "riot_16_1": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-1-notes/",
+   "finding": "HTTP 404; set 16 launch notes not read"
+  },
+  "wiki_mana": {
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Mana?oldid=4052922",
+   "revision": "oldid 4052922, 2026-08-21 16:30",
+   "publisher": "League of Legends Wiki (community)",
+   "note": "the current page shows the same visible Mechanic text; page history returned 404"
+  },
+  "wiki_taric": {
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Taric",
+   "publisher": "League of Legends Wiki (community)",
+   "note": "Set 19 entry (ACTIVE): Good Reverberations, 'Grant 275 / 350 / 500 / 650% AP Shield to Taric and a nearby damaged ally for 4 seconds.' 30/90 mana, Magic Tank; no mana-lock wording"
+  }
+ },
+ "components": [
+  {
+   "component": "role eligibility (Tanks only)",
+   "engine": "applies_to_roles = [Tank]; Taric is Magic Tank -> Tank",
+   "status": "documented, carried forward",
+   "latest_source": "Riot 15.1",
+   "applies_from": "2025-07-29 (15.1)",
+   "quotes": [
+    {
+     "source": "riot_15_1",
+     "text": "Champions no longer generate mana based on damage taken by default."
+    },
+    {
+     "source": "riot_15_1",
+     "text": "Tank: ... Generates Mana from taking damage."
+    }
+   ],
+   "set19": "not restated in 17.1, 18.1 or 19.1 notes (16.1 page 404); the Set 19 Taric entry lists the Magic Tank role"
+  },
+  {
+   "component": "post-mitigation rate 3%",
+   "engine": "damage_mana_post = 0.03",
+   "status": "historical Riot, carried forward",
+   "latest_source": "Riot 14.23",
+   "applies_from": "2024-11-19 (14.23)",
+   "quotes": [
+    {
+     "source": "riot_14_23",
+     "text": "Mana gained from post-mitigation damage 5% => 3%"
+    },
+    {
+     "source": "wiki_mana",
+     "text": "1% of pre-mitigation damage taken and 3% of post-mitigation damage taken"
+    }
+   ],
+   "set19": "15.1 restricts damage mana to Tanks without restating any rate; no later Riot rate found"
+  },
+  {
+   "component": "pre-mitigation rate 1%",
+   "engine": "damage_mana_pre = 0.01",
+   "status": "community only",
+   "latest_source": "wiki TFT:Mana (2026-08-21)",
+   "applies_from": "unknown (no Riot text found)",
+   "quotes": [
+    {
+     "source": "wiki_mana",
+     "text": "1% of pre-mitigation damage taken"
+    }
+   ],
+   "set19": "no Riot text; 14.23 names only the post-mitigation rate"
+  },
+  {
+   "component": "cap 42.5 per damage instance",
+   "engine": "damage_mana_cap = 42.5, applied per deal_damage call",
+   "status": "community only",
+   "latest_source": "wiki TFT:Mana (2026-08-21)",
+   "applies_from": "unknown",
+   "quotes": [
+    {
+     "source": "wiki_mana",
+     "text": "up to 42.5 Mana, depending on the pre-mitigated damage"
+    }
+   ],
+   "set19": "no Riot text; the wiki does not say 'per instance'. A web search surfaced only a 2019 developer remark (cap 50 per damage source, secondary source, not read) and a fandom page with the same 42.5 cap but 7% post (older)"
+  },
+  {
+   "component": "shield-absorbed damage counts",
+   "engine": "gain uses post-mitigation damage before shields absorb it",
+   "status": "historical Riot (direction only), carried forward",
+   "latest_source": "Riot 14.15",
+   "applies_from": "2024-07-30 (14.15)",
+   "quotes": [
+    {
+     "source": "riot_14_15",
+     "text": "Shielded units now gain the correct amount of Mana from taking damage (previously, they gained much less than intended)."
+    }
+   ],
+   "set19": "the basis (full post-mitigation vs absorbed share) is not stated; no later text"
+  },
+  {
+   "component": "overflow",
+   "engine": "mana above max carries over up to one cast, every source",
+   "status": "community; Riot 14.15 partial",
+   "latest_source": "Riot 14.15 / wiki",
+   "applies_from": "2024-07-30 (14.15) for non-damage sources",
+   "quotes": [
+    {
+     "source": "riot_14_15",
+     "text": "Mana gained above max Mana from sources besides taking damage is now granted after the cast."
+    },
+    {
+     "source": "wiki_mana",
+     "text": "Mana that is gained that would overflow will be carried over up to one cast"
+    }
+   ],
+   "set19": "damage-taken overflow is not described by Riot; variant damage_overflow_discarded"
+  },
+  {
+   "component": "mana lock after cast (1 s)",
+   "engine": "mana_lock_after_cast = 1.0 from cast end",
+   "status": "community",
+   "latest_source": "wiki TFT:Mana (2026-08-21)",
+   "applies_from": "unknown",
+   "quotes": [
+    {
+     "source": "wiki_mana",
+     "text": "After casting their Special Ability, champions can't accumulate mana for the second thereafter."
+    }
+   ],
+   "set19": "unchanged from the existing rules record"
+  },
+  {
+   "component": "mana lock while self-shielded",
+   "engine": "NOT implemented (gains continue while Taric's own shield is up)",
+   "status": "historical Riot, carried forward; conflicts with the engine",
+   "latest_source": "Riot 14.15",
+   "applies_from": "2024-07-30 (14.15)",
+   "quotes": [
+    {
+     "source": "riot_14_15",
+     "text": "Note that units are mana-locked when self-shielded"
+    }
+   ],
+   "set19": "not restated; the Set 19 Taric tooltip has no lock wording; tftflow.com (reported cast and lock fields) did not resolve from this environment. Variant self_shield_lock; the engine default is kept until a 19.1 source settles it"
+  }
+ ],
+ "footage": {
+  "status": "unavailable",
+  "note": "The only bundled footage (pre-test showcase, research/combat-19.1/timing-verification.md) has no readable tank mana bar with a game clock, so incoming damage, the tank's own attacks, other mana sources and UI rounding cannot be separated. No patch-identifiable 19.1 recording with measurable tank mana and HP was found or analysed in this session."
+ },
+ "conclusion": "No 19.1 source restates any component. Role eligibility is the newest Riot statement (15.1); 3% post and shield counting are Riot 14.x carry-forwards; 1% pre, the 42.5 cap and the 1 s lock are community values; Riot's 14.15 self-shield mana lock is carried forward in no direction and is absent from both engines. The rules record stays a carry-forward, not launch confirmation."
+}

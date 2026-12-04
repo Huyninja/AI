@@ -300,3 +300,19 @@ def test_published_floor_rerun_reproduces_and_stays_out_of_coach_labels():
     assert json.loads(json.dumps(rep)) == w["replay"]
     md = (FB.OUT / "xayah_floor.md").read_text(encoding="utf-8")
     assert md.startswith("# Xayah's Armor floor") and "**Not evidence.**" in md and w["command"] in md
+
+
+def test_published_report_says_the_pending_reduction_was_read():
+    """The deferral-only sentence: every old-rule refusal read its pending Armor reduction later, none finished
+    under refuse, and the published Markdown is exactly what the generator renders from the published JSON."""
+    import json
+    from tft_set19 import full_board as FB
+    X = _x()
+    pub = json.loads((FB.OUT / "xayah_floor.json").read_text(encoding="utf-8"))
+    r = pub["totals"]["recovery"]
+    assert (r["old_rule_refusals"], r["deferral_finished"], r["refused_floor_now"]) == (2500, 0, 2500)
+    md = X.render(pub)
+    assert md == (FB.OUT / "xayah_floor.md").read_text(encoding="utf-8")
+    line = next(x for x in md.splitlines() if x.startswith("- The pre-deferral rule"))
+    assert "recovers **0**" in line and "in 2500 the pending Armor reduction was actually read" in line
+    assert "0 finished under it" in line and "is never read" in line

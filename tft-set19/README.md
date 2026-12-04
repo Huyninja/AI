@@ -445,6 +445,20 @@ With identical seeds, boards and budgets, [the comparison](examples/balance_2026
   mana-from-damage rule.
 - **Control vs Neeko 2★:** exact ties on win in all 12 lobby runs under both versions.
 
+### Tank mana from damage (experimental check)
+
+[`research/combat-19.1/tank_mana_evidence.json`](research/combat-19.1/tank_mana_evidence.json) records the evidence for
+each part of the rule separately, with the date it applies from. None is restated for 19.1, so each is carried forward.
+`python -m tft_set19.tank_mana` (about 9 minutes) writes [examples/tank_mana](examples/tank_mana/report.md). The run
+includes:
+- a hand example checked in both engines;
+- the seed 19, trial 572 Taric threshold;
+- four explicitly experimental variants, each changing one factor: self-shield mana lock, damage overflow discarded,
+  no 1% pre-mitigation term, no cap.
+
+Launch and dated balance outputs are unchanged. Two variants each remove Taric 3★'s second shield and double R's win
+rate: the self-shield lock and dropping the 1% term. Neither changes the coach's action in any of the 19 lobbies.
+
 ## Headless episode (4-5 to entry to 4-7)
 
 `episode` plays one scripted two-round episode from the Ahri pair vs Taric 3★ fixture. The player chooses one legal action at a time (hold, refresh, buy, buy XP, lock or unlock). The fielded board is derived from the holdings, both rounds are fought with the combat engine, and each round is settled with a traceable, idempotent record. Every settlement value is a labelled assumption.
@@ -562,6 +576,7 @@ tft-set19/
   tft_set19/combat/         data, board, sim (event-driven fight engine), compare, cli
   tft_set19/advisor.py      shop plan -> fielded board -> next fight; the advise command
   tft_set19/balance.py      --balance overlays; balance_compare.py: launch vs December 2, paired
+  tft_set19/tank_mana.py    experimental tank damage-mana variants (examples/tank_mana)
   decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```

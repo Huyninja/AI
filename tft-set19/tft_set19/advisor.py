@@ -221,10 +221,16 @@ def _rate(k: int, n: int) -> dict[str, Any]:
 class FightCache:
     """Fight results keyed by (board identity, combat trial). One entry = one independent combat sample."""
 
-    def __init__(self, dec: Decision, units, rules, seed: int, balance: str = BAL.LAUNCH):
+    def __init__(self, dec: Decision, units, rules, seed: int, balance: str = BAL.LAUNCH,
+                 fight_variant: str | None = None):
         self.dec, self.units, self.rules, self.seed = dec, units, rules, seed
         # the key carries timing and balance: fights under different profiles or balance versions never share entries
         self.profile = (rules.timing_profile, BAL.identity(balance)["balance_sha256"])
+        self.variant = fight_variant
+        if fight_variant is not None:  # experimental tank-mana variant (tank_mana.py): keyed and run separately
+            from . import tank_mana
+            self.rules = rules.with_overrides(tank_mana.VARIANTS[fight_variant]["rules"])
+            self.profile = (*self.profile, "tank_mana:" + fight_variant)
         self.cache: dict[tuple[str, str, int], tuple[bool, float, str | None]] = {}
         self.boards: dict[str, Board] = {}
         self.hits = 0
@@ -240,7 +246,12 @@ class FightCache:
         if hit is not None:
             self.hits += 1
             return hit
-        r = run_fight(board, self.dec.opponent, self.units, self.rules, seed=self.seed, trial=k)
+        if self.variant is None:
+            r = run_fight(board, self.dec.opponent, self.units, self.rules, seed=self.seed, trial=k)
+        else:
+            from . import tank_mana
+            r = tank_mana.run_fight(board, self.dec.opponent, self.units, self.rules, variant=self.variant,
+                                    seed=self.seed, trial=k)
         res = (r.winner == "blue", r.duration, r.winner)
         self.cache[(self.profile, bk, k)] = res
         return res
@@ -475,7 +486,7 @@ def explain(plans: list[dict[str, Any]], pairs: dict[tuple[str, str], dict[str, 
 
 def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] | None = None,
                  timing_profile: str = "original", balance: str = BAL.LAUNCH,
-                 keep_cache: bool = False) -> dict[str, Any]:
+                 keep_cache: bool = False, fight_variant: str | None = None) -> dict[str, Any]:
     t0 = time.perf_counter()
     units = load_units()
     for f in dec.extra_unit_files:
@@ -483,7 +494,7 @@ def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] |
     units = BAL.apply(units, balance)
     units = apply_unit_assumptions(units, dec.unit_assumptions or None)
     rules = load_rules().with_overrides(dec.combat_rules or None).with_timing_profile(timing_profile)
-    cache = FightCache(dec, units, rules, seed, balance)
+    cache = FightCache(dec, units, rules, seed, balance, fight_variant)
     out_variants = []
     first_sc = None
     for v in variants or dec.variants:
@@ -553,6 +564,7 @@ def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] |
         "combat_rule_overrides": dict(rules.overrides),
         "timing_profile": rules.timing_profile,
         **BAL.stamp(balance),
+        **({"tank_mana_variant": fight_variant} if fight_variant is not None else {}),
         "variants": out_variants,
         "runtime_seconds": round(time.perf_counter() - t0, 3),
     }

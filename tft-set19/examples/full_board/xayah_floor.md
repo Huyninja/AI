@@ -9,7 +9,7 @@ Same development boards as `gnar_rules`: 8 cells (choice x opponent x seat), see
 ## Refusals the floor rule decides
 
 - Arm-fights per floor rule: 8192 (8 cells x 64 seeds x 2 arms x 8 Gnar settings).
-- The pre-deferral rule (stop at the first cut past 0) refused **2500**. Deferring the refusal to the next Armor read finishes **0** of them under `refuse` itself (the pending cut is never read, so every rule gives that same fight).
+- The pre-deferral rule (stop at the first cut past 0) refused **2500**. Deferring the refusal to the next Armor read recovers **0** of them: in 2500 the pending Armor reduction was actually read by a later hit, so the evidence rule `refuse` still stops there, and 0 finished under it (a fight finishes under `refuse` only if the pending reduction is never read, and then every floor rule gives the same result).
 - Still refused under `refuse`: 2500 at `ability.armor_floor`; 0 for other reasons.
 - Of the 2500 floor refusals: **2500 settle under both alternatives**, 0 under one, 0 under neither.
 - `cap_zero` vs `below_zero_league` on the same arm-fight (both settled): 8 different winners (0 involving a draw), 1616 same winner with different HP, 6568 identical.

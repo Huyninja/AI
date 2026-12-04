@@ -305,7 +305,7 @@ The evidence profiles therefore still refuse `ability.armor_floor`, now at the f
 | Belts | back carry | red | 200 | 200 | 76 | 8 (seed 950005) | 0 | none / Taric+Annie / Taric+Annie |
 
 **Result.**
-- **Refusals recovered:** the old rule refused all 2,500 of 8,192 arm-fights. Deferring the refusal to the next Armor read finishes none of them, because the pending point is always read. Both alternatives settle all 2,500, leaving no blocker.
+- **Refusals recovered:** the old rule refused all 2,500 of 8,192 arm-fights. Deferring the refusal to the next Armor read finishes none of them: in all 2,500 a later hit actually read the pending Armor reduction, so the evidence rule still stops there. Both alternatives settle all 2,500, leaving no blocker.
 - **Denominators:** settled pairs per floor rule rise from 2,268 under `refuse` to 4,096 under each alternative. All 512 paired seeds settle under all 16 alternative settings.
 - **Direction:** no setting in any cell prefers the opposite arm.
 - **Significance:** three Belt cells become significant for Taric + Annie once the refused fights settle; the direction is unchanged. In position vs back carry (blue), back is significant at the floor baseline but not under the Gnar settings `single_now` and `attack_roll`. These are 2 of 40 one-field changes and 4 of 80 interactions, all driven by Gnar's rules; the floor-only change moves nothing.

@@ -157,7 +157,8 @@ def recovery(rows: list[dict[str, Any]], ss: list[dict[str, Any]]) -> dict[str, 
 
     ``old_rule_refusals``: arm-fights the pre-deferral engine refused (it stopped at the first cut past 0: a pending
     cut under ``refuse``, whether or not it is later read). ``deferral_finished``: of those, the ones ``refuse`` now
-    finishes because the pending cut is never read (every floor rule gives that same fight). ``recovered_both`` /
+    finishes because the pending cut is never read (every floor rule gives that same fight); the rest read the
+    pending cut later and are refused at that read. ``recovered_both`` /
     ``recovered_one``: refused by ``refuse`` and settled by both / one alternative; ``still_blocked``: neither."""
     by = _by(ss)
     gnar = sorted({s["gnar"] for s in ss}, key=[s["gnar"] for s in ss].index)
@@ -502,8 +503,11 @@ def render(d: dict[str, Any]) -> str:
          f"- Arm-fights per floor rule: {rc['arm_fights']} ({t['cells']} cells x {len(d['seeds'])} seeds x 2 arms x "
          "8 Gnar settings).",
          f"- The pre-deferral rule (stop at the first cut past 0) refused **{rc['old_rule_refusals']}**. Deferring "
-         f"the refusal to the next Armor read finishes **{rc['deferral_finished']}** of them under `refuse` itself "
-         "(the pending cut is never read, so every rule gives that same fight).",
+         f"the refusal to the next Armor read recovers **{rc['deferral_finished']}** of them: in "
+         f"{rc['old_rule_refusals'] - rc['deferral_finished']} the pending Armor reduction was actually read by a "
+         "later hit, so the evidence rule `refuse` still stops there, and "
+         f"{rc['deferral_finished']} finished under it (a fight finishes under `refuse` only if the pending "
+         "reduction is never read, and then every floor rule gives the same result).",
          f"- Still refused under `refuse`: {rc['refused_floor_now']} at `{FIELD}`; "
          f"{rc['refused_other_now']} for other reasons.",
          f"- Of the {rc['refused_floor_now']} floor refusals: **{rc['recovered_both']} settle under both "
