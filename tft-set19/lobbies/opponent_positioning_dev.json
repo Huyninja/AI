@@ -1,0 +1,8 @@
+{
+  "assumption": "Development mixture of invented positioning behaviours for scripted training opponents: equal weights for stay, carry_corner and front_spread, drawn per seat at episode creation. Training assumption only; no claim about real player frequencies.",
+  "weights": {
+    "stay": 1,
+    "carry_corner": 1,
+    "front_spread": 1
+  }
+}

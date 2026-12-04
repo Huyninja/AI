@@ -1,0 +1,7411 @@
+{
+ "schema": "tft-set19-opponent-variation/v1",
+ "experimental": true,
+ "fixture": "lobbies/full_board_dev_4-5_to_5-1.json",
+ "mixture": "lobbies/opponent_positioning_dev.json",
+ "mixture_doc": {
+  "assumption": "Development mixture of invented positioning behaviours for scripted training opponents: equal weights for stay, carry_corner and front_spread, drawn per seat at episode creation. Training assumption only; no claim about real player frequencies.",
+  "weights": {
+   "stay": 1,
+   "carry_corner": 1,
+   "front_spread": 1
+  }
+ },
+ "behaviors": {
+  "stay": "never moves; the existing scripted positioning (training assumption)",
+  "carry_corner": "moves the carry to the nearer free back-row corner once per planning phase (training assumption)",
+  "front_spread": "opens a gap in an adjacent front line once per planning phase (training assumption)"
+ },
+ "max_moves_per_planning": 1,
+ "seeds": [
+  970000,
+  970063
+ ],
+ "n_seeds": 64,
+ "n_comparable": 64,
+ "unsupported": [],
+ "scripted_seat_episodes": 448,
+ "assigned": {
+  "carry_corner": 158,
+  "front_spread": 156,
+  "stay": 134
+ },
+ "moves_total": 271,
+ "baseline_moves_total": 0,
+ "seat_episodes_moved": 233,
+ "movers_by_behavior": {
+  "carry_corner": 158,
+  "front_spread": 75
+ },
+ "moves_by_stage": {
+  "4-5": 230,
+  "4-6": 24,
+  "4-7": 17
+ },
+ "episodes_with_a_move": 64,
+ "episodes_boards_changed": 64,
+ "seat_boards_changed": 435,
+ "episodes_final_formation_changed": 61,
+ "episodes_other_actions_changed": 16,
+ "episodes_shops_changed": 16,
+ "episodes_pairings_changed": 0,
+ "episodes_fights_changed": 56,
+ "fights_changed": 103,
+ "fights_compared": 512,
+ "episodes_hp_changed": 56,
+ "episodes_alive_changed": 5,
+ "economy_changed": {
+  "turn": [],
+  "combat": [
+   970008,
+   970016,
+   970017,
+   970019,
+   970021,
+   970024,
+   970025,
+   970027,
+   970028,
+   970032,
+   970034,
+   970041,
+   970043,
+   970046,
+   970053,
+   970056,
+   970057,
+   970061
+  ]
+ },
+ "coach": {
+  "alive_at_5_1": {
+   "baseline": 64,
+   "varied": 64
+  },
+  "hp_total": {
+   "baseline": 2147,
+   "varied": 2125
+  },
+  "hp_differs": 10,
+  "hp_up": 4,
+  "hp_down": 6,
+  "survival_changed": 0,
+  "end_kinds": {
+   "baseline": {
+    "coach_decision": 64
+   },
+   "varied": {
+    "coach_decision": 64
+   }
+  }
+ },
+ "conservation_errors": 0,
+ "rows": [
+  {
+   "seed": 970000,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "carry_corner",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "stay",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 1 vs seat 3",
+    "4-6|seat 2 vs seat 1"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970001,
+   "behaviors": {
+    "1": "stay",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "stay",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    2,
+    3
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-5|3",
+    "4-6|2",
+    "4-6|3"
+   ],
+   "final_formations_changed": [
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs ghost of seat 1"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 26,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 26,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970002,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "carry_corner",
+    "5": "carry_corner",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|4",
+    "4-5|5",
+    "4-5|6",
+    "4-6|1",
+    "4-6|2",
+    "4-6|4",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "4",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 6 vs seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 26,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 26,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970003,
+   "behaviors": {
+    "1": "stay",
+    "2": "front_spread",
+    "3": "front_spread",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    }
+   ],
+   "seats_moved": [
+    2,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-5|6",
+    "4-6|2",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "2",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 1 vs seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970004,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 1 vs seat 0",
+    "4-6|seat 2 vs seat 5"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 12,
+     "gold": 59,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 15,
+     "gold": 59,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970005,
+   "behaviors": {
+    "1": "stay",
+    "2": "stay",
+    "3": "stay",
+    "4": "stay",
+    "5": "front_spread",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    5,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|5",
+    "4-5|6",
+    "4-5|7",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "5",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970006,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "carry_corner",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|4",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|4",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 2 vs seat 6",
+    "4-5|seat 4 vs seat 0",
+    "4-6|seat 0 vs seat 3"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "3",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 28,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 26,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970007,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "stay",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 1,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      7
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 3 vs seat 4"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970008,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "front_spread",
+    "4": "carry_corner",
+    "5": "carry_corner",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|4",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|4",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "4",
+    "5"
+   ],
+   "other_actions_changed": [
+    "5"
+   ],
+   "shops_changed": [
+    "5"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 5 vs seat 3"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     3,
+     5
+    ],
+    "first_changed_fight_stage": "4-6",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "3",
+    "5"
+   ],
+   "alive_changed": [
+    "5"
+   ],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 27,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 27,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970009,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 27,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 27,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970010,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "front_spread",
+    "4": "stay",
+    "5": "stay",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 3 vs seat 2",
+    "4-6|seat 2 vs seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970011,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "stay",
+    "6": "stay",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 6 vs seat 3"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970012,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "front_spread",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 29,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 29,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970013,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 2 vs ghost of seat 5",
+    "4-6|seat 5 vs seat 4"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970014,
+   "behaviors": {
+    "1": "stay",
+    "2": "stay",
+    "3": "front_spread",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|5",
+    "4-6|5"
+   ],
+   "final_formations_changed": [],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970015,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "stay",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 5 vs seat 3"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 27,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 27,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970016,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "stay",
+    "4": "carry_corner",
+    "5": "carry_corner",
+    "6": "stay",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    4,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|4",
+    "4-5|5",
+    "4-6|1",
+    "4-6|4",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "4"
+   ],
+   "other_actions_changed": [
+    "5"
+   ],
+   "shops_changed": [
+    "3",
+    "4",
+    "5"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 0 vs ghost of seat 1",
+    "4-6|seat 3 vs seat 1",
+    "4-6|seat 5 vs seat 2"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     3,
+     4,
+     5
+    ],
+    "first_changed_fight_stage": "4-6",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "3",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 28,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 29,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970017,
+   "behaviors": {
+    "1": "stay",
+    "2": "stay",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      3
+     ]
+    }
+   ],
+   "seats_moved": [
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|5",
+    "4-6|5"
+   ],
+   "final_formations_changed": [],
+   "other_actions_changed": [
+    "3",
+    "5"
+   ],
+   "shops_changed": [
+    "3",
+    "5",
+    "6"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 5 vs ghost of seat 0"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     3,
+     5,
+     6
+    ],
+    "first_changed_fight_stage": "4-6",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970018,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "front_spread",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 0 vs seat 3",
+    "4-5|seat 5 vs seat 4"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 31,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 29,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970019,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-5|6",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "other_actions_changed": [
+    "5"
+   ],
+   "shops_changed": [
+    "3",
+    "5"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 6 vs seat 5"
+   ],
+   "economy": {
+    "first": [
+     "4-5",
+     "round_start"
+    ],
+    "seats": [
+     3,
+     5,
+     6
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "5",
+    "6"
+   ],
+   "alive_changed": [
+    "5"
+   ],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 26,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 26,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970020,
+   "behaviors": {
+    "1": "stay",
+    "2": "stay",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|5",
+    "4-6|5"
+   ],
+   "final_formations_changed": [],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970021,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "front_spread",
+    "4": "carry_corner",
+    "5": "carry_corner",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|4",
+    "4-5|5",
+    "4-5|6",
+    "4-5|7",
+    "4-6|1",
+    "4-6|4",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "3",
+    "4",
+    "6"
+   ],
+   "other_actions_changed": [
+    "3",
+    "4"
+   ],
+   "shops_changed": [
+    "3",
+    "4"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs seat 4"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     3,
+     4
+    ],
+    "first_changed_fight_stage": "4-6",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "3"
+   ],
+   "alive_changed": [
+    "3"
+   ],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970022,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "stay",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-6|1"
+   ],
+   "final_formations_changed": [
+    "1"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970023,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|5",
+    "4-6|1",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 5 vs seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970024,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    3
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|3",
+    "4-6|1",
+    "4-6|3"
+   ],
+   "final_formations_changed": [
+    "1",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 3 vs seat 4",
+    "4-6|seat 3 vs seat 0"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     0,
+     3
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 29,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970025,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "5"
+   ],
+   "other_actions_changed": [
+    "5"
+   ],
+   "shops_changed": [
+    "0",
+    "2",
+    "4",
+    "5"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 0 vs seat 5"
+   ],
+   "economy": {
+    "first": [
+     "4-7",
+     "round_start"
+    ],
+    "seats": [
+     0,
+     2,
+     4,
+     5
+    ],
+    "first_changed_fight_stage": "4-6",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "5"
+   ],
+   "alive_changed": [
+    "5"
+   ],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970026,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "carry_corner",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-5|6",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 2 vs ghost of seat 3",
+    "4-6|seat 5 vs seat 6"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 14,
+     "gold": 59,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 14,
+     "gold": 59,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970027,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "carry_corner",
+    "3": "stay",
+    "4": "carry_corner",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    4,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|4",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|4",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "4"
+   ],
+   "other_actions_changed": [
+    "1",
+    "4"
+   ],
+   "shops_changed": [
+    "3",
+    "4"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 1 vs seat 4",
+    "4-5|seat 2 vs seat 5",
+    "4-6|seat 3 vs seat 1"
+   ],
+   "economy": {
+    "first": [
+     "4-5",
+     "round_start"
+    ],
+    "seats": [
+     1,
+     3,
+     4
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970028,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "front_spread",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|6",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "other_actions_changed": [
+    "5"
+   ],
+   "shops_changed": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 2 vs seat 6",
+    "4-5|seat 5 vs seat 3",
+    "4-6|seat 2 vs seat 5"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 14,
+     "gold": 59,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 14,
+     "gold": 59,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970029,
+   "behaviors": {
+    "1": "stay",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "carry_corner",
+    "6": "stay",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "2",
+    "3",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 2 vs seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 25,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 25,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970030,
+   "behaviors": {
+    "1": "stay",
+    "2": "stay",
+    "3": "stay",
+    "4": "carry_corner",
+    "5": "front_spread",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    4,
+    5,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|4",
+    "4-5|5",
+    "4-5|6",
+    "4-6|4",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "4",
+    "5",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 19,
+     "gold": 59,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 19,
+     "gold": 59,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970031,
+   "behaviors": {
+    "1": "stay",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "carry_corner",
+    "5": "carry_corner",
+    "6": "stay",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-5|3",
+    "4-5|4",
+    "4-5|5",
+    "4-6|2",
+    "4-6|3",
+    "4-6|4",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "2",
+    "3",
+    "4"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 0 vs seat 5",
+    "4-6|seat 2 vs seat 0",
+    "4-6|seat 3 vs seat 4"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "3",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970032,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "carry_corner",
+    "5": "stay",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|4",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|4"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "other_actions_changed": [
+    "4",
+    "5"
+   ],
+   "shops_changed": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 4 vs seat 0",
+    "4-6|seat 3 vs seat 5",
+    "4-6|seat 4 vs ghost of seat 1"
+   ],
+   "economy": {
+    "first": [
+     "4-5",
+     "round_start"
+    ],
+    "seats": [
+     0,
+     3,
+     4,
+     5,
+     6
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "4",
+    "5"
+   ],
+   "alive_changed": [
+    "5"
+   ],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 29,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970033,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 4 vs seat 3",
+    "4-5|seat 5 vs seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 28,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 28,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970034,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [
+    "3"
+   ],
+   "shops_changed": [
+    "3"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 0 vs seat 3",
+    "4-5|seat 2 vs seat 6"
+   ],
+   "economy": {
+    "first": [
+     "4-5",
+     "round_start"
+    ],
+    "seats": [
+     0,
+     3
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "3",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 29,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970035,
+   "behaviors": {
+    "1": "stay",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "stay",
+    "5": "stay",
+    "6": "stay",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    2
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-6|2"
+   ],
+   "final_formations_changed": [
+    "2"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970036,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "carry_corner",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 0 vs seat 1"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "0"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 29,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 26,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970037,
+   "behaviors": {
+    "1": "stay",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "stay",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    2,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-5|5",
+    "4-5|7",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "2",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 2 vs seat 1"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970038,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "front_spread",
+    "4": "stay",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 0 vs seat 2",
+    "4-6|seat 0 vs seat 5",
+    "4-6|seat 2 vs seat 6"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "5",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970039,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "front_spread",
+    "4": "carry_corner",
+    "5": "front_spread",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 2,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|4",
+    "4-5|5",
+    "4-5|6",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|4",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 3 vs seat 5",
+    "4-6|seat 1 vs seat 4",
+    "4-6|seat 5 vs seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3",
+    "4",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 30,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 30,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970040,
+   "behaviors": {
+    "1": "stay",
+    "2": "stay",
+    "3": "front_spread",
+    "4": "carry_corner",
+    "5": "front_spread",
+    "6": "stay",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      3
+     ]
+    }
+   ],
+   "seats_moved": [
+    3,
+    4,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|3",
+    "4-5|4",
+    "4-5|5",
+    "4-6|3",
+    "4-6|4",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "3",
+    "4"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 5 vs seat 3",
+    "4-6|seat 1 vs seat 4"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "4",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970041,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "other_actions_changed": [
+    "1",
+    "4"
+   ],
+   "shops_changed": [
+    "3",
+    "4"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 4 vs seat 1",
+    "4-6|seat 3 vs seat 0"
+   ],
+   "economy": {
+    "first": [
+     "4-5",
+     "round_start"
+    ],
+    "seats": [
+     1,
+     3,
+     4
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "1",
+    "3",
+    "4"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970042,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 5 vs seat 6",
+    "4-6|seat 0 vs seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970043,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "stay",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [
+    "5"
+   ],
+   "shops_changed": [
+    "5"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 2 vs seat 5"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     5
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 28,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 28,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970044,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 6 vs ghost of seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 25,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 25,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970045,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "carry_corner",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-5|6",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 2 vs seat 0",
+    "4-6|seat 5 vs seat 2",
+    "4-6|seat 6 vs seat 3"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "5",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 26,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 26,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970046,
+   "behaviors": {
+    "1": "stay",
+    "2": "carry_corner",
+    "3": "stay",
+    "4": "carry_corner",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    2,
+    4,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-5|4",
+    "4-5|6",
+    "4-6|2",
+    "4-6|4",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "2",
+    "4",
+    "6"
+   ],
+   "other_actions_changed": [
+    "3"
+   ],
+   "shops_changed": [
+    "3"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs seat 2"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     2,
+     3
+    ],
+    "first_changed_fight_stage": "4-6",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970047,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "carry_corner",
+    "5": "front_spread",
+    "6": "stay",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Taric19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      7
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|4",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|4",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 0 vs seat 3",
+    "4-6|seat 1 vs seat 3",
+    "4-6|seat 5 vs seat 4"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 26,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 26,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970048,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "carry_corner",
+    "5": "stay",
+    "6": "stay",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      7
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    4,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|4",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|4"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 0 vs seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 25,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 25,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970049,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "front_spread",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 4 vs seat 2",
+    "4-6|seat 0 vs seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970050,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "stay",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|5",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 0 vs seat 2",
+    "4-6|seat 3 vs seat 5"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970051,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "stay",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "stay",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|7",
+    "4-6|1"
+   ],
+   "final_formations_changed": [
+    "1"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs ghost of seat 1"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 29,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 29,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970052,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "carry_corner",
+    "3": "stay",
+    "4": "carry_corner",
+    "5": "stay",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    4
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|4",
+    "4-6|1",
+    "4-6|2",
+    "4-6|4"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "4"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs seat 1"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 28,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 28,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970053,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "front_spread",
+    "3": "front_spread",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|6",
+    "4-6|1",
+    "4-6|2",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 1 vs seat 3",
+    "4-6|seat 2 vs seat 3",
+    "4-6|seat 6 vs seat 0"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     2,
+     3
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "3",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970054,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "stay",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    3,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|3",
+    "4-5|6",
+    "4-5|7",
+    "4-6|1",
+    "4-6|3",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "3",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970055,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "front_spread",
+    "3": "carry_corner",
+    "4": "carry_corner",
+    "5": "front_spread",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|4",
+    "4-5|5",
+    "4-5|6",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|4",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs seat 5",
+    "4-6|seat 6 vs seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "5",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970056,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "stay",
+    "3": "front_spread",
+    "4": "carry_corner",
+    "5": "carry_corner",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|4",
+    "4-5|5",
+    "4-5|6",
+    "4-5|7",
+    "4-6|1",
+    "4-6|4",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "4",
+    "6"
+   ],
+   "other_actions_changed": [
+    "4"
+   ],
+   "shops_changed": [
+    "4"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 4 vs seat 5",
+    "4-5|seat 6 vs seat 3",
+    "4-6|seat 0 vs seat 4",
+    "4-6|seat 5 vs seat 3"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     0,
+     4
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "4",
+    "5",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 31,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970057,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "front_spread",
+    "3": "stay",
+    "4": "stay",
+    "5": "front_spread",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    5,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|5",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2"
+   ],
+   "other_actions_changed": [
+    "1",
+    "4"
+   ],
+   "shops_changed": [
+    "4"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 3 vs seat 2",
+    "4-6|seat 1 vs seat 4",
+    "4-6|seat 2 vs seat 5"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     1,
+     4
+    ],
+    "first_changed_fight_stage": "4-5",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "1",
+    "2",
+    "4",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970058,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "stay",
+    "3": "stay",
+    "4": "stay",
+    "5": "carry_corner",
+    "6": "stay",
+    "7": "stay"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    5
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|5",
+    "4-6|1",
+    "4-6|5"
+   ],
+   "final_formations_changed": [
+    "1"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 5 vs seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970059,
+   "behaviors": {
+    "1": "stay",
+    "2": "carry_corner",
+    "3": "front_spread",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    }
+   ],
+   "seats_moved": [
+    2,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|2",
+    "4-5|6",
+    "4-5|7",
+    "4-6|2",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "2",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 5 vs seat 2",
+    "4-6|seat 3 vs seat 2"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "5"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970060,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "carry_corner",
+    "3": "front_spread",
+    "4": "front_spread",
+    "5": "stay",
+    "6": "front_spread",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      3
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|7",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 3 vs ghost of seat 0"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 40,
+     "gold": 62,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970061,
+   "behaviors": {
+    "1": "carry_corner",
+    "2": "carry_corner",
+    "3": "carry_corner",
+    "4": "stay",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 2,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|2",
+    "4-5|3",
+    "4-5|6",
+    "4-6|1",
+    "4-6|2",
+    "4-6|3",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "other_actions_changed": [
+    "3"
+   ],
+   "shops_changed": [
+    "3"
+   ],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-6|seat 1 vs seat 4",
+    "4-6|seat 3 vs ghost of seat 0"
+   ],
+   "economy": {
+    "first": [
+     "4-6",
+     "round_start"
+    ],
+    "seats": [
+     3
+    ],
+    "first_changed_fight_stage": "4-6",
+    "cause": "combat"
+   },
+   "fights_compared": 8,
+   "hp_changed": [
+    "3",
+    "4"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 30,
+     "gold": 60,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 30,
+     "gold": 60,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970062,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "front_spread",
+    "4": "carry_corner",
+    "5": "stay",
+    "6": "carry_corner",
+    "7": "carry_corner"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 7,
+     "champion": "DA_Neeko19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 4,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 4,
+     "champion": "DA_Karthus19",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-7",
+     "seat": 3,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      3
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    3,
+    4,
+    6,
+    7
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|3",
+    "4-5|4",
+    "4-5|6",
+    "4-5|7",
+    "4-6|1",
+    "4-6|3",
+    "4-6|4",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "3",
+    "4",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 3 vs seat 2",
+    "4-6|seat 1 vs seat 3"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "2",
+    "3"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 27,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 27,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  },
+  {
+   "seed": 970063,
+   "behaviors": {
+    "1": "front_spread",
+    "2": "stay",
+    "3": "carry_corner",
+    "4": "front_spread",
+    "5": "front_spread",
+    "6": "carry_corner",
+    "7": "front_spread"
+   },
+   "unsupported": {
+    "baseline": null,
+    "varied": null
+   },
+   "comparable": true,
+   "moves": [
+    {
+     "stage": "4-5",
+     "seat": 1,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 3,
+     "champion": "DA_Yunara19",
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 6,
+     "champion": "DA_19_Ahri",
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "stage": "4-5",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "stage": "4-6",
+     "seat": 5,
+     "champion": "DA_Annie19",
+     "hex": [
+      1,
+      6
+     ]
+    }
+   ],
+   "seats_moved": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "baseline_moves": 0,
+   "boards_changed": [
+    "4-5|1",
+    "4-5|3",
+    "4-5|5",
+    "4-5|6",
+    "4-6|1",
+    "4-6|3",
+    "4-6|5",
+    "4-6|6"
+   ],
+   "final_formations_changed": [
+    "1",
+    "3",
+    "5",
+    "6"
+   ],
+   "other_actions_changed": [],
+   "shops_changed": [],
+   "pairings_changed": [],
+   "fights_changed": [
+    "4-5|seat 0 vs seat 5",
+    "4-6|seat 1 vs seat 0",
+    "4-6|seat 5 vs seat 6"
+   ],
+   "economy": null,
+   "fights_compared": 8,
+   "hp_changed": [
+    "0",
+    "5",
+    "6"
+   ],
+   "alive_changed": [],
+   "coach": {
+    "baseline": {
+     "alive": true,
+     "hp": 28,
+     "gold": 57,
+     "placement": null
+    },
+    "varied": {
+     "alive": true,
+     "hp": 29,
+     "gold": 57,
+     "placement": null
+    }
+   },
+   "end": {
+    "baseline": "coach_decision",
+    "varied": "coach_decision"
+   },
+   "conservation_errors": []
+  }
+ ]
+}

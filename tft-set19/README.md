@@ -573,6 +573,25 @@ and pairing draws. A behaviour reads only the seat's player view and its own pri
 and results but never in an observation. The behaviours and weights are invented for training variety, with no claim
 about real player frequencies. Fixtures without the key, and every old policy, play exactly as before.
 
+[The matched comparison](examples/opponent_variation/report.md) plays the calendar slice on development lobby seeds
+970000-970063. The baseline arm uses only the fixture's policies. The varied arm adds
+`lobbies/opponent_positioning_dev.json` (equal weights, `behavior_seed` = lobby seed). The coach holds throughout in both
+arms. All 64 pairs are comparable, with no unsupported episode.
+
+- 233 of 448 scripted seat-episodes moved: 271 moves, against 0 in the baseline. Fielded formations at settlement
+  differ in all 64 episodes.
+- 103 of 512 matched fights change outcome or HP, in 56 episodes. Pairings never change.
+- The coach is alive at 5-1 in all 64 episodes in both arms. Its HP differs in 10 (4 higher, 6 lower; total 2147 vs
+  2125).
+- Shop draws and non-move planning actions differ in 16 episodes. Every economic difference follows a changed fight or
+  elimination: a move's spent planning turn draws nothing and leaves the other seats' turn order intact.
+
+```bash
+python -m tft_set19.opponent_variation episode --seed 970000   # one varied episode: behaviours, moves, round audit
+python -m tft_set19.opponent_variation compare                 # the matched comparison
+python -m pytest tests/test_opponent_positioning.py tests/test_opponent_variation.py -q
+```
+
 ### Round calendar: 4-5 to entry to 6-1
 
 Lobby fixtures with a `"calendar"` follow `calendars/set19_4-5_to_6-1.json` (PvP, PvE and selection rounds; status: assumption). They stop early when one seat remains. In `"field_mode": "fielded"`, only units placed on the board fight, and seats move units with `field` and `bench` actions. PvE and selection outcomes are scenario inputs labelled with their provenance.
@@ -667,6 +686,7 @@ tft-set19/
   tft_set19/lobby_full_board.py  opt-in full-board PvP combat for the lobby (examples/lobby_full_board,
                                  examples/lobby_full_board_calendar)
   tft_set19/opponent_positioning.py  opt-in positioning behaviours for scripted full-board opponents
+  tft_set19/opponent_variation.py  baseline vs varied opponents on development seeds (examples/opponent_variation)
   decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```
