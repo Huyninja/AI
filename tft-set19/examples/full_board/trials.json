@@ -1,35 +1,39 @@
 {
- "schema": "tft-full-board-trials/v3",
+ "schema": "tft-full-board-trials/v4",
  "layout": "rows hold gameplay records (results, margins, per-setting replays); win_rate, margin, verdict and scope are analysis of those rows",
  "profiles": {
-  "flex-v2-board": "9abe131f8fb95742f3ea8984ec925833a518f0ccbc859fb63916295d96b1c8a8",
-  "flex-v2-board-checked": "dc9ccbced82783926bc407be531d6f62188c1f9d673e50c7aa44908ec3cae946"
+  "flex-v2-board": "a324bc2c5d1b87a2c00629f67cc15343aa3a9bfed6e6b240b533855f08016281",
+  "flex-v2-board-checked": "17198c8e767064158a9181e8022bd34c2c730ec329e3dc430c534665c9b2bfea"
  },
  "settings": {
   "flex-v2-board": [],
   "flex-v2-board-checked": [
    {
-    "label": "baseline",
-    "changed": {}
+    "id": "baseline",
+    "changed": {},
+    "label": "baseline"
    },
    {
-    "label": "order_mode=simultaneous_damage",
+    "id": "order_mode=simultaneous_damage",
     "changed": {
      "rules.order_mode.value": "simultaneous_damage"
-    }
+    },
+    "label": "order_mode=simultaneous_damage"
    },
    {
-    "label": "step_seconds=0.5",
+    "id": "step_seconds=0.5",
     "changed": {
      "rules.step_seconds.value": 0.5
-    }
+    },
+    "label": "step_seconds=0.5"
    },
    {
-    "label": "step_seconds=0.5 + order_mode=simultaneous_damage",
+    "id": "step_seconds=0.5 + order_mode=simultaneous_damage",
     "changed": {
      "rules.step_seconds.value": 0.5,
      "rules.order_mode.value": "simultaneous_damage"
-    }
+    },
+    "label": "step_seconds=0.5 + order_mode=simultaneous_damage"
    }
   ]
  },
@@ -216,6 +220,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -230,9 +235,16 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -356,6 +368,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -1161,6 +1174,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -1175,9 +1189,16 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -1301,6 +1322,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -2108,6 +2130,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -2122,9 +2145,101 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -2328,6 +2443,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
@@ -2412,6 +2528,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
@@ -2496,6 +2613,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
@@ -2580,9 +2698,72 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -2672,8 +2853,9 @@
           "step_seconds=0.5": "variant",
           "step_seconds=0.5 + order_mode=simultaneous_damage": "variant"
          },
+         "win_settings_significant": {},
          "category": "identical_outcomes",
-         "text": "identical outcomes on all 64 eligible pairs of 64; margins not separated at baseline: baseline margin 3415.3 → 3343.1, mean difference -72.2 on 64 pairs (variant higher 40, lower 24, tied 0, p = 0.05994); margin significant only under step_seconds=0.5 (front_anchor, Belts on 1-star Karthus/Yunara higher: 41/23, p = 0.03277), step_seconds=0.5 + order_mode=simultaneous_damage (front_anchor, Belts on 1-star Karthus/Yunara higher: 41/23, p = 0.03277), so no margin conclusion"
+         "text": "identical outcomes on all 64 eligible pairs of 64; margins not separated at baseline: baseline margin 3415.3 → 3343.1, mean difference -72.2 on 64 pairs (variant higher 40, lower 24, tied 0, p = 0.05994); margin significant only under step_seconds=0.5 (front_anchor, Belts on 1-star Karthus/Yunara higher on settled pairs: 41/23, p = 0.03277), step_seconds=0.5 + order_mode=simultaneous_damage (front_anchor, Belts on 1-star Karthus/Yunara higher on settled pairs: 41/23, p = 0.03277), so no margin conclusion"
         },
         "rows": [
          {
@@ -5836,6 +6018,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -5850,9 +6033,101 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 64,
+           "variant_wins": 64,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -6056,6 +6331,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
@@ -6140,6 +6416,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
@@ -6224,6 +6501,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
@@ -6308,9 +6586,72 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "win/win": 64
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -6397,6 +6738,7 @@
          "paired_seeds": 64,
          "identical_outcomes": true,
          "settings_significant": {},
+         "win_settings_significant": {},
          "category": "identical_outcomes",
          "text": "identical outcomes on all 64 eligible pairs of 64; margins not separated at baseline: baseline margin 3410.6 → 3348.8, mean difference -61.8 on 64 pairs (variant higher 36, lower 28, tied 0, p = 0.3817)"
         },
@@ -9646,10 +9988,47 @@
         950063
        ]
       },
+      "setting_specific": [
+       {
+        "profile": "flex-v2-board-checked",
+        "seat": "blue",
+        "metric": "margin",
+        "direction": "variant",
+        "prefers": "front_anchor, Belts on 1-star Karthus/Yunara",
+        "settings": {
+         "step_seconds=0.5": {
+          "variant": 41,
+          "base": 23,
+          "pairs": 64,
+          "sign_test_p": 0.0327657590988232
+         },
+         "step_seconds=0.5 + order_mode=simultaneous_damage": {
+          "variant": 41,
+          "base": 23,
+          "pairs": 64,
+          "sign_test_p": 0.0327657590988232
+         }
+        },
+        "not_significant": {
+         "baseline": {
+          "variant": 40,
+          "base": 24,
+          "pairs": 64,
+          "sign_test_p": 0.05994118956699923
+         },
+         "order_mode=simultaneous_damage": {
+          "variant": 39,
+          "base": 25,
+          "pairs": 64,
+          "sign_test_p": 0.10342187831608089
+         }
+        }
+       }
+      ],
       "prefer": null,
       "basis": null,
       "robust_seats": [],
-      "text": "no recommendation against 'eight_back_carry' at the level-8, 20-unit-gold budget, from both seats, on seeds 950000-950063 (64 seeds): identical outcomes on every eligible pair, seat and profile; margins not separated"
+      "text": "no recommendation against 'eight_back_carry' at the level-8, 20-unit-gold budget, from both seats, on seeds 950000-950063 (64 seeds): identical outcomes on every eligible pair, seat and profile; no margin difference is significant at baseline or under every checked setting. Setting-specific results, not enough for a recommendation: `flex-v2-board-checked` blue: margin favours 'front_anchor, Belts on 1-star Karthus/Yunara' (variant/base on settled pairs) under step_seconds=0.5 (41/23 of 64, p = 0.03277) and step_seconds=0.5 + order_mode=simultaneous_damage (41/23 of 64, p = 0.03277); not under baseline (40/24 of 64, p = 0.05994), order_mode=simultaneous_damage (39/25 of 64, p = 0.1034)"
      }
     },
     "base_mirror": {
@@ -9678,6 +10057,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -9692,6 +10072,12 @@
          "identical_eligible": 53,
          "favours_variant": 2,
          "favours_base": 9,
+         "discordance": {
+          "loss_to_win": 2,
+          "draw_to_win": 0,
+          "win_to_loss": 9,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.0654296875,
          "seeds_favouring_variant": [
           950021,
@@ -9708,6 +10094,7 @@
           950051,
           950054
          ],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -9831,6 +10218,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -9893,14 +10281,19 @@
          "outcome_classes": {
           "smaller_loss": 23,
           "larger_win": 15,
+          "both_draw": 0,
           "loss_to_win": 9,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "higher surviving-HP margin (23 smaller loss, 15 larger win, 9 loss to win)",
          "sensitivity": "unverified: this rules profile does not replay alternative settings",
-         "text": "higher surviving-HP margin (23 smaller loss, 15 larger win, 9 loss to win) with front_anchor, Belts on 2-star Taric/Annie (margin only): baseline margin 101.1 → -563.5, mean difference -664.6 on 64 pairs (variant higher 17, lower 47, tied 0, p = 0.0002269); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 32 → 25 (64 of 64 pairs eligible; favour variant 2, favour base 9, p = 0.06543)"
+         "text": "higher surviving-HP margin (23 smaller loss, 15 larger win, 9 loss to win) with front_anchor, Belts on 2-star Taric/Annie (margin only): baseline margin 101.1 → -563.5, mean difference -664.6 on 64 pairs (variant higher 17, lower 47, tied 0, p = 0.0002269); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 32 → 25 (64 of 64 pairs resolved for both builds; favour variant 2 (2 loss→win), favour base 9 (9 win→loss), p = 0.06543; base→variant results)"
         },
         "rows": [
          {
@@ -10695,6 +11088,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -10709,6 +11103,12 @@
          "identical_eligible": 51,
          "favours_variant": 1,
          "favours_base": 12,
+         "discordance": {
+          "loss_to_win": 1,
+          "draw_to_win": 0,
+          "win_to_loss": 12,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.00341796875,
          "seeds_favouring_variant": [
           950051
@@ -10727,6 +11127,7 @@
           950053,
           950058
          ],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -10850,6 +11251,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -10874,7 +11276,7 @@
           950053,
           950058
          ],
-         "text": "win-rate preference for front_anchor, Belts on 2-star Taric/Annie: wins 32 → 21 (64 of 64 pairs eligible; favour variant 1, favour base 12, p = 0.003418)"
+         "text": "win-rate preference for front_anchor, Belts on 2-star Taric/Annie: wins 32 → 21 (64 of 64 pairs resolved for both builds; favour variant 1 (1 loss→win), favour base 12 (12 win→loss), p = 0.003418; base→variant results)"
         },
         "rows": [
          {
@@ -11671,6 +12073,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 51,
          "excluded_pairs": 13,
@@ -11691,6 +12094,12 @@
          "identical_eligible": 46,
          "favours_variant": 0,
          "favours_base": 5,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 5,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.0625,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [
@@ -11700,6 +12109,140 @@
           950049,
           950054
          ],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 32,
+           "variant_wins": 25,
+           "favours_variant": 2,
+           "favours_base": 9,
+           "discordance": {
+            "loss_to_win": 2,
+            "draw_to_win": 0,
+            "win_to_loss": 9,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.0654296875,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950021,
+            950029
+           ],
+           "seeds_favouring_base": [
+            950005,
+            950009,
+            950011,
+            950014,
+            950025,
+            950048,
+            950049,
+            950051,
+            950054
+           ],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 32,
+           "variant_wins": 29,
+           "favours_variant": 4,
+           "favours_base": 7,
+           "discordance": {
+            "loss_to_win": 4,
+            "draw_to_win": 0,
+            "win_to_loss": 7,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.548828125,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950021,
+            950024,
+            950026,
+            950039
+           ],
+           "seeds_favouring_base": [
+            950005,
+            950009,
+            950011,
+            950048,
+            950049,
+            950051,
+            950054
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 33,
+           "variant_wins": 24,
+           "favours_variant": 0,
+           "favours_base": 9,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 9,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.00390625,
+           "direction": "base",
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [
+            950005,
+            950009,
+            950012,
+            950014,
+            950036,
+            950045,
+            950048,
+            950049,
+            950054
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 34,
+           "variant_wins": 23,
+           "favours_variant": 0,
+           "favours_base": 11,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 11,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.0009765625,
+           "direction": "base",
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [
+            950005,
+            950009,
+            950012,
+            950014,
+            950021,
+            950036,
+            950037,
+            950045,
+            950048,
+            950049,
+            950054
+           ],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 13,
@@ -11905,6 +12448,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 30,
             "loss/win": 2,
@@ -11993,6 +12537,7 @@
             950041
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/loss": 1,
             "loss/loss": 27,
@@ -12082,6 +12627,7 @@
             950051
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 31,
             "win/loss": 9,
@@ -12169,11 +12715,74 @@
             950051
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 30,
             "win/loss": 11,
             "win/win": 23
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -12266,6 +12875,10 @@
           "step_seconds=0.5": "base",
           "step_seconds=0.5 + order_mode=simultaneous_damage": "base"
          },
+         "win_settings_significant": {
+          "step_seconds=0.5": "base",
+          "step_seconds=0.5 + order_mode=simultaneous_damage": "base"
+         },
          "category": "margin",
          "supporting_seeds": [
           950000,
@@ -12330,14 +12943,19 @@
          "outcome_classes": {
           "smaller_loss": 14,
           "larger_win": 10,
+          "both_draw": 0,
           "loss_to_win": 5,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 5,
           "other": 0
          },
          "kind": "higher surviving-HP margin (14 smaller loss, 10 larger win, 5 loss to win, 5 varies by setting)",
          "sensitivity": "checked: both arms replayed under every listed setting and cross-checked against the engine's assumption check",
-         "text": "higher surviving-HP margin (14 smaller loss, 10 larger win, 5 loss to win, 5 varies by setting) with front_anchor, Belts on 2-star Taric/Annie (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 17/47/0, p = 0.0002269; order_mode=simultaneous_damage: 18/45/1, p = 0.000898; step_seconds=0.5: 14/49/1, p = 1.11e-05; step_seconds=0.5 + order_mode=simultaneous_damage: 16/47/1, p = 0.0001171); 34 seeds favour it in every setting, 22 reverse between settings; win rate not separated: wins 26 → 21 (51 of 64 pairs eligible; favour variant 0, favour base 5, p = 0.0625)"
+         "text": "higher surviving-HP margin (14 smaller loss, 10 larger win, 5 loss to win, 5 varies by setting) with front_anchor, Belts on 2-star Taric/Annie (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 17/47/0, p = 0.0002269; order_mode=simultaneous_damage: 18/45/1, p = 0.000898; step_seconds=0.5: 14/49/1, p = 1.11e-05; step_seconds=0.5 + order_mode=simultaneous_damage: 16/47/1, p = 0.0001171); 34 seeds favour it in every setting, 22 reverse between settings; win rate not separated: wins 26 → 21 (51 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 0, favour base 5 (5 win→loss), p = 0.0625; base→variant results); win rate significant only under step_seconds=0.5 (front_anchor, Belts on 2-star Taric/Annie: 0/9 on 64 pairs resolved under that setting, p = 0.003906), step_seconds=0.5 + order_mode=simultaneous_damage (front_anchor, Belts on 2-star Taric/Annie: 0/11 on 64 pairs resolved under that setting, p = 0.0009766)"
         },
         "rows": [
          {
@@ -15515,6 +16133,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 51,
          "excluded_pairs": 13,
@@ -15534,6 +16153,12 @@
          "identical_eligible": 45,
          "favours_variant": 0,
          "favours_base": 6,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 6,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.03125,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [
@@ -15544,6 +16169,148 @@
           950053,
           950058
          ],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 32,
+           "variant_wins": 21,
+           "favours_variant": 1,
+           "favours_base": 12,
+           "discordance": {
+            "loss_to_win": 1,
+            "draw_to_win": 0,
+            "win_to_loss": 12,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.00341796875,
+           "direction": "base",
+           "seeds_favouring_variant": [
+            950051
+           ],
+           "seeds_favouring_base": [
+            950001,
+            950015,
+            950021,
+            950024,
+            950026,
+            950029,
+            950036,
+            950041,
+            950045,
+            950052,
+            950053,
+            950058
+           ],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 31,
+           "variant_wins": 22,
+           "favours_variant": 2,
+           "favours_base": 11,
+           "discordance": {
+            "loss_to_win": 2,
+            "draw_to_win": 0,
+            "win_to_loss": 11,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.0224609375,
+           "direction": "base",
+           "seeds_favouring_variant": [
+            950020,
+            950051
+           ],
+           "seeds_favouring_base": [
+            950001,
+            950015,
+            950021,
+            950024,
+            950026,
+            950036,
+            950039,
+            950045,
+            950052,
+            950053,
+            950058
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 31,
+           "variant_wins": 22,
+           "favours_variant": 1,
+           "favours_base": 10,
+           "discordance": {
+            "loss_to_win": 1,
+            "draw_to_win": 0,
+            "win_to_loss": 10,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.01171875,
+           "direction": "base",
+           "seeds_favouring_variant": [
+            950027
+           ],
+           "seeds_favouring_base": [
+            950013,
+            950015,
+            950024,
+            950026,
+            950029,
+            950041,
+            950051,
+            950052,
+            950053,
+            950058
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 30,
+           "variant_wins": 23,
+           "favours_variant": 2,
+           "favours_base": 9,
+           "discordance": {
+            "loss_to_win": 2,
+            "draw_to_win": 0,
+            "win_to_loss": 9,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.0654296875,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950027,
+            950037
+           ],
+           "seeds_favouring_base": [
+            950013,
+            950015,
+            950024,
+            950026,
+            950029,
+            950051,
+            950052,
+            950053,
+            950058
+           ],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 13,
@@ -15749,6 +16516,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 31,
             "loss/win": 1,
@@ -15837,6 +16605,7 @@
             950004
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/loss": 1,
             "loss/loss": 30,
@@ -15925,6 +16694,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 32,
             "loss/win": 1,
@@ -16013,12 +16783,75 @@
             950008
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 32,
             "loss/win": 2,
             "win/loss": 9,
             "win/win": 21
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -16106,6 +16939,11 @@
          "paired_seeds": 64,
          "identical_outcomes": false,
          "settings_significant": {},
+         "win_settings_significant": {
+          "baseline": "base",
+          "order_mode=simultaneous_damage": "base",
+          "step_seconds=0.5": "base"
+         },
          "category": "win_rate",
          "supporting_seeds": [
           950015,
@@ -16115,7 +16953,7 @@
           950053,
           950058
          ],
-         "text": "win-rate preference for front_anchor, Belts on 2-star Taric/Annie: wins 24 → 18 (51 of 64 pairs eligible; favour variant 0, favour base 6, p = 0.03125)"
+         "text": "win-rate preference for front_anchor, Belts on 2-star Taric/Annie: wins 24 → 18 (51 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 0, favour base 6 (6 win→loss), p = 0.03125; base→variant results)"
         },
         "rows": [
          {
@@ -19379,6 +20217,78 @@
         950063
        ]
       },
+      "setting_specific": [
+       {
+        "profile": "flex-v2-board-checked",
+        "seat": "blue",
+        "metric": "win rate",
+        "direction": "base",
+        "prefers": "front_anchor, Belts on 2-star Taric/Annie",
+        "settings": {
+         "step_seconds=0.5": {
+          "variant": 0,
+          "base": 9,
+          "pairs": 64,
+          "sign_test_p": 0.00390625
+         },
+         "step_seconds=0.5 + order_mode=simultaneous_damage": {
+          "variant": 0,
+          "base": 11,
+          "pairs": 64,
+          "sign_test_p": 0.0009765625
+         }
+        },
+        "not_significant": {
+         "baseline": {
+          "variant": 2,
+          "base": 9,
+          "pairs": 64,
+          "sign_test_p": 0.0654296875
+         },
+         "order_mode=simultaneous_damage": {
+          "variant": 4,
+          "base": 7,
+          "pairs": 64,
+          "sign_test_p": 0.548828125
+         }
+        }
+       },
+       {
+        "profile": "flex-v2-board-checked",
+        "seat": "red",
+        "metric": "win rate",
+        "direction": "base",
+        "prefers": "front_anchor, Belts on 2-star Taric/Annie",
+        "settings": {
+         "baseline": {
+          "variant": 1,
+          "base": 12,
+          "pairs": 64,
+          "sign_test_p": 0.00341796875
+         },
+         "order_mode=simultaneous_damage": {
+          "variant": 2,
+          "base": 11,
+          "pairs": 64,
+          "sign_test_p": 0.0224609375
+         },
+         "step_seconds=0.5": {
+          "variant": 1,
+          "base": 10,
+          "pairs": 64,
+          "sign_test_p": 0.01171875
+         }
+        },
+        "not_significant": {
+         "step_seconds=0.5 + order_mode=simultaneous_damage": {
+          "variant": 2,
+          "base": 9,
+          "pairs": 64,
+          "sign_test_p": 0.0654296875
+         }
+        }
+       }
+      ],
       "prefer": "front_anchor, Belts on 2-star Taric/Annie",
       "basis": "blue: base higher surviving-HP margin (23 smaller loss, 15 larger win, 9 loss to win), margin only, red: base win rate",
       "robust_seats": [
@@ -19488,6 +20398,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -19502,9 +20413,16 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -19628,6 +20546,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -19697,14 +20616,19 @@
          "outcome_classes": {
           "smaller_loss": 54,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 0,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "smaller loss",
          "sensitivity": "unverified: this rules profile does not replay alternative settings",
-         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, Belts on 1-star Taric/Annie (margin only): baseline margin -3410.6 → -2474.2, mean difference 936.4 on 64 pairs (variant higher 54, lower 10, tied 0, p = 2e-08); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 0 (64 of 64 pairs eligible; favour variant 0, favour base 0, p = 1)"
+         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, Belts on 1-star Taric/Annie (margin only): baseline margin -3410.6 → -2474.2, mean difference 936.4 on 64 pairs (variant higher 54, lower 10, tied 0, p = 2e-08); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 0 (64 of 64 pairs resolved for both builds; favour variant 0, favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -20499,6 +21423,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -20513,11 +21438,18 @@
          "identical_eligible": 63,
          "favours_variant": 1,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 1,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [
           950008
          ],
          "seeds_favouring_base": [],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -20641,6 +21573,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -20715,14 +21648,19 @@
          "outcome_classes": {
           "smaller_loss": 58,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 1,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "higher surviving-HP margin (58 smaller loss, 1 loss to win)",
          "sensitivity": "unverified: this rules profile does not replay alternative settings",
-         "text": "higher surviving-HP margin (58 smaller loss, 1 loss to win) with back_carry, Belts on 1-star Taric/Annie (margin only): baseline margin -3415.3 → -2472.1, mean difference 943.2 on 64 pairs (variant higher 59, lower 5, tied 0, p = 9e-13); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 1 (64 of 64 pairs eligible; favour variant 1, favour base 0, p = 1)"
+         "text": "higher surviving-HP margin (58 smaller loss, 1 loss to win) with back_carry, Belts on 1-star Taric/Annie (margin only): baseline margin -3415.3 → -2472.1, mean difference 943.2 on 64 pairs (variant higher 59, lower 5, tied 0, p = 9e-13); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 1 (64 of 64 pairs resolved for both builds; favour variant 1 (1 loss→win), favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -21519,6 +22457,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -21533,9 +22472,101 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -21739,6 +22770,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -21823,6 +22855,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -21908,6 +22941,7 @@
             950036
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -21993,9 +23027,72 @@
             950036
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -22088,6 +23185,7 @@
           "step_seconds=0.5": "variant",
           "step_seconds=0.5 + order_mode=simultaneous_damage": "variant"
          },
+         "win_settings_significant": {},
          "category": "margin",
          "supporting_seeds": [
           950001,
@@ -22154,14 +23252,19 @@
          "outcome_classes": {
           "smaller_loss": 51,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 0,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "smaller loss",
          "sensitivity": "checked: both arms replayed under every listed setting and cross-checked against the engine's assumption check",
-         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, Belts on 1-star Taric/Annie (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 54/10/0, p = 2e-08; order_mode=simultaneous_damage: 51/13/0, p = 1.88e-06; step_seconds=0.5: 56/7/1, p = 1.36e-10; step_seconds=0.5 + order_mode=simultaneous_damage: 55/8/1, p = 9.76e-10); 51 seeds favour it in every setting, 7 reverse between settings; win rate not separated: wins 0 → 0 (64 of 64 pairs eligible; favour variant 0, favour base 0, p = 1)"
+         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, Belts on 1-star Taric/Annie (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 54/10/0, p = 2e-08; order_mode=simultaneous_damage: 51/13/0, p = 1.88e-06; step_seconds=0.5: 56/7/1, p = 1.36e-10; step_seconds=0.5 + order_mode=simultaneous_damage: 55/8/1, p = 9.76e-10); 51 seeds favour it in every setting, 7 reverse between settings; win rate not separated: wins 0 → 0 (64 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 0, favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -25324,6 +26427,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 63,
          "excluded_pairs": 1,
@@ -25340,9 +26444,105 @@
          "identical_eligible": 63,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 1,
+           "favours_variant": 1,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 1,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950008
+           ],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 1,
+           "favours_variant": 1,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 1,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950008
+           ],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 1,
@@ -25547,6 +26747,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 63,
             "loss/win": 1
@@ -25632,6 +26833,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 63,
             "loss/win": 1
@@ -25717,6 +26919,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -25801,9 +27004,72 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -25895,6 +27161,7 @@
           "step_seconds=0.5": "variant",
           "step_seconds=0.5 + order_mode=simultaneous_damage": "variant"
          },
+         "win_settings_significant": {},
          "category": "margin",
          "supporting_seeds": [
           950000,
@@ -25965,14 +27232,19 @@
          "outcome_classes": {
           "smaller_loss": 53,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 0,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 1,
           "other": 0
          },
          "kind": "higher surviving-HP margin (53 smaller loss, 1 varies by setting)",
          "sensitivity": "checked: both arms replayed under every listed setting and cross-checked against the engine's assumption check",
-         "text": "identical outcomes on all 63 eligible pairs of 64; higher surviving-HP margin (53 smaller loss, 1 varies by setting) with back_carry, Belts on 1-star Taric/Annie (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 59/5/0, p = 9e-13; order_mode=simultaneous_damage: 60/4/0, p = 7.36e-14; step_seconds=0.5: 57/7/0, p = 7.64e-11; step_seconds=0.5 + order_mode=simultaneous_damage: 58/6/0, p = 9.03e-12); 54 seeds favour it in every setting, 8 reverse between settings; win rate not separated: wins 0 → 0 (63 of 64 pairs eligible; favour variant 0, favour base 0, p = 1)"
+         "text": "identical outcomes on all 63 eligible pairs of 64; higher surviving-HP margin (53 smaller loss, 1 varies by setting) with back_carry, Belts on 1-star Taric/Annie (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 59/5/0, p = 9e-13; order_mode=simultaneous_damage: 60/4/0, p = 7.36e-14; step_seconds=0.5: 57/7/0, p = 7.64e-11; step_seconds=0.5 + order_mode=simultaneous_damage: 58/6/0, p = 9.03e-12); 54 seeds favour it in every setting, 8 reverse between settings; win rate not separated: wins 0 → 0 (63 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 0, favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -29221,6 +30493,7 @@
         950063
        ]
       },
+      "setting_specific": [],
       "prefer": "back_carry, Belts on 1-star Taric/Annie",
       "basis": "blue: variant smaller loss, margin only, red: variant higher surviving-HP margin (58 smaller loss, 1 loss to win), margin only",
       "robust_seats": [
@@ -29256,6 +30529,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -29270,6 +30544,12 @@
          "identical_eligible": 48,
          "favours_variant": 7,
          "favours_base": 9,
+         "discordance": {
+          "loss_to_win": 7,
+          "draw_to_win": 0,
+          "win_to_loss": 9,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.803619384765625,
          "seeds_favouring_variant": [
           950011,
@@ -29291,6 +30571,7 @@
           950057,
           950060
          ],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -29415,6 +30696,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -29425,7 +30707,7 @@
          "paired_seeds": 64,
          "identical_outcomes": false,
          "category": "inconclusive",
-         "text": "inconclusive on these 64 seeds: wins 38 → 36 (64 of 64 pairs eligible; favour variant 7, favour base 9, p = 0.8036); baseline margin 192.4 → 271.9, mean difference 79.5 on 64 pairs (variant higher 30, lower 33, tied 1, p = 0.8013)"
+         "text": "inconclusive on these 64 seeds: wins 38 → 36 (64 of 64 pairs resolved for both builds; favour variant 7 (7 loss→win), favour base 9 (9 win→loss), p = 0.8036; base→variant results); baseline margin 192.4 → 271.9, mean difference 79.5 on 64 pairs (variant higher 30, lower 33, tied 1, p = 0.8013)"
         },
         "rows": [
          {
@@ -30220,6 +31502,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -30234,6 +31517,12 @@
          "identical_eligible": 33,
          "favours_variant": 26,
          "favours_base": 5,
+         "discordance": {
+          "loss_to_win": 26,
+          "draw_to_win": 0,
+          "win_to_loss": 5,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.00019219517707824707,
          "seeds_favouring_variant": [
           950001,
@@ -30270,6 +31559,7 @@
           950054,
           950059
          ],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -30393,6 +31683,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -30431,7 +31722,7 @@
           950061,
           950062
          ],
-         "text": "win-rate preference for back_carry, Belts on 1-star Taric/Annie: wins 26 → 47 (64 of 64 pairs eligible; favour variant 26, favour base 5, p = 0.0001922)"
+         "text": "win-rate preference for back_carry, Belts on 1-star Taric/Annie: wins 26 → 47 (64 of 64 pairs resolved for both builds; favour variant 26 (26 loss→win), favour base 5 (5 win→loss), p = 0.0001922; base→variant results)"
         },
         "rows": [
          {
@@ -31228,6 +32519,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 26,
          "excluded_pairs": 38,
@@ -31248,6 +32540,12 @@
          "identical_eligible": 21,
          "favours_variant": 3,
          "favours_base": 2,
+         "discordance": {
+          "loss_to_win": 3,
+          "draw_to_win": 0,
+          "win_to_loss": 2,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [
           950017,
@@ -31258,6 +32556,189 @@
           950045,
           950056
          ],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 38,
+           "variant_wins": 36,
+           "favours_variant": 7,
+           "favours_base": 9,
+           "discordance": {
+            "loss_to_win": 7,
+            "draw_to_win": 0,
+            "win_to_loss": 9,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.803619384765625,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950011,
+            950016,
+            950017,
+            950019,
+            950025,
+            950034,
+            950044
+           ],
+           "seeds_favouring_base": [
+            950004,
+            950029,
+            950033,
+            950035,
+            950045,
+            950046,
+            950056,
+            950057,
+            950060
+           ],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 37,
+           "variant_wins": 36,
+           "favours_variant": 8,
+           "favours_base": 9,
+           "discordance": {
+            "loss_to_win": 6,
+            "draw_to_win": 2,
+            "win_to_loss": 9,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950016,
+            950017,
+            950019,
+            950023,
+            950025,
+            950034,
+            950044,
+            950049
+           ],
+           "seeds_favouring_base": [
+            950004,
+            950033,
+            950035,
+            950038,
+            950045,
+            950046,
+            950056,
+            950057,
+            950060
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 31,
+           "variant_wins": 37,
+           "favours_variant": 17,
+           "favours_base": 11,
+           "discordance": {
+            "loss_to_win": 17,
+            "draw_to_win": 0,
+            "win_to_loss": 11,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.34492845088243484,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950001,
+            950004,
+            950005,
+            950014,
+            950015,
+            950017,
+            950023,
+            950024,
+            950028,
+            950033,
+            950034,
+            950039,
+            950044,
+            950049,
+            950050,
+            950051,
+            950061
+           ],
+           "seeds_favouring_base": [
+            950018,
+            950022,
+            950026,
+            950031,
+            950038,
+            950040,
+            950042,
+            950043,
+            950045,
+            950053,
+            950056
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 29,
+           "variant_wins": 37,
+           "favours_variant": 18,
+           "favours_base": 10,
+           "discordance": {
+            "loss_to_win": 18,
+            "draw_to_win": 0,
+            "win_to_loss": 10,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.1849333420395851,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950001,
+            950004,
+            950005,
+            950014,
+            950015,
+            950017,
+            950023,
+            950024,
+            950028,
+            950033,
+            950034,
+            950039,
+            950044,
+            950049,
+            950050,
+            950051,
+            950055,
+            950061
+           ],
+           "seeds_favouring_base": [
+            950018,
+            950022,
+            950031,
+            950038,
+            950040,
+            950042,
+            950043,
+            950045,
+            950053,
+            950056
+           ],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 38,
@@ -31465,6 +32946,7 @@
             950054
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 19,
             "loss/win": 7,
@@ -31553,6 +33035,7 @@
             950054
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/win": 2,
             "loss/loss": 19,
@@ -31641,6 +33124,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 16,
             "loss/win": 17,
@@ -31728,6 +33212,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/loss": 1,
             "loss/loss": 16,
@@ -31735,6 +33220,68 @@
             "win/loss": 10,
             "win/win": 19
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -31822,8 +33369,9 @@
          "paired_seeds": 64,
          "identical_outcomes": false,
          "settings_significant": {},
+         "win_settings_significant": {},
          "category": "inconclusive",
-         "text": "inconclusive on these 64 seeds: wins 16 → 17 (26 of 64 pairs eligible; favour variant 3, favour base 2, p = 1); baseline margin 192.4 → 271.9, mean difference 79.5 on 64 pairs (variant higher 30, lower 33, tied 1, p = 0.8013)"
+         "text": "inconclusive on these 64 seeds: wins 16 → 17 (26 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 3 (3 loss→win), favour base 2 (2 win→loss), p = 1; base→variant results); baseline margin 192.4 → 271.9, mean difference 79.5 on 64 pairs (variant higher 30, lower 33, tied 1, p = 0.8013)"
         },
         "rows": [
          {
@@ -35032,6 +36580,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 30,
          "excluded_pairs": 34,
@@ -35052,6 +36601,12 @@
          "identical_eligible": 17,
          "favours_variant": 13,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 13,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.000244140625,
          "seeds_favouring_variant": [
           950002,
@@ -35069,6 +36624,208 @@
           950062
          ],
          "seeds_favouring_base": [],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 26,
+           "variant_wins": 47,
+           "favours_variant": 26,
+           "favours_base": 5,
+           "discordance": {
+            "loss_to_win": 26,
+            "draw_to_win": 0,
+            "win_to_loss": 5,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.00019219517707824707,
+           "direction": "variant",
+           "seeds_favouring_variant": [
+            950001,
+            950002,
+            950003,
+            950004,
+            950007,
+            950009,
+            950010,
+            950013,
+            950015,
+            950018,
+            950024,
+            950028,
+            950029,
+            950030,
+            950031,
+            950035,
+            950040,
+            950042,
+            950047,
+            950048,
+            950051,
+            950052,
+            950056,
+            950057,
+            950061,
+            950062
+           ],
+           "seeds_favouring_base": [
+            950011,
+            950036,
+            950041,
+            950054,
+            950059
+           ],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 25,
+           "variant_wins": 46,
+           "favours_variant": 25,
+           "favours_base": 4,
+           "discordance": {
+            "loss_to_win": 25,
+            "draw_to_win": 0,
+            "win_to_loss": 4,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.00010371580719947815,
+           "direction": "variant",
+           "seeds_favouring_variant": [
+            950001,
+            950002,
+            950003,
+            950004,
+            950007,
+            950009,
+            950010,
+            950013,
+            950015,
+            950018,
+            950024,
+            950028,
+            950030,
+            950031,
+            950035,
+            950038,
+            950040,
+            950042,
+            950048,
+            950051,
+            950052,
+            950056,
+            950057,
+            950061,
+            950062
+           ],
+           "seeds_favouring_base": [
+            950036,
+            950041,
+            950054,
+            950059
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 33,
+           "variant_wins": 47,
+           "favours_variant": 19,
+           "favours_base": 5,
+           "discordance": {
+            "loss_to_win": 19,
+            "draw_to_win": 0,
+            "win_to_loss": 5,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.006610751152038574,
+           "direction": "variant",
+           "seeds_favouring_variant": [
+            950002,
+            950003,
+            950007,
+            950010,
+            950012,
+            950013,
+            950018,
+            950022,
+            950026,
+            950031,
+            950032,
+            950038,
+            950040,
+            950042,
+            950043,
+            950052,
+            950056,
+            950057,
+            950062
+           ],
+           "seeds_favouring_base": [
+            950011,
+            950016,
+            950023,
+            950050,
+            950051
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 34,
+           "variant_wins": 46,
+           "favours_variant": 18,
+           "favours_base": 6,
+           "discordance": {
+            "loss_to_win": 18,
+            "draw_to_win": 0,
+            "win_to_loss": 6,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.022655844688415527,
+           "direction": "variant",
+           "seeds_favouring_variant": [
+            950002,
+            950003,
+            950007,
+            950010,
+            950012,
+            950013,
+            950018,
+            950022,
+            950031,
+            950032,
+            950038,
+            950040,
+            950042,
+            950043,
+            950052,
+            950056,
+            950057,
+            950062
+           ],
+           "seeds_favouring_base": [
+            950016,
+            950023,
+            950047,
+            950050,
+            950051,
+            950055
+           ],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 34,
@@ -35274,6 +37031,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 12,
             "loss/win": 26,
@@ -35361,6 +37119,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/loss": 2,
             "loss/loss": 12,
@@ -35450,6 +37209,7 @@
             950055
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 12,
             "loss/win": 19,
@@ -35538,6 +37298,7 @@
             950046
            ],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/loss": 1,
             "loss/loss": 11,
@@ -35545,6 +37306,68 @@
             "win/loss": 6,
             "win/win": 28
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -35635,6 +37458,12 @@
           "baseline": "variant",
           "order_mode=simultaneous_damage": "variant"
          },
+         "win_settings_significant": {
+          "baseline": "variant",
+          "order_mode=simultaneous_damage": "variant",
+          "step_seconds=0.5": "variant",
+          "step_seconds=0.5 + order_mode=simultaneous_damage": "variant"
+         },
          "category": "win_rate",
          "supporting_seeds": [
           950002,
@@ -35651,7 +37480,7 @@
           950057,
           950062
          ],
-         "text": "win-rate preference for back_carry, Belts on 1-star Taric/Annie: wins 12 → 25 (30 of 64 pairs eligible; favour variant 13, favour base 0, p = 0.0002441)"
+         "text": "win-rate preference for back_carry, Belts on 1-star Taric/Annie: wins 12 → 25 (30 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 13 (13 loss→win), favour base 0, p = 0.0002441; base→variant results)"
         },
         "rows": [
          {
@@ -38941,10 +40770,47 @@
         950063
        ]
       },
+      "setting_specific": [
+       {
+        "profile": "flex-v2-board-checked",
+        "seat": "red",
+        "metric": "margin",
+        "direction": "variant",
+        "prefers": "back_carry, Belts on 1-star Taric/Annie",
+        "settings": {
+         "baseline": {
+          "variant": 44,
+          "base": 20,
+          "pairs": 64,
+          "sign_test_p": 0.0036899642765400487
+         },
+         "order_mode=simultaneous_damage": {
+          "variant": 44,
+          "base": 20,
+          "pairs": 64,
+          "sign_test_p": 0.0036899642765400487
+         }
+        },
+        "not_significant": {
+         "step_seconds=0.5": {
+          "variant": 37,
+          "base": 25,
+          "pairs": 64,
+          "sign_test_p": 0.16188140552559765
+         },
+         "step_seconds=0.5 + order_mode=simultaneous_damage": {
+          "variant": 36,
+          "base": 27,
+          "pairs": 64,
+          "sign_test_p": 0.31350305329645284
+         }
+        }
+       }
+      ],
       "prefer": null,
       "basis": null,
       "robust_seats": [],
-      "text": "no recommendation against 'back_carry, Belts on 2-star Karthus/Yunara' at the level-8, 20-unit-gold budget, from both seats, on seeds 950000-950063 (64 seeds): supported in some cells only (`flex-v2-board` blue: inconclusive; `flex-v2-board` red: variant win rate; `flex-v2-board-checked` blue: inconclusive; `flex-v2-board-checked` red: variant win rate)"
+      "text": "no recommendation against 'back_carry, Belts on 2-star Karthus/Yunara' at the level-8, 20-unit-gold budget, from both seats, on seeds 950000-950063 (64 seeds): supported in some cells only (`flex-v2-board` blue: inconclusive; `flex-v2-board` red: variant win rate; `flex-v2-board-checked` blue: inconclusive; `flex-v2-board-checked` red: variant win rate). Setting-specific results, not enough for a recommendation: `flex-v2-board-checked` red: margin favours 'back_carry, Belts on 1-star Taric/Annie' (variant/base on settled pairs) under baseline (44/20 of 64, p = 0.00369) and order_mode=simultaneous_damage (44/20 of 64, p = 0.00369); not under step_seconds=0.5 (37/25 of 64, p = 0.1619), step_seconds=0.5 + order_mode=simultaneous_damage (36/27 of 64, p = 0.3135)"
      }
     }
    }
@@ -39047,6 +40913,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -39061,9 +40928,16 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -39187,6 +41061,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -39248,14 +41123,19 @@
          "outcome_classes": {
           "smaller_loss": 46,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 0,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "smaller loss",
          "sensitivity": "unverified: this rules profile does not replay alternative settings",
-         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): baseline margin -3410.6 → -3773.1, mean difference -362.5 on 64 pairs (variant higher 18, lower 46, tied 0, p = 0.0006174); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 0 (64 of 64 pairs eligible; favour variant 0, favour base 0, p = 1)"
+         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): baseline margin -3410.6 → -3773.1, mean difference -362.5 on 64 pairs (variant higher 18, lower 46, tied 0, p = 0.0006174); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 0 (64 of 64 pairs resolved for both builds; favour variant 0, favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -40050,6 +41930,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -40064,9 +41945,16 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -40190,6 +42078,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -40252,14 +42141,19 @@
          "outcome_classes": {
           "smaller_loss": 47,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 0,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "smaller loss",
          "sensitivity": "unverified: this rules profile does not replay alternative settings",
-         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): baseline margin -3415.3 → -3782.9, mean difference -367.6 on 64 pairs (variant higher 17, lower 47, tied 0, p = 0.0002269); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 0 (64 of 64 pairs eligible; favour variant 0, favour base 0, p = 1)"
+         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): baseline margin -3415.3 → -3782.9, mean difference -367.6 on 64 pairs (variant higher 17, lower 47, tied 0, p = 0.0002269); sensitivity to movement and event order not checked under this profile; win rate not separated: wins 0 → 0 (64 of 64 pairs resolved for both builds; favour variant 0, favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -41056,6 +42950,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -41070,9 +42965,101 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -41276,6 +43263,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -41360,6 +43348,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -41444,6 +43433,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -41528,9 +43518,72 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -41622,6 +43675,7 @@
           "step_seconds=0.5": "base",
           "step_seconds=0.5 + order_mode=simultaneous_damage": "base"
          },
+         "win_settings_significant": {},
          "category": "margin",
          "supporting_seeds": [
           950000,
@@ -41682,14 +43736,19 @@
          "outcome_classes": {
           "smaller_loss": 40,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 0,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "smaller loss",
          "sensitivity": "checked: both arms replayed under every listed setting and cross-checked against the engine's assumption check",
-         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 18/46/0, p = 0.0006174; order_mode=simultaneous_damage: 18/46/0, p = 0.0006174; step_seconds=0.5: 17/47/0, p = 0.0002269; step_seconds=0.5 + order_mode=simultaneous_damage: 18/46/0, p = 0.0006174); 40 seeds favour it in every setting, 12 reverse between settings; win rate not separated: wins 0 → 0 (64 of 64 pairs eligible; favour variant 0, favour base 0, p = 1)"
+         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 18/46/0, p = 0.0006174; order_mode=simultaneous_damage: 18/46/0, p = 0.0006174; step_seconds=0.5: 17/47/0, p = 0.0002269; step_seconds=0.5 + order_mode=simultaneous_damage: 18/46/0, p = 0.0006174); 40 seeds favour it in every setting, 12 reverse between settings; win rate not separated: wins 0 → 0 (64 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 0, favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -44852,6 +46911,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -44866,9 +46926,101 @@
          "identical_eligible": 64,
          "favours_variant": 0,
          "favours_base": 0,
+         "discordance": {
+          "loss_to_win": 0,
+          "draw_to_win": 0,
+          "win_to_loss": 0,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [],
          "seeds_favouring_base": [],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 0,
+           "variant_wins": 0,
+           "favours_variant": 0,
+           "favours_base": 0,
+           "discordance": {
+            "loss_to_win": 0,
+            "draw_to_win": 0,
+            "win_to_loss": 0,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [],
+           "seeds_favouring_base": [],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -45072,6 +47224,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -45156,6 +47309,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -45240,6 +47394,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
@@ -45324,9 +47479,72 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 64
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -45418,6 +47636,7 @@
           "step_seconds=0.5": "base",
           "step_seconds=0.5 + order_mode=simultaneous_damage": "base"
          },
+         "win_settings_significant": {},
          "category": "margin",
          "supporting_seeds": [
           950000,
@@ -45476,14 +47695,19 @@
          "outcome_classes": {
           "smaller_loss": 41,
           "larger_win": 0,
+          "both_draw": 0,
           "loss_to_win": 0,
+          "draw_to_win": 0,
+          "loss_to_draw": 0,
           "win_to_loss": 0,
+          "win_to_draw": 0,
+          "draw_to_loss": 0,
           "varies_by_setting": 0,
           "other": 0
          },
          "kind": "smaller loss",
          "sensitivity": "checked: both arms replayed under every listed setting and cross-checked against the engine's assumption check",
-         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 17/47/0, p = 0.0002269; order_mode=simultaneous_damage: 16/48/0, p = 7.73e-05; step_seconds=0.5: 20/44/0, p = 0.00369; step_seconds=0.5 + order_mode=simultaneous_damage: 23/41/0, p = 0.03277); 41 seeds favour it in every setting, 9 reverse between settings; win rate not separated: wins 0 → 0 (64 of 64 pairs eligible; favour variant 0, favour base 0, p = 1)"
+         "text": "identical outcomes on all 64 eligible pairs of 64; smaller loss with back_carry, 2-star carries in the corners (r4c1, r4c7) (margin only): significant the same way under every checked setting (variant higher/lower/tied: baseline: 17/47/0, p = 0.0002269; order_mode=simultaneous_damage: 16/48/0, p = 7.73e-05; step_seconds=0.5: 20/44/0, p = 0.00369; step_seconds=0.5 + order_mode=simultaneous_damage: 23/41/0, p = 0.03277); 41 seeds favour it in every setting, 9 reverse between settings; win rate not separated: wins 0 → 0 (64 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 0, favour base 0, p = 1; base→variant results)"
         },
         "rows": [
          {
@@ -48731,6 +50955,7 @@
         950063
        ]
       },
+      "setting_specific": [],
       "prefer": "back_carry, 2-star carries in the corners (r4c1, r4c7)",
       "basis": "blue: base smaller loss, margin only, red: base smaller loss, margin only",
       "robust_seats": [
@@ -48766,6 +50991,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -48780,6 +51006,12 @@
          "identical_eligible": 37,
          "favours_variant": 18,
          "favours_base": 9,
+         "discordance": {
+          "loss_to_win": 18,
+          "draw_to_win": 0,
+          "win_to_loss": 9,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.12207812070846558,
          "seeds_favouring_variant": [
           950000,
@@ -48812,6 +51044,7 @@
           950060,
           950061
          ],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -48935,6 +51168,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -48945,7 +51179,7 @@
          "paired_seeds": 64,
          "identical_outcomes": false,
          "category": "inconclusive",
-         "text": "inconclusive on these 64 seeds: wins 38 → 47 (64 of 64 pairs eligible; favour variant 18, favour base 9, p = 0.1221); baseline margin 192.4 → 512.1, mean difference 319.7 on 64 pairs (variant higher 39, lower 25, tied 0, p = 0.1034)"
+         "text": "inconclusive on these 64 seeds: wins 38 → 47 (64 of 64 pairs resolved for both builds; favour variant 18 (18 loss→win), favour base 9 (9 win→loss), p = 0.1221; base→variant results); baseline margin 192.4 → 512.1, mean difference 319.7 on 64 pairs (variant higher 39, lower 25, tied 0, p = 0.1034)"
         },
         "rows": [
          {
@@ -49740,6 +51974,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 64,
          "excluded_pairs": 0,
@@ -49754,6 +51989,12 @@
          "identical_eligible": 32,
          "favours_variant": 20,
          "favours_base": 12,
+         "discordance": {
+          "loss_to_win": 20,
+          "draw_to_win": 0,
+          "win_to_loss": 12,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.21532714972272515,
          "seeds_favouring_variant": [
           950001,
@@ -49791,6 +52032,7 @@
           950058,
           950059
          ],
+         "by_setting": null,
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 0,
@@ -49914,6 +52156,7 @@
          "excluded_pairs": 0,
          "excluded_reasons": {},
          "by_setting": null,
+         "by_setting_timeout": null,
          "seeds": null,
          "robust_direction": null,
          "sensitivity": "unverified: this rules profile does not replay alternative settings"
@@ -49924,7 +52167,7 @@
          "paired_seeds": 64,
          "identical_outcomes": false,
          "category": "inconclusive",
-         "text": "inconclusive on these 64 seeds: wins 26 → 34 (64 of 64 pairs eligible; favour variant 20, favour base 12, p = 0.2153); baseline margin -192.4 → 70.1, mean difference 262.5 on 64 pairs (variant higher 36, lower 28, tied 0, p = 0.3817)"
+         "text": "inconclusive on these 64 seeds: wins 26 → 34 (64 of 64 pairs resolved for both builds; favour variant 20 (20 loss→win), favour base 12 (12 win→loss), p = 0.2153; base→variant results); baseline margin -192.4 → 70.1, mean difference 262.5 on 64 pairs (variant higher 36, lower 28, tied 0, p = 0.3817)"
         },
         "rows": [
          {
@@ -50721,6 +52964,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 21,
          "excluded_pairs": 43,
@@ -50741,6 +52985,12 @@
          "identical_eligible": 14,
          "favours_variant": 5,
          "favours_base": 2,
+         "discordance": {
+          "loss_to_win": 5,
+          "draw_to_win": 0,
+          "win_to_loss": 2,
+          "win_to_draw": 0
+         },
          "sign_test_p": 0.453125,
          "seeds_favouring_variant": [
           950014,
@@ -50753,6 +53003,212 @@
           950042,
           950052
          ],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 38,
+           "variant_wins": 47,
+           "favours_variant": 18,
+           "favours_base": 9,
+           "discordance": {
+            "loss_to_win": 18,
+            "draw_to_win": 0,
+            "win_to_loss": 9,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.12207812070846558,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950000,
+            950011,
+            950014,
+            950016,
+            950017,
+            950019,
+            950022,
+            950026,
+            950034,
+            950038,
+            950039,
+            950041,
+            950044,
+            950050,
+            950053,
+            950054,
+            950058,
+            950063
+           ],
+           "seeds_favouring_base": [
+            950003,
+            950013,
+            950029,
+            950035,
+            950042,
+            950052,
+            950055,
+            950060,
+            950061
+           ],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 37,
+           "variant_wins": 47,
+           "favours_variant": 19,
+           "favours_base": 9,
+           "discordance": {
+            "loss_to_win": 17,
+            "draw_to_win": 2,
+            "win_to_loss": 9,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.08715855330228806,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950000,
+            950014,
+            950016,
+            950017,
+            950019,
+            950022,
+            950023,
+            950026,
+            950032,
+            950034,
+            950039,
+            950041,
+            950044,
+            950049,
+            950050,
+            950053,
+            950054,
+            950058,
+            950063
+           ],
+           "seeds_favouring_base": [
+            950002,
+            950003,
+            950013,
+            950035,
+            950042,
+            950052,
+            950055,
+            950060,
+            950061
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 31,
+           "variant_wins": 32,
+           "favours_variant": 15,
+           "favours_base": 14,
+           "discordance": {
+            "loss_to_win": 15,
+            "draw_to_win": 0,
+            "win_to_loss": 14,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 1.0,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950001,
+            950004,
+            950008,
+            950014,
+            950016,
+            950017,
+            950023,
+            950024,
+            950025,
+            950033,
+            950041,
+            950047,
+            950049,
+            950050,
+            950060
+           ],
+           "seeds_favouring_base": [
+            950002,
+            950009,
+            950019,
+            950020,
+            950021,
+            950031,
+            950032,
+            950038,
+            950040,
+            950042,
+            950043,
+            950052,
+            950054,
+            950055
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 29,
+           "variant_wins": 33,
+           "favours_variant": 16,
+           "favours_base": 12,
+           "discordance": {
+            "loss_to_win": 16,
+            "draw_to_win": 0,
+            "win_to_loss": 12,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.5715881884098053,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950001,
+            950004,
+            950008,
+            950014,
+            950016,
+            950017,
+            950023,
+            950024,
+            950025,
+            950026,
+            950033,
+            950041,
+            950047,
+            950049,
+            950050,
+            950060
+           ],
+           "seeds_favouring_base": [
+            950002,
+            950019,
+            950020,
+            950021,
+            950031,
+            950032,
+            950038,
+            950040,
+            950042,
+            950043,
+            950052,
+            950054
+           ],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 43,
@@ -50958,6 +53414,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 8,
             "loss/win": 18,
@@ -51045,6 +53502,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/win": 2,
             "loss/loss": 8,
@@ -51133,6 +53591,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 18,
             "loss/win": 15,
@@ -51220,6 +53679,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/loss": 1,
             "loss/loss": 18,
@@ -51227,6 +53687,68 @@
             "win/loss": 12,
             "win/win": 17
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -51313,8 +53835,9 @@
          "paired_seeds": 64,
          "identical_outcomes": false,
          "settings_significant": {},
+         "win_settings_significant": {},
          "category": "inconclusive",
-         "text": "inconclusive on these 64 seeds: wins 13 → 16 (21 of 64 pairs eligible; favour variant 5, favour base 2, p = 0.4531); baseline margin 192.4 → 512.1, mean difference 319.7 on 64 pairs (variant higher 39, lower 25, tied 0, p = 0.1034)"
+         "text": "inconclusive on these 64 seeds: wins 13 → 16 (21 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 5 (5 loss→win), favour base 2 (2 win→loss), p = 0.4531; base→variant results); baseline margin 192.4 → 512.1, mean difference 319.7 on 64 pairs (variant higher 39, lower 25, tied 0, p = 0.1034)"
         },
         "rows": [
          {
@@ -54532,6 +57055,7 @@
         "win_rate": {
          "metric": "win rate",
          "draw_rule": "a draw (mutual elimination) counts as not a win",
+         "cohort": "common_resolved: both builds resolve under the profile record; under a checked profile that means the same result under every checked setting",
          "paired_seeds": 64,
          "eligible_pairs": 24,
          "excluded_pairs": 40,
@@ -54552,6 +57076,12 @@
          "identical_eligible": 13,
          "favours_variant": 6,
          "favours_base": 5,
+         "discordance": {
+          "loss_to_win": 6,
+          "draw_to_win": 0,
+          "win_to_loss": 5,
+          "win_to_draw": 0
+         },
          "sign_test_p": 1.0,
          "seeds_favouring_variant": [
           950002,
@@ -54568,6 +57098,219 @@
           950034,
           950050
          ],
+         "by_setting": {
+          "baseline": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 26,
+           "variant_wins": 34,
+           "favours_variant": 20,
+           "favours_base": 12,
+           "discordance": {
+            "loss_to_win": 20,
+            "draw_to_win": 0,
+            "win_to_loss": 12,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.21532714972272515,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950001,
+            950002,
+            950006,
+            950007,
+            950010,
+            950013,
+            950020,
+            950021,
+            950023,
+            950028,
+            950029,
+            950033,
+            950042,
+            950045,
+            950046,
+            950047,
+            950048,
+            950049,
+            950057,
+            950060
+           ],
+           "seeds_favouring_base": [
+            950000,
+            950005,
+            950008,
+            950016,
+            950017,
+            950034,
+            950036,
+            950038,
+            950041,
+            950050,
+            950058,
+            950059
+           ],
+           "unresolved_reasons": {}
+          },
+          "order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 25,
+           "variant_wins": 34,
+           "favours_variant": 20,
+           "favours_base": 11,
+           "discordance": {
+            "loss_to_win": 18,
+            "draw_to_win": 2,
+            "win_to_loss": 11,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.14961278438568115,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950001,
+            950002,
+            950006,
+            950007,
+            950010,
+            950011,
+            950013,
+            950020,
+            950021,
+            950023,
+            950028,
+            950033,
+            950042,
+            950045,
+            950046,
+            950047,
+            950048,
+            950049,
+            950057,
+            950060
+           ],
+           "seeds_favouring_base": [
+            950000,
+            950005,
+            950008,
+            950016,
+            950017,
+            950034,
+            950036,
+            950041,
+            950050,
+            950058,
+            950059
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 33,
+           "variant_wins": 35,
+           "favours_variant": 15,
+           "favours_base": 13,
+           "discordance": {
+            "loss_to_win": 15,
+            "draw_to_win": 0,
+            "win_to_loss": 13,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.8505540192127228,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950002,
+            950007,
+            950010,
+            950013,
+            950018,
+            950019,
+            950021,
+            950022,
+            950030,
+            950032,
+            950043,
+            950053,
+            950054,
+            950055,
+            950057
+           ],
+           "seeds_favouring_base": [
+            950000,
+            950001,
+            950004,
+            950015,
+            950016,
+            950017,
+            950028,
+            950034,
+            950044,
+            950047,
+            950050,
+            950051,
+            950061
+           ],
+           "unresolved_reasons": {}
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "cohort": "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting",
+           "paired_seeds": 64,
+           "eligible_pairs": 64,
+           "unresolved_pairs": 0,
+           "base_wins": 34,
+           "variant_wins": 38,
+           "favours_variant": 16,
+           "favours_base": 12,
+           "discordance": {
+            "loss_to_win": 15,
+            "draw_to_win": 1,
+            "win_to_loss": 12,
+            "win_to_draw": 0
+           },
+           "sign_test_p": 0.5715881884098053,
+           "direction": null,
+           "seeds_favouring_variant": [
+            950002,
+            950003,
+            950007,
+            950010,
+            950011,
+            950013,
+            950018,
+            950019,
+            950021,
+            950022,
+            950030,
+            950032,
+            950043,
+            950053,
+            950054,
+            950057
+           ],
+           "seeds_favouring_base": [
+            950000,
+            950004,
+            950015,
+            950016,
+            950017,
+            950026,
+            950028,
+            950034,
+            950047,
+            950050,
+            950051,
+            950061
+           ],
+           "unresolved_reasons": {}
+          }
+         },
          "excluded_under_baseline_assumptions": {
           "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
           "pairs": 40,
@@ -54773,6 +57516,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 18,
             "loss/win": 20,
@@ -54860,6 +57604,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/win": 2,
             "loss/loss": 19,
@@ -54948,6 +57693,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "loss/loss": 16,
             "loss/win": 15,
@@ -55035,6 +57781,7 @@
            ],
            "seeds_tied": [],
            "excluded_pairs": 0,
+           "excluded_reasons": {},
            "outcome_pairs": {
             "draw/win": 1,
             "loss/loss": 14,
@@ -55042,6 +57789,68 @@
             "win/loss": 12,
             "win/win": 22
            }
+          }
+         },
+         "by_setting_timeout": {
+          "baseline": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+          },
+          "step_seconds=0.5 + order_mode=simultaneous_damage": {
+           "pairs": 0,
+           "variant_higher": 0,
+           "base_higher": 0,
+           "tied": 0,
+           "sign_test_p": null,
+           "direction": null,
+           "base_mean": null,
+           "variant_mean": null,
+           "mean_difference": null,
+           "seeds_variant_higher": [],
+           "seeds_base_higher": [],
+           "seeds_tied": [],
+           "note": "HP when a time limit ended at least one of the two fights; not used for any conclusion"
           }
          },
          "seeds": {
@@ -55128,8 +57937,9 @@
          "paired_seeds": 64,
          "identical_outcomes": false,
          "settings_significant": {},
+         "win_settings_significant": {},
          "category": "inconclusive",
-         "text": "inconclusive on these 64 seeds: wins 10 → 11 (24 of 64 pairs eligible; favour variant 6, favour base 5, p = 1); baseline margin -192.4 → 70.1, mean difference 262.5 on 64 pairs (variant higher 36, lower 28, tied 0, p = 0.3817)"
+         "text": "inconclusive on these 64 seeds: wins 10 → 11 (24 of 64 pairs resolved the same way for both builds under every checked setting; favour variant 6 (6 loss→win), favour base 5 (5 win→loss), p = 1; base→variant results); baseline margin -192.4 → 70.1, mean difference 262.5 on 64 pairs (variant higher 36, lower 28, tied 0, p = 0.3817)"
         },
         "rows": [
          {
@@ -58424,6 +61234,7 @@
         950063
        ]
       },
+      "setting_specific": [],
       "prefer": null,
       "basis": null,
       "robust_seats": [],

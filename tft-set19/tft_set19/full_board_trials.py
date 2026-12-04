@@ -46,7 +46,6 @@ from __future__ import annotations
 import argparse
 import copy
 import dataclasses
-import itertools
 import json
 import math
 from pathlib import Path
@@ -182,7 +181,16 @@ def describe_seeds(seeds: tuple[int, ...]) -> str:
 
 # --- gameplay records ------------------------------------------------------------------------------------------
 
-def _setting_label(changed: dict[str, Any]) -> str:
+def setting_id(changed: dict[str, Any]) -> str:
+    """A setting's identity: its exact engine field/value combination (``repr`` of each value, so 0.50001 and
+    0.50002 stay apart), or ``baseline`` for the profile's own values. Display rounding is only for labels."""
+    if not changed:
+        return BASELINE
+    return " + ".join(f"{V.ENGINE_FIELDS[p][0]}={v!r}" if isinstance(v, float) else f"{V.ENGINE_FIELDS[p][0]}={v}"
+                      for p, v in changed.items())
+
+
+def _short_label(changed: dict[str, Any]) -> str:
     if not changed:
         return BASELINE
     return " + ".join(f"{V.ENGINE_FIELDS[p][0]}={v:.4g}" if isinstance(v, float) else f"{V.ENGINE_FIELDS[p][0]}={v}"
@@ -190,17 +198,22 @@ def _setting_label(changed: dict[str, Any]) -> str:
 
 
 def settings_of(profile_name: str) -> list[dict[str, Any]]:
-    """The settings a profile's ``assumption_check`` replays, baseline first, in the engine's own order."""
+    """The settings a profile's ``assumption_check`` replays: the baseline run (always played, whether or not the
+    listed values include the profile's own) and every alternative the engine plays, enumerated by
+    ``four_unit_v2.assumption_settings`` and ordered baseline first, then by how many fields change. Each has an
+    exact ``id`` and a display ``label`` (four significant figures, or the id when rounding would merge two)."""
     rec, _u, _r, flex = V.fight_inputs(profile_name)
-    check = rec.get("assumption_check") or {}
-    paths = list(check)
-    current = {p: getattr(flex, V.ENGINE_FIELDS[p][0]) for p in paths}
-    out = []
-    for combo in itertools.product(*(check[p] for p in paths)):
-        changed = {p: v for p, v in zip(paths, combo) if v != current[p]}
-        out.append({"label": _setting_label(changed), "changed": changed})
-    out.sort(key=lambda s: (s["label"] != BASELINE, len(s["changed"])))
-    return out if paths else []
+    paths, _current, alternatives = V.assumption_settings(rec, flex)
+    if not paths:
+        return []
+    out = [{"id": BASELINE, "changed": {}}] + [{"id": setting_id(c), "changed": c} for c in alternatives]
+    out.sort(key=lambda s: (s["id"] != BASELINE, len(s["changed"])))
+    short = [_short_label(s["changed"]) for s in out]
+    for s, lab in zip(out, short):
+        s["label"] = lab if short.count(lab) == 1 else s["id"]
+    if len({s["id"] for s in out}) != len(out):
+        raise ValueError(f"{profile_name}: two checked settings share an identity")
+    return out
 
 
 @V.operation
@@ -219,7 +232,7 @@ def replay_settings(blue: dict[str, Any], red: dict[str, Any], *, seed: int, pro
         else:
             alt = dataclasses.replace(flex, **{V.ENGINE_FIELDS[p][0]: v for p, v in s["changed"].items()})
             r = V._play(bb, rb, units, rules, alt, seed=seed, trial=0, trace=False, quests=quests)
-        out[s["label"]] = {"result": _side(r, seat), "margin": margin(r, seat)}
+        out[s["id"]] = {"result": _side(r, seat), "margin": margin(r, seat)}
     return out
 
 
@@ -230,8 +243,10 @@ def _settings_verified(o: dict[str, Any], seat: str, settings: dict[str, dict[st
     profile_result = _side({"outcome": o["profile_outcome"] or o["outcome"]}, seat)
     if base is None or base["result"] != profile_result or base["margin"] != margin(o, seat):
         return False
-    variants = {_setting_label(v["changed"]): _side(v, seat) for v in (o.get("assumption_check") or {}).get("variants", ())}
-    return all(settings.get(k, {}).get("result") == v for k, v in variants.items()) and \
+    listed = (o.get("assumption_check") or {}).get("variants", ())
+    variants = {setting_id(v["changed"]): _side(v, seat) for v in listed}
+    return len(variants) == len(listed) and BASELINE not in variants and \
+        all(settings.get(k, {}).get("result") == v for k, v in variants.items()) and \
         set(variants) | {BASELINE} == set(settings)
 
 
@@ -296,10 +311,43 @@ def _eligible(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [r for r in rows if r["base"] in RESOLVED and r["variant"] in RESOLVED]
 
 
+# Discordant win-rate pairs named by the observed results, base result first: ``draw_to_win`` is a pair where the base
+# drew and the variant won. A draw counts as not a win for the statistic, but the narration keeps the starting result.
+DISCORDANT = {("loss", "win"): "loss_to_win", ("draw", "win"): "draw_to_win",
+              ("win", "loss"): "win_to_loss", ("win", "draw"): "win_to_draw"}
+COHORT_COMMON = ("common_resolved: both builds resolve under the profile record; under a checked profile that "
+                 "means the same result under every checked setting")
+COHORT_SETTING = "setting_resolved: both builds resolve (win, loss or draw) when replayed under this setting"
+
+
+def _discordance(pairs: list[tuple[str, str]]) -> dict[str, int]:
+    return {name: sum(p == k for p in pairs) for k, name in DISCORDANT.items()}
+
+
+def _win_group(pairs: list[tuple[int, str, str]], paired: int) -> dict[str, Any]:
+    """Sign test on (seed, base result, variant result) pairs that are all resolved."""
+    fav_v = [sd for sd, b, v in pairs if _won(v) and not _won(b)]
+    fav_b = [sd for sd, b, v in pairs if _won(b) and not _won(v)]
+    p = sign_test(len(fav_v), len(fav_b)) if pairs else None
+    return {"cohort": COHORT_SETTING, "paired_seeds": paired, "eligible_pairs": len(pairs),
+            "unresolved_pairs": paired - len(pairs),
+            "base_wins": sum(_won(b) for _s, b, _v in pairs), "variant_wins": sum(_won(v) for _s, _b, v in pairs),
+            "favours_variant": len(fav_v), "favours_base": len(fav_b),
+            "discordance": _discordance([(b, v) for _s, b, v in pairs]),
+            "sign_test_p": p,
+            "direction": None if p is None or p >= SIGNIFICANCE else
+            "variant" if len(fav_v) > len(fav_b) else "base",
+            "seeds_favouring_variant": fav_v, "seeds_favouring_base": fav_b}
+
+
 def compare_win_rate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Paired win-rate comparison on one (opponent, profile, seat) cell. A pair is eligible only when both arms
     resolve to win, loss or draw; every other pair is excluded with its reason and still counts once in
-    ``paired_seeds``. The exact sign test runs on the eligible discordant pairs (exactly one arm wins)."""
+    ``paired_seeds``. The exact sign test runs on the eligible discordant pairs (exactly one arm wins).
+
+    The headline uses the ``common_resolved`` cohort (the profile record; under a checked profile a pair is in it
+    only if both builds keep one result across every setting). ``by_setting`` (checked profiles) recomputes the
+    test per setting on every pair both builds resolve under that setting, so its denominators differ by setting."""
     _check_cell(rows)
     elig = _eligible(rows)
     eligible_seeds = {r["seed"] for r in elig}
@@ -316,8 +364,16 @@ def compare_win_rate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     def base_view(r, w):
         return r.get(w + "_profile_result", r[w])
     sens = [r for r in excluded if all(base_view(r, w) in RESOLVED for w in ARMS)]
+    by = None
+    if rows and all("base_settings" in r and "variant_settings" in r for r in rows):
+        by = {}
+        for sid in rows[0]["base_settings"]:
+            res = [(r["seed"], r["base_settings"][sid]["result"], r["variant_settings"][sid]["result"]) for r in rows]
+            by[sid] = _win_group([x for x in res if x[1] in RESOLVED and x[2] in RESOLVED], len(rows))
+            by[sid]["unresolved_reasons"] = _count(f"base {b}, variant {v}" for _s, b, v in res
+                                                   if not (b in RESOLVED and v in RESOLVED))
     return {
-        "metric": "win rate", "draw_rule": DRAW_RULE,
+        "metric": "win rate", "draw_rule": DRAW_RULE, "cohort": COHORT_COMMON,
         "paired_seeds": len(rows), "eligible_pairs": len(elig), "excluded_pairs": len(excluded),
         "excluded_reasons": dict(sorted(reasons.items())),
         "base_wins": sum(_won(r["base"]) for r in elig), "variant_wins": sum(_won(r["variant"]) for r in elig),
@@ -328,8 +384,9 @@ def compare_win_rate(rows: list[dict[str, Any]]) -> dict[str, Any]:
                                      for r in elig),
         "identical_eligible": sum(r["base"] == r["variant"] for r in elig),
         "favours_variant": len(fav_v), "favours_base": len(fav_b),
+        "discordance": _discordance([(r["base"], r["variant"]) for r in elig]),
         "sign_test_p": sign_test(len(fav_v), len(fav_b)) if elig else None,
-        "seeds_favouring_variant": fav_v, "seeds_favouring_base": fav_b,
+        "seeds_favouring_variant": fav_v, "seeds_favouring_base": fav_b, "by_setting": by,
         "excluded_under_baseline_assumptions": {
             "note": "not evidence: excluded pairs re-read with each disputed fight's baseline-assumption result",
             "pairs": len(sens),
@@ -366,9 +423,12 @@ def compare_margin(rows: list[dict[str, Any]]) -> dict[str, Any]:
     draw); ``timeout`` pairs hold HP measured when the time limit ended a fight; ``disputed`` pairs have an arm whose
     outcome the checked settings change (its margin is the baseline run). Pairs with a missing margin are excluded.
 
-    ``by_setting`` (checked profiles only): every pair compared under each setting the profile checks, both arms
-    under the same setting. ``seeds`` classifies each seed by its direction across all settings, and
-    ``robust_direction`` is set only when every setting gives a significant difference the same way."""
+    ``by_setting`` (checked profiles only): the pairs whose two builds both settle (win, loss or draw) under a
+    setting, compared under that setting. HP measured when a time limit ended either fight never enters it; it is
+    kept per setting in ``by_setting_timeout``, and refused replays are counted in ``excluded_pairs``. ``seeds``
+    classifies each seed by its direction across all settings (``incomplete`` when any setting has an unsettled
+    arm), and ``robust_direction`` is set only when every setting gives a significant settled-fight difference the
+    same way."""
     _check_cell(rows)
     reasons: dict[str, int] = {}
     for r in rows:
@@ -387,33 +447,48 @@ def compare_margin(rows: list[dict[str, Any]]) -> dict[str, Any]:
                                             and "baseline_assumption" not in bases(r))),
             "disputed": _margin_group(_pairs(rows, lambda r: present(r) and "baseline_assumption" in bases(r)))},
         "excluded_pairs": sum(reasons.values()), "excluded_reasons": dict(sorted(reasons.items())),
-        "by_setting": None, "seeds": None, "robust_direction": None,
+        "by_setting": None, "by_setting_timeout": None, "seeds": None, "robust_direction": None,
         "sensitivity": "unverified: this rules profile does not replay alternative settings"}
     if not rows or not all("base_settings" in r and "variant_settings" in r for r in rows):
         return out
     labels = list(rows[0]["base_settings"])
     by: dict[str, Any] = {}
+    by_to: dict[str, Any] = {}
+
+    def settled(r, lab):
+        return all(r[w + "_settings"][lab]["result"] in RESOLVED for w in ARMS)
+
+    def measured(r, lab):
+        return all(r[w + "_settings"][lab]["margin"] is not None for w in ARMS)
+
     for lab in labels:
-        ok = [r for r in rows if r["base_settings"][lab]["margin"] is not None
-              and r["variant_settings"][lab]["margin"] is not None]
+        ok = [r for r in rows if settled(r, lab) and measured(r, lab)]
+        to = [r for r in rows if measured(r, lab) and not settled(r, lab)
+              and "timeout" in {r[w + "_settings"][lab]["result"] for w in ARMS}]
         g = _margin_group([(r["seed"], r["base_settings"][lab]["margin"], r["variant_settings"][lab]["margin"])
                            for r in ok])
         g["excluded_pairs"] = len(rows) - len(ok)
+        g["excluded_reasons"] = _count(
+            f"{r['base_settings'][lab]['result']}/{r['variant_settings'][lab]['result']}" for r in rows if r not in ok)
         g["outcome_pairs"] = _count(f"{r['base_settings'][lab]['result']}/{r['variant_settings'][lab]['result']}"
                                     for r in ok)
         by[lab] = g
+        t = _margin_group([(r["seed"], r["base_settings"][lab]["margin"], r["variant_settings"][lab]["margin"])
+                           for r in to])
+        t["note"] = "HP when a time limit ended at least one of the two fights; not used for any conclusion"
+        by_to[lab] = t
     seeds = {"robust_variant": [], "robust_base": [], "reverses": [], "tied_in_some_setting": [], "incomplete": []}
     for r in rows:
         signs = set()
         for lab in labels:
             b, v = r["base_settings"][lab]["margin"], r["variant_settings"][lab]["margin"]
-            signs.add(None if b is None or v is None else (v > b) - (v < b))
+            signs.add(None if not (settled(r, lab) and measured(r, lab)) else (v > b) - (v < b))
         key = ("incomplete" if None in signs else "reverses" if {1, -1} <= signs else
                "tied_in_some_setting" if 0 in signs else "robust_variant" if signs == {1} else "robust_base")
         seeds[key].append(r["seed"])
     dirs = {g["direction"] for g in by.values()}
     verified = all(r.get("settings_verified") for r in rows)
-    out.update({"by_setting": by, "seeds": seeds, "settings_verified": verified,
+    out.update({"by_setting": by, "by_setting_timeout": by_to, "seeds": seeds, "settings_verified": verified,
                 "robust_direction": dirs.pop() if len(dirs) == 1 and None not in dirs and verified else None,
                 "sensitivity": "checked: both arms replayed under every listed setting and cross-checked against "
                                "the engine's assumption check" if verified else
@@ -429,12 +504,18 @@ def _count(items: Iterable[str]) -> dict[str, int]:
 
 
 def _outcome_classes(rows: list[dict[str, Any]], seeds: list[int], better: str, labels: list[str] | None) -> dict[str, int]:
-    """Classify the pairs behind a margin claim by both arms' results (under every setting when ``labels`` is given):
-    smaller_loss (both lose), larger_win (both win), loss_to_win (the preferred arm wins, the other does not),
-    win_to_loss (the reverse), varies_by_setting, other (draws, timeouts, disputed or refused results)."""
+    """Classify the pairs behind a margin claim by both arms' results (under every setting when ``labels`` is given),
+    named *other arm's result*_to_*preferred arm's result*: smaller_loss (both lose), larger_win (both win),
+    both_draw, loss_to_win, draw_to_win, loss_to_draw (the preferred arm does better), win_to_loss, win_to_draw,
+    draw_to_loss (the preferred arm does worse despite the higher margin), varies_by_setting, other (timeouts,
+    disputed or refused results)."""
     worse = "base" if better == "variant" else "variant"
-    want, out = set(seeds), {"smaller_loss": 0, "larger_win": 0, "loss_to_win": 0, "win_to_loss": 0,
-                             "varies_by_setting": 0, "other": 0}
+    names = {("loss", "loss"): "smaller_loss", ("win", "win"): "larger_win", ("draw", "draw"): "both_draw",
+             ("win", "loss"): "loss_to_win", ("win", "draw"): "draw_to_win", ("draw", "loss"): "loss_to_draw",
+             ("loss", "win"): "win_to_loss", ("draw", "win"): "win_to_draw", ("loss", "draw"): "draw_to_loss"}
+    want = set(seeds)
+    out = {k: 0 for k in ["smaller_loss", "larger_win", "both_draw", "loss_to_win", "draw_to_win", "loss_to_draw",
+                          "win_to_loss", "win_to_draw", "draw_to_loss", "varies_by_setting", "other"]}
     for r in rows:
         if r["seed"] not in want:
             continue
@@ -445,10 +526,7 @@ def _outcome_classes(rows: list[dict[str, Any]], seeds: list[int], better: str, 
         if len(pairs) > 1:
             out["varies_by_setting"] += 1
             continue
-        b, w = pairs.pop()
-        out[{("loss", "loss"): "smaller_loss", ("win", "win"): "larger_win", ("win", "loss"): "loss_to_win",
-             ("win", "draw"): "loss_to_win", ("loss", "win"): "win_to_loss",
-             ("draw", "win"): "win_to_loss"}.get((b, w), "other")] += 1
+        out[names.get(pairs.pop(), "other")] += 1
     return out
 
 
@@ -479,6 +557,9 @@ def cell_verdict(rows: list[dict[str, Any]], win: dict[str, Any], mar: dict[str,
     checked = mar["by_setting"] is not None
     if checked:
         v["settings_significant"] = {k: g["direction"] for k, g in mar["by_setting"].items() if g["direction"]}
+    if win.get("by_setting"):
+        # Per-setting win rates on that setting's own resolved pairs: reported, never a conclusion on their own.
+        v["win_settings_significant"] = {k: g["direction"] for k, g in win["by_setting"].items() if g["direction"]}
     if not rows:
         v["category"] = "no_pairs"
         return v
@@ -531,12 +612,30 @@ def _hp(x: float | None) -> str:
     return "n/a" if x is None else f"{x:.1f}"
 
 
+def _disc_text(win: dict[str, Any], side: str) -> str:
+    keys = ("loss_to_win", "draw_to_win") if side == "variant" else ("win_to_loss", "win_to_draw")
+    parts = [f"{win['discordance'][k]} {k.replace('_to_', '→')}" for k in keys if win["discordance"][k]]
+    return f" ({', '.join(parts)})" if parts else ""
+
+
 def _wr_text(win: dict[str, Any]) -> str:
     n = win["paired_seeds"]
     if not win["eligible_pairs"]:
         return f"no eligible pairs for the win rate (all {n} excluded)"
-    return (f"wins {win['base_wins']} → {win['variant_wins']} ({win['eligible_pairs']} of {n} pairs eligible; "
-            f"favour variant {win['favours_variant']}, favour base {win['favours_base']}, {_pe(win['sign_test_p'])})")
+    cohort = ("resolved the same way for both builds under every checked setting" if win.get("by_setting") is not None
+              else "resolved for both builds")
+    return (f"wins {win['base_wins']} → {win['variant_wins']} ({win['eligible_pairs']} of {n} pairs {cohort}; "
+            f"favour variant {win['favours_variant']}{_disc_text(win, 'variant')}, favour base "
+            f"{win['favours_base']}{_disc_text(win, 'base')}, {_pe(win['sign_test_p'])}; base→variant results)")
+
+
+def _timeout_text(mar: dict[str, Any], labels: dict[str, str]) -> str:
+    """Timed-out HP, reported apart and never used for a conclusion."""
+    groups = [("profile run", mar["baseline"]["timeout"])]
+    groups += [(labels.get(k, k), g) for k, g in (mar.get("by_setting_timeout") or {}).items()]
+    parts = [f"{lab} {g['pairs']} pairs (variant higher {g['variant_higher']}, lower {g['base_higher']}, tied "
+             f"{g['tied']})" for lab, g in groups if g["pairs"]]
+    return "; timed-out HP kept apart, not used: " + ", ".join(parts) if parts else ""
 
 
 def _mg_text(g: dict[str, Any], what: str) -> str:
@@ -547,8 +646,24 @@ def _mg_text(g: dict[str, Any], what: str) -> str:
             f"{g['base_higher']}, tied {g['tied']}, {_pe(g['sign_test_p'])})")
 
 
-def _cell_text(v: dict[str, Any], win: dict[str, Any], mar: dict[str, Any], names: dict[str, str]) -> str:
+def _cell_text(v: dict[str, Any], win: dict[str, Any], mar: dict[str, Any], names: dict[str, str],
+               labels: dict[str, str] | None = None) -> str:
+    text = _cell_core(v, win, mar, names, labels or {})
+    if v["category"] in ("no_pairs", "no_eligible_pairs"):
+        return text
+    wonly = v.get("win_settings_significant") or {}
+    if wonly and v["category"] != "win_rate":
+        text += "; win rate significant only under " + ", ".join(
+            f"{(labels or {}).get(k, k)} ({names[d]}: {win['by_setting'][k]['favours_variant']}/"
+            f"{win['by_setting'][k]['favours_base']} on {win['by_setting'][k]['eligible_pairs']} pairs resolved under "
+            f"that setting, {_pe(win['by_setting'][k]['sign_test_p'])})" for k, d in wonly.items())
+    return text + _timeout_text(mar, labels or {})
+
+
+def _cell_core(v: dict[str, Any], win: dict[str, Any], mar: dict[str, Any], names: dict[str, str],
+               labels: dict[str, str]) -> str:
     n, c = win["paired_seeds"], v["category"]
+    lab = lambda k: labels.get(k, k)  # noqa: E731
     checked = mar["by_setting"] is not None
     base_g = mar["by_setting"][BASELINE] if checked else mar["baseline"]["resolved"]
     mt = _mg_text(base_g, "baseline")
@@ -562,7 +677,7 @@ def _cell_text(v: dict[str, Any], win: dict[str, Any], mar: dict[str, Any], name
     same = (f"identical outcomes on all {v['eligible_pairs']} eligible pairs of {n}; " if v["identical_outcomes"] else "")
     if c == "margin":
         if checked:
-            per = "; ".join(f"{k}: {g['variant_higher']}/{g['base_higher']}/{g['tied']}, {_pe(g['sign_test_p'])}"
+            per = "; ".join(f"{lab(k)}: {g['variant_higher']}/{g['base_higher']}/{g['tied']}, {_pe(g['sign_test_p'])}"
                             for k, g in mar["by_setting"].items())
             basis = (f"significant the same way under every checked setting (variant higher/lower/tied: {per}); "
                      f"{len(v['supporting_seeds'])} seeds favour it in every setting, "
@@ -571,15 +686,15 @@ def _cell_text(v: dict[str, Any], win: dict[str, Any], mar: dict[str, Any], name
             basis = f"{mt}; sensitivity to movement and event order not checked under this profile"
         return f"{same}{v['kind']} with {names[v['direction']]} (margin only): {basis}; win rate not separated: {wr}"
     if c == "margin_not_robust":
-        bad = ", ".join(v["settings_not_significant"])
+        bad = ", ".join(map(lab, v["settings_not_significant"]))
         return (f"{same}baseline margin favours {names[v['baseline_direction']]} ({mt}), but not under {bad}; "
                 f"{len(v['reversing_seeds'])} seeds reverse between settings; no margin conclusion; win rate: {wr}")
     only = ""
     if v.get("settings_significant"):
         only = "; margin significant only under " + ", ".join(
-            f"{k} ({names[d2]} higher: {mar['by_setting'][k]['variant_higher']}/{mar['by_setting'][k]['base_higher']}, "
-            f"{_pe(mar['by_setting'][k]['sign_test_p'])})" for k, d2 in v["settings_significant"].items()) + \
-            ", so no margin conclusion"
+            f"{lab(k)} ({names[d2]} higher on settled pairs: {mar['by_setting'][k]['variant_higher']}/"
+            f"{mar['by_setting'][k]['base_higher']}, {_pe(mar['by_setting'][k]['sign_test_p'])})"
+            for k, d2 in v["settings_significant"].items()) + ", so no margin conclusion"
     if c == "identical_outcomes":
         return (f"identical outcomes on all {v['eligible_pairs']} eligible pairs of {n}; margins not separated at "
                 f"baseline: {mt}{only}")
@@ -596,7 +711,50 @@ def _label(v: dict[str, Any]) -> str:
     return side + what
 
 
-def scope(tr: dict[str, Any], opp: dict[str, Any], seeds: tuple[int, ...]) -> dict[str, Any]:
+def setting_specific(opp: dict[str, Any], names: dict[str, str], labels: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    """Significant results that hold under some checked settings only (settled-fight margins, or win rates on the
+    pairs resolved under that setting), one item per cell, metric and direction, with the baseline figures beside
+    them. Reported with the conclusion; never a recommendation."""
+    out = []
+    for p, res in opp["profiles"].items():
+        for seat, r in res.items():
+            v = r["verdict"]
+            for metric, key, groups, hi, lo, n in (
+                    ("margin", "settings_significant", r["margin"].get("by_setting"), "variant_higher",
+                     "base_higher", "pairs"),
+                    ("win rate", "win_settings_significant", r["win_rate"].get("by_setting"), "favours_variant",
+                     "favours_base", "eligible_pairs")):
+                sig = v.get(key) or {}
+                for d in sorted(set(sig.values())):
+                    def fig(g):
+                        return {"variant": g[hi], "base": g[lo], "pairs": g[n], "sign_test_p": g["sign_test_p"]}
+                    every = all(sig.get(sid) == d for sid in groups)
+                    if every and v["direction"] == d:
+                        continue        # the cell's own conclusion already states it
+                    out.append({"profile": p, "seat": seat, "metric": metric, "direction": d, "prefers": names[d],
+                                "settings": {sid: fig(groups[sid]) for sid, dd in sig.items() if dd == d},
+                                "not_significant": {sid: fig(groups[sid]) for sid in groups if sig.get(sid) != d}})
+    return out
+
+
+def _specific_text(items: list[dict[str, Any]], labels: dict[str, str] | None = None) -> str:
+    lb = labels or {}
+
+    def f(x):
+        return f"{x['variant']}/{x['base']} of {x['pairs']}, {_pe(x['sign_test_p'])}"
+    parts = []
+    for x in items:
+        unit = "settled pairs" if x["metric"] == "margin" else "pairs resolved under that setting"
+        under = " and ".join(f"{lb.get(k, k)} ({f(g)})" for k, g in x["settings"].items())
+        rest = ", ".join(f"{lb.get(k, k)} ({f(g)})" for k, g in x["not_significant"].items())
+        parts.append(f"`{x['profile']}` {x['seat']}: {x['metric']} favours '{x['prefers']}' (variant/base on {unit}) "
+                     f"under {under}; " + (f"not under {rest}" if rest else
+                                           "under every setting, but not in the common resolved cohort"))
+    return "; ".join(parts)
+
+
+def scope(tr: dict[str, Any], opp: dict[str, Any], seeds: tuple[int, ...],
+          labels: dict[str, str] | None = None) -> dict[str, Any]:
     """Combine the four cells (2 rules profiles × 2 seats) of one opponent. A recommendation needs the same direction
     from both seats under the frozen profile, and no checked-profile cell may point the other way. Each seat's frozen
     conclusion is then marked robust (the checked profile gives the same direction for that seat, across its
@@ -627,7 +785,8 @@ def scope(tr: dict[str, Any], opp: dict[str, Any], seeds: tuple[int, ...]) -> di
     where = (f"against '{opp['opponent']}' at the level-8, 20-unit-gold budget, from both seats, on seeds "
              f"{describe_seeds(seeds)}")
     dirs = {v["direction"] for v in frozen.values()}
-    out = {"cells": by_cell, "per_seat": per_seat, "applies_to": applies}
+    specific = setting_specific(opp, names, labels)
+    out = {"cells": by_cell, "per_seat": per_seat, "applies_to": applies, "setting_specific": specific}
     if len(dirs) == 1 and None not in dirs:
         d = dirs.pop()
         opposed = [f"`{p}` {s}" for p, s, v in cells if v["direction"] not in (None, d)]
@@ -647,7 +806,9 @@ def scope(tr: dict[str, Any], opp: dict[str, Any], seeds: tuple[int, ...]) -> di
         if cats <= {"no_pairs", "no_eligible_pairs"}:
             why = "no eligible pairs, so no outcome conclusion"
         elif cats == {"identical_outcomes"}:
-            why = "identical outcomes on every eligible pair, seat and profile; margins not separated"
+            why = ("identical outcomes on every eligible pair, seat and profile; no margin difference is "
+                   "significant at baseline or under every checked setting" if specific else
+                   "identical outcomes on every eligible pair, seat and profile; margins not separated")
         else:
             why = f"inconclusive on these {len(seeds)} seeds ({by_cell})"
     elif any(a["direction"] and b["direction"] and a["direction"] != b["direction"]
@@ -655,6 +816,8 @@ def scope(tr: dict[str, Any], opp: dict[str, Any], seeds: tuple[int, ...]) -> di
         why = f"cells point opposite ways ({by_cell})"
     else:
         why = f"supported in some cells only ({by_cell})"
+    if specific:
+        why += f". Setting-specific results, not enough for a recommendation: {_specific_text(specific, labels)}"
     return {**out, "prefer": None, "basis": None, "robust_seats": [], "text": f"no recommendation {where}: {why}"}
 
 
@@ -666,6 +829,7 @@ def run_trial(t: dict[str, Any], seeds: Iterable[int] = FB.SEEDS) -> dict[str, A
     out: dict[str, Any] = {"changed": t["changed"], "base": t["base"]["name"], "variant": t["variant"]["name"],
                            "opponent": t["opponent"]["name"], "seeds": list(seeds), "opponents": {}}
     names = {"base": t["base"]["name"], "variant": t["variant"]["name"]}
+    labels = {x["id"]: x["label"] for p in PROFILES for x in settings_of(p)}
     for opp_key, opp in (("cross", t["opponent"]), ("base_mirror", t["base"])):
         o_out: dict[str, Any] = {"opponent": opp["name"], "profiles": {}}
         for p in PROFILES:
@@ -683,10 +847,10 @@ def run_trial(t: dict[str, Any], seeds: Iterable[int] = FB.SEEDS) -> dict[str, A
                 tally = {w: {k: sum(x[w] == k for x in rows) for k in RESULTS} for w in ARMS}
                 win, mar = compare_win_rate(rows), compare_margin(rows)
                 verdict = cell_verdict(rows, win, mar)
-                verdict["text"] = _cell_text(verdict, win, mar, names)
+                verdict["text"] = _cell_text(verdict, win, mar, names, labels)
                 res[seat] = {"tally": tally, "win_rate": win, "margin": mar, "verdict": verdict, "rows": rows}
             o_out["profiles"][p] = res
-        o_out["scope"] = scope(out, o_out, seeds)
+        o_out["scope"] = scope(out, o_out, seeds, labels)
         out["opponents"][opp_key] = o_out
     return out
 
@@ -710,7 +874,7 @@ def belt_swap_checksum(profile_name: str = FB.PROFILE, seeds: Iterable[int] = FB
 def collect(seeds: Iterable[int] = FB.SEEDS) -> dict[str, Any]:
     requested = list(seeds)                      # a one-shot iterable is read exactly once
     chosen = select_seeds(requested)
-    return {"schema": "tft-full-board-trials/v3",
+    return {"schema": "tft-full-board-trials/v4",
             "layout": "rows hold gameplay records (results, margins, per-setting replays); win_rate, margin, verdict "
                       "and scope are analysis of those rows",
             "profiles": {p: V.profile(p)["sha256"] for p in PROFILES},
@@ -729,6 +893,8 @@ def _seed_list(seeds: list[int], base: int) -> str:
 def render(d: dict[str, Any]) -> str:
     seeds = tuple(d["seeds"])
     s0 = min(seeds)
+    labels = {x["id"]: x["label"] for ss in d["settings"].values() for x in ss}
+    lbl = lambda k: labels.get(k, k)  # noqa: E731
     L = ["# Controlled trials at the eight-unit budget", "",
          f"Development replays on seeds {describe_seeds(seeds)}, both seats, paired by seed, seat, opponent and rules "
          "profile. Each trial keeps the roster, stars, opponent and every other hex or item fixed and changes one "
@@ -739,14 +905,24 @@ def render(d: dict[str, Any]) -> str:
          "**How to read this.** `trials.json` keeps gameplay records (`rows`) apart from the analysis.",
          "- *Win rate*: a pair counts only when both builds resolve to win, loss or draw. Assumption-dependent, "
          "timeout and refused results are excluded with their reason, and each seed counts once among the paired "
-         f"seeds. For this metric, {d['draw_rule']}. Two-sided exact sign test on the eligible pairs where exactly "
-         "one build wins.",
+         f"seeds. For this metric, {d['draw_rule']}; the narration still names the observed results (base→variant: "
+         "loss→win, draw→win, win→loss, win→draw). Two-sided exact sign test on the eligible pairs where exactly "
+         "one build wins. The headline cohort is *common resolved*: under `flex-v2-board-checked` a pair enters it "
+         "only when both builds keep one resolved result under every checked setting. The audit table also tests "
+         "each setting on its own *setting-resolved* pairs (every pair both builds resolve under that setting), so "
+         "its denominators differ by setting; a result significant there only is reported, never recommended.",
          "- *Baseline margin*: the trial board's surviving HP minus the opponent's in the profile's own run; the mean "
          "difference is the mean of paired variant-minus-base differences. Under `flex-v2-board` its sensitivity to "
          "movement and event order is unverified.",
          "- *Margin by setting* (`flex-v2-board-checked`): both builds replayed under each setting the profile "
-         "checks, compared setting by setting. A margin conclusion needs a significant difference the same way in "
-         "every setting; a seed whose direction reverses between settings is counted as reversing, never as robust.",
+         "checks, compared setting by setting on the pairs where both builds settle (win, loss or draw) under that "
+         "setting. HP measured when a time limit ended either fight is listed apart and never supports a conclusion. "
+         "A margin conclusion needs a significant settled-fight difference the same way in every setting; a seed "
+         "whose direction reverses between settings is counted as reversing, never as robust, and a seed with an "
+         "unsettled fight under any setting is incomplete.",
+         f"- *Seeds*: offsets are from {s0} (`+17` is seed {s0 + 17}). The gameplay record of a seed is the row with "
+         "that `seed` under `trials.<trial>.opponents.<cross|base_mirror>.profiles.<profile>.<seat>.rows` in "
+         "`trials.json`; `<arm>_settings.<setting id>` holds its result and margin under each checked setting.",
          f"- *Conclusion per cell* (p < {d['significance']}): win-rate preference; else margin-only preference "
          "(*smaller loss* only when both builds lose on every supporting pair, *larger win* only when both win, "
          "loss-to-win flips counted apart); else a baseline-only margin difference that alternative settings do not "
@@ -782,15 +958,32 @@ def render(d: dict[str, Any]) -> str:
                     if m["by_setting"]:
                         groups = [("profile run: resolved pairs", b["resolved"]),
                                   ("profile run: disputed pairs (not evidence)", b["disputed"])]
-                        groups += [(f"setting {k}", g) for k, g in m["by_setting"].items()]
+                        groups += [(f"setting {lbl(k)}: settled pairs", g) for k, g in m["by_setting"].items()]
+                        groups += [(f"setting {lbl(k)}: timeout HP (not evidence)", g)
+                                   for k, g in m["by_setting_timeout"].items() if g["pairs"]]
                     else:
                         groups = [("profile run (sensitivity unverified)", b["resolved"])]
                     if b["timeout"]["pairs"]:
-                        groups.append(("profile run: timeout HP", b["timeout"]))
+                        groups.append(("profile run: timeout HP (not evidence)", b["timeout"]))
                     for lab, g in groups:
                         L.append(f"| `{p}` | {seat} | {lab} | {g['pairs']} | {_hp(g['base_mean'])} → "
                                  f"{_hp(g['variant_mean'])} | {_hp(g['mean_difference'])} | {g['variant_higher']} / "
                                  f"{g['base_higher']} / {g['tied']} | {_p(g['sign_test_p'])} |")
+            L += ["", "Win-rate audit by cohort (`flex-v2-board-checked`; base→variant discordances; seeds as "
+                  f"offsets from {s0}):", "",
+                  "| Seat | Cohort | Resolved / paired | Favour variant (loss→win, draw→win) | Favour base "
+                  "(win→loss, win→draw) | p | Seeds favouring variant | Seeds favouring base |",
+                  "|---|---|---|---|---|---:|---|---|"]
+            for seat, r in opp["profiles"][FB.CHECKED].items():
+                w = r["win_rate"]
+                cohorts = [("common resolved (headline)", w)]
+                cohorts += [(f"{lbl(k)} resolved", g) for k, g in (w["by_setting"] or {}).items()]
+                for name, g in cohorts:
+                    dc = g["discordance"]
+                    L.append(f"| {seat} | {name} | {g['eligible_pairs']} / {g['paired_seeds']} | "
+                             f"{g['favours_variant']} ({dc['loss_to_win']}, {dc['draw_to_win']}) | "
+                             f"{g['favours_base']} ({dc['win_to_loss']}, {dc['win_to_draw']}) | {_p(g['sign_test_p'])} | "
+                             f"{_seed_list(g['seeds_favouring_variant'], s0)} | {_seed_list(g['seeds_favouring_base'], s0)} |")
             L += ["", "Per seed across the checked settings (`flex-v2-board-checked`):", ""]
             for seat, r in opp["profiles"][FB.CHECKED].items():
                 sd = r["margin"]["seeds"]

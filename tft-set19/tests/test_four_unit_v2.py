@@ -1909,9 +1909,10 @@ def test_smaller_loss_and_larger_win_need_both_arms_results():
     rows = [_row(1, "loss", "win", -100.0, 200.0), _row(2, "win", "win", 100.0, 300.0),
             _row(3, "loss", "loss", -300.0, -100.0), _row(4, "draw", "win", 0.0, 50.0)]
     c = T._outcome_classes(rows, [1, 2, 3, 4], "variant", None)
-    assert c == {"smaller_loss": 1, "larger_win": 1, "loss_to_win": 2, "win_to_loss": 0, "varies_by_setting": 0,
+    assert c == {"smaller_loss": 1, "larger_win": 1, "both_draw": 0, "loss_to_win": 1, "draw_to_win": 1,
+                 "loss_to_draw": 0, "win_to_loss": 0, "win_to_draw": 0, "draw_to_loss": 0, "varies_by_setting": 0,
                  "other": 0}
-    assert T._kind(c).startswith("higher surviving-HP margin (1 smaller loss, 1 larger win, 2 loss to win")
+    assert T._kind(c) == "higher surviving-HP margin (1 smaller loss, 1 larger win, 1 loss to win, 1 draw to win)"
     assert T._kind(T._outcome_classes(rows, [3], "variant", None)) == "smaller loss"
     assert T._kind(T._outcome_classes(rows, [2], "variant", None)) == "larger win"
     assert T._kind(T._outcome_classes(rows, [], "variant", None)) == "higher surviving-HP margin (no pairs)"
@@ -2230,3 +2231,138 @@ def test_published_distinct_section_matches_a_fresh_run():
     assert set(pub["probes"]) == set(FB.DISTINCT_PROBES)
     md = (FB.OUT / "report.md").read_text(encoding="utf-8")
     assert "### Eight distinct champions: which gate each board reaches" in md and "ability.armor_floor" in md
+
+
+# --- Review of 9f3c1e0, section 1: setting identity, settled-fight margins, draw wording -------------------------
+
+def _patched_check(monkeypatch, check):
+    """Reload the profiles with ``flex-v2-board-checked``'s assumption_check replaced (restored by the caller)."""
+    real = V._lf
+
+    def lf(path):
+        raw = real(path)
+        if path.name != "set19_flex_v2.json":
+            return raw
+        doc = json.loads(raw)
+        doc["profiles"][FB.CHECKED]["set"]["assumption_check"] = check
+        return json.dumps(doc).encode()
+    monkeypatch.setattr(V, "_lf", lf)
+    V.reload()
+
+
+@pytest.mark.parametrize("check, ids", [
+    ({"rules.step_seconds.value": [0.5]}, ["baseline", "step_seconds=0.5"]),
+    ({"rules.step_seconds.value": [1 / 3, 0.50001, 0.50002],
+      "rules.order_mode.value": ["sequential", "simultaneous_damage"]},
+     ["baseline", "order_mode=simultaneous_damage", "step_seconds=0.50001", "step_seconds=0.50002",
+      "step_seconds=0.50001 + order_mode=simultaneous_damage", "step_seconds=0.50002 + order_mode=simultaneous_damage"]),
+])
+def test_trial_settings_are_the_engines_settings_by_exact_value(monkeypatch, check, ids):
+    """Review of 9f3c1e0, 1(d): a list without the profile's own value still plays the baseline (was
+    KeyError('baseline')), and 0.50001/0.50002 stay two settings (were merged into one '0.5' label, four of six
+    saved and marked verified). Real fights, both seats."""
+    from tft_set19 import full_board_trials as T
+    t = T.trials()["belts_front_anchor"]
+    try:
+        _patched_check(monkeypatch, check)
+        st = T.settings_of(FB.CHECKED)
+        assert [x["id"] for x in st] == ids
+        assert len({x["label"] for x in st}) == len(st)          # display labels never merge two settings
+        rec, _u, _r, flex = V.fight_inputs(FB.CHECKED)
+        # the same settings the engine plays (the trial lists them baseline first, then by how many fields change)
+        assert sorted(T.setting_id(c) for c in V.assumption_settings(rec, flex)[2]) == sorted(ids[1:])
+        for seat in ("blue", "red"):
+            a, b = (t["base"], t["opponent"]) if seat == "blue" else (t["opponent"], t["base"])
+            o = V.fight(a, b, seed=950000, profile_name=FB.CHECKED)
+            assert len(o["assumption_check"]["variants"]) == len(ids) - 1
+            got = T.replay_settings(a, b, seed=950000, profile_name=FB.CHECKED, seat=seat)
+            assert list(got) == ids
+            row = T.arm_row(o, seat, got)
+            assert row["settings_verified"] is True
+            # a replay that dropped a setting, or merged two, is not verified
+            short = {k: v for k, v in got.items() if k != ids[-1]}
+            assert T._settings_verified(o, seat, short) is False
+    finally:
+        monkeypatch.undo()
+        V.reload()
+
+
+def test_timed_out_hp_never_decides_a_settled_fight_margin():
+    """Review of 9f3c1e0, 1(c): one settled pair tied in HP plus six pairs that time out under every setting with the
+    variant ahead. The six timeouts are reported apart and give no margin preference (they gave 6-0, p = 0.03125,
+    under every setting)."""
+    from tft_set19 import full_board_trials as T
+    cell = ("opp", FB.CHECKED, "blue")
+    labs = ("baseline", "step_seconds=0.5")
+    rows = [_row(0, "loss", "loss", -300.0, -300.0, cell=cell,
+                 settings={k: (("loss", -300.0), ("loss", -300.0)) for k in labs})]
+    for i in range(1, 7):
+        rows.append(_row(i, "timeout", "timeout", -100.0, 200.0, cell=cell,
+                         settings={k: (("timeout", -100.0), ("timeout", 200.0)) for k in labs}))
+    w, m = T.compare_win_rate(rows), T.compare_margin(rows)
+    for k in labs:
+        assert (m["by_setting"][k]["pairs"], m["by_setting"][k]["tied"], m["by_setting"][k]["direction"]) == (1, 1, None)
+        assert m["by_setting"][k]["excluded_reasons"] == {"timeout/timeout": 6}
+        to = m["by_setting_timeout"][k]
+        assert (to["pairs"], to["variant_higher"], to["base_higher"]) == (6, 6, 0)
+    assert m["baseline"]["resolved"]["pairs"] == 1 and m["baseline"]["timeout"]["pairs"] == 6
+    assert m["robust_direction"] is None and m["seeds"]["incomplete"] == [1, 2, 3, 4, 5, 6]
+    v = T.cell_verdict(rows, w, m)
+    assert v["direction"] is None and v["settings_significant"] == {}
+    v["text"] = T._cell_text(v, w, m, {"base": "B", "variant": "X"})
+    assert "timed-out HP kept apart, not used: profile run 6 pairs (variant higher 6, lower 0, tied 0)" in v["text"]
+    assert "step_seconds=0.5 6 pairs" in v["text"]
+
+
+def test_win_rate_narration_names_draws_and_states_its_cohort():
+    """Review of 9f3c1e0, 1(b)/(c): a draw counts as not a win for the statistic, but a draw->win pair is narrated as
+    draw to win (it was called loss to win); the headline cohort and each setting's own cohort are both stated."""
+    from tft_set19 import full_board_trials as T
+    cell = ("opp", FB.CHECKED, "blue")
+    rows = [_row(0, "draw", "win", 0.0, 50.0, cell=cell, settings={"baseline": (("draw", 0.0), ("win", 50.0)),
+                                                                   "step_seconds=0.5": (("loss", -9.0), ("win", 9.0))}),
+            _row(1, "win", "loss", 40.0, -40.0, cell=cell, settings={"baseline": (("win", 40.0), ("loss", -40.0)),
+                                                                     "step_seconds=0.5": (("win", 1.0), ("draw", 0.0))}),
+            _row(2, "assumption_dependent", "loss", 5.0, -5.0, cell=cell,
+                 settings={"baseline": (("win", 5.0), ("loss", -5.0)), "step_seconds=0.5": (("loss", -5.0), ("win", 5.0))})]
+    w = T.compare_win_rate(rows)
+    assert w["cohort"].startswith("common_resolved") and w["eligible_pairs"] == 2
+    assert w["discordance"] == {"loss_to_win": 0, "draw_to_win": 1, "win_to_loss": 1, "win_to_draw": 0}
+    slow = w["by_setting"]["step_seconds=0.5"]
+    assert slow["cohort"].startswith("setting_resolved") and slow["eligible_pairs"] == 3
+    assert slow["discordance"] == {"loss_to_win": 2, "draw_to_win": 0, "win_to_loss": 0, "win_to_draw": 1}
+    assert w["by_setting"]["baseline"]["eligible_pairs"] == 3
+    text = T._wr_text(w)
+    assert "2 of 3 pairs resolved the same way for both builds under every checked setting" in text
+    assert "favour variant 1 (1 draw→win), favour base 1 (1 win→loss)" in text
+
+
+def test_red_front_anchor_mirror_cohorts_are_published_apart():
+    """Review of 9f3c1e0, 1(b): red front-anchor mirror under the checked profile is 6-0 (p = 0.03125) on the 51
+    common resolved pairs, and 9-2 (p = 0.06543) on all 64 pairs replayed under slow movement with simultaneous
+    damage; both cohorts and their seeds are in the JSON and the report's audit table."""
+    _pub, cell = _trial_cell("belts_front_anchor", "base_mirror", FB.CHECKED, "red")
+    w = cell["win_rate"]
+    assert (w["eligible_pairs"], w["favours_base"], w["favours_variant"], w["sign_test_p"]) == (51, 6, 0, 0.03125)
+    j = w["by_setting"]["step_seconds=0.5 + order_mode=simultaneous_damage"]
+    assert (j["eligible_pairs"], j["favours_base"], j["favours_variant"]) == (64, 9, 2)
+    assert j["sign_test_p"] == pytest.approx(0.06543, abs=5e-6) and j["direction"] is None
+    rows = {r["seed"]: r for r in cell["rows"]}
+    for sd in j["seeds_favouring_base"]:
+        r = rows[sd]["base_settings"]["step_seconds=0.5 + order_mode=simultaneous_damage"]["result"]
+        assert r == "win"
+    md = (FB.OUT / "trials.md").read_text(encoding="utf-8")
+    assert "| red | common resolved (headline) | 51 / 64 | 0 (0, 0) | 6 (6, 0) | 0.03125 |" in md
+    assert "| red | step_seconds=0.5 + order_mode=simultaneous_damage resolved | 64 / 64 | 2 (2, 0) | 9 (9, 0) | 0.06543 |" in md
+
+
+def test_blue_front_anchor_belts_result_is_reported_without_a_recommendation():
+    """Review of 9f3c1e0, 1(a): the conclusion names the blue setting-specific margin (41/23 at 0.5 s/hex,
+    p = 0.03277; 40/24 at baseline, p = 0.05994) instead of 'margins not separated', and still recommends nothing."""
+    pub = _trials_json()
+    sc = pub["trials"]["belts_front_anchor"]["opponents"]["cross"]["scope"]
+    assert sc["prefer"] is None and "margins not separated" not in sc["text"]
+    assert "blue: margin favours 'front_anchor, Belts on 1-star Karthus/Yunara'" in sc["text"]
+    assert "step_seconds=0.5 (41/23 of 64, p = 0.03277)" in sc["text"]
+    assert "baseline (40/24 of 64, p = 0.05994)" in sc["text"]
+    assert [(x["seat"], x["metric"]) for x in sc["setting_specific"]] == [("blue", "margin")]

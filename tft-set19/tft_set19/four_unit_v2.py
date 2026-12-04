@@ -742,6 +742,22 @@ def _play(bb: Board, rb: Board, units, rules, flex, *, seed: int, trial: int, tr
     return out
 
 
+def assumption_settings(rec: dict[str, Any], flex: V2Rules) -> tuple[list[str], dict[str, Any], list[dict[str, Any]]]:
+    """What an ``assumption_check`` replays: its paths, the profile's own values (the baseline run, always played,
+    whether or not a listed value equals it) and, in order, every combination of listed values that differs from
+    the baseline (``{path: value}`` for the changed paths only, each combination once). ``fight`` and the controlled
+    trials both use it, so a trial replays exactly the settings the engine checked."""
+    check = rec.get("assumption_check") or {}
+    paths = list(check)
+    current = {p: getattr(flex, ENGINE_FIELDS[p][0]) for p in paths}
+    alternatives = []
+    for combo in itertools.product(*(check[p] for p in paths)):
+        changed = {p: v for p, v in zip(paths, combo) if v != current[p]}
+        if changed and changed not in alternatives:
+            alternatives.append(changed)
+    return paths, current, alternatives
+
+
 @operation
 def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name: str = DEFAULT_PROFILE,
           trial: int = 0, trace: bool = False, trait_teams: tuple[str, ...] | None = None,
@@ -776,15 +792,10 @@ def fight(blue: dict[str, Any], red: dict[str, Any], *, seed: int, profile_name:
             out["trace"] = [{"t": 0.0, "kind": "unsupported", "stage": "roster", "errors": refusal["errors"]}]
     else:
         out.update(_play(bb, rb, units, rules, flex, trace=trace, **kw))
-    check = rec.get("assumption_check")
-    if check and out["outcome"] != "unsupported":
-        paths = list(check)
-        current = {p: getattr(flex, ENGINE_FIELDS[p][0]) for p in paths}
+    paths, current, alternatives = assumption_settings(rec, flex)
+    if paths and out["outcome"] != "unsupported":
         variants = []
-        for combo in itertools.product(*(check[p] for p in paths)):
-            changed = {p: v for p, v in zip(paths, combo) if v != current[p]}
-            if not changed:
-                continue
+        for changed in alternatives:
             alt = dataclasses.replace(flex, **{ENGINE_FIELDS[p][0]: v for p, v in changed.items()})
             r = _play(bb, rb, units, rules, alt, trace=False, **kw)
             variants.append({"changed": changed, "outcome": r["outcome"], "end_reason": r["end_reason"],
