@@ -110,10 +110,12 @@ class GnarV2(Ability):
 
     * ``passive.rock_crit`` (``gnar_rock_crit``): whether the rock can critically strike: ``never``, or
       ``attack_roll`` (the draw the attack would have used);
-    * ``passive.rock_attack_speed`` (``gnar_rock_attack_speed``): how the Attack Speed is applied: each rock adds
-      ``rock_as_ap`` x AP/100 of his base Attack Speed for the rest of combat, either to the interval that starts
-      with the rock (``stack_now``) or from the attack after next (``stack_after_next``, the next attack's timer
-      having been set at the old speed).
+    * ``passive.rock_attack_speed`` (``gnar_rock_attack_speed``): how the Attack Speed accumulates and when it is
+      used, one value ``<accumulation>_<timing>``. Accumulation: ``stack`` (each rock adds ``rock_as_ap`` x AP/100
+      of his base Attack Speed for the rest of combat) or ``single`` (the first rock adds it once; later rocks add
+      nothing, as a bonus that refreshes rather than stacks). Timing: ``now`` (the new speed sets the interval that
+      starts with the rock, i.e. the very next attack) or ``after_next`` (the next attack's timer is set at the old
+      speed; the new speed applies from the attack after it).
 
     Gnar never casts. His 0/3 mana bar is read as the display of this counter: a Specialist gains no mana per
     attack under the 19.1 rules, so any mana he does gain (an effect no source ties to the counter) is refused as
@@ -160,12 +162,14 @@ class GnarV2(Ability):
         fight.gain_mana(f, fight.rules.mana_per_attack.get(f.role or "", 0.0), "attack")
         fight.deal_damage(f, tgt, raw, "physical", "rock" if rock else "attack")
         before = f.attack_speed
+        accumulation, _sep, timing = fight.flex.gnar_rock_attack_speed.partition("_")
         if rock:
             f.state["rocks"] = f.state.get("rocks", 0) + 1
-            f.attack_speed += p["rock_as_ap"] * f.ap / 100.0 * f.template.stats["attack_speed"]
+            if accumulation == "stack" or f.state["rocks"] == 1:
+                f.attack_speed += p["rock_as_ap"] * f.ap / 100.0 * f.template.stats["attack_speed"]
             fight.log("ability_state", f, detail="rock grants Attack Speed", rocks=f.state["rocks"],
                       attack_speed=round(f.attack_speed, 6))
-        now = rock and fight.flex.gnar_rock_attack_speed == "stack_now"
+        now = rock and timing == "now"
         f.next_attack = fight.t + 1.0 / (f.attack_speed if (now or not rock) else before)
 
 

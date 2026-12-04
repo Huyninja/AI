@@ -319,7 +319,7 @@
    "rock_attack_speed": "refuse",
    "status": {
     "rock_crit": "missing: no source says whether the rock can critically strike",
-    "rock_attack_speed": "missing: no source says whether the rock's Attack Speed stacks or when it applies"
+    "rock_attack_speed": "missing: no source says whether the rock's Attack Speed stacks or is granted once, or whether the very next attack uses it"
    }
   }
  },
@@ -643,6 +643,65 @@
      "gnar.rock_attack_speed": [
       "stack_now",
       "stack_after_next"
+     ]
+    },
+    "rules.unit_identity.value": "board_state",
+    "unit_files": [
+     "combatdata/set19_units.json",
+     "combatdata/set19_units_experimental_v2.json",
+     "combatdata/set19_units_board_v3.json"
+    ],
+    "roster": [
+     "DA_Taric19",
+     "DA_19_Ahri",
+     "DA_Karthus19",
+     "DA_Neeko19",
+     "DA_Annie19",
+     "DA_Yunara19",
+     "DA_Xayah19",
+     "DA_Gnar19"
+    ],
+    "excluded": {
+     "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved",
+     "DA_Elise19": "Cocoon is recorded (wiki revision 4098926 and OP.GG agree on stats, traits and values) but its first step is undefined: 'gaining 280/330/400% AP Health' does not say maximum or current Health; then the webbing target ('the enemy that dealt the most damage this round') has no tie or zero-damage rule, 'the first enemy hit' has no path, and stun is not modelled",
+     "DA_Kennen19": "build card only: no mana values, and no source says where the flat damage reduction applies relative to Armor, Magic Resist, Durability and shields; the reduction acts on every hit from the start of combat"
+    },
+    "excluded_fields": {
+     "DA_Syndra19": "ability.bounce_target",
+     "DA_Elise19": "ability.spider_form_health",
+     "DA_Kennen19": "passive.damage_reduction_order"
+    },
+    "gnar.rock_crit": "never",
+    "gnar.rock_attack_speed": "stack_now"
+   }
+  },
+  "flex-v2-board-gnar-rules": {
+   "purpose": "experimental, not evidence: flex-v2-board-gnar-x with only Gnar's two unsourced rock mechanics replayed (movement and event order stay at the board baseline): the rock never crits or uses the attack's own crit draw, and its Attack Speed stacks per rock or is granted once, applied to the very next attack or from the attack after next (2 x 4 = 8 settings). Used only by tft_set19.gnar_rules to ask whether those rules change a coaching choice; its results are not coach labels, training data or an evidence-backed milestone",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "comparison_fixture": null,
+    "board_legality": {
+     "level": "required",
+     "levels": [
+      1,
+      10
+     ],
+     "max_units": "level",
+     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected. Three of a kind combine at once (game rule, as implemented in tft_set19/holdings.py).",
+     "combine": "three_of_a_kind"
+    },
+    "assumption_check": {
+     "gnar.rock_crit": [
+      "never",
+      "attack_roll"
+     ],
+     "gnar.rock_attack_speed": [
+      "stack_now",
+      "stack_after_next",
+      "single_now",
+      "single_after_next"
      ]
     },
     "rules.unit_identity.value": "board_state",

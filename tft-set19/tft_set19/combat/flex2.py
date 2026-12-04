@@ -109,7 +109,7 @@ class V2Rules(FlexRules):
     strict: bool = False
     identity: str = "input_order"               # "input_order" (v1) | "board_state"
     gnar_rock_crit: str = "refuse"              # "refuse" | "never" | "attack_roll"
-    gnar_rock_attack_speed: str = "refuse"      # "refuse" | "stack_now" | "stack_after_next"
+    gnar_rock_attack_speed: str = "refuse"      # "refuse" | "<stack|single>_<now|after_next>"
 
 
 def canonical_key(p) -> tuple:

@@ -989,7 +989,13 @@ def render_gnar(g: dict[str, Any]) -> list[str]:
                  f"{a['raw']} | {a['post']} | {a.get('attack_speed_after', '-')} |")
     L += ["", f"`{KENNEN_BOARD}` (Kennen in Elise's slot) is the alternative assessed: refused before combat "
           "(`DA_Kennen19 passive.damage_reduction_order`; his card shows no mana either), an earlier gate than Gnar's "
-          "first rock. No other champion checked has a record the evidence profiles can field."]
+          "first rock. No other champion checked has a record the evidence profiles can field: Shyvana's 19.1 build "
+          "card, like the wiki and OP.GG, shows no HP (`stats.hp`), and Zoe's card leaves the path of her redirected "
+          "ball undefined (`research/combat-19.1/eight_distinct_extract.json`, `checked_not_used`).", "",
+          "**Rock evidence and coaching sensitivity.** The sources searched for the rock's crit, stacking and timing "
+          "rules, and what each establishes, are in `research/combat-19.1/gnar_rock_evidence.json` (none states "
+          "them). `python -m tft_set19.gnar_rules` plays the eight plausible rule settings against two planning "
+          "choices on this roster (experimental; `examples/full_board/gnar_rules.md`)."]
     return L
 
 

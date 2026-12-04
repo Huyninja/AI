@@ -1,0 +1,99 @@
+{
+ "schema": "tft-set19-gnar-rock-evidence/v1",
+ "patch": "19.1 (build 19.1.0.6056524, the build card's build)",
+ "accessed": "2026-12-04",
+ "questions": {
+  "rock_crit": "Can the rock (Gnar's every-3rd attack) critically strike? Refusal: DA_Gnar19 passive.rock_crit",
+  "rock_attack_speed_accumulation": "Does each rock add another 9% x AP Attack Speed (stacking for the rest of combat), or is the bonus granted once? Refusal: DA_Gnar19 passive.rock_attack_speed",
+  "rock_attack_speed_timing": "Does the attack right after the rock already use the new Attack Speed, or only the attack after that? Refusal: DA_Gnar19 passive.rock_attack_speed"
+ },
+ "standard": "A source establishes a mechanic only if it states it for this build or shows it in build-matched game data or footage where ordinary attacks and rocks can be told apart (exact fields, or video timestamps with damage numbers). A handful of observed non-critical rocks cannot establish that the rock never crits (at a 25% crit chance, 5 non-crits in a row happen 24% of the time).",
+ "sources": [
+  {
+   "source": "tft.ninja unit page (build card)",
+   "url": "https://tft.ninja/sets/19/units/gnar",
+   "build_matched": true,
+   "accessed": "2026-12-03 (previous review; recorded in eight_distinct_extract.json build_card)",
+   "establishes": {
+    "rock_crit": "not stated (crit chance and hidden mechanics are listed among fields the card does not show)",
+    "rock_attack_speed_accumulation": "not stated: 'grants Gnar 9% AP Attack Speed'",
+    "rock_attack_speed_timing": "not stated"
+   }
+  },
+  {
+   "source": "League of Legends Wiki, TFT:Gnar (Set 19 section)",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Gnar",
+   "build_matched": "no build stated; page header 'Set 19: Prismatic Tour ACTIVE'",
+   "accessed": "2026-12-04, through a web-fetch agent (first 39,944 of 170,521 characters verbatim; the Set 19 section was in the verbatim part)",
+   "quote": "Every 3rd attack is replaced with a rock that deals 120 / 180 / 270 / 460% AD physical damage and grants Gnar (9% × 100% AP) Attack Speed.",
+   "establishes": {
+    "rock_crit": "not stated",
+    "rock_attack_speed_accumulation": "not stated",
+    "rock_attack_speed_timing": "not stated"
+   },
+   "note": "agrees with the recorded 120/180/270% and 9% x AP; the 460% fourth value is a 4-star value the engine does not field. No variable names or notes section for this set."
+  },
+  {
+   "source": "CommunityDragon game-data exports",
+   "url": "https://raw.communitydragon.org/json/latest/game/data/characters/",
+   "build_matched": false,
+   "accessed": "2026-12-04, directory listings downloaded directly",
+   "establishes": {
+    "rock_crit": "not available",
+    "rock_attack_speed_accumulation": "not available",
+    "rock_attack_speed_timing": "not available"
+   },
+   "note": "the newest export is 16.23 (dated 2026-11-18, before 19.1 went live); its character folders hold Set 18 Gnar (da_18_gnarsmall, da_18_gnarbig) and no Set 19 unit. The 'pbe' export is dated 2025-02-27. The full en_us.json summary exceeded the 10 MB fetch limit, and as a pre-19.1 export it would not be build-matched either. No build-matched spell or character data was reachable."
+  },
+  {
+   "source": "Mobalytics champion page",
+   "url": "https://mobalytics.gg/tft/champions/gnar",
+   "build_matched": "unknown",
+   "accessed": "2026-12-04: HTTP 403, body not retrieved",
+   "establishes": {"rock_crit": "not retrieved", "rock_attack_speed_accumulation": "not retrieved", "rock_attack_speed_timing": "not retrieved"}
+  },
+  {
+   "source": "LoLCHESS, Blitz, MetaTFT and TFTable Set 19 pages",
+   "url": ["https://lolchess.gg/champions/set19/gnar", "https://blitz.gg/tft/set19/champions/gnar", "https://www.metatft.com/new-set", "https://tftable.cc/s19"],
+   "build_matched": "unknown",
+   "accessed": "2026-12-04: hosts not reachable from this environment (DNS failure under the session's network policy)",
+   "establishes": {"rock_crit": "not retrieved", "rock_attack_speed_accumulation": "not retrieved", "rock_attack_speed_timing": "not retrieved"},
+   "note": "web-search snippets (not the pages) say MetaTFT and TFTable display the bonus as '1.09' / '109%'. That is consistent with 9% x 100 AP as a multiplier but says nothing about stacking, timing or crits; unverified and not used."
+  },
+  {
+   "source": "Official Teamfight Tactics patch notes",
+   "url": "https://patched.gg/games/teamfight-tactics/teamfight-tactics-patch-191",
+   "build_matched": "19.1 (third-party summary dated Dec 1, 2026)",
+   "accessed": "2026-12-04, search result only",
+   "establishes": {"rock_crit": "not stated", "rock_attack_speed_accumulation": "not stated", "rock_attack_speed_timing": "not stated"},
+   "note": "the 19.1 launch summary covers the set launch (94 champions, Unlockables); nothing on Gnar or on whether attack-replacing effects crit. Search results also surfaced a 16.1 fix for 'attacks from their ability' not interacting with Critical Strike Chance (Aphelios, Ekko, Tryndamere, Kindred): a different set and build, recorded as context only."
+  },
+  {
+   "source": "gameplay video",
+   "url": null,
+   "build_matched": false,
+   "accessed": "2026-12-04",
+   "establishes": {"rock_crit": "not inspected", "rock_attack_speed_accumulation": "not inspected", "rock_attack_speed_timing": "not inspected"},
+   "note": "this environment cannot play video, so no timestamp with ordinary attacks and rocks told apart could be captured"
+  }
+ ],
+ "conclusion": {
+  "rock_crit": "missing: no reachable build-matched source states or shows it",
+  "rock_attack_speed_accumulation": "missing",
+  "rock_attack_speed_timing": "missing",
+  "consequence": "the evidence profiles keep refusing at Gnar's first rock (passive.rock_crit, then passive.rock_attack_speed). The plausible rules are run as explicit experimental settings by flex-v2-board-gnar-rules (tft_set19/gnar_rules.py)."
+ },
+ "experimental_settings": {
+  "gnar.rock_crit": {
+   "never": "the rock never crits; its crit draw is still consumed and discarded",
+   "attack_roll": "the rock crits on the draw the attack would have used (25% under the rules), dealing rock damage x 1.4"
+  },
+  "gnar.rock_attack_speed": {
+   "stack_now": "each rock adds 9% x AP/100 of base Attack Speed for the rest of combat; the very next attack uses it",
+   "stack_after_next": "each rock adds it; the next attack's timer was set at the old speed, the attack after uses the new one",
+   "single_now": "only the first rock adds it (a bonus that refreshes, not stacks); the very next attack uses it",
+   "single_after_next": "only the first rock adds it; it applies from the attack after next"
+  },
+  "rng": "every attack, the rock included, consumes one draw from Gnar's own crit stream under every setting, so all units' n-th attacks see the same draw whichever setting runs"
+ }
+}

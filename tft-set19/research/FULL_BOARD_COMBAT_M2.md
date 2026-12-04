@@ -235,6 +235,45 @@ These are development replays under assumed movement, order and Annie/Yunara val
 - **Four-unit:** all 9,216 fights are identical in outcome, profile outcome, duration and end reason: the 8,704 legacy cases plus 512 `x-identity`. The 1,024 board-profile fights stay rejected.
 - **Published files:** no label, duration or sensitivity changed. Digests changed only because the engine sources, and with them the profile hashes, changed.
 
+## Gnar's rock rules vs coaching choices (experimental, not evidence)
+
+**Evidence search** (`research/combat-19.1/gnar_rock_evidence.json`). No reachable source states whether the rock can crit, whether its Attack Speed stacks, or whether the very next attack uses it.
+- The 19.1 build card and the wiki give only the text and values.
+- CommunityDragon's newest export is 16.23, before 19.1, and has no Set 19 units.
+- Mobalytics returned 403, and LoLCHESS, Blitz, MetaTFT and TFTable were unreachable from this environment.
+- The 19.1 notes say nothing about it, and no video could be inspected.
+
+The evidence profiles therefore still refuse at Gnar's first rock.
+
+**Rules played.** `flex-v2-board-gnar-rules` replays every fight under 8 settings: the rock never crits or uses the attack's own draw, × its Attack Speed stacks per rock or is granted once, × applied to the very next attack or from the attack after. Movement and order stay at the baseline. Every attack, the rock included, consumes one crit draw under every setting, so all units' n-th attacks see the same draw. Moving Gnar's hex changes only his own stream.
+
+**Choices on the same roster** (`eight_distinct_gnar`; both arms of a choice have identical accounting: 16 gold, eight 1-star units):
+- position: Gnar r1c5 (front) vs r4c4 (back);
+- Belts: Taric + Annie vs Gnar + Annie.
+
+Seeds 950000–950063, both seats, vs `eight_front_anchor` and `eight_back_carry`; `python -m tft_set19.gnar_rules`.
+
+| Choice | Opponent | Seat | Settled pairs per setting (of 64) | Significant settings | Prefers | Mean margin difference (variant − base) | Unresolved arm-seeds (all / some settings) |
+|---|---|---|---:|---:|---|---:|---:|
+| position | front anchor | blue | 34–36 | 0 / 8 | none | −39 to −3 | 35 / 2 |
+| position | front anchor | red | 36 | 0 / 8 | none | +43 to +56 | 35 / 0 |
+| position | back carry | blue | 34–37 | 0 / 8 | none | +171 to +304 | 29 / 5 |
+| position | back carry | red | 41–43 | 8 / 8 | back row (smaller loss), p 0.0015–0.044 | +302 to +463 | 20 / 9 |
+| Belts | front anchor | blue | 25 | 6 / 8 | Taric + Annie under 6 settings; p 0.064 under `stack_after_next` and `single_now` | −230 to −200 | 68 / 0 |
+| Belts | front anchor | red | 27 | 0 / 8 | none | −175 to −164 | 65 / 1 |
+| Belts | back carry | blue | 41–42 | 8 / 8 | Taric + Annie, p ≤ 0.00032 | −623 to −540 | 24 / 5 |
+| Belts | back carry | red | 42 | 0 / 8 | none | −433 to −335 | 25 / 0 |
+
+**Result.** No recommendation reverses, and no arm's winner changes, across the 8 rule settings.
+- 7 of 8 cells agree under every setting; the eighth (Belts vs front anchor, blue) is significant under 6 of 8 settings.
+- The sign of the mean margin difference never changes within a cell.
+- 2,226 of the 2,268 settled pairs are losses for both arms, so every preference is a smaller loss.
+- 13 pair-seeds reverse which arm did better between settings. The most informative is reproduced by `python -m tft_set19.gnar_rules seed --choice gnar_position --opponent eight_back_carry --seat red --seed 950000`.
+- All 2,500 refused arm-fights (of 8,192) are Xayah's `ability.armor_floor`; none are Gnar's.
+- 715 arm-seeds are verified against the engine's own assumption check. 309 have an engine baseline refused at Xayah, so their alternatives are replays only.
+
+These are development replays under stated assumptions. They are not coach labels, training data or an evidence-backed result.
+
 ## Next checkpoint
 
-Open: a legal level-8 board of eight distinct fieldable champions. Elise's four ability gaps are listed above. Closing the first one (maximum or current Health) still leaves the webbing target, its path and stun. A build-labelled 19.1 card or a second source that defines them would let `eight_distinct_xayah` advance to its trait blocker, Ionic Spark 3. Every new value carries an evidence status, and no ability is invented.
+Open: a legal level-8 board of eight distinct fieldable champions. Elise's four ability gaps are listed above. Closing the first one (maximum or current Health) still leaves the webbing target, its path and stun. A build-labelled 19.1 card or a second source that defines them would let `eight_distinct_xayah` advance to its trait blocker, Ionic Spark 3. Every new value carries an evidence status, and no ability is invented. The closest board, `eight_distinct_gnar`, is legal and fights until Gnar's first rock; its first blocker is `DA_Gnar19 passive.rock_crit`, then `passive.rock_attack_speed`, and Xayah's `ability.armor_floor` still refuses part of its fights after that. Shyvana (no HP on any source, including her 19.1 card), Zoe (ball path) and Kennen (damage-reduction order) are blocked earlier.

@@ -269,8 +269,8 @@
  },
  "checked_not_used": {
   "Gnar": "fielded from combatdata/set19_units_board_v3.json: the build card, wiki and OP.GG agree on every stat, traits and the passive's text and values; the profiles that cite evidence refuse at his first rock (passive.rock_crit), see the record's per-field statuses",
-  "Shyvana": "stats.hp missing: the wiki record reads '0, --TODO: update' and OP.GG's stats object has no hp; Ionic Spark would also reach tier 3",
-  "Zoe": "'the first enemy hit' by a ball fired backwards and redirected: no path is defined (the same gap as Elise's webbing); Beach Pop/Arcanist",
+  "Shyvana": "stats.hp missing in every source: the wiki record reads '0, --TODO: update', OP.GG's stats object has no hp, and the 19.1 build card (tft.ninja, build 19.1.0.6056524, read 2026-12-04) shows AD, Attack Speed, Armor and MR but no HP. Her kit also leaves unsourced the Dragon Form transformation (whether the max Health gain also heals), when the every-3rd-attack count starts, and what 'a 1 hex area' covers; Ionic Spark would reach tier 3",
+  "Zoe": "the 19.1 build card (read 2026-12-04) agrees with the wiki and OP.GG on stats, mana 15/90 and the ability text, but 'the first enemy hit' by a ball fired backwards and redirected towards the farthest enemy still has no defined path (the same gap as Elise's webbing); Beach Pop/Arcanist",
   "Kennen": "build card only (the wiki and OP.GG were not extracted): the card shows no mana; the order in which the flat reduction applies relative to Armor, Magic Resist, shields and Durability is not given, and neither is the first zap's time; the reduction acts on every hit from the start of combat, so the first blocker is reached before any fight can use him"
  },
  "build_card": {
@@ -372,6 +372,49 @@
     "mana_max": null,
     "ability_text": "Reduce all incoming damage by 13/16/21 AP. Every second, zap adjacent enemies, dealing 12/18/30 AP magic damage.",
     "note": "the card shows no mana values"
+   },
+   "DA_Shyvana19": {
+    "url": "https://tft.ninja/sets/19/units/shyvana",
+    "accessed": "2026-12-04",
+    "cost": 4,
+    "role": "Magic Tank",
+    "range": 1,
+    "traits": [
+     "Ionic Spark",
+     "Frontman"
+    ],
+    "hp": null,
+    "ad": 55,
+    "attack_speed": 0.65,
+    "armor": 60,
+    "mr": 60,
+    "mana": "40/100 (ability cost line)",
+    "ability_text": "Dragon Force. Passive: At 70%/70%/95% Health, transform into Dragon Form; while transformed gain 250/450/3000 max Health, 150%/150%/250% Attack Speed, and every 3rd attacks deals 100/150/3000 AP bonus magic damage in a 1 hex area. Active: Gain 350/400/1000 AP (+10% max Health) Shield for 4 seconds (paraphrased between quoted fragments; the fetch tool capped quotes at 125 characters)",
+    "not_shown": [
+     "hp",
+     "2/3-star HP and AD"
+    ]
+   },
+   "DA_Zoe19": {
+    "url": "https://tft.ninja/sets/19/units/zoe",
+    "accessed": "2026-12-04",
+    "cost": 1,
+    "role": "Magic Caster",
+    "range": 4,
+    "traits": [
+     "Beach Pop",
+     "Arcanist"
+    ],
+    "hp": 500,
+    "ad": 30,
+    "attack_speed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": "15/90 (ability cost line)",
+    "ability_text": "Paddle Ball. Fire a paddle ball backwards and redirect it towards the farthest enemy, dealing 470/705/1200 AP magic damage to the first enemy hit. If they die, the ball ricochets, dealing excess damage to the next enemy hit.",
+    "not_shown": [
+     "2/3-star HP and AD"
+    ]
    }
   }
  }

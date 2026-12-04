@@ -550,11 +550,14 @@
      "rock_attack_speed_stacking": {
       "status": "missing",
       "refusal": "passive.rock_attack_speed",
-      "missing": "whether each rock's Attack Speed stacks, for how long, and whether it applies to the interval that starts with the rock or from the next attack",
+      "missing": "whether each rock's Attack Speed stacks (for the rest of combat) or is granted once, and whether the very next attack uses it or only the attack after",
       "alternatives": [
        "stack_now",
-       "stack_after_next"
-      ]
+       "stack_after_next",
+       "single_now",
+       "single_after_next"
+      ],
+      "evidence_search": "research/combat-19.1/gnar_rock_evidence.json"
      },
      "rock_crit": {
       "status": "missing",
@@ -563,7 +566,8 @@
       "alternatives": [
        "never",
        "attack_roll"
-      ]
+      ],
+      "evidence_search": "research/combat-19.1/gnar_rock_evidence.json"
      },
      "mana_counter": {
       "status": "assumption",
