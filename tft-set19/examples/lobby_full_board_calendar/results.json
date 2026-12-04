@@ -33,6 +33,166 @@
   "stage": "5-1",
   "prefix": 3
  },
+ "refused": null,
+ "entry_economy": {
+  "4-5": {
+   "0": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "1": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "2": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "3": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "4": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "5": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "6": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ]
+  },
+  "4-6": {
+   "0": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "1": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "2": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "3": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "4": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "5": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "6": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ]
+  },
+  "4-7": {
+   "0": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "1": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "2": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "3": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "4": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ],
+   "6": [
+    "auto_xp",
+    "free_shop",
+    "interest",
+    "passive_income",
+    "streak_gold"
+   ]
+  }
+ },
+ "ranks": {
+  "0": null,
+  "1": null,
+  "2": null,
+  "3": null,
+  "4": null,
+  "5": 7,
+  "6": null,
+  "7": 8
+ },
+ "horizon_restore_identical": true,
  "stopped_at": {
   "stage": "5-1",
   "acting_seat": 0,

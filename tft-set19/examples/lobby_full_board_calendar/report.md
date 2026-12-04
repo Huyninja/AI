@@ -63,5 +63,11 @@ Coach's 5-1 observation: HP 26, gold 60, level 7, xp 16
   legal actions: bench 5, buy 5, buy_xp 1, field 1, hold 1, lock 1, move 115, refresh 1, sell 6
   keys: bench, bench_free, board, equipment, fielded_board, gold, hp, item_bench, legal_actions, level, owned_copies, phase, refresh_cost, shop, shop_locked, shop_slots, stage, streak, xp, xp_purchase_amount, xp_purchase_cost, xp_to_next
 
-Copy accounting: exact; formation errors: none; replay from the action log identical: True; restore at each of the 4 coach decisions (stage/actions applied before it) and replay the rest: 4-5/0 True, 4-6/1 True, 4-7/2 True, 5-1/3 True
+Round-start economy by the round it follows (kinds per live seat; none into a selection round):
+   after 4-5: 7 seats, auto_xp, free_shop, interest, passive_income, streak_gold
+   after 4-6: 7 seats, auto_xp, free_shop, interest, passive_income, streak_gold
+   after 4-7: 6 seats, auto_xp, free_shop, interest, passive_income, streak_gold
+Ranks at the stop (null = still in the game): 0: None, 1: None, 2: None, 3: None, 4: None, 5: 7, 6: None, 7: 8
+
+Copy accounting: exact; formation errors: none; replay from the action log identical: True; save -> restore at the stop identical: True; restore at each of the 4 coach decisions (stage/actions applied before it) and replay the rest: 4-5/0 True, 4-6/1 True, 4-7/2 True, 5-1/3 True
 ```

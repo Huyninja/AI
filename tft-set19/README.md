@@ -583,6 +583,29 @@ loose (one equipped Belt per seat), and seat 2's looted Belt is loose because se
 rotation. Seat 6's Belt, which started on a bench Ahri, is on the board with that Ahri. A fight with an unsupported
 unit (a fielded Gnar at 4-6) is refused by name and leaves the state from just before settlement.
 
+**Calendar slice to 5-5 (development).** [`lobbies/full_board_dev_4-5_to_5-5.json`](lobbies/full_board_dev_4-5_to_5-5.json)
+keeps the same seats and 4-7 outcomes and plays the first eight rounds of the shared calendar: 5-1, 5-2 and 5-3 PvP on
+the same holdings-backed boards, then the 5-4 selection round, stopping at the coach's first 5-5 planning turn. The 5-4
+picks are an explicitly labelled scenario (supported champions and the pilot Belt only), not a live Set 19 carousel. The
+pick order (lowest HP first, then seat number) and the rest of the selection rules are assumptions. Selection gives no
+income or shop on entry. The 5-5 planning round's income and shop come once.
+
+```bash
+python -m tft_set19.lobby_full_board calendar --fixture lobbies/full_board_dev_4-5_to_5-5.json --seed 970000
+python -m tft_set19.lobby_full_board calendar --fixture lobbies/full_board_dev_4-5_to_5-5.json --seed 19 \
+    --positioning lobbies/opponent_positioning_dev.json      # optional opponent positioning profile
+python -m pytest tests/test_lobby_full_board_5_5.py -q
+```
+
+In [the published runs](examples/lobby_full_board_5-5/report.md), seed 19's coach is eliminated at 5-3 (placement 3).
+That run stops at the start of 5-5 planning with no coach decision, and the two survivors pick at 5-4. Seed 970000 is
+the first development seed whose coach reaches its 5-5 decision. Its 5-4 picks run seats 2, 0, 4 and 1. The coach's
+picked Ahri combines into its fielded Ahri 2★, which keeps its hex. Seat 4's selection Belt is auto-equipped at its
+5-5 turn. Seat 1's Belt is still loose because seat 1 acts later in the 5-5 rotation. Ranks are real for eliminated
+seats and null for survivors. Every PvP fight matches the standalone resolver. Direct continuation, save and restore at
+5-1 and 5-5, and replay from the action log all agree. A Gnar fielded at 5-1 is refused by name, and the run keeps the
+4-5 to 4-7 results.
+
 **Opponent positioning behaviours (opt-in, training assumptions).** A full-board fixture or patch with
 `"opponent_positioning"` wraps each scripted seat's economic policy in a named positioning behaviour
 (`tft_set19/opponent_positioning.py`). The behaviours are `stay`, `carry_corner` (move the carry to a back-row corner)
