@@ -9,6 +9,23 @@ from pathlib import Path
 from typing import Any
 
 from .lobby import ROOT, Lobby, LobbyError, LobbySpec, load_lobby
+from .lobby_full_board import COMBAT_MODE, CombatRefused, FullBoardLobby, FullBoardSpec, load_full_board_lobby
+
+
+class ScoutingCombatRefused(LobbyError):
+    """The attempted decision reached unsupported combat. The prior coach decision is restored."""
+
+
+def decision_actions(view: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Candidate actions for a policy using only its current observation."""
+    if view is None:
+        return []
+    actions = list(view["legal_actions"])
+    scouting = view["scouting"]
+    if scouting["remaining_scouts"] != 0:
+        seen_now = {s["seat"] for s in scouting["last_seen"] if s["after_coach_actions"] == scouting["coach_actions_taken"]}
+        actions.extend({"type": "scout", "seat": seat} for seat in scouting["available_seats"] if seat not in seen_now)
+    return actions
 
 
 class ScoutingEnv:
@@ -18,7 +35,16 @@ class ScoutingEnv:
                  scouts_per_decision: int | None = None):
         if scouts_per_decision is not None and (type(scouts_per_decision) is not int or scouts_per_decision < 0):
             raise LobbyError("scouts_per_decision must be a nonnegative integer or None")
-        self.lobby = Lobby(spec, seed, overrides=overrides)
+        if not isinstance(spec, FullBoardSpec):
+            # Bare load_lobby also accepts full-board fixtures. Honour their declared resolver.
+            fixture = json.loads(spec.path.read_text(encoding="utf-8"))
+            mode = (spec.patch or {}).get("combat_mode", fixture.get("combat_mode"))
+            if mode == COMBAT_MODE:
+                spec = load_full_board_lobby(spec.path, spec.patch, expected_sha256=spec.sha256)
+            elif mode is not None:
+                raise LobbyError(f"unsupported scouting lobby combat mode {mode!r}")
+        lobby_type = FullBoardLobby if isinstance(spec, FullBoardSpec) else Lobby
+        self.lobby = lobby_type(spec, seed, overrides=overrides)
         self.coach = spec.coach_seat
         self.scouts_per_decision = scouts_per_decision
         self._scouts_used = 0
@@ -52,6 +78,10 @@ class ScoutingEnv:
         board, bench = [], []
         for unit in lb._units(seat):
             visible = {"champion": unit["champion"], "star": unit["star"], "item_count": unit["items"]}
+            if "hex" in unit:
+                visible["hex"] = list(unit["hex"])
+            if unit["items"] == 1 and lb.spec.item_profile:
+                visible["item"] = lb.spec.item_profile["component"]
             (board if unit["location"] == "board" else bench).append(visible)
         self._seen[seat] = {
             "seat": seat, "observed_stage": lb.stage, "after_coach_actions": self._actions_taken,
@@ -68,10 +98,17 @@ class ScoutingEnv:
             self._scout(action["seat"])
             self._scouts_used += 1
         else:
-            lb.step(action, self.coach)
+            try:
+                lb.step(action, self.coach)
+                lb.advance()
+            except CombatRefused as exc:
+                # A later scripted seat can end planning after the coach has already acted.
+                # Replay the accepted commands only on refusal, without copying the lobby each turn.
+                self.lobby = self.restore(self.save()).lobby
+                stage = exc.record["stage"]
+                raise ScoutingCombatRefused(f"unsupported combat at {stage}") from None
             self._actions_taken += 1
             self._scouts_used = 0
-            lb.advance()
         self._commands.append(copy.deepcopy(action))
         return self.observation()
 
