@@ -148,6 +148,174 @@ def test_selling_one_of_two_identical_fielded_copies_keeps_the_other_s_hex():
     check(lb)
 
 
+# ---- edge cases: selling the Belt holder, JSON integers ----------------------------------------------------------
+
+def _coach_alone(lb):
+    """Every other seat holds; the coach locks/unlocks on its turns until only seat 0 is left in the rotation."""
+    while lb.turn_order != [0]:
+        seat = lb.acting_seat()
+        if seat == 0:
+            lb.step({"type": "unlock"} if lb.sessions[0].locked else {"type": "lock"}, 0)
+        else:
+            lb.step({"type": "hold"}, seat)
+    return lb
+
+
+def _holder_index(lb, seat=0):
+    return next(k for k, u in enumerate(lb.snapshot(seat)["board"]) if u["items"])
+
+
+def _sell_holder(lb):
+    k = _holder_index(lb)
+    held = lb.snapshot(0)["board"][k]
+    gold, pool = lb.sessions[0].gold, lb.copies(held["champion"])["pool"]
+    n_actions, n_ledger = len(lb.actions), len(lb.ledger)
+    lb.step({"type": "sell", "location": "board", "index": k}, 0)
+    new_ledger = lb.ledger[n_ledger:]
+    sells = [e for e in new_ledger if e["kind"] == "sell"]
+    assert len(sells) == 1 and sells[0]["champion"] == held["champion"] and sells[0]["star"] == held["star"]
+    assert lb.sessions[0].gold == gold + sells[0]["gold_delta"] > gold
+    assert lb.copies(held["champion"])["pool"] == pool + 3 ** (held["star"] - 1)
+    assert [e["kind"] for e in new_ledger].count("unequip") == 1
+    check(lb)
+    return held, lb.actions[n_actions:], new_ledger
+
+
+def test_selling_the_belt_holder_when_the_coach_is_alone_in_the_rotation_reequips_once():
+    """Reproduction: seat 0 alone in the rotation sells its fielded Belt holder (Taric 2*) by its snapshot index. The
+    sale applies once, the Belt returns and is auto-equipped once to the fielded Tank left (Annie), and every hex but
+    Taric's stays."""
+    lb = _coach_alone(F.FullBoardLobby(spec(), 19))
+    before = {(e["champion"], e["row"], e["col"]) for e in lb.formations[0]}
+    bench = lb.snapshot(0)["bench"]
+    held, acts, ledger = _sell_holder(lb)
+    assert held == {"champion": "DA_Taric19", "star": 2, "location": "board", "items": 1, "hex": [1, 4]}
+    assert [a["type"] for a in acts] == ["sell", "equip"] and acts[1]["auto"] and acts[1]["champion"] == "DA_Annie19"
+    assert [e["kind"] for e in ledger] == ["sell", "unequip", "equip"]
+    assert lb.items[0] == [] and lb.equipment(0)["holder"] == {"champion": "DA_Annie19", "star": 1,
+                                                               "location": "board"}
+    assert {(e["champion"], e["row"], e["col"]) for e in lb.formations[0]} == before - {("DA_Taric19", 1, 4)}
+    assert next(e for e in lb.formations[0] if e["champion"] == "DA_Annie19")["items"] == 1
+    assert lb.snapshot(0)["bench"] == bench and lb.acting_seat() == 0
+    assert L.H.copies_of(lb.sessions[0].units, lb.index["DA_Taric19"]) == 0
+    # the round still settles from here, and the save restores mid-phase to the same game
+    saved = json.loads(json.dumps(lb.save()))
+    back = F.FullBoardLobby.restore(saved)
+    assert L.norm_result(back) == L.norm_result(lb) and back.observation(0) == lb.observation(0)
+    lb.step({"type": "hold"}, 0)
+    back.step({"type": "hold"}, 0)
+    assert L.norm_result(back) == L.norm_result(lb) and lb.rounds_log[0]["settlement"]["stage"] == "4-5"
+    check(lb)
+
+
+def test_selling_the_belt_holder_with_no_fielded_tank_left_keeps_the_belt_loose():
+    lb = _coach_alone(F.FullBoardLobby(spec(), 19))
+    annie = next(k for k, u in enumerate(lb.snapshot(0)["board"]) if u["champion"] == "DA_Annie19")
+    lb.step({"type": "bench", "index": annie}, 0)
+    held, acts, ledger = _sell_holder(lb)
+    assert held["champion"] == "DA_Taric19" and [a["type"] for a in acts] == ["sell"]
+    assert lb.items[0] == [BELT] and lb.equipment(0)["holder"] is None
+    eq = [a for a in lb.legal_actions(0) if a["type"] == "equip"]
+    assert eq and {a["champion"] for a in eq} <= set(lb.fieldable)  # the Belt can still be placed by hand
+    assert {"champion": "DA_Annie19", "star": 1, "location": "bench", "items": 0} in lb.snapshot(0)["bench"]
+
+
+def test_selling_one_of_two_same_champion_holders_on_different_hexes():
+    holdings = [{"champion": "DA_Taric19", "star": 1, "count": 1, "location": "board", "items": 1, "row": 1, "col": 4},
+                {"champion": "DA_Taric19", "star": 1, "count": 1, "location": "board", "row": 1, "col": 2},
+                {"champion": "DA_19_Ahri", "star": 1, "count": 1, "location": "board", "row": 4, "col": 4},
+                {"champion": "DA_Karthus19", "star": 1, "count": 1, "location": "board", "row": 4, "col": 3}]
+    lb = _coach_alone(F.FullBoardLobby(spec({"seats": {"0": {"holdings": holdings}}}), 19))
+    held, acts, _ = _sell_holder(lb)
+    assert held["hex"] == [1, 4]
+    # the other Taric keeps its own hex and receives the returned Belt (the only fielded Tank)
+    assert [(e["champion"], e["row"], e["col"], e["items"]) for e in lb.formations[0]
+            if e["champion"] == "DA_Taric19"] == [("DA_Taric19", 1, 2, 1)]
+    assert [a["type"] for a in acts] == ["sell", "equip"]
+    assert lb.equipment(0)["holder"] == {"champion": "DA_Taric19", "star": 1, "location": "board"}
+
+
+def test_saving_before_the_sale_and_selling_after_restore_gives_the_same_game():
+    lb = _coach_alone(F.FullBoardLobby(spec(), 19))
+    back = F.FullBoardLobby.restore(json.loads(json.dumps(lb.save())))
+    _sell_holder(lb)
+    _sell_holder(back)
+    assert L.norm_result(back) == L.norm_result(lb)
+
+
+def _fixture_with(tmp_path, mutate):
+    doc = json.loads(F.FIXTURE.read_text(encoding="utf-8"))
+    mutate(doc)
+    p = F.FIXTURE.parent / f"_tmp_{tmp_path.name}.json"  # beside the fixture: its relative paths stay valid
+    p.write_text(json.dumps(doc), encoding="utf-8")
+    return p
+
+
+@pytest.mark.parametrize("field, value", [("row", True), ("col", True), ("row", 1.0), ("star", True),
+                                          ("count", 1.0), ("items", True)])
+def test_fixture_numbers_must_be_json_integers(tmp_path, field, value):
+    p = _fixture_with(tmp_path, lambda d: d["seats"][0]["holdings"][0].__setitem__(field, value))
+    try:
+        with pytest.raises(L.LobbyError, match="JSON integers"):
+            F.load_full_board_lobby(p)
+    finally:
+        p.unlink()
+
+
+@pytest.mark.parametrize("action", [
+    {"type": "move", "index": 1, "hex": [True, 4]},
+    {"type": "move", "index": 1, "hex": [2.0, 4]},
+    {"type": "move", "index": True, "hex": [2, 4]},
+    {"type": "move", "index": 1.0, "hex": [2, 4]},
+    {"type": "move", "index": 1, "hex": [2, 4, 1]},
+    {"type": "move", "index": 1, "hex": "2,4"},
+    {"type": "field", "index": False, "hex": [4, 2]},
+    {"type": "bench", "index": True},
+    {"type": "sell", "location": "board", "index": True},
+    {"type": "sell", "location": "board", "index": 1, "star": 2.0},
+    {"type": "buy", "slot": False},
+    {"type": "equip", "location": "board", "index": 1.5},
+    {"type": True},
+    ["move", 1, [2, 4]],
+])
+def test_malformed_public_actions_are_refused_and_change_nothing(action):
+    lb = F.FullBoardLobby(spec(), 19)
+    seat = coach_turn(lb)
+    if action == {"type": "equip", "location": "board", "index": 1.5}:  # give the coach a loose Belt to equip
+        lb = F.FullBoardLobby(spec({"seats": {"0": {"holdings": [
+            {**u, "items": 0} if u.get("items") else u for u in json.loads(F.FIXTURE.read_text(
+                encoding="utf-8"))["seats"][0]["holdings"]], "items": [BELT]}}}), 19)
+        seat = coach_turn(lb)
+    before = json.dumps(lb.save(), sort_keys=True)
+    with pytest.raises(L.LobbyError, match="malformed action"):
+        lb.step(action, seat)
+    assert json.dumps(lb.save(), sort_keys=True) == before
+
+
+def test_integer_equal_actions_still_work_and_log_plain_integers():
+    lb = F.FullBoardLobby(spec(), 19)
+    seat = coach_turn(lb)
+    lb.step({"type": "move", "index": 1, "hex": [2, 4]}, seat)
+    a = lb.actions[-1]
+    assert a["hex"] == [2, 4] and all(type(x) is int for x in a["hex"]) and type(a["index"]) is int
+
+
+@pytest.mark.parametrize("bad", [
+    lambda f: f["0"][0].__setitem__("row", True),
+    lambda f: f["0"][0].__setitem__("col", 4.0),
+    lambda f: f["0"][0].__setitem__("star", True),
+    lambda f: f["0"][0].pop("items"),
+    lambda f: f.pop("7"),
+])
+def test_full_board_save_restoration_checks_formation_types(bad):
+    lb = F.FullBoardLobby(spec(), 19)
+    coach_turn(lb)
+    saved = json.loads(json.dumps(lb.save()))
+    bad(saved[F.SAVE_KEY]["formations"])
+    with pytest.raises(L.LobbyError):
+        F.FullBoardLobby.restore(saved)
+
+
 # ---- settlement, cross-check, orientation -----------------------------------------------------------------------
 
 @pytest.fixture(scope="module")

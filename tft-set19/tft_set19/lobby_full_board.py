@@ -57,6 +57,29 @@ FRONT_FIRST = [(r, c) for r in (1, 2, 3, 4) for c in _CENTRE]
 BACK_FIRST = [(r, c) for r in (4, 3, 2, 1) for c in _CENTRE]
 
 
+def _is_int(v: Any) -> bool:
+    """A JSON integer: ``bool`` (``true`` == 1) and floats (``1.0``) are not indices, stars or coordinates."""
+    return type(v) is int
+
+
+def _is_hex(v: Any) -> bool:
+    return type(v) is list and len(v) == 2 and all(_is_int(x) for x in v)
+
+
+INT_KEYS = ("index", "slot", "star")
+HEX_KEYS = ("hex", "from")
+
+
+def action_type_errors(action: Any) -> list[str]:
+    """Why a public action is not well-formed JSON for this lobby (empty when it is)."""
+    if not isinstance(action, dict) or not isinstance(action.get("type"), str):
+        return [f"an action is an object with a string \"type\", got {action!r}"]
+    errs = [f"{k} must be a JSON integer, got {action[k]!r}" for k in INT_KEYS if k in action and not _is_int(action[k])]
+    errs += [f"{k} must be [row, col] JSON integers, got {action[k]!r}" for k in HEX_KEYS
+             if k in action and action[k] is not None and not _is_hex(action[k])]
+    return errs
+
+
 class CombatRefused(L.LobbyError):
     """The round cannot be settled; ``record`` names every pairing's reason. Nothing was changed."""
 
@@ -101,6 +124,11 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
     profile = doc.get("combat_profile", FB.PROFILE)
     if profile not in V.profile_names() or V.profile(profile).get("board_legality") is None:
         raise L.LobbyError(f"{p.name}: combat_profile {profile!r} is not a full-board profile")
+    for s in doc["seats"]:
+        for k, h in enumerate(s.get("holdings") or []):
+            bad = [f"{f}={h[f]!r}" for f in ("star", "count", "items", "row", "col") if f in h and not _is_int(h[f])]
+            if bad:
+                raise L.LobbyError(f"seat {s.get('seat')} holdings[{k}]: {', '.join(bad)} must be JSON integers")
     base = L.load_lobby(p, patch, expected_sha256=expected_sha256)
     formations: dict[int, list[dict[str, Any]]] = {}
     for s in doc["seats"]:
@@ -113,7 +141,7 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
             if int(h.get("count", 1)) != 1:
                 raise L.LobbyError(f"seat {i} holdings[{k}]: give each fielded unit its own entry and hex")
             r, c = h.get("row"), h.get("col")
-            if not (isinstance(r, int) and isinstance(c, int) and 1 <= r <= ROWS and 1 <= c <= COLS):
+            if not (_is_int(r) and _is_int(c) and 1 <= r <= ROWS and 1 <= c <= COLS):
                 raise L.LobbyError(f"seat {i} holdings[{k}]: a fielded unit needs row 1-{ROWS} and col 1-{COLS} "
                                    f"(its own side, row 1 = front), got row {r!r}, col {c!r}")
             if (r, c) in seen:
@@ -147,6 +175,7 @@ class FullBoardLobby(L.Lobby):
         self.fieldable = tuple(rec["roster"])
         self.roles = {c: units[c].role_category for c in self.fieldable}
         self._planned: dict[str, Any] | None = None
+        self._defer_equip = False
         super().__init__(spec, seed, **kw)
         for i in range(8):
             self._reconcile(i)
@@ -161,6 +190,11 @@ class FullBoardLobby(L.Lobby):
 
     def formation_errors(self, seat: int) -> list[str]:
         """Empty when the formation and the seat's board holdings are the same multiset, on distinct legal hexes."""
+        typed = [e for e in self.formations[seat] if not (
+            isinstance(e, dict) and set(e) == {"champion", "star", "items", "row", "col"}
+            and isinstance(e["champion"], str) and all(_is_int(e[k]) for k in ("star", "items", "row", "col")))]
+        if typed:
+            return [f"formation entries need champion (string) and JSON-integer star, items, row, col: {typed}"]
         a = sorted(_key(u) for u in self.formations[seat])
         b = sorted(_key(u) for u in self._board_units(seat)) if self.alive[seat] else []
         errs = [] if a == b else [f"formation {a} != board holdings {b}"]
@@ -280,9 +314,19 @@ class FullBoardLobby(L.Lobby):
                 for loc in ("board", "bench") for k, u in enumerate(snap[loc])
                 if u["champion"] in self.fieldable and not u["items"]]
 
+    def _match(self, seat: int, action: dict[str, Any]) -> dict[str, Any]:
+        """``Lobby._match`` after a type check: Python's ``True == 1`` and ``1.0 == 1`` must not select an action."""
+        errs = action_type_errors(action)
+        if errs:
+            raise L.LobbyError(f"seat {seat}: malformed action {action!r} at {self.stage}: " + "; ".join(errs))
+        return super()._match(seat, action)
+
     def _maybe_auto_equip(self) -> None:
+        """As in ``lobby.py`` with Tank as the frontline role. Deferred while a board sale is half-applied (the
+        holdings have lost the unit but the formation still has its hex): the sale reconciles the formation and then
+        runs it once, so a component returned by a sold holder is equipped at most once."""
         prof = self.spec.item_profile
-        if not prof or prof.get("auto_equip") != "fielded_frontline" or self.phase != "planning":
+        if self._defer_equip or not prof or prof.get("auto_equip") != "fielded_frontline" or self.phase != "planning":
             return
         seat = self.acting_seat()
         if seat is None:
@@ -293,7 +337,8 @@ class FullBoardLobby(L.Lobby):
                 return
 
     def _equip(self, seat: int, action: dict[str, Any], *, auto: bool = False) -> None:
-        e = self._entry(seat, action["index"]) if action.get("location") == "board" else None
+        a = self._match(seat, action)  # before any lookup: a malformed index changes nothing
+        e = self._entry(seat, a["index"]) if a["location"] == "board" else None
         super()._equip(seat, action, auto=auto)
         if e is not None:
             e["items"] = 1
@@ -303,6 +348,9 @@ class FullBoardLobby(L.Lobby):
         seat = self.acting_seat() if seat is None else seat
         if self.phase != "planning" or seat != self.acting_seat():
             raise L.LobbyError(f"seat {seat} cannot act now (acting: {self.acting_seat()}, phase {self.phase})")
+        errs = action_type_errors(action)
+        if errs:
+            raise L.LobbyError(f"seat {seat}: malformed action {action!r} at {self.stage}: " + "; ".join(errs))
         t = action.get("type")
         if t in ("field", "bench", "move"):
             return self._step_board(seat, action)
@@ -315,13 +363,17 @@ class FullBoardLobby(L.Lobby):
         drop = None
         if t == "sell" and action.get("location") == "board":
             drop = self._entry(seat, self._match(seat, action)["index"])
+        self._defer_equip = drop is not None
         try:
             super().step(action, seat)
         finally:
             self._planned = None
-        if drop is not None:
-            self.formations[seat].remove(drop)
+            self._defer_equip = False
+        if drop is not None:  # exactly the sold unit's hex (by identity: identical copies keep their own hexes)
+            self.formations[seat] = [e for e in self.formations[seat] if e is not drop]
         self._reconcile(seat)
+        if drop is not None:
+            self._maybe_auto_equip()
 
     def _step_board(self, seat: int, action: dict[str, Any]) -> None:
         a = self._match(seat, action)
@@ -483,7 +535,11 @@ class FullBoardLobby(L.Lobby):
         lb.items = intkeys(saved.get("items") or {str(i): [] for i in range(8)})
         for k in ("round", "phase", "shop_draws", "actions", "ledger", "rounds_log", "turn_order", "turn_idx"):
             setattr(lb, k, saved[k])
-        lb.formations = intkeys(saved[SAVE_KEY]["formations"])
+        fm = saved[SAVE_KEY].get("formations")
+        if not isinstance(fm, dict) or sorted(fm) != [str(i) for i in range(8)] or not all(
+                isinstance(v, list) for v in fm.values()):
+            raise L.LobbyError("full-board save: formations must list every seat 0-7")
+        lb.formations = intkeys(fm)
         errs = lb.conservation_errors() + [f"seat {i}: {e}" for i in range(8) for e in lb.formation_errors(i)]
         if errs:
             raise L.LobbyError("restored lobby breaks copy accounting: " + "; ".join(errs))
