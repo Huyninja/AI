@@ -66,6 +66,8 @@ def test_outcome_after_unsupported_combat_only_censors_surviving_seats():
     spec = full.load_full_board_lobby(full.FIXTURE, patch)
     result = run_arena(spec, 19, dict.fromkeys(range(8), hold), record=True)
     assert result["stop"] == "unsupported"
+    assert result["refusal"]["stage"] == "4-5"
+    assert "DA_Lux19" in json.dumps(result["refusal"]["fights"])
     assert all(s["placement"] is None for s in result["seats"])
     assert sum(s["accepted_decisions"] for s in result["seats"]) == 7
     assert sum(not step["accepted"] for steps in result["trajectories"].values() for step in steps) == 1
