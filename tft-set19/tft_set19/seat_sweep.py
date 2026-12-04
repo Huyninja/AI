@@ -16,6 +16,7 @@ from . import LOADED, four_unit_v2
 from .kda_three import MODES
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .matchup_net import _write as write_json_atomic
+from .opening_cases import with_opening
 from .seat_comparison import POLICIES, _seed_rows, aggregate
 from .selection_draft import with_file
 
@@ -40,11 +41,12 @@ def digest(obj) -> str:
 
 def inputs(spec: FullBoardSpec, baseline: str, candidate: str, stop_before: str | None) -> dict:
     modules = ("seat_sweep", "seat_comparison", "arena", "scouting", "lobby_full_board", "full_board",
-               "opponent_positioning", "kda_three", "selection_draft")
+               "opponent_policies", "opponent_positioning", "kda_three", "selection_draft", "opening_cases",
+               "lobby", "episode", "engine", "scenario", "ruleset", "holdings", "quests")
     # Hash the compiled seat configurations, calendar, scenario outcomes and parsed rules. Exclude the checkout path.
     state = {f.name: getattr(spec, f.name) for f in dataclasses.fields(spec) if f.name != "path"}
     sources = {n: LOADED["tft_set19/" + n + ".py"] for n in modules}
-    return {"schema": "tft-set19-seat-sweep/1", "fixture_sha256": spec.sha256, "spec_sha256": digest(state),
+    return {"schema": "tft-set19-seat-sweep/2", "fixture_sha256": spec.sha256, "spec_sha256": digest(state),
             "profile_sha256": four_unit_v2.profile(spec.combat_profile)["sha256"], "sources": sources,
             "python": platform.python_version(), "baseline": baseline, "candidate": candidate, "stop_before": stop_before}
 
@@ -62,6 +64,23 @@ def _load(path: Path, key: str, seed: int):
         return rows
     except (FileNotFoundError, UnicodeError, ValueError, KeyError, TypeError):
         return None
+
+
+def verified_rows(cache: Path, manifest: dict):
+    """Read the requested shards, checking against the independent digest embedded in the manifest."""
+    key = manifest["key"]
+    shards = manifest["shards"]
+    if digest(manifest["inputs"]) != key or digest(shards) != manifest["sha256"]:
+        raise ValueError("sweep manifest fingerprint differs")
+    seeds = [s["seed"] for s in shards]
+    if any(type(s) is not int for s in seeds) or len(seeds) != len(set(seeds)):
+        raise ValueError("sweep manifest requires distinct integer seeds")
+    for shard in shards:
+        seed = shard["seed"]
+        rows = _load(cache / key / f"{seed}.json", key, seed)
+        if rows is None or digest(rows) != shard["sha256"]:
+            raise ValueError(f"sweep shard for seed {seed} differs from the manifest")
+        yield from rows
 
 
 def _compute(job):
@@ -121,9 +140,11 @@ def main(argv=None):
     ap.add_argument("--stop-before")
     ap.add_argument("--experimental-kda-three", choices=MODES)
     ap.add_argument("--selection-draft", type=Path)
+    ap.add_argument("--opening-case", type=int)
     args = ap.parse_args(argv)
     patch = {"experimental_kda_three": args.experimental_kda_three} if args.experimental_kda_three else None
     patch = with_file(patch, args.selection_draft)
+    patch = with_opening(args.fixture, args.opening_case, patch)
     spec = load_full_board_lobby(args.fixture, patch)
     manifest, stats = sweep(spec, range(args.first_seed, args.first_seed + args.seeds), args.baseline, args.candidate,
                             args.cache, stop_before=args.stop_before, workers=args.workers)

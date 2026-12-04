@@ -11,6 +11,7 @@ from typing import Any, Callable
 
 from .lobby import LobbySpec, load_lobby
 from .lobby_full_board import load_full_board_lobby
+from .opening_cases import with_opening
 from .scouting import ScoutingCombatRefused, ScoutingEnv, decision_actions
 from .selection_draft import DRAFT_CONTROLS, draft_control, with_file
 
@@ -71,6 +72,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scouts-per-decision", type=int, default=1)
     ap.add_argument("--stop-before", help="stop at the first coach choice in this planning stage")
     ap.add_argument("--selection-draft", type=Path)
+    ap.add_argument("--opening-case", type=int)
     ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS), default="hold",
                     help="deterministic controls for testing the training interface")
     ap.add_argument("--record", type=Path, help="write player observations and accepted or refused choices as JSON")
@@ -85,8 +87,8 @@ def main(argv: list[str] | None = None) -> int:
                     return i
         return next(i for i, a in enumerate(actions) if a["type"] == "hold")
 
-    spec = (load_full_board_lobby(args.fixture, with_file(None, args.selection_draft))
-            if args.selection_draft else load_lobby(args.fixture))
+    patch = with_opening(args.fixture, args.opening_case, with_file(None, args.selection_draft))
+    spec = load_full_board_lobby(args.fixture, patch) if patch else load_lobby(args.fixture)
     result = run_episode(spec, args.seed, choose, scouts_per_decision=args.scouts_per_decision,
                          stop_before=args.stop_before, record=args.record is not None)
     if args.record:

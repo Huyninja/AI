@@ -109,7 +109,18 @@ At the selection round, each surviving policy sees the remaining public offers a
 
 All eight seats can use the same interface through `arena`. The example policies `pick-first` and `pick-belt` hold during planning. At selection they take the first legal offer or prefer the legal offer with a component, respectively. Existing economic scripts take the first legal offer. Fixtures with preset picks retain their original behavior.
 
-### Choosing a formation directly
+### Comparing policies across starting boards and economies
+
+The opening benchmark can also rotate eight starting boards and eight economic situations independently. Each physical seat plays every board with every economy once across 64 layouts. Holdings, hexes, equipment, bench space and any fixed opening shop move together. HP, level, XP, gold and streak move as a second group. Script identities, the coach seat, the scenario's future rewards and the calendar stay assigned to their original seats. Fresh opening shops still draw against the shared pool at the assigned level.
+
+```bash
+python -m tft_set19.arena lobbies/full_board_dev_4-5_through_stage6.json --opening-case 12 --controlled 0 --seed 988000
+python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --first-seed 988000 --seeds 8 --workers 4 --cache opening-cache --output opening-results.json
+```
+
+The second command plays 8,192 episodes across the 64 layouts using eight shared gameplay seeds, with both scripts playing all eight seats. The output groups the same paired results three ways, by physical seat, starting board and starting economy. The manifest records the compiled state and shard digests for each layout. Rerunning the command reads intact shards from the cache. The design measures a controlled rearrangement of one development fixture.
+
+### Moving and swapping fielded units
 
 Set `formation_actions` to `all_hexes` on a full-board fixture or pass the option below. A bench unit can take any empty hex while below the level cap or exchange with an occupied hex. At the cap, fielding requires an exchange. Two distinct fielded units can swap places directly, including when the bench is full. The item follows its holder. Each change costs zero gold and takes one simulated planning turn. These are training action and turn-order choices.
 

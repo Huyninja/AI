@@ -13,6 +13,7 @@ from .arena import Policy, run_arena
 from .kda_three import MODES as KDA_MODES
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .opponent_policies import SEATS, make_policy
+from .opening_cases import with_opening
 from .selection_draft import DRAFT_CONTROLS, draft_control, scripted_pick, with_file
 
 
@@ -135,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--experimental-kda-three", choices=KDA_MODES)
     ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     ap.add_argument("--selection-draft", type=Path)
+    ap.add_argument("--opening-case", type=int)
     ap.add_argument("--json", type=Path)
     args = ap.parse_args(argv)
     patch = {}
@@ -143,6 +145,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.formation_actions:
         patch["formation_actions"] = args.formation_actions
     patch = with_file(patch, args.selection_draft)
+    patch = with_opening(args.fixture, args.opening_case, patch)
     result = compare_seats(load_full_board_lobby(args.fixture, patch), range(args.first_seed, args.first_seed + args.seeds),
                            args.baseline, args.candidate, stop_before=args.stop_before, workers=args.workers)
     if args.json:
