@@ -91,6 +91,12 @@ This fixture continues from the same 4-5 state through a maximum of 6-7. The sev
 
 When comparing two policies, an unresolved fight between other players preserves any focal placement already earned. The summary reports bounds both for the comparable pairs and across all requested pairs, including the possible ranks of surviving players at a refusal. The K/DA three-star trait experiment can be enabled with `--experimental-kda-three agreement` in `seat_comparison`. [Trait evidence and replay commands](research/KDA_THREE_19_1.md).
 
+For a longer paired evaluation, save one verified shard for each seed. Repeating the command resumes from the completed shards. The manifest records the compiled lobby state, combat profile, policy code and simulator versions, as well as the result for each starting seat.
+
+```bash
+python -m tft_set19.seat_sweep lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --first-seed 984000 --seeds 512 --workers 4 --cache sweep-cache --output sweep.json
+```
+
 ## Quick start
 
 ```bash
