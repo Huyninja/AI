@@ -113,7 +113,8 @@ The full-board calendar, arena, rollouts and policy comparisons accept `--player
 In this mode a lost PvP fight costs the stage's existing base damage plus one HP per surviving enemy champion.
 At stage 4, for example, two surviving 2★ enemies cost 9 HP. The original development fixtures charge 11 HP
 in that case. The mode is recorded as a historical carry-forward. Riot described this calculation in 16.1.
-Direct Set 19 footage with visible HP and identified survivors is still needed to validate its use on this patch.
+Two Set 19 losses match the predicted totals, 9 HP with two surviving enemies and 8 HP with one. Their star
+levels remain unknown. [Launch footage observations](research/rounds-19.1/survivor-damage-observations.json).
 [Riot's player-damage rules](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-1/).
 
 ### Choosing from shared offers at 5-4

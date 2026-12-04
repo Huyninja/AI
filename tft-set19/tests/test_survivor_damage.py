@@ -1,4 +1,5 @@
 import json
+from itertools import product
 
 import pytest
 
@@ -39,3 +40,22 @@ def test_replay_restores_damage_mode_and_legacy_keeps_its_format():
             assert result["player_damage_source"] == balance.PLAYER_DAMAGE_SOURCE
     with pytest.raises(full.L.LobbyError, match="player_damage"):
         full.load_full_board_lobby(full.CALENDAR_FIXTURE, {"player_damage": "bad"})
+
+
+def test_launch_footage_totals_match_for_every_possible_assignment_of_unobserved_stars():
+    evidence = full.ROOT / "research" / "rounds-19.1"
+    footage = json.loads((evidence / "survivor-damage-observations.json").read_text(encoding="utf-8"))
+    economy = json.loads((evidence / "launch-round-transitions.json").read_text(encoding="utf-8"))
+    same_match = next(source for source in economy["sources"] if source["replay"] == footage["vod"])
+    earlier = {r["round"]: r for r in same_match["round_results"]}
+    for r in footage["rounds"]:
+        start, intermediate, end = (r[k]["hp"] for k in ("precombat", "intermediate", "settled"))
+        n = r["enemy_survivors"]
+        assert r["survivor_stars"] is None
+        assert earlier[r["stage"]]["hp_loss"] == start - end
+        assert (start - intermediate, intermediate - end) == (n, 7)
+        for stars in product((1, 2, 3), repeat=n):
+            game = lobby(True)
+            game.round = next(i for i, entry in enumerate(game.spec.calendar) if entry.stage == r["stage"])
+            game.hp[0] = start
+            assert game._apply_result(0, "loss", list(stars), {})["hp_after"] == end

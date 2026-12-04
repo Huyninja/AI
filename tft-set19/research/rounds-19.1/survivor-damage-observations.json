@@ -1,0 +1,34 @@
+{
+  "schema": "tft-set19-observed-survivor-damage/1",
+  "vod": "https://chzzk.naver.com/video/16468609",
+  "published": "2026-12-02",
+  "context": "Korean Set 19 launch broadcast. The game build number is absent from the HUD.",
+  "sample": "Two consecutive development rounds from the same match as launch-round-transitions.json.",
+  "method": "Count red champion health bars still on the battlefield after the last allied champion disappears. Follow the focal player's HUD through the damage animation and check the settled reading at the round boundary. Bench units and Little Legends are outside the count. Times are elapsed VOD seconds.",
+  "limits": "The surviving champions' star levels were not independently established. Both observations test the predicted total and its change with survivor count. They cannot distinguish the flat and star-weighted formulas if every survivor was one star.",
+  "rounds": [
+    {
+      "stage": "4-5",
+      "video": "https://chzzk.naver.com/video/16468609?t=00:33:58",
+      "precombat": {"second": 1989, "hp": 88},
+      "survivor_frames": [2040, 2041, 2042, 2043, 2045],
+      "enemy_survivors": 2,
+      "survivor_stars": null,
+      "positions": "One on the lower left of the field, one on the upper right.",
+      "intermediate": {"second": 2041, "hp": 86},
+      "settled": {"second": 2051, "hp": 79}
+    },
+    {
+      "stage": "4-6",
+      "video": "https://chzzk.naver.com/video/16468609?t=00:35:07",
+      "precombat": {"second": 2052, "hp": 79},
+      "survivor_frames": [2108, 2109, 2110, 2111, 2113],
+      "enemy_survivors": 1,
+      "survivor_stars": null,
+      "positions": "One on the left of the field after the last opposing unit on the right disappears.",
+      "intermediate": {"second": 2109, "hp": 78},
+      "settled": {"second": 2110, "hp": 71},
+      "boundary_second": 2117
+    }
+  ]
+}
