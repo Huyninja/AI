@@ -50,22 +50,39 @@ BUDGET = {"level": 8, "unit_gold_ceiling": 20, "stars": {"1": 6, "2": 2, "3": 0}
                   "seven_corner_stack (13 gold, level 7) matchup is not budget-matched and stays a replay benchmark."}
 
 
-# What a champion's combat record must carry before it can be fielded, and the source that would supply it. Elise's
-# and Xayah's records (combatdata/set19_units_board_v3.json) were built this way from the pinned wiki revision and an
-# OP.GG fetch (research/combat-19.1/eight_distinct_extract.json); Elise's ability still has undefined fields.
+# What a champion's combat record must carry before it can be fielded, field by field as the loader
+# (``combat.data.load_units``) and the engine read it, with the source that supplies it. ``read_as`` names the
+# record key; ``engine`` says what reads it. Elise's, Xayah's and Gnar's records (combatdata/set19_units_board_v3.json)
+# follow it, from the build-labelled cards (tft.ninja, "Source: Game files (patch 19.1, build 19.1.0.6056524)"),
+# the pinned wiki revision and an OP.GG fetch (research/combat-19.1/eight_distinct_extract.json). Several of these
+# sites may render the same underlying game data, so two of them agreeing is not two independent observations; the
+# records name each source's lineage. Crit chance and crit damage are global rules (combatdata/set19_rules.json),
+# not unit fields, and 2/3-star HP and AD come from the global star multipliers there.
 RECORD_REQUIREMENTS = [
-    {"field": "stats.hp, stats.ad (1-star; 2/3-star by the star multipliers)",
-     "source": "a patch-19.1 build-labelled unit card (as research/combat-19.1/launch-build.md establishes for build "
-               "19.1.0.6056524) or a pinned wiki revision with a Set 19 record"},
-    {"field": "stats.attack_speed, stats.armor, stats.mr, stats.range",
-     "source": "the same; OP.GG's embedded Set 19 record carries these but no attack damage"},
-    {"field": "stats.mana_start, stats.mana_max", "source": "the same build-labelled card or OP.GG initialMana/mana"},
-    {"field": "role", "source": "the build-labelled card (role category sets targeting tie-breaks and damage mana)"},
-    {"field": "traits (complete list)", "source": "Riot's Set 19 overview, the build card, or the wiki and OP.GG "
-                                                  "records agreeing"},
-    {"field": "ability: name, effect text, every numeric parameter per star, targeting, timing",
-     "source": "the build card's ability text and values, checked against a second source (wiki or OP.GG) as for "
-               "the six fieldable champions; an unresolved behaviour is recorded as missing, never invented"},
+    {"field": "name, cost", "read_as": ["name", "cost"], "engine": "labels; unit gold for the board budget",
+     "source": "the build card (cost) and Data Dragon (research/riot-16.23.1/tft-champion.json)"},
+    {"field": "traits (complete list)", "read_as": ["traits.value"], "engine": "trait counts and breakpoints",
+     "source": "the build card, the wiki and OP.GG agreeing"},
+    {"field": "role", "read_as": ["role.value"],
+     "engine": "role category (last word): mana per attack, mana from damage taken, caster regeneration, targeting "
+               "tie-break",
+     "source": "the build card (OP.GG's record carries no role)"},
+    {"field": "stats: hp, ad, attack_speed, armor, mr, range, mana_start, mana_max (1-star)",
+     "read_as": [f"stats.{k}.value" for k in ("hp", "ad", "attack_speed", "armor", "mr", "range", "mana_start",
+                                               "mana_max")],
+     "engine": "the fighter's base stats; HP and AD scale by the global star multipliers",
+     "source": "the build card, checked against the wiki or OP.GG (OP.GG has no attack damage)"},
+    {"field": "stats: status and alternatives", "read_as": ["stats.<k>.status", "stats.<k>.alternatives"],
+     "engine": "reported with each fight's inputs; a value with no source is a roster refusal",
+     "source": "this record's own comparison of the sources"},
+    {"field": "ability: kind, name, params", "read_as": ["ability.kind", "ability.name", "ability.params"],
+     "engine": "the implementation and every numeric parameter per star it reads",
+     "source": "the build card's ability text and values, checked against a second source; an unresolved behaviour "
+               "is recorded as missing and refused at the point a fight needs it, never invented"},
+    {"field": "ability: fields (per-field status)", "read_as": [],
+     "engine": "not read by the engine: the evidence behind each parameter and each refusal "
+               "(mechanics_sources points at it)",
+     "source": "as above, one status per field (per star where the stars differ)"},
 ]
 
 
@@ -150,13 +167,21 @@ PARAM_EFFECTS: dict[str, dict[str, tuple[str, ...]]] = {
                    "split_radius_hexes": ("damage:fox-fire",)},
 }
 # Annie and Yunara record a status per ability field; their engine parameters map onto those fields.
-PARAM_FIELDS = {"DA_Annie19": {"shield": "shield", "duration": "shield_duration", "cone_damage": "cone_damage",
+PARAM_FIELDS = {"DA_Xayah19": {"feathers": "feathers", "feather_ad": "feather_damage", "feather_ap": "feather_damage",
+                              "armor_per_feather": "armor_reduction"},
+                "DA_Elise19": {"spider_form_health": "spider_form_health", "web_damage": "web_damage",
+                               "heal": "subsequent_heal", "stun_seconds": "stun"},
+                "DA_Annie19": {"shield": "shield", "duration": "shield_duration", "cone_damage": "cone_damage",
                                "cone_length_hexes": "cone_shape", "cone_radius_hexes": "cone_shape", "burn_fraction": "burn",
                                "burn_seconds": "burn", "wound_fraction": "wound", "wound_seconds": "wound",
                                "wound_status": "wound"},
                 "DA_Yunara19": {"orb_ad": "orb_damage", "orb_ap": "orb_damage"}}
 # Parameter-level statuses the records state only in prose: (status, evidence pointer within the same file).
 PARAM_NOTES = {("DA_Taric19", "ally_radius_hexes"): ("assumption", "/units/DA_Taric19/ability/interpretation/0")}
+
+
+# The key a mechanics row points at inside an ability field, first match wins.
+FIELD_KEYS = ("choice", "value", "text", "missing")
 
 
 def pointer_get(doc: Any, pointer: str) -> Any:
@@ -252,6 +277,8 @@ def mechanics_sources(names: tuple[str, ...], profile_name: str = PROFILE,
                 evidence = f"{f}#{ev}"
             elif fld is not None:
                 st, evidence = fields[fld]["status"], f"{f}#{_ptr('units', c, 'ability', 'fields', fld)}"
+                if fields[fld].get("per_star"):
+                    st = "per star: " + ", ".join(f"{x['star']}-star {x['status']}" for x in fields[fld]["per_star"])
             else:
                 st, evidence = ab.get("status"), f"{f}#{_ptr('units', c, 'ability', 'status')}"
             row(f"{c} {ab['name']}: {k}", f, _ptr("units", c, "ability", "params", k), st, evidence=evidence,
@@ -259,13 +286,17 @@ def mechanics_sources(names: tuple[str, ...], profile_name: str = PROFILE,
         for fld, e in fields.items():
             if fld in set(PARAM_FIELDS.get(c, {}).values()) and "choice" not in e:
                 continue  # already listed through its parameters
-            key = "choice" if "choice" in e else "value"
+            # The field's value where it has one; a missing field points at what is missing, a text field at its
+            # text: every row resolves in the source document, refused fields included.
+            key = next((k for k in FIELD_KEYS if k in e), None)
             note = None
             if e.get("alternatives"):
                 note = f"alternatives {json.dumps(V._thaw(e['alternatives']))}"
-            row(f"{c} {ab['name']}: {fld}", f, _ptr("units", c, "ability", "fields", fld, key), e["status"],
-                evidence=f"{f}#{_ptr('units', c, 'ability', 'fields', fld)}", ran_n=_ran(c, f"fields.{fld}", ran),
-                note=note)
+            if e.get("refusal"):
+                note = ((note + "; ") if note else "") + f"refused as {e['refusal']}"
+            row(f"{c} {ab['name']}: {fld}", f, _ptr("units", c, "ability", "fields", fld, *([key] if key else [])),
+                e["status"], evidence=f"{f}#{_ptr('units', c, 'ability', 'fields', fld)}",
+                ran_n=_ran(c, f"fields.{fld}", ran), note=note)
     tp = rec["timing_profile"]
     tdoc = docs["combatdata/set19_rules.json"]["timing_profiles"]
     if "DA_Karthus19" in champs and tdoc[tp].get("requiem_impact_after_spend") is not None:
@@ -304,6 +335,11 @@ def _row(o: dict[str, Any], traced: dict[str, Any], effects: bool = False) -> di
            "sensitivity": (o["assumption_check"] or {}).get("sensitivity"),
            "unsupported": None if o["unsupported"] is None else o["unsupported"]["field"],
            "digest": digest(traced)}
+    if o["assumption_check"] is not None:
+        out["variant_replays"] = len(o["assumption_check"]["variants"])
+    res = assumption_resolution(o)
+    if res is not None:
+        out["assumption"] = res
     if effects:
         out["effects"] = trace_effects(traced)
     return out
@@ -354,6 +390,25 @@ def matchup(blue: str, red: str, profile_name: str, seeds=SEEDS, effects: bool =
         o = {k: v for k, v in traced.items() if k != "trace"}
         rows.append(_row(o, traced, effects))
     return rows
+
+
+def assumption_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Primary fights and their assumption-dependent labels split by cause, kept apart from the variant replays
+    behind them (each checked fight replays every alternative setting once)."""
+    ad = [r for r in rows if r["outcome"] == "assumption_dependent"]
+    unfinished: dict[str, int] = {}
+    for r in ad:
+        for u in r["assumption"]["unfinished"]:
+            k = f"refused {u['field']}" if u["outcome"] == "unsupported" else u["outcome"]
+            unfinished[k] = unfinished.get(k, 0) + 1
+    return {"primary_fights": len(rows), "primary_refused": sum(r["outcome"] == "unsupported" for r in rows),
+            "primary_timeouts": sum(r["outcome"] == "unresolved" for r in rows),
+            "assumption_dependent": len(ad),
+            **{c: sum(r["assumption"]["class"] == c for r in ad) for c in ("winner_change", "incomplete", "mixed")},
+            "variant_replays": sum(r.get("variant_replays", 0) for r in rows),
+            "unfinished_variants_in_assumption_dependent": dict(sorted(unfinished.items())),
+            "seeds": {c: [r["seed"] for r in ad if r["assumption"]["class"] == c]
+                      for c in ("winner_change", "incomplete", "mixed")}}
 
 
 def _tally(rows: list[dict[str, Any]]) -> dict[str, int]:
@@ -424,6 +479,7 @@ def collect_eight() -> dict[str, Any]:
             "counts": {p: {k: _counts(rows) for k, rows in r.items()} for p, r in results.items()},
             "aggregates": {p: {k: aggregate(rows) for k, rows in r.items()} for p, r in results.items()},
             "totals": dataset_totals(results), "effects_ran": {"profile": PROFILE, "fights": ran},
+            "assumption": {k: assumption_summary(rows) for k, rows in results[CHECKED].items()},
             "replay": {"seed": SEEDS[0], "digest": digest(first), "outcome": first["outcome"],
                        "duration": first["duration"], "mechanics": _mechanics(first)},
             "distinct_refusal": {k: refusal[k] for k in ("outcome", "end_reason", "unsupported", "blue", "red", "seed",
@@ -445,23 +501,101 @@ def _gate(o: dict[str, Any]) -> dict[str, Any]:
             if u else []}
 
 
-def _xayah_cast(traced: dict[str, Any]) -> dict[str, Any] | None:
-    """Xayah's first cast in a traced fight: the logged per-feather figure, the feather damage events and the Armor
-    change, so the numbers can be checked by hand."""
+XAYAH_ABILITY = "Feathers Flying Like Leaves on the Wind"
+
+
+def xayah_cast(traced: dict[str, Any], n: int = 0) -> dict[str, Any] | None:
+    """Xayah's ``n``-th cast in a traced fight, from the events attributable to it: the cast_resolve that names her
+    ability (so a custom slot label is found as well as the default one), her ``ability`` record, then only the
+    feather damage events from that caster to that target and the target's death, up to her ``ability_state``.
+    Other units' events at the same instant (mana gains, deaths elsewhere) are skipped, not treated as the end of the
+    cast. A cast cut off by a refusal ends without an ``ability_state``: the partial trace is returned with
+    ``status`` ``interrupted`` and the refusal. ``None`` when Xayah never casts."""
     t = traced["trace"]
-    k = next((i for i, e in enumerate(t) if e["kind"] == "ability" and e.get("unit", "").endswith("DA_Xayah19")), None)
-    if k is None:
+    starts = [i for i, e in enumerate(t) if e["kind"] == "cast_resolve" and e.get("ability") == XAYAH_ABILITY]
+    if len(starts) <= n:
         return None
-    a = t[k]
-    hits, j = [], k + 1
-    while j < len(t) and t[j]["kind"] in ("damage", "death") and t[j]["t"] == a["t"]:
-        if t[j]["kind"] == "damage" and t[j]["source"] == "feather":
-            hits.append({x: t[j][x] for x in ("raw", "post", "hp_after", "durability") if x in t[j]})
+    k = starts[n]
+    caster = t[k]["unit"]
+    out: dict[str, Any] = {"t": t[k]["t"], "caster": caster, "target": None, "per_hit": None, "armor_before": None,
+                           "armor_after": None, "feathers_landed": 0, "hits": [], "target_died": False,
+                           "status": "interrupted", "refusal": None}
+    j = k + 1
+    while j < len(t):
+        e = t[j]
+        if e["kind"] == "unsupported":
+            out["refusal"] = {x: e.get(x) for x in ("t", "entity", "field", "reason")}
+            break
+        if e.get("unit") == caster and e["kind"] == "ability" and out["target"] is None:
+            out.update(target=e["target"], per_hit=e["per_hit"], armor_before=e["armor_before"])
+        elif e.get("unit") == caster and e["kind"] == "ability_state":
+            out.update(armor_after=e["armor_after"], feathers_landed=e["feathers_landed"], status="complete")
+            break
+        elif e["kind"] == "damage" and e.get("unit") == caster and e.get("source") == "feather" \
+                and e.get("target_unit") == out["target"]:
+            out["hits"].append({x: e[x] for x in ("raw", "post", "absorbed", "hp_after", "durability") if x in e})
+        elif e["kind"] == "death" and out["target"] is not None and e.get("unit") == out["target"]:
+            out["target_died"] = True
         j += 1
-    end = next(e for e in t[k:] if e["kind"] == "ability_state" and e.get("unit") == a["unit"])
-    return {"t": a["t"], "caster": a["unit"], "target": a["target"], "per_hit": a["per_hit"],
-            "armor_before": a["armor_before"], "armor_after": end["armor_after"],
-            "feathers_landed": end["feathers_landed"], "first_hits": hits[:3]}
+    if out["status"] == "interrupted":
+        out["feathers_landed"] = len(out["hits"])
+    out["first_hits"] = out["hits"][:3]
+    return out
+
+
+def _xayah_cast(traced: dict[str, Any]) -> dict[str, Any] | None:
+    return xayah_cast(traced, 0)
+
+
+def setting_id(changed: dict[str, Any]) -> str:
+    """A checked setting's identity: the exact engine field/value combination (``repr`` of each value), or
+    ``baseline`` for the profile's own values."""
+    if not changed:
+        return "baseline"
+    return " + ".join(f"{V.ENGINE_FIELDS[p][0]}={v!r}" if isinstance(v, float) else f"{V.ENGINE_FIELDS[p][0]}={v}"
+                      for p, v in changed.items())
+
+
+FINISHED = ("blue", "red", "draw")
+
+
+def assumption_resolution(o: dict[str, Any]) -> dict[str, Any] | None:
+    """Why an ``assumption_dependent`` fight is one, from its record: each setting (the baseline run and every
+    alternative the engine replayed) with its outcome and any structured refusal, then a class:
+
+    * ``winner_change``: every setting finishes (win, loss or draw by elimination) and two give different results;
+    * ``incomplete``: the settings that finish agree on one result, and at least one setting does not finish
+      (a refusal or a timeout), so the label says only that some setting cannot complete;
+    * ``mixed``: finishing settings disagree and some other setting does not finish.
+
+    ``None`` for any other outcome."""
+    if o["outcome"] != "assumption_dependent":
+        return None
+    ac = o["assumption_check"]
+    settings = [{"setting": "baseline", "changed": {}, "outcome": o["profile_outcome"], "end_reason": o["end_reason"],
+                 "unsupported": None}]
+    settings += [{"setting": setting_id(v["changed"]), "changed": v["changed"], "outcome": v["outcome"],
+                  "end_reason": v["end_reason"], "unsupported": v["unsupported"]} for v in ac["variants"]]
+    done = sorted({x["outcome"] for x in settings if x["outcome"] in FINISHED})
+    unfinished = [x for x in settings if x["outcome"] not in FINISHED]
+    cls = ("winner_change" if len(done) > 1 and not unfinished else "mixed" if len(done) > 1 else "incomplete")
+    return {"class": cls, "finished_results": done,
+            "unfinished": [{"setting": x["setting"], "outcome": x["outcome"],
+                            "field": (x["unsupported"] or {}).get("field")} for x in unfinished],
+            "settings": settings}
+
+
+# Hand-checkable first casts: lethal (the target dies on the third feather), complete with another unit's mana events
+# interleaved between the feathers, and interrupted by the Armor-floor refusal before Xayah's ability_state.
+XAYAH_CAST_CASES = (("lethal", XAYAH_BOARD, EIGHT[0], 950000), ("complete", EIGHT[0], XAYAH_BOARD, 950000),
+                    ("interrupted", EIGHT[1], XAYAH_BOARD, 950016))
+
+
+def _cast_case(label: str, blue: str, red: str, seed: int) -> dict[str, Any]:
+    o = fight(load(blue), load(red), seed=seed, trace=True)
+    c = xayah_cast(o)
+    return {"case": label, "blue": blue, "red": red, "seed": seed, "outcome": o["outcome"], "digest": digest(o),
+            "cast": {k: v for k, v in c.items() if k != "hits"}, "hits": len(c["hits"])}
 
 
 def collect_distinct() -> dict[str, Any]:
@@ -487,8 +621,11 @@ def collect_distinct() -> dict[str, Any]:
             "xayah_aggregates": {p: {k: aggregate(rows) for k, rows in r.items()} for p, r in results.items()},
             "xayah_refusals": {p: {k: sorted({r["unsupported"] for r in rows if r["unsupported"]})
                                    for k, rows in r.items()} for p, r in results.items()},
+            "xayah_assumption": {p: {k: assumption_summary(rows) for k, rows in r.items()} for p, r in results.items()},
+            "mechanics_sources": {n: mechanics_sources((n,)) for n in (XAYAH_BOARD, *DISTINCT_PROBES)},
             "xayah_replay": {"seed": SEEDS[0], "blue": xb, "red": EIGHT[0], "outcome": first["outcome"],
                              "duration": first["duration"], "digest": digest(first), "cast": _xayah_cast(first)},
+            "xayah_casts": [_cast_case(*c) for c in XAYAH_CAST_CASES],
             "records": {u: {"stats": {k: {"value": v["value"], "status": v["status"]} for k, v in r["stats"].items()},
                             "traits": r["traits"]["value"], "role": r["role"]["value"],
                             "ability": r["ability"]["name"], "ability_status": r["ability"]["status"],
@@ -679,12 +816,34 @@ def render_distinct(d: dict[str, Any]) -> list[str]:
             ref = ", ".join(f"`{x}`" for x in d["xayah_refusals"][p][k]) or "-"
             L.append(f"| `{p}` | {a} (blue) vs {b} | {g['fights']} | {g['blue']} | {g['red']} | {g['draw']} | "
                      f"{g['timeout']} | {g['assumption_dependent']} | {g['refused']} | {ref} |")
+    L += ["", f"Assumption-dependent labels under `{CHECKED}`, by cause. *Winner change*: every setting finishes and two "
+          "give different results. *Incomplete*: the settings that finish agree and at least one setting cannot "
+          "finish (a refusal or timeout), so the label means only that. *Mixed*: both. Primary fights and the "
+          "variant replays behind them are counted apart.", "",
+          "| Matchup | Primary fights | Assumption-dependent | Winner change | Incomplete | Mixed | Variant replays | "
+          "Unfinished alternatives | Incomplete seeds |", "|---|---:|---:|---:|---:|---:|---:|---|---|"]
+    for k, g in d["xayah_assumption"][CHECKED].items():
+        a, b = d["xayah_pairs"][k]
+        un = ", ".join(f"{n} × {x}" for x, n in g["unfinished_variants_in_assumption_dependent"].items()) or "-"
+        sd = ", ".join(str(x) for x in g["seeds"]["incomplete"]) or "-"
+        L.append(f"| {a} (blue) vs {b} | {g['primary_fights']} | {g['assumption_dependent']} | {g['winner_change']} | "
+                 f"{g['incomplete']} | {g['mixed']} | {g['variant_replays']} | {un} | {sd} |")
     L += ["", f"Replay: seed {rp['seed']}, {rp['blue']} (blue) vs {rp['red']}: {rp['outcome']} at {rp['duration']} s, "
           f"digest `{rp['digest']}`. Xayah's first cast (t = {c['t']}) targets {c['target']}: {c['feathers_landed']} "
           f"feathers land at {c['per_hit']} raw each (23% x AD + 3 x AP/100), Armor {c['armor_before']} -> "
           f"{c['armor_after']} (one point per feather that leaves the target alive). First hits: "
           + "; ".join(f"raw {h['raw']}, post {h['post']}, HP after {h['hp_after']}" for h in c["first_hits"]) + ".",
-          "", "`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a "
+          "", "First casts by case (only events attributable to Xayah, her target and that cast; a cast cut off by a "
+          "refusal is shown up to the refusal):", "",
+          "| Case | Fight (seed) | Target | Per feather | Feathers landed | Armor | Target died | Status | Refusal |",
+          "|---|---|---|---:|---:|---|---|---|---|"]
+    for x in d["xayah_casts"]:
+        cc = x["cast"]
+        ref = f"`{cc['refusal']['field']}` at {cc['refusal']['t']} s" if cc["refusal"] else "-"
+        L.append(f"| {x['case']} | {x['blue']} (blue) vs {x['red']} ({x['seed']}) | {cc['target']} | {cc['per_hit']} | "
+                 f"{cc['feathers_landed']} | {cc['armor_before']} -> {cc['armor_after'] if cc['armor_after'] is not None else 'n/a'} | "
+                 f"{cc['target_died']} | {cc['status']} | {ref} |")
+    L += ["", "`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a "
           "fight in which a feather would take a unit below 0 ends `unsupported` at that event."]
     return L
 

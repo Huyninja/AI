@@ -181,13 +181,7 @@ def describe_seeds(seeds: tuple[int, ...]) -> str:
 
 # --- gameplay records ------------------------------------------------------------------------------------------
 
-def setting_id(changed: dict[str, Any]) -> str:
-    """A setting's identity: its exact engine field/value combination (``repr`` of each value, so 0.50001 and
-    0.50002 stay apart), or ``baseline`` for the profile's own values. Display rounding is only for labels."""
-    if not changed:
-        return BASELINE
-    return " + ".join(f"{V.ENGINE_FIELDS[p][0]}={v!r}" if isinstance(v, float) else f"{V.ENGINE_FIELDS[p][0]}={v}"
-                      for p, v in changed.items())
+setting_id = FB.setting_id   # a setting's identity: its exact field/value combination, or "baseline"
 
 
 def _short_label(changed: dict[str, Any]) -> str:

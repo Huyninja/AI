@@ -268,8 +268,111 @@
   }
  },
  "checked_not_used": {
-  "Gnar": "passive-only ('Every 3rd attack is replaced with a rock'); neither source says whether the rock can critically strike, gains mana or counts as an attack; mana 3/0 with no active ability",
+  "Gnar": "fielded from combatdata/set19_units_board_v3.json: the build card, wiki and OP.GG agree on every stat, traits and the passive's text and values; the profiles that cite evidence refuse at his first rock (passive.rock_crit), see the record's per-field statuses",
   "Shyvana": "stats.hp missing: the wiki record reads '0, --TODO: update' and OP.GG's stats object has no hp; Ionic Spark would also reach tier 3",
-  "Zoe": "'the first enemy hit' by a ball fired backwards and redirected: no path is defined (the same gap as Elise's webbing); Beach Pop/Arcanist"
+  "Zoe": "'the first enemy hit' by a ball fired backwards and redirected: no path is defined (the same gap as Elise's webbing); Beach Pop/Arcanist",
+  "Kennen": "build card only (the wiki and OP.GG were not extracted): the card shows no mana; the order in which the flat reduction applies relative to Armor, Magic Resist, shields and Durability is not given, and neither is the first zap's time; the reduction acts on every hit from the start of combat, so the first blocker is reached before any fight can use him"
+ },
+ "build_card": {
+  "source": "tft.ninja Set 19 unit pages, each labelled 'Updated Dec 1, 2026 · Source: Game files (patch 19.1, build 19.1.0.6056524, December 1, 2026)'",
+  "build": "19.1.0.6056524",
+  "accessed": "2026-12-03",
+  "retrieval": "read through a web-fetch agent (direct download was not permitted from this environment); the page bytes were not retained, so no page hash is recorded",
+  "fields_shown": [
+   "cost",
+   "role",
+   "range",
+   "traits",
+   "hp",
+   "ad",
+   "attack_speed",
+   "armor",
+   "mr",
+   "mana_start",
+   "mana_max",
+   "ability name and text with per-star values"
+  ],
+  "fields_not_shown": [
+   "2/3-star HP and AD",
+   "crit chance or crit damage",
+   "ability variable tables",
+   "hidden mechanics (targeting, timing, whether a passive hit can critically strike)"
+  ],
+  "lineage": "tft.ninja states it renders game files for this build; OP.GG's embedded Set 19 record is also a render of game data, and the wiki's unit data module is community-maintained and may be templated from the same data. Agreement between these sites can therefore share one lineage: it is recorded as agreement, not as independent confirmation.",
+  "units": {
+   "DA_Xayah19": {
+    "url": "https://tft.ninja/sets/19/units/xayah",
+    "cost": 4,
+    "role": "Attack Caster",
+    "range": 4,
+    "traits": [
+     "Gu Feng",
+     "Hitmaker"
+    ],
+    "hp": 850,
+    "ad": 55,
+    "attack_speed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana_start": 0,
+    "mana_max": 60,
+    "ability_text": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 AD/AP physical damage and reducing Armor by 1."
+   },
+   "DA_Elise19": {
+    "url": "https://tft.ninja/sets/19/units/elise",
+    "cost": 1,
+    "role": "Magic Tank",
+    "range": 1,
+    "traits": [
+     "Ionic Spark",
+     "Frontman"
+    ],
+    "hp": 700,
+    "ad": 50,
+    "attack_speed": 0.6,
+    "armor": 40,
+    "mr": 40,
+    "mana_start": 60,
+    "mana_max": 120,
+    "ability_text": "Transform into Spider Form, gaining 280/330/400 AP Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200 AP magic damage. Subsequent casts heal 230/300/350 AP, then fire webbing."
+   },
+   "DA_Gnar19": {
+    "url": "https://tft.ninja/sets/19/units/gnar",
+    "cost": 1,
+    "role": "Hybrid Specialist",
+    "range": 4,
+    "traits": [
+     "Pentakill",
+     "Trickshot"
+    ],
+    "hp": 500,
+    "ad": 40,
+    "attack_speed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana_start": 0,
+    "mana_max": 3,
+    "ability_text": "Hard Rock. Passive: Every 3rd attack is replaced with a rock that deals 120/180/270 AD physical damage and grants Gnar 9% AP Attack Speed."
+   },
+   "DA_Kennen19": {
+    "url": "https://tft.ninja/sets/19/units/kennen",
+    "cost": 1,
+    "role": "Magic Tank",
+    "range": 1,
+    "traits": [
+     "True Damage",
+     "Bodyguard"
+    ],
+    "hp": 700,
+    "ad": 45,
+    "attack_speed": 0.65,
+    "armor": 45,
+    "mr": 45,
+    "mana_start": null,
+    "mana_max": null,
+    "ability_text": "Reduce all incoming damage by 13/16/21 AP. Every second, zap adjacent enemies, dealing 12/18/30 AP magic damage.",
+    "note": "the card shows no mana values"
+   }
+  }
  }
 }

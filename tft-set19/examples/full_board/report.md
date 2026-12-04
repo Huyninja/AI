@@ -2,8 +2,8 @@
 
 Development replays on fresh seeds 950000-950063, not training or certification results. Regenerate with `python -m tft_set19.full_board publish`.
 
-Profile `flex-v2-board` (`a324bc2c5d1b87a2c00629f67cc15343aa3a9bfed6e6b240b533855f08016281`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
-Assumption-checked companion `flex-v2-board-checked` (`17198c8e767064158a9181e8022bd34c2c730ec329e3dc430c534665c9b2bfea`).
+Profile `flex-v2-board` (`5dea21438f3c687acddc458dba7a71ea22491ced878d2182e25fe6e581160d30`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
+Assumption-checked companion `flex-v2-board-checked` (`66b9c387bbeab22400ec35480a73c93063f1dae1509368cffddc6558198e62a3`).
 
 ## Boards
 
@@ -30,14 +30,14 @@ Primary records: 512 fights; 474 resolved by elimination (blue 250, red 224, dra
 
 ## Deterministic replay
 
-Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `8b1ed90556c04667a732e1bc82701b382a503ad202a50a2810dcd2edff55127b`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
+Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `ea260d3cf5e6b0405c95af455228de2f21462271e3c916207a8fd2a08d176e98`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
 
 Exercised: 1054 events, 9 deaths; damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "heart", "orb", "requiem", "requiem recast x0.49", "requiem recast x0.7"]`; event kinds `["ability", "ability_state", "action_unlock", "attack", "burn", "cast_resolve", "cast_start", "combat_end", "combat_start", "damage", "death", "impact", "mana", "move", "move_start", "shield", "target", "trait", "wound"]`.
 
 ## Refusals
 
 - Over the level cap (six_front_wall declared at level 5): rejected before anything runs: 6 units fielded at level 5; at most 5
-- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "a324bc2c5d1b87a2c00629f67cc15343aa3a9bfed6e6b240b533855f08016281"}`
+- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "5dea21438f3c687acddc458dba7a71ea22491ced878d2182e25fe6e581160d30"}`
 
 ## Assumptions these fights rely on
 
@@ -109,7 +109,7 @@ Primary records: 512 fights (2 profiles x 4 pairings x 64 seeds): 477 resolved b
 | `flex-v2-board-checked` | eight_front_anchor mirror | 64 | 29 | 27 | 0 | 0 | 8 | 0 | 35.33 | `{"rules.step_seconds.value_only": 5, "rules.order_mode.value_only": 3}` |
 | `flex-v2-board-checked` | eight_back_carry mirror | 64 | 21 | 16 | 0 | 0 | 27 | 0 | 24.08 | `{"rules.step_seconds.value_only": 21, "rules.order_mode.value_only": 1, "each_alone": 4, "joint_only": 1}` |
 
-Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `676aa2448fe38c59a59b468991b515958cbc7157b087699101fcb8a4a3dba711`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
+Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `757d6b9f777704c9cf42db301df15229e743ffd9e843dd0f9c3c177c29870f2a`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
 
 ### Eight distinct champions: refused (1 refusal, 0 completed)
 
@@ -128,12 +128,13 @@ What a missing combat record must carry before the champion can be fielded:
 
 | Field | Required source |
 |---|---|
-| stats.hp, stats.ad (1-star; 2/3-star by the star multipliers) | a patch-19.1 build-labelled unit card (as research/combat-19.1/launch-build.md establishes for build 19.1.0.6056524) or a pinned wiki revision with a Set 19 record |
-| stats.attack_speed, stats.armor, stats.mr, stats.range | the same; OP.GG's embedded Set 19 record carries these but no attack damage |
-| stats.mana_start, stats.mana_max | the same build-labelled card or OP.GG initialMana/mana |
-| role | the build-labelled card (role category sets targeting tie-breaks and damage mana) |
-| traits (complete list) | Riot's Set 19 overview, the build card, or the wiki and OP.GG records agreeing |
-| ability: name, effect text, every numeric parameter per star, targeting, timing | the build card's ability text and values, checked against a second source (wiki or OP.GG) as for the six fieldable champions; an unresolved behaviour is recorded as missing, never invented |
+| name, cost | the build card (cost) and Data Dragon (research/riot-16.23.1/tft-champion.json) |
+| traits (complete list) | the build card, the wiki and OP.GG agreeing |
+| role | the build card (OP.GG's record carries no role) |
+| stats: hp, ad, attack_speed, armor, mr, range, mana_start, mana_max (1-star) | the build card, checked against the wiki or OP.GG (OP.GG has no attack damage) |
+| stats: status and alternatives | this record's own comparison of the sources |
+| ability: kind, name, params | the build card's ability text and values, checked against a second source; an unresolved behaviour is recorded as missing and refused at the point a fight needs it, never invented |
+| ability: fields (per-field status) | as above, one status per field (per star where the stars differ) |
 
 ### Eight distinct champions: which gate each board reaches
 
@@ -160,8 +161,8 @@ Champion records added for this checkpoint (`combatdata/set19_units_board_v3.jso
 
 | Champion | Traits | Role | Stats (value, status) | Ability | Ability fields |
 |---|---|---|---|---|---|
-| DA_Elise19 | Ionic Spark, Frontman | Magic Tank | hp 700 (agree), ad 50 (single_source), attack_speed 0.6 (agree), armor 40 (agree), mr 40 (agree), range 1 (single_source), mana_start 60 (agree), mana_max 120 (agree) | Cocoon (refused) | spider_form_health: missing, webbing_target: missing, webbing_path: missing, stun: agree, web_damage: agree, subsequent_heal: agree |
-| DA_Xayah19 | Gu Feng, Hitmaker | Attack Caster | hp 850 (agree), ad 55 (single_source), attack_speed 0.8 (agree), armor 40 (agree), mr 40 (agree), range 4 (agree), mana_start 0 (agree), mana_max 60 (agree) | Feathers Flying Like Leaves on the Wind (experimental) | feathers: agree, feather_damage: agree, armor_reduction: agree, armor_reduction_duration: text, armor_floor: missing, feather_timing: engine_convention, dead_target: text |
+| DA_Elise19 | Ionic Spark, Frontman | Magic Tank | hp 700 (agree), ad 50 (agree), attack_speed 0.6 (agree), armor 40 (agree), mr 40 (agree), range 1 (agree), mana_start 60 (agree), mana_max 120 (agree) | Cocoon (refused) | spider_form_health: missing, webbing_target: missing, webbing_path: missing, stun: agree, web_damage: agree, subsequent_heal: agree |
+| DA_Xayah19 | Gu Feng, Hitmaker | Attack Caster | hp 850 (agree), ad 55 (agree), attack_speed 0.8 (agree), armor 40 (agree), mr 40 (agree), range 4 (agree), mana_start 0 (agree), mana_max 60 (agree) | Feathers Flying Like Leaves on the Wind (experimental) | feathers: per_star, feather_damage: single_source, armor_reduction: agree, armor_reduction_order: assumption, armor_reduction_duration: assumption, armor_floor: missing, feather_timing: engine_convention, dead_target: text |
 
 Xayah through the real loader, roster check and fight path, on `seven_distinct_xayah` (level 7, seven distinct IDs, so it is not an eight-distinct result):
 
@@ -176,7 +177,24 @@ Xayah through the real loader, roster check and fight path, on `seven_distinct_x
 | `flex-v2-board-checked` | eight_front_anchor (blue) vs seven_distinct_xayah | 64 | 54 | 0 | 0 | 0 | 7 | 3 | `ability.armor_floor` |
 | `flex-v2-board-checked` | eight_back_carry (blue) vs seven_distinct_xayah | 64 | 52 | 0 | 0 | 0 | 9 | 3 | `ability.armor_floor` |
 
-Replay: seed 950000, seven_distinct_xayah (blue) vs eight_front_anchor: red at 20.9 s, digest `1d1ccebf5b6a5b9baabb8b4bf9f5cc9e0c2676d7ee10adda04916a67402f54a1`. Xayah's first cast (t = 9.25) targets red:Taric_1: 3 feathers land at 16.01 raw each (23% x AD + 3 x AP/100), Armor 40 -> 38 (one point per feather that leaves the target alive). First hits: raw 16.01, post 8.604, HP after 15.44; raw 16.01, post 8.656, HP after 6.784; raw 16.01, post 8.709, HP after 0.0.
+Assumption-dependent labels under `flex-v2-board-checked`, by cause. *Winner change*: every setting finishes and two give different results. *Incomplete*: the settings that finish agree and at least one setting cannot finish (a refusal or timeout), so the label means only that. *Mixed*: both. Primary fights and the variant replays behind them are counted apart.
+
+| Matchup | Primary fights | Assumption-dependent | Winner change | Incomplete | Mixed | Variant replays | Unfinished alternatives | Incomplete seeds |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| seven_distinct_xayah (blue) vs eight_front_anchor | 64 | 8 | 0 | 8 | 0 | 189 | 16 × refused ability.armor_floor | 950017, 950020, 950021, 950029, 950035, 950044, 950055, 950058 |
+| seven_distinct_xayah (blue) vs eight_back_carry | 64 | 4 | 0 | 4 | 0 | 177 | 8 × refused ability.armor_floor | 950029, 950042, 950049, 950063 |
+| eight_front_anchor (blue) vs seven_distinct_xayah | 64 | 7 | 0 | 7 | 0 | 183 | 13 × refused ability.armor_floor | 950005, 950018, 950026, 950029, 950034, 950042, 950062 |
+| eight_back_carry (blue) vs seven_distinct_xayah | 64 | 9 | 0 | 9 | 0 | 183 | 18 × refused ability.armor_floor | 950007, 950015, 950020, 950021, 950024, 950034, 950035, 950044, 950051 |
+
+Replay: seed 950000, seven_distinct_xayah (blue) vs eight_front_anchor: red at 20.9 s, digest `6454a48fbf5c41a1a9aea5350c3292a90381cc394957a1bec2a1f98fb2758626`. Xayah's first cast (t = 9.25) targets red:Taric_1: 3 feathers land at 16.01 raw each (23% x AD + 3 x AP/100), Armor 40 -> 38 (one point per feather that leaves the target alive). First hits: raw 16.01, post 8.604, HP after 15.44; raw 16.01, post 8.656, HP after 6.784; raw 16.01, post 8.709, HP after 0.0.
+
+First casts by case (only events attributable to Xayah, her target and that cast; a cast cut off by a refusal is shown up to the refusal):
+
+| Case | Fight (seed) | Target | Per feather | Feathers landed | Armor | Target died | Status | Refusal |
+|---|---|---|---:|---:|---|---|---|---|
+| lethal | seven_distinct_xayah (blue) vs eight_front_anchor (950000) | red:Taric_1 | 16.01 | 3 | 40 -> 38 | True | complete | - |
+| complete | eight_front_anchor (blue) vs seven_distinct_xayah (950000) | blue:Annie_2 | 16.01 | 30 | 45 -> 15 | False | complete | - |
+| interrupted | eight_back_carry (blue) vs seven_distinct_xayah (950016) | blue:Yunara_2 | 16.01 | 26 | 25 -> n/a | False | interrupted | `ability.armor_floor` at 9.25 s |
 
 `ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a fight in which a feather would take a unit below 0 ends `unsupported` at that event.
 

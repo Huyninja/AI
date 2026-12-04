@@ -1,10 +1,11 @@
 {
  "schema": "tft-combat-units/v1",
  "patch": "19.1",
- "note": "Board overlay for the flex-v2-board profiles only (the eight-distinct checkpoint). Elise is recorded but refused at her first undefined ability field; Xayah is fieldable.",
+ "note": "Board overlay for the flex-v2-board profiles only (the eight-distinct checkpoint). Elise is recorded but refused at her first undefined ability field; Xayah is fieldable; Gnar is fieldable and refused at his first rock unless a profile states the hidden rock mechanics as assumptions.",
  "sources": {
   "extract": "research/combat-19.1/eight_distinct_extract.json (wiki revision 4098926; OP.GG page fetched 2026-12-03)",
-  "ddragon": "research/riot-16.23.1/tft-champion.json (DA_Elise19: cost 1; DA_Xayah19: cost 4)"
+  "ddragon": "research/riot-16.23.1/tft-champion.json (DA_Elise19: cost 1; DA_Xayah19: cost 4)",
+  "build_card": "tft.ninja unit pages labelled 'Source: Game files (patch 19.1, build 19.1.0.6056524)', accessed 2026-12-03; see research/combat-19.1/eight_distinct_extract.json#/build_card for the fields shown and the source lineage"
  },
  "units": {
   "DA_Elise19": {
@@ -13,7 +14,8 @@
    "cost_sources": {
     "ddragon": 1,
     "opgg": 1,
-    "wiki_tier": 1
+    "wiki_tier": 1,
+    "build_card": 1
    },
    "traits": {
     "value": [
@@ -32,62 +34,78 @@
     "opgg": [
      "Ionic Spark",
      "Frontman"
+    ],
+    "build_card": [
+     "Ionic Spark",
+     "Frontman"
     ]
    },
    "role": {
     "value": "Magic Tank",
-    "status": "single_source",
+    "status": "agree",
     "wiki": "Magic Tank",
-    "opgg": null
+    "opgg": null,
+    "build_card": "Magic Tank",
+    "note": "wiki and build card agree (OP.GG's record has no role); both may render the same game data"
    },
    "stats": {
     "hp": {
      "value": 700,
      "status": "agree",
      "wiki": 700,
-     "opgg": 700
+     "opgg": 700,
+     "build_card": 700
     },
     "ad": {
      "value": 50,
-     "status": "single_source",
+     "status": "agree",
      "wiki": 50,
-     "opgg": null
+     "opgg": null,
+     "build_card": 50,
+     "note": "wiki and build card agree; OP.GG has no value for this field"
     },
     "attack_speed": {
      "value": 0.6,
      "status": "agree",
      "wiki": 0.6,
-     "opgg": 0.6
+     "opgg": 0.6,
+     "build_card": 0.6
     },
     "armor": {
      "value": 40,
      "status": "agree",
      "wiki": 40,
-     "opgg": 40
+     "opgg": 40,
+     "build_card": 40
     },
     "mr": {
      "value": 40,
      "status": "agree",
      "wiki": 40,
-     "opgg": 40
+     "opgg": 40,
+     "build_card": 40
     },
     "range": {
      "value": 1,
-     "status": "single_source",
+     "status": "agree",
      "wiki": 1,
-     "opgg": null
+     "opgg": null,
+     "build_card": 1,
+     "note": "wiki and build card agree; OP.GG has no value for this field"
     },
     "mana_start": {
      "value": 60,
      "status": "agree",
      "wiki": 60,
-     "opgg": 60
+     "opgg": 60,
+     "build_card": 60
     },
     "mana_max": {
      "value": 120,
      "status": "agree",
      "wiki": 120,
-     "opgg": 120
+     "opgg": 120,
+     "build_card": 120
     }
    },
    "ability": {
@@ -96,7 +114,8 @@
     "status": "refused",
     "text": {
      "wiki": "Transform into Spider Form, gaining 280/330/400/470% AP Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200/345% AP magic damage. Subsequent casts heal 230/300/350/400% AP, then fire webbing.",
-     "opgg": "Transform into Spider Form, gaining 280/330/400 %i:scaleAP% Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200 %i:scaleAP% magic damage.\n\nSubsequent casts heal 230/300/350 %i:scaleAP%, then fire webbing."
+     "opgg": "Transform into Spider Form, gaining 280/330/400 %i:scaleAP% Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200 %i:scaleAP% magic damage.\n\nSubsequent casts heal 230/300/350 %i:scaleAP%, then fire webbing.",
+     "build_card": "Transform into Spider Form, gaining 280/330/400 AP Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200 AP magic damage. Subsequent casts heal 230/300/350 AP, then fire webbing."
     },
     "fields": {
      "spider_form_health": {
@@ -167,7 +186,8 @@
    "cost_sources": {
     "ddragon": 4,
     "opgg": 4,
-    "wiki_tier": 4
+    "wiki_tier": 4,
+    "build_card": 4
    },
    "traits": {
     "value": [
@@ -186,62 +206,77 @@
     "opgg": [
      "Gu Feng",
      "Hitmaker"
+    ],
+    "build_card": [
+     "Gu Feng",
+     "Hitmaker"
     ]
    },
    "role": {
     "value": "Attack Caster",
-    "status": "single_source",
+    "status": "agree",
     "wiki": "Attack Caster",
-    "opgg": null
+    "opgg": null,
+    "build_card": "Attack Caster",
+    "note": "wiki and build card agree (OP.GG's record has no role); both may render the same game data"
    },
    "stats": {
     "hp": {
      "value": 850,
      "status": "agree",
      "wiki": 850,
-     "opgg": 850
+     "opgg": 850,
+     "build_card": 850
     },
     "ad": {
      "value": 55,
-     "status": "single_source",
+     "status": "agree",
      "wiki": 55,
-     "opgg": null
+     "opgg": null,
+     "build_card": 55,
+     "note": "wiki and build card agree; OP.GG has no value for this field"
     },
     "attack_speed": {
      "value": 0.8,
      "status": "agree",
      "wiki": 0.8,
-     "opgg": 0.8
+     "opgg": 0.8,
+     "build_card": 0.8
     },
     "armor": {
      "value": 40,
      "status": "agree",
      "wiki": 40,
-     "opgg": 40
+     "opgg": 40,
+     "build_card": 40
     },
     "mr": {
      "value": 40,
      "status": "agree",
      "wiki": 40,
-     "opgg": 40
+     "opgg": 40,
+     "build_card": 40
     },
     "range": {
      "value": 4,
      "status": "agree",
      "wiki": 4,
-     "opgg": 4
+     "opgg": 4,
+     "build_card": 4
     },
     "mana_start": {
      "value": 0,
      "status": "agree",
      "wiki": 0,
-     "opgg": 0
+     "opgg": 0,
+     "build_card": 0
     },
     "mana_max": {
      "value": 60,
      "status": "agree",
      "wiki": 60,
-     "opgg": 60
+     "opgg": 60,
+     "build_card": 60
     }
    },
    "ability": {
@@ -250,26 +285,48 @@
     "status": "experimental",
     "text": {
      "wiki": "Summon 30 feathers that strike the target, each dealing (23/35/150% AD + 3/5/16% AP) physical damage and reducing Armor by 1.",
-     "opgg": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 %i:scaleAD% %i:scaleAP% physical damage and reducing Armor by 1."
+     "opgg": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 %i:scaleAD% %i:scaleAP% physical damage and reducing Armor by 1.",
+     "build_card": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 AD/AP physical damage and reducing Armor by 1."
     },
     "fields": {
      "feathers": {
-      "status": "agree",
+      "status": "per_star",
       "value": [
        30,
        30,
        null
       ],
-      "wiki": 30,
-      "opgg": [
-       30,
-       30,
-       60
-      ],
-      "note": "3-star conflict (wiki 30, OP.GG 60): a 3-star Xayah is refused (ability.feathers)"
+      "per_star": [
+       {
+        "star": 1,
+        "status": "agree",
+        "value": 30,
+        "wiki": 30,
+        "opgg": 30,
+        "build_card": 30
+       },
+       {
+        "star": 2,
+        "status": "agree",
+        "value": 30,
+        "wiki": 30,
+        "opgg": 30,
+        "build_card": 30
+       },
+       {
+        "star": 3,
+        "status": "conflict",
+        "value": null,
+        "wiki": 30,
+        "opgg": 60,
+        "build_card": 60,
+        "refusal": "ability.feathers",
+        "note": "the build card and OP.GG print 60, the wiki 30; the two renders may share one lineage, so the conflict stands and a 3-star Xayah is refused"
+       }
+      ]
      },
      "feather_damage": {
-      "status": "agree",
+      "status": "single_source",
       "value": {
        "ad": [
         0.23,
@@ -282,22 +339,41 @@
         16
        ]
       },
-      "opgg": [
-       26,
-       40,
-       166
-      ],
-      "note": "OP.GG prints one AD-and-AP figure per star; it equals the wiki's AD% + AP% at every star (23+3, 35+5, 150+16). The split comes from the wiki alone."
+      "source": "wiki only: '(23/35/150% AD + 3/5/16% AP)'; the engine reads this AD/AP split",
+      "combined_tooltip": {
+       "status": "agree",
+       "value": [
+        26,
+        40,
+        166
+       ],
+       "sources": {
+        "build_card": "26/40/166 AD/AP",
+        "opgg": "26/40/166",
+        "wiki_sum": [
+         26,
+         40,
+         166
+        ]
+       },
+       "note": "the build card and OP.GG print one combined AD-and-AP figure per star; it equals the wiki's AD% + AP% at every star but does not establish the split"
+      }
      },
      "armor_reduction": {
       "status": "agree",
       "value": 1,
-      "per": "feather, after its damage"
+      "text": "reducing Armor by 1 (wiki, OP.GG, build card)",
+      "note": "the amount per feather is reported; its order relative to the feather's damage and its duration are separate fields"
+     },
+     "armor_reduction_order": {
+      "status": "assumption",
+      "value": "each feather deals its damage, then lowers Armor by 1 if the target lives",
+      "note": "no source gives the order of damage and reduction within one feather"
      },
      "armor_reduction_duration": {
-      "status": "text",
+      "status": "assumption",
       "value": "rest of combat",
-      "note": "neither source gives a duration"
+      "note": "no source gives a duration"
      },
      "armor_floor": {
       "status": "missing",

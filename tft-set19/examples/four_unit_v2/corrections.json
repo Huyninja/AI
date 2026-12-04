@@ -32,8 +32,8 @@
    "flex-v2-experimental-simultaneous": "e88ec4d58cdfe04cc5e04fffa6a9ca999945bd9808ea6cbfdd11c152abf81df9",
    "flex-v2-strict": "449b9a58f823b4d60a74482b86123827e60471dc46036c32fbe4e6c20691365a",
    "flex-v2-open": "44d65e5212621c01526bf201f08e34c29bfafebca8a0574a08c84b71b761e40e",
-   "flex-v2-board": "a324bc2c5d1b87a2c00629f67cc15343aa3a9bfed6e6b240b533855f08016281",
-   "flex-v2-board-checked": "17198c8e767064158a9181e8022bd34c2c730ec329e3dc430c534665c9b2bfea"
+   "flex-v2-board": "5dea21438f3c687acddc458dba7a71ea22491ced878d2182e25fe6e581160d30",
+   "flex-v2-board-checked": "66b9c387bbeab22400ec35480a73c93063f1dae1509368cffddc6558198e62a3"
   },
   "boards": {
    "taric_front": "b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387",

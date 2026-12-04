@@ -2170,9 +2170,9 @@ def test_elise_and_xayah_records_label_each_value_by_source():
     rec, units, *_ = V.fight_inputs(BOARD)
     doc = json.loads((ROOT / "combatdata" / "set19_units_board_v3.json").read_text(encoding="utf-8"))["units"]
     e, x = doc["DA_Elise19"], doc["DA_Xayah19"]
-    assert {k: v["status"] for k, v in e["stats"].items()} == {
-        "hp": "agree", "ad": "single_source", "attack_speed": "agree", "armor": "agree", "mr": "agree",
-        "range": "single_source", "mana_start": "agree", "mana_max": "agree"}
+    # the build card (review of 9f3c1e0) adds a second source for the wiki-only AD and range
+    assert {k: v["status"] for k, v in e["stats"].items()} == {k: "agree" for k in e["stats"]}
+    assert (e["stats"]["ad"]["build_card"], e["stats"]["range"]["build_card"], e["role"]["status"]) == (50, 1, "agree")
     assert [e["stats"][k]["value"] for k in ("hp", "ad", "attack_speed", "armor", "mr", "range", "mana_start",
                                              "mana_max")] == [700, 50, 0.6, 40, 40, 1, 60, 120]
     assert e["traits"]["value"] == ["Ionic Spark", "Frontman"] and e["traits"]["status"] == "agree"
@@ -2366,3 +2366,151 @@ def test_blue_front_anchor_belts_result_is_reported_without_a_recommendation():
     assert "step_seconds=0.5 (41/23 of 64, p = 0.03277)" in sc["text"]
     assert "baseline (40/24 of 64, p = 0.05994)" in sc["text"]
     assert [(x["seat"], x["metric"]) for x in sc["setting_specific"]] == [("blue", "margin")]
+
+
+# --- Review of 9f3c1e0, section 2: Xayah's labels, evidence pointers, cast summary, provenance ---------------------
+
+def test_xayah_assumption_dependent_rows_are_incomplete_not_winner_changes():
+    """All 28 checked Xayah rows labelled assumption_dependent have one winner among the settings that finish, and
+    at least one alternative refuses ability.armor_floor: they are 'incomplete', not winner changes. Real case:
+    seven-distinct blue vs front-anchor red, seed 950017."""
+    o = FB.fight(FB.load(FB.XAYAH_BOARD), FB.load(FB.EIGHT[0]), seed=950017, profile_name=FB.CHECKED)
+    r = FB.assumption_resolution(o)
+    assert o["outcome"] == "assumption_dependent" and r["class"] == "incomplete" and r["finished_results"] == ["red"]
+    assert [(u["setting"], u["outcome"], u["field"]) for u in r["unfinished"]] == [
+        ("step_seconds=0.5", "unsupported", "ability.armor_floor"),
+        ("step_seconds=0.5 + order_mode=simultaneous_damage", "unsupported", "ability.armor_floor")]
+    assert r["settings"][0] == {"setting": "baseline", "changed": {}, "outcome": "red", "end_reason": "elimination",
+                                "unsupported": None}
+    assert r["settings"][2]["unsupported"] == {"entity": "DA_Xayah19", "field": "ability.armor_floor",
+                                               "stage": "combat"}
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]["distinct"]
+    summ = pub["xayah_assumption"][FB.CHECKED]
+    assert sum(g["assumption_dependent"] for g in summ.values()) == 28
+    assert sum(g["incomplete"] for g in summ.values()) == 28
+    assert sum(g["winner_change"] + g["mixed"] for g in summ.values()) == 0
+    for k, g in summ.items():
+        # primary fights and replays apart: a refused primary fight replays nothing, every other one three settings
+        assert g["primary_fights"] == 64 and g["variant_replays"] == 3 * (64 - g["primary_refused"])
+        rows = pub["xayah_results"][FB.CHECKED][k]
+        assert sorted(g["seeds"]["incomplete"]) == sorted(r["seed"] for r in rows if r["outcome"] == "assumption_dependent")
+    row = next(r for r in pub["xayah_results"][FB.CHECKED]["xayah_blue_vs_eight_front_anchor"] if r["seed"] == 950017)
+    assert row["assumption"] == json.loads(json.dumps(r))
+    md = (FB.OUT / "report.md").read_text(encoding="utf-8")
+    assert "| Matchup | Primary fights | Assumption-dependent | Winner change | Incomplete | Mixed |" in md
+
+
+def test_a_genuine_winner_change_is_classed_apart():
+    """Front-anchor mirror, seed 950011: blue wins at 1/3 s/hex, red at 0.5 s/hex; every setting finishes."""
+    A = FB.load(FB.EIGHT[0])
+    o = FB.fight(A, A, seed=950011, profile_name=FB.CHECKED)
+    r = FB.assumption_resolution(o)
+    assert (r["class"], r["finished_results"], r["unfinished"]) == ("winner_change", ["blue", "red"], [])
+    assert [(x["setting"], x["outcome"]) for x in r["settings"]] == [
+        ("baseline", "blue"), ("order_mode=simultaneous_damage", "blue"), ("step_seconds=0.5", "red"),
+        ("step_seconds=0.5 + order_mode=simultaneous_damage", "red")]
+    # one more setting that cannot finish makes it mixed
+    extra = {"changed": {"rules.step_seconds.value": 0.4}, "outcome": "unsupported", "end_reason": "unsupported",
+             "duration": 1.0, "unsupported": {"entity": "E", "field": "f", "stage": "combat"}}
+    m = FB.assumption_resolution({**o, "assumption_check": {**o["assumption_check"],
+                                                            "variants": o["assumption_check"]["variants"] + [extra]}})
+    assert (m["class"], m["unfinished"]) == ("mixed", [{"setting": "step_seconds=0.4", "outcome": "unsupported",
+                                                        "field": "f"}])
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]
+    assert pub["assumption"]["X_mirror"]["winner_change"] > 0 and pub["assumption"]["X_mirror"]["incomplete"] == 0
+
+
+@pytest.mark.parametrize("names", [(FB.XAYAH_BOARD,), (FB.DISTINCT,), ("eight_distinct_xayah",)])
+def test_mechanics_sources_resolve_for_boards_with_refused_and_missing_fields(names):
+    """mechanics_sources raised KeyError('value') on every board with Xayah or Elise. Each row's pointer now resolves
+    in the snapshot and in the file on disk to the row's value; missing fields point at what is missing."""
+    rows = FB.mechanics_sources(names)
+    for r in rows:
+        doc = json.loads((ROOT / r["file"]).read_text(encoding="utf-8"))
+        assert FB.pointer_get(doc, r["pointer"]) == r["value"], r["mechanic"]
+        if r["evidence"]:
+            f, ptr = r["evidence"].split("#", 1)
+            FB.pointer_get(json.loads((ROOT / f).read_text(encoding="utf-8")), ptr)
+    by = {r["mechanic"]: r for r in rows}
+    if "DA_Xayah19" in {u["champion"] for n in names for u in FB.load(n)["units"]}:
+        floor = by["DA_Xayah19 Feathers Flying Like Leaves on the Wind: armor_floor"]
+        assert floor["pointer"].endswith("/fields/armor_floor/missing") and floor["status"] == "missing"
+        assert "ability.armor_floor" in floor["note"]
+        assert by["DA_Xayah19 Feathers Flying Like Leaves on the Wind: feather_ad"]["status"] == "single_source"
+        assert by["DA_Xayah19 Feathers Flying Like Leaves on the Wind: feathers"]["status"] == \
+            "per star: 1-star agree, 2-star agree, 3-star conflict"
+    if "DA_Elise19" in {u["champion"] for n in names for u in FB.load(n)["units"]}:
+        assert by["DA_Elise19 Cocoon: spider_form_health"]["status"] == "missing"
+        assert by["DA_Elise19 Cocoon: webbing_path"]["pointer"].endswith("/fields/webbing_path/text")
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]["distinct"]["mechanics_sources"]
+    assert pub[names[0]] == json.loads(json.dumps(rows))
+
+
+def _cast_of(blue, red, seed, **kw):
+    return FB.xayah_cast(FB.fight(blue, red, seed=seed, trace=True, **kw))
+
+
+def test_xayah_cast_summary_keeps_only_her_events():
+    """Review reproduction: front-anchor blue vs seven-distinct red, seed 950000. Xayah's cast at 9.25 s lands 30
+    feathers on Annie while Annie's mana gains interleave with them; the old summary stopped at the first mana
+    event and returned no hits."""
+    c = _cast_of(FB.load(FB.EIGHT[0]), FB.load(FB.XAYAH_BOARD), 950000)
+    assert (c["t"], c["caster"], c["target"], c["status"]) == (9.25, "red:DA_Xayah19", "blue:Annie_2", "complete")
+    assert c["feathers_landed"] == 30 == len(c["hits"]) and c["armor_before"] == 45 and c["armor_after"] == 15
+    assert all(h["raw"] == c["per_hit"] for h in c["hits"]) and not c["target_died"]
+    hp = [h["hp_after"] for h in c["hits"]]
+    assert hp == sorted(hp, reverse=True)
+    # lethal: the target dies on the third feather and the cast still ends with Xayah's own record
+    c = _cast_of(FB.load(FB.XAYAH_BOARD), FB.load(FB.EIGHT[0]), 950000)
+    assert (c["feathers_landed"], c["target_died"], c["status"], c["hits"][-1]["hp_after"]) == (3, True, "complete", 0.0)
+
+
+def test_interrupted_first_cast_returns_its_partial_trace_and_refusal():
+    """Back-carry blue vs seven-distinct red, seed 950016: the first cast reaches the Armor floor after 26 feathers
+    and ends without an ability_state record (the old summary raised StopIteration)."""
+    c = _cast_of(FB.load(FB.EIGHT[1]), FB.load(FB.XAYAH_BOARD), 950016)
+    assert (c["status"], c["feathers_landed"], len(c["hits"]), c["armor_after"]) == ("interrupted", 26, 26, None)
+    assert (c["refusal"]["entity"], c["refusal"]["field"]) == ("DA_Xayah19", "ability.armor_floor")
+    assert c["armor_before"] == 25 and FB._xayah_cast is not None
+
+
+def test_xayah_cast_found_under_a_custom_slot_label():
+    S = FB.load(FB.XAYAH_BOARD)
+    L = dict(S, units=[dict(u, slot="Carry") if u["champion"] == "DA_Xayah19" else u for u in S["units"]])
+    a, b = _cast_of(L, FB.load(FB.EIGHT[0]), 950000), _cast_of(S, FB.load(FB.EIGHT[0]), 950000)
+    assert a["caster"] == "blue:Carry" and b["caster"] == "blue:DA_Xayah19"
+    assert {k: v for k, v in a.items() if k != "caster"} == {k: v for k, v in b.items() if k != "caster"}
+    assert _cast_of(FB.load(FB.EIGHT[0]), FB.load(FB.EIGHT[1]), 950000) is None
+
+
+def test_xayah_and_elise_provenance_is_per_field_and_per_star():
+    doc = json.loads((ROOT / "combatdata" / "set19_units_board_v3.json").read_text(encoding="utf-8"))
+    x = doc["units"]["DA_Xayah19"]
+    f = x["ability"]["fields"]
+    assert [(p["star"], p["status"]) for p in f["feathers"]["per_star"]] == [(1, "agree"), (2, "agree"), (3, "conflict")]
+    assert (f["feathers"]["per_star"][2]["build_card"], f["feathers"]["per_star"][2]["wiki"]) == (60, 30)
+    assert f["feather_damage"]["status"] == "single_source"
+    assert f["feather_damage"]["combined_tooltip"] == {**f["feather_damage"]["combined_tooltip"], "status": "agree",
+                                                       "value": [26, 40, 166]}
+    assert (f["armor_reduction"]["status"], f["armor_reduction_order"]["status"],
+            f["armor_reduction_duration"]["status"]) == ("agree", "assumption", "assumption")
+    assert (x["role"]["status"], x["stats"]["ad"]["status"], x["stats"]["ad"]["build_card"]) == ("agree", "agree", 55)
+    src = json.loads((ROOT / "research" / "combat-19.1" / "eight_distinct_extract.json").read_text(encoding="utf-8"))
+    card = src["build_card"]
+    assert card["build"] == "19.1.0.6056524" and card["accessed"] == "2026-12-03" and "lineage" in card
+    for uid in ("DA_Xayah19", "DA_Elise19"):
+        u = doc["units"][uid]
+        for k, st in u["stats"].items():
+            assert st["build_card"] == card["units"][uid][k] == st["value"]
+    assert doc["sources"]["build_card"].startswith("tft.ninja")
+
+
+def test_record_requirements_match_what_the_loader_reads():
+    """The written requirements name exactly the stat fields the loader reads (combat.data.STAT_FIELDS) and the
+    record keys load_units takes; crit is a global rule, not a unit field."""
+    from tft_set19.combat.data import STAT_FIELDS
+    read = [k for r in FB.RECORD_REQUIREMENTS for k in r["read_as"]]
+    assert [k.split(".")[1] for k in read if k.startswith("stats.") and k.endswith(".value")] == list(STAT_FIELDS)
+    for key in ("name", "cost", "traits.value", "role.value", "ability.kind", "ability.name", "ability.params"):
+        assert key in read
+    assert not any("crit" in k for k in read)
