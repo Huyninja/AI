@@ -50,7 +50,8 @@ def compare_pair(spec: FullBoardSpec, seed: int, seat: int, baseline: Callable[[
     base, cand = arms
     pair = {"seed": seed, "seat": seat, "baseline": base, "candidate": cand}
     valid = {"finished", "cutoff", "planning_checkpoint"}
-    if base["stop"] not in valid or cand["stop"] not in valid:
+    # A player who already placed retains that known result if the remaining lobby later refuses a fight.
+    if any(a["stop"] not in valid and a["placement"] is None for a in arms):
         return {**pair, "comparable": False}
     lo = base["rank_bounds"][0] - cand["rank_bounds"][1]
     hi = base["rank_bounds"][1] - cand["rank_bounds"][0]
@@ -66,7 +67,13 @@ def aggregate(rows: list[dict]) -> dict:
     n = len(comparable)
     placement = Counter(r["placement_result"] for r in comparable)
     survival = Counter(r["survival_gain"] for r in comparable)
+    all_bounds = ([sum(r["baseline"]["rank_bounds"][0] - r["candidate"]["rank_bounds"][1] for r in rows) / len(rows),
+                   sum(r["baseline"]["rank_bounds"][1] - r["candidate"]["rank_bounds"][0] for r in rows) / len(rows)]
+                  if rows else None)
     return {"pairs": len(rows), "comparable": n, "excluded": len(rows) - n,
+            "comparable_after_other_players_stopped": sum(
+                any(r[a]["stop"] not in ("finished", "cutoff", "planning_checkpoint") for a in ("baseline", "candidate"))
+                for r in comparable),
             "stop_counts": {side: dict(sorted(Counter(r[side]["stop"] for r in rows).items()))
                             for side in ("baseline", "candidate")},
             "placement": {s: placement[s] for s in ("better", "worse", "tie", "unresolved")},
@@ -74,6 +81,7 @@ def aggregate(rows: list[dict]) -> dict:
                                                for r in comparable),
             "mean_placement_gain_bounds": [sum(r["placement_gain_bounds"][j] for r in comparable) / n
                                             for j in range(2)] if n else None,
+            "all_pairs_mean_placement_gain_bounds": all_bounds,
             "survival": {"gained": survival[1], "lost": survival[-1], "same": survival[0]},
             "mean_remaining_hp_gain": sum(r["remaining_hp_gain"] for r in comparable) / n if n else None}
 

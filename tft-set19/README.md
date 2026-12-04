@@ -81,6 +81,16 @@ Each policy plays each starting seat on the same seed against the same seven opp
 
 On seeds 983000–983031, the Ahri-contest script survived to 5-1 in six cases where holding failed. Of 256 pairs, 245 reached the comparison horizon in both arms. Eleven candidate runs reached unsupported combat. Among the comparable pairs, 44 had equal known ranks and 201 had unresolved rank differences. This experiment measures a scripted policy in one development fixture.
 
+### Playing a late-game lobby to elimination
+
+```bash
+python -m tft_set19.arena lobbies/full_board_dev_4-5_through_stage6.json --seed 970000 --controlled 0
+```
+
+This fixture continues from the same 4-5 state through a maximum of 6-7. The seven scripts keep playing after the coach is eliminated. On seed 970000 the coach finishes fourth at 5-5, and seat 1 wins at 6-1 with 55 HP. On seed 19 the coach finishes third at 5-3 and seat 1 wins at 6-2. The fixture records each placement at elimination or victory. If several players survive to the 7-1 cutoff they keep null ranks. The later PvE rewards, selection picks and calendar pattern are declared scenario assumptions.
+
+When comparing two policies, an unresolved fight between other players preserves any focal placement already earned. The summary reports bounds both for the comparable pairs and across all requested pairs, including the possible ranks of surviving players at a refusal. The K/DA three-star trait experiment can be enabled with `--experimental-kda-three agreement` in `seat_comparison`. [Trait evidence and replay commands](research/KDA_THREE_19_1.md).
+
 ## Quick start
 
 ```bash

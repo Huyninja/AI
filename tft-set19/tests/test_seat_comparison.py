@@ -44,6 +44,9 @@ def test_live_ranks_stay_unresolved_and_refused_arms_remain_in_denominator(monke
     assert ambiguous["placement_gain_bounds"] == [-4, 1] and ambiguous["placement_result"] == "unresolved"
     refused = paired(end(None, 6, "unsupported"), end(5, 4, "cutoff"))
     assert not refused["comparable"] and "placement_gain_bounds" not in refused
+    settled = paired(end(7, 4, "unsupported"), end(5, 4, "finished"))
+    assert settled["comparable"] and settled["placement_gain_bounds"] == [2, 2]
+    assert comparison.aggregate([settled])["comparable_after_other_players_stopped"] == 1
     summary = comparison.aggregate([win, ambiguous, refused])
     assert summary["pairs"] == 3 and summary["comparable"] == 2 and summary["excluded"] == 1
     assert summary["both_final_placements_known"] == 0
