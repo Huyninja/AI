@@ -532,6 +532,27 @@ the coach's Annie from the front row to the back row, with the same holdings, on
 the coach's result in 3 of 64 matched lobbies (2 losses become wins, 1 win becomes a loss). The coach's total HP loss
 goes from 165 to 155.
 
+Indices, slots, stars and hexes in fixtures, actions and full-board saves must be JSON integers (`true` and `1.0` are
+refused before any change). Selling a fielded Belt holder applies once and re-equips the returned Belt at most once.
+
+**Calendar slice (development).** [`lobbies/full_board_dev_4-5_to_5-1.json`](lobbies/full_board_dev_4-5_to_5-1.json)
+plays the same eight seats on the first four rounds of `calendars/set19_4-5_to_6-1.json` (status: assumption): 4-5 and
+4-6 PvP on holdings-backed boards, the 4-7 PvE/loot step from labelled scenario outcomes, and a stop at the coach's first
+5-1 planning turn. It is a finite slice with scripted opponent policies, not a full match and not a model of human play.
+
+```bash
+python -m tft_set19.lobby_full_board calendar      # the round audit below, cross-checks, restore checks
+python -m pytest tests/test_lobby_full_board_calendar.py -q
+```
+
+In [the published slice](examples/lobby_full_board_calendar/report.md) (seed 19), seat 7 is eliminated at 4-5. The
+seven survivors play three real fights and a ghost of seat 6 at 4-6, and seat 6's HP changes only through its own real
+fight. Seat 5 is eliminated by its labelled 4-7 PvE loss. Each elimination returns exactly the seat's holdings and shop
+to the pool. All eight fights match the standalone resolver. At the 5-1 decision, the coach's looted second Belt is
+loose (one equipped Belt per seat), and seat 2's looted Belt is loose because seat 2 acts after the coach in the 5-1
+rotation. Seat 6's Belt, which started on a bench Ahri, is on the board with that Ahri. A fight with an unsupported
+unit (a fielded Gnar at 4-6) is refused by name and leaves the state from just before settlement.
+
 ### Round calendar: 4-5 to entry to 6-1
 
 Lobby fixtures with a `"calendar"` follow `calendars/set19_4-5_to_6-1.json` (PvP, PvE and selection rounds; status: assumption). They stop early when one seat remains. In `"field_mode": "fielded"`, only units placed on the board fight, and seats move units with `field` and `bench` actions. PvE and selection outcomes are scenario inputs labelled with their provenance.
@@ -623,7 +644,8 @@ tft-set19/
   tft_set19/advisor.py      shop plan -> fielded board -> next fight; the advise command
   tft_set19/balance.py      --balance overlays; balance_compare.py: launch vs December 2, paired
   tft_set19/tank_mana.py    experimental tank damage-mana variants (examples/tank_mana)
-  tft_set19/lobby_full_board.py  opt-in full-board PvP combat for the lobby (examples/lobby_full_board)
+  tft_set19/lobby_full_board.py  opt-in full-board PvP combat for the lobby (examples/lobby_full_board,
+                                 examples/lobby_full_board_calendar)
   decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```

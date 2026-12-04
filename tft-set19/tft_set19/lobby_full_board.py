@@ -25,6 +25,11 @@ coach-data manifests, and every legacy fixture, frozen start and public replay k
 ``python -m tft_set19.lobby_full_board replay`` plays the development fixture's 4-5 round from a recorded coach
 action list, prints the four fights and the settlement, cross-checks each fight against the standalone resolver,
 and prints the coach's next planning observation.
+
+``python -m tft_set19.lobby_full_board calendar`` plays a calendar fixture (4-5 and 4-6 PvP, the 4-7 PvE/loot step from
+labelled scenario outcomes) to the coach's first 5-1 planning turn and prints a round audit: pairings and ghosts,
+standalone cross-checks, eliminations and released copies, HP/gold/level/XP, Belt holders, and restore checks. It is a
+finite development slice with scripted opponents, not a full match.
 """
 
 from __future__ import annotations
@@ -46,7 +51,9 @@ from .scenario import deep_merge
 
 ROOT = L.ROOT
 FIXTURE = ROOT / "lobbies" / "full_board_dev_4-5.json"
+CALENDAR_FIXTURE = ROOT / "lobbies" / "full_board_dev_4-5_to_5-1.json"
 OUT = ROOT / "examples" / "lobby_full_board"
+CALENDAR_OUT = ROOT / "examples" / "lobby_full_board_calendar"
 COMBAT_MODE = "full_board"
 ROWS, COLS = 4, 7
 SETTLED = ("blue", "red", "draw")
@@ -118,9 +125,8 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
     doc = _merged_doc(p, patch)
     if doc.get("combat_mode") != COMBAT_MODE:
         raise L.LobbyError(f"{p.name}: a full-board lobby declares \"combat_mode\": \"{COMBAT_MODE}\"")
-    if doc.get("field_mode", "auto_lineup") != "auto_lineup" or doc.get("calendar"):
-        raise L.LobbyError(f"{p.name}: the full-board mode fields from holdings itself (no field_mode) and supports "
-                           "the two-round fixture form (no calendar) in this checkpoint")
+    if doc.get("field_mode", "auto_lineup") != "auto_lineup":
+        raise L.LobbyError(f"{p.name}: the full-board mode fields from holdings itself (no field_mode)")
     profile = doc.get("combat_profile", FB.PROFILE)
     if profile not in V.profile_names() or V.profile(profile).get("board_legality") is None:
         raise L.LobbyError(f"{p.name}: combat_profile {profile!r} is not a full-board profile")
@@ -769,6 +775,240 @@ def publish(out: Path = OUT) -> dict[str, Any]:
     return res
 
 
+# ---------------------------------------------------------------------------
+# Calendar slice: 4-5 planning to the coach's first 5-1 decision
+# ---------------------------------------------------------------------------
+
+CALENDAR_STOP = "5-1"
+CALENDAR_NOTE = ("A finite development slice (4-5, 4-6 PvP, 4-7 PvE/loot, stop at the coach's first 5-1 planning "
+                 "turn) with scripted opponent policies: not a full match and not a model of human play. Fights are "
+                 "under flex-v2-board (guarantee frozen_assumptions); the round calendar and the 4-7 outcomes are "
+                 "labelled assumptions.")
+
+
+def _copies(units: list, shop: list) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for u in units:
+        out[u[0]] = out.get(u[0], 0) + 3 ** (u[1] - 1)
+    for c in shop:
+        if c is not None:
+            out[c] = out.get(c, 0) + 1
+    return out
+
+
+def play_calendar(spec: FullBoardSpec, seed: int, coach_actions: list[dict[str, Any]], *,
+                  stop: str = CALENDAR_STOP) -> tuple[FullBoardLobby, dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    """``replay`` to the coach's first planning turn at ``stop``, keeping the save from immediately before each round's
+    settling action (``pre``, by stage) and the coach's save at each of its decisions (``decisions``)."""
+    lb = FullBoardLobby(spec, seed)
+    coach = L.coach_from_actions(coach_actions)
+    pre: dict[str, dict[str, Any]] = {}
+    decisions: list[dict[str, Any]] = []
+    while not lb.done:
+        before = lb.save()
+        stage, settled = lb.stage, len([e for e in lb.rounds_log if "settlement" in e])
+        seat = lb.acting_seat()
+        if seat == spec.coach_seat:
+            if lb.stage == stop:
+                break
+            if not decisions or decisions[-1]["stage"] != lb.stage:
+                decisions.append({"stage": lb.stage, "save": before})
+            lb.step(coach(lb.observation(seat)), seat)
+        else:
+            lb.step(lb.policies[seat](lb.observation(seat)), seat)
+        if len([e for e in lb.rounds_log if "settlement" in e]) > settled:
+            pre[stage] = before
+    decisions.append({"stage": lb.stage, "save": lb.save()})
+    return lb, pre, decisions
+
+
+def _belt_status(lb: FullBoardLobby, seat: int) -> dict[str, Any]:
+    eq = lb.equipment(seat)
+    out = {"seat": seat, "holder": eq["holder"], "loose": eq["loose"],
+           "holder_hex": next(([e["row"], e["col"]] for e in lb.formations[seat] if e["items"]), None)}
+    if eq["loose"]:
+        order = lb.rounds_log[-1]["order"]
+        if eq["holder"] is not None:
+            out["why_loose"] = (f"seat {seat} already has its one equipped {eq['component']} (belt-v3: "
+                                f"max_equipped_per_seat {lb.spec.item_profile['max_equipped_per_seat']})")
+        elif seat in lb.turn_order and seat != lb.acting_seat() and order.index(seat) > order.index(lb.acting_seat()):
+            out["why_loose"] = (f"auto-equip runs at the seat's first turn with a loose Belt; in the {lb.stage} rotation "
+                                f"{order} seat {seat} acts after seat {lb.acting_seat()}, so it has not had that turn")
+        elif not any(lb.roles.get(e["champion"]) == "Tank" for e in lb.formations[seat]):
+            out["why_loose"] = "no fielded Tank to auto-equip (the seat may still equip it by hand)"
+        else:
+            out["why_loose"] = "not equipped by the seat's actions"
+    return out
+
+
+def calendar_demo(seed: int = DEMO_SEED, coach_actions: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    spec = load_full_board_lobby(CALENDAR_FIXTURE)
+    lb, pre, decisions = play_calendar(spec, seed, coach_actions or [])
+    start_doc = json.loads(spec.path.read_bytes().decode("utf-8"))
+    rounds = []
+    for e in lb.rounds_log:
+        if "settlement" not in e:
+            continue
+        st = e["settlement"]
+        before = FullBoardLobby.restore(json.loads(json.dumps(pre[e["stage"]])))
+        row: dict[str, Any] = {"stage": e["stage"], "type": e["type"], "rotation": e["order"],
+                               "live_before": before.live(), "eliminated": st["eliminated"],
+                               "conservation_errors": st["conservation_errors"]}
+        if e["type"] == "pvp":
+            row.update({"pairings": st["pairings"], "ghost": st["ghost"], "fights": st["fights"],
+                        "cross_check": cross_check(st)})
+            if st["ghost"]:
+                me, src = st["ghost"]
+                real = next(f for f in st["fights"] if src in (f["blue"], f["red"]) and "ghost_of" not in f)
+                side = "blue" if real["blue"] == src else "red"
+                ghost = next(f for f in st["fights"] if "ghost_of" in f)
+                row["ghost_check"] = {
+                    "donor": src, "donor_real_fight": real["label"],
+                    "donor_hp_change": lb_hp_change(st, src),
+                    "donor_real_fight_hp_change": next(o["hp_change"] for o in real["outcomes"] if o["seat"] == src),
+                    "ghost_outcomes_seats": [o["seat"] for o in ghost["outcomes"]],
+                    "ghost_board_is_donor_board": ghost["red_board"]["units"] == real[f"{side}_board"]["units"]}
+        else:
+            row.update({"provenance": st["provenance"], "outcomes": st["outcomes"]})
+        row["eliminated_release"] = [
+            {"seat": x["seat"], "copies_returned": x["copies_returned"],
+             "expected_from_holdings_and_shop": {before.ids[c]: n for c, n in sorted(
+                 _copies(before.sessions[x["seat"]].units, before.sessions[x["seat"]].shop).items(),
+                 key=lambda kv: before.ids[kv[0]])}}
+            for x in st["eliminated"]]
+        row["after"] = {i: {k: st["after"][i][k] for k in ("hp", "gold", "level", "xp")} for i in before.live()}
+        rounds.append(row)
+    gold = {i: start_doc["seats"][i]["gold"] + sum(x["gold_delta"] for x in lb.ledger if x["seat"] == i)
+            for i in range(8)}
+    seats = [{"seat": i, "alive": lb.alive[i], "placement": lb.placement.get(i), "hp": lb.hp[i],
+              "gold": lb.sessions[i].gold, "gold_from_ledger": gold[i], "level": lb.sessions[i].level,
+              "xp": lb.sessions[i].xp, "board": len(lb.formations[i]),
+              "bench": sum(1 for u in lb.sessions[i].units if u[2] == "bench"),
+              "shop_open": [lb._id(c) for c in lb.sessions[i].shop] if lb.alive[i] else None,
+              "units_held": len(lb.sessions[i].units), "items": list(lb.items[i])} for i in range(8)]
+    obs = lb.observation(spec.coach_seat)
+    restore_rows = []
+    for d in decisions:
+        back = FullBoardLobby.restore(json.loads(json.dumps(d["save"])))
+        again, _, _ = play_calendar_from(back, coach_actions or [])
+        restore_rows.append({"stage": d["stage"], "identical": L.norm_result(again) == L.norm_result(lb)})
+    again = replay_log(spec, seed, lb.actions)
+    return {"fixture": L._portable(spec.path), "fixture_sha256": spec.sha256, "seed": seed, "note": CALENDAR_NOTE,
+            "calendar": {"rounds": [[r.stage, r.type] for r in spec.calendar], "status": spec.calendar_meta["status"],
+                         "stop": f"coach's first {CALENDAR_STOP} planning turn"},
+            "stopped_at": {"stage": lb.stage, "acting_seat": lb.acting_seat(), "rotation": lb.rounds_log[-1]["order"]},
+            "rounds": rounds, "seats": seats,
+            "belts": [_belt_status(lb, i) for i in range(8) if lb.items[i] or lb.equipment(i)["holder"]],
+            "conservation_errors": lb.conservation_errors(),
+            "formation_errors": [e for i in range(8) for e in lb.formation_errors(i)],
+            "replay_log_identical": L.norm_result(again) == L.norm_result(lb),
+            "restore_from_each_coach_decision": restore_rows,
+            "coach_observation": {"stage": obs["stage"], "hp": obs["hp"], "gold": obs["gold"], "level": obs["level"],
+                                  "xp": obs["xp"], "board": obs["board"], "bench": obs["bench"],
+                                  "equipment": obs.get("equipment"),
+                                  "legal_actions": {t: sum(a["type"] == t for a in obs["legal_actions"])
+                                                    for t in sorted({a["type"] for a in obs["legal_actions"]})},
+                                  "keys": sorted(obs)}}
+
+
+def lb_hp_change(st: dict[str, Any], seat: int) -> int:
+    """A seat's total HP change in a settled PvP round (all fights it is credited with)."""
+    return sum(o["hp_change"] for f in st["fights"] for o in f["outcomes"] if o["seat"] == seat)
+
+
+def play_calendar_from(lb: FullBoardLobby, coach_actions: list[dict[str, Any]], *, stop: str = CALENDAR_STOP
+                       ) -> tuple[FullBoardLobby, None, None]:
+    """Continue a restored lobby the way ``play_calendar`` plays (the coach repeats its plan's remaining actions by
+    position in its own action log, then holds)."""
+    done = sum(1 for a in lb.actions if a["seat"] == lb.spec.coach_seat and not a.get("auto"))
+    coach = L.coach_from_actions(coach_actions[done:])
+    while not lb.done:
+        seat = lb.acting_seat()
+        if seat == lb.spec.coach_seat:
+            if lb.stage == stop:
+                break
+            lb.step(coach(lb.observation(seat)), seat)
+        else:
+            lb.step(lb.policies[seat](lb.observation(seat)), seat)
+    return lb, None, None
+
+
+def _sn(c: str) -> str:
+    return c.replace("DA_", "").replace("19", "").strip("_")
+
+
+def render_calendar(d: dict[str, Any]) -> str:
+    out = [f"Full-board lobby, calendar slice: {d['fixture']} (sha256 {d['fixture_sha256'][:12]}), lobby seed {d['seed']}",
+           d["note"],
+           f"Calendar ({d['calendar']['status']}): " + ", ".join(f"{s} {t}" for s, t in d["calendar"]["rounds"])
+           + f"; stop at the {d['calendar']['stop']}", ""]
+    for r in d["rounds"]:
+        out.append(f"== {r['stage']} {r['type']}: {len(r['live_before'])} seats {r['live_before']}, rotation {r['rotation']}")
+        if r["type"] == "pvp":
+            out.append(f"   pairings {r['pairings']}, ghost {r['ghost']}")
+            for f, c in zip(r["fights"], r["cross_check"]):
+                res = "; ".join(f"seat {o['seat']} {o['result']} HP {o['hp_before']}->{o['hp_after']}" for o in f["outcomes"])
+                chk = "standalone digest match" if c.get("match") else c.get("why", c)
+                out.append(f"   {f['label']}: {f['outcome']} ({len(f['blue_board']['units'])}v{len(f['red_board']['units'])}"
+                           f" units, fight seed {f['seed']}); {res}; {chk}")
+            if "ghost_check" in r:
+                g = r["ghost_check"]
+                out.append(f"   ghost: board of seat {g['donor']} = its board in {g['donor_real_fight']}: "
+                           f"{g['ghost_board_is_donor_board']}; only seat(s) {g['ghost_outcomes_seats']} credited; donor "
+                           f"HP change {g['donor_hp_change']} = its real fight's {g['donor_real_fight_hp_change']}")
+        else:
+            out.append(f"   provenance: {r['provenance']}")
+            for o in r["outcomes"]:
+                rw = o["rewards"]
+                out.append(f"   seat {o['seat']}: {o['result']}, HP {o['hp_before']}->{o['hp_after']}, rewards "
+                           + (", ".join(f"{k} {v}" for k, v in rw.items()) or "none"))
+        for x in r["eliminated_release"]:
+            same = x["copies_returned"] == x["expected_from_holdings_and_shop"]
+            out.append(f"   eliminated seat {x['seat']}: returned to the pool "
+                       + ", ".join(f"{_sn(c)} {n}" for c, n in x["copies_returned"].items())
+                       + f" (= its holdings and shop before settlement: {same})")
+        out.append("   after (HP/gold/level/xp): " + "  ".join(
+            f"{i}: {a['hp']}/{a['gold']}/{a['level']}/{a['xp']}" for i, a in r["after"].items()))
+        out.append(f"   copy accounting after settlement: {r['conservation_errors'] or 'exact'}")
+    out += ["", f"Stopped at {d['stopped_at']['stage']} planning, seat {d['stopped_at']['acting_seat']} to act "
+                f"(rotation {d['stopped_at']['rotation']})", "",
+            "seat  alive  place  HP   gold (ledger)  lvl  xp   board bench  items"]
+    for s in d["seats"]:
+        out.append(f"{s['seat']:>4}  {str(s['alive']):5}  {s['placement'] or '-':>5}  {s['hp']:>3}  {s['gold']:>4} "
+                   f"({s['gold_from_ledger']:>3})   {s['level']:>3}  {s['xp']:>3}  {s['board']:>5} {s['bench']:>5}  "
+                   + (", ".join(_sn(i) for i in s["items"]) or "-"))
+    out.append("")
+    for b in d["belts"]:
+        h = b["holder"]
+        out.append(f"Belt, seat {b['seat']}: holder " + (f"{_sn(h['champion'])} {h['star']}* on the {h['location']}"
+                                                         + (f" at {b['holder_hex']}" if b["holder_hex"] else "")
+                                                         if h else "none")
+                   + (f"; {b['loose']} loose: {b['why_loose']}" if b["loose"] else ""))
+    o = d["coach_observation"]
+    out += ["", f"Coach's {o['stage']} observation: HP {o['hp']}, gold {o['gold']}, level {o['level']}, xp {o['xp']}",
+            "  board: " + ", ".join(f"{_sn(u['champion'])} {u['star']}* @{u['hex']}" + (" (Belt)" if u["items"] else "")
+                                    for u in o["board"]),
+            "  bench: " + (", ".join(f"{_sn(u['champion'])} {u['star']}*" for u in o["bench"]) or "(empty)"),
+            "  legal actions: " + ", ".join(f"{t} {n}" for t, n in o["legal_actions"].items()),
+            "  keys: " + ", ".join(o["keys"]), "",
+            f"Copy accounting: {d['conservation_errors'] or 'exact'}; formation errors: {d['formation_errors'] or 'none'}; "
+            f"replay from the action log identical: {d['replay_log_identical']}; restore at each coach decision "
+            + ", ".join(f"{r['stage']} {r['identical']}" for r in d["restore_from_each_coach_decision"])]
+    return "\n".join(out) + "\n"
+
+
+def publish_calendar(out: Path = CALENDAR_OUT) -> dict[str, Any]:
+    d = calendar_demo(DEMO_SEED)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "results.json").write_text(json.dumps({"schema": "tft-set19-lobby-full-board-calendar/v1",
+                                                  "experimental": True, **d}, indent=1) + "\n", encoding="utf-8")
+    cmd = "python -m tft_set19.lobby_full_board calendar"
+    (out / "report.md").write_text(
+        "# Full-board lobby: 4-5 to the 5-1 decision (development calendar slice)\n\n"
+        f"```\n{cmd}\n```\n\n```\n{render_calendar(d).rstrip()}\n```\n", encoding="utf-8")
+    return d
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tft_set19.lobby_full_board", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -778,12 +1018,24 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--boards", type=Path, help="write each fight's concrete boards here (read back for the cross-check)")
     p = sub.add_parser("positioning", help="the coach's two placements on the development seeds, matched")
     p.add_argument("--json", type=Path)
-    sub.add_parser("publish", help=f"write {OUT.relative_to(ROOT)} (results.json, report.md, boards/)")
+    sub.add_parser("publish", help=f"write {OUT.relative_to(ROOT)} and {CALENDAR_OUT.relative_to(ROOT)}")
+    c = sub.add_parser("calendar", help="play the calendar fixture from 4-5 to the coach's first 5-1 decision")
+    c.add_argument("--seed", type=int, default=DEMO_SEED)
+    c.add_argument("--json", type=Path, help="write the full record")
     a = ap.parse_args(argv)
     if a.cmd == "publish":
         publish()
-        print(f"wrote {OUT.relative_to(ROOT)}")
+        publish_calendar()
+        print(f"wrote {OUT.relative_to(ROOT)} and {CALENDAR_OUT.relative_to(ROOT)}")
         return 0
+    if a.cmd == "calendar":
+        d = calendar_demo(a.seed)
+        print(render_calendar(d), end="")
+        if a.json:
+            a.json.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
+        ok = (all(c.get("match", True) for r in d["rounds"] for c in r.get("cross_check", [])) and d["replay_log_identical"]
+              and all(r["identical"] for r in d["restore_from_each_coach_decision"]) and not d["conservation_errors"])
+        return 0 if ok else 1
     if a.cmd == "replay":
         d = demo(a.seed, a.boards)
         print(render_demo(d), end="")

@@ -1,0 +1,2329 @@
+{
+ "schema": "tft-set19-lobby-full-board-calendar/v1",
+ "experimental": true,
+ "fixture": "lobbies/full_board_dev_4-5_to_5-1.json",
+ "fixture_sha256": "3356bf0b3ef470c19b282e225edbc4e4f478577ee997b996c9d30c84d00ea9d5",
+ "seed": 19,
+ "note": "A finite development slice (4-5, 4-6 PvP, 4-7 PvE/loot, stop at the coach's first 5-1 planning turn) with scripted opponent policies: not a full match and not a model of human play. Fights are under flex-v2-board (guarantee frozen_assumptions); the round calendar and the 4-7 outcomes are labelled assumptions.",
+ "calendar": {
+  "rounds": [
+   [
+    "4-5",
+    "pvp"
+   ],
+   [
+    "4-6",
+    "pvp"
+   ],
+   [
+    "4-7",
+    "pve"
+   ],
+   [
+    "5-1",
+    "pvp"
+   ]
+  ],
+  "status": "assumption",
+  "stop": "coach's first 5-1 planning turn"
+ },
+ "stopped_at": {
+  "stage": "5-1",
+  "acting_seat": 0,
+  "rotation": [
+   3,
+   4,
+   6,
+   0,
+   1,
+   2
+  ]
+ },
+ "rounds": [
+  {
+   "stage": "4-5",
+   "type": "pvp",
+   "rotation": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "live_before": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "eliminated": [
+    {
+     "seat": 7,
+     "hp": -5,
+     "placement": 8,
+     "copies_returned": {
+      "DA_Amumu19": 1,
+      "DA_Karthus19": 1,
+      "DA_Kayn19": 1,
+      "DA_Neeko19": 1,
+      "DA_RenataGlasc19": 1,
+      "DA_Yone19": 1,
+      "DA_Yorick19": 1
+     }
+    }
+   ],
+   "conservation_errors": [],
+   "pairings": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "ghost": null,
+   "fights": [
+    {
+     "label": "seat 4 vs seat 5",
+     "seed": 820423364,
+     "blue_board": {
+      "name": "seat 4 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Taric19@r1c3"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 2,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 6,
+        "slot": "DA_Yunara19@r4c6"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 5 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 2,
+        "row": 3,
+        "col": 4,
+        "slot": "DA_Neeko19@r3c4"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 26.8571,
+     "blue_left": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "e10947b4121ed972978b20d6a4a64d21ea933cb677b94e7b7c2f0b47cb074461",
+     "blue": 4,
+     "red": 5,
+     "blue_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 6
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 4,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 62,
+       "hp_after": 62,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 3
+       }
+      },
+      {
+       "seat": 5,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 25,
+       "hp_after": 13,
+       "hp_change": -12,
+       "streak_after": {
+        "type": "loss",
+        "length": 4
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 3,
+       "col": 4
+      }
+     ]
+    },
+    {
+     "label": "seat 3 vs seat 2",
+     "seed": 712506017,
+     "blue_board": {
+      "name": "seat 3 4-5",
+      "level": 6,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 2,
+        "slot": "DA_Annie19@r1c2"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 2,
+        "row": 2,
+        "col": 4,
+        "slot": "DA_Neeko19@r2c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 2,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 2 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 3,
+        "col": 3,
+        "slot": "DA_Neeko19@r3c3"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Neeko19@r4c3"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 2,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "blue_left": [
+      2
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "720275847423840fcab219efe553c032850f458fbaa27106af37d0a5bae09d3d",
+     "blue": 3,
+     "red": 2,
+     "blue_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 2
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 2,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 2,
+       "row": 4,
+       "col": 3
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 3,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 30,
+       "hp_after": 30,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 1
+       }
+      },
+      {
+       "seat": 2,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 48,
+       "hp_after": 39,
+       "hp_change": -9,
+       "streak_after": {
+        "type": "loss",
+        "length": 1
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 3,
+       "col": 3
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 2,
+       "row": 4,
+       "col": 4
+      }
+     ]
+    },
+    {
+     "label": "seat 7 vs seat 6",
+     "seed": 221402946,
+     "blue_board": {
+      "name": "seat 7 4-5",
+      "level": 9,
+      "units": [
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 3,
+        "col": 4,
+        "slot": "DA_Neeko19@r3c4"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 6 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_19_Ahri@r4c4"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_19_Ahri@r4c5",
+        "item": "DA_Component_GiantsBelt"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "red",
+     "winner": "red",
+     "end_reason": "elimination",
+     "duration": 8.5714,
+     "blue_left": [],
+     "red_left": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "bbcc76fc8df87141dfbe5fdce97b649a03996802a7b020475566c6b696475b8f",
+     "blue": 7,
+     "red": 6,
+     "blue_lineup": [
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 3,
+       "col": 4
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 7,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 6,
+       "hp_after": -5,
+       "hp_change": -11,
+       "streak_after": {
+        "type": "loss",
+        "length": 5
+       }
+      },
+      {
+       "seat": 6,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 44,
+       "hp_after": 44,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 1
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 5,
+       "item": "DA_Component_GiantsBelt",
+       "bonus_hp": 150
+      }
+     ]
+    },
+    {
+     "label": "seat 1 vs seat 0",
+     "seed": 339390925,
+     "blue_board": {
+      "name": "seat 1 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 2,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 3,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 2,
+        "slot": "DA_Karthus19@r4c2"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Yunara19@r4c4"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 0 4-5",
+      "level": 7,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4",
+        "item": "DA_Component_GiantsBelt"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Karthus19@r4c3"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_19_Ahri@r4c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_Yunara19@r4c5"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 28.4167,
+     "blue_left": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "1f202b0906770837823d718d143b9e37f67afb97f3f41ff0b2c75445db8ba482",
+     "blue": 1,
+     "red": 0,
+     "blue_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 3,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 2
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 1,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 55,
+       "hp_after": 55,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 4
+       }
+      },
+      {
+       "seat": 0,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 40,
+       "hp_after": 26,
+       "hp_change": -14,
+       "streak_after": {
+        "type": "loss",
+        "length": 3
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4,
+       "item": "DA_Component_GiantsBelt",
+       "bonus_hp": 150
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 5
+      }
+     ]
+    }
+   ],
+   "cross_check": [
+    {
+     "label": "seat 4 vs seat 5",
+     "fought": true,
+     "seed": 820423364,
+     "lobby_digest": "e10947b4121ed972978b20d6a4a64d21ea933cb677b94e7b7c2f0b47cb074461",
+     "standalone_digest": "e10947b4121ed972978b20d6a4a64d21ea933cb677b94e7b7c2f0b47cb074461",
+     "match": true,
+     "outcome": "blue"
+    },
+    {
+     "label": "seat 3 vs seat 2",
+     "fought": true,
+     "seed": 712506017,
+     "lobby_digest": "720275847423840fcab219efe553c032850f458fbaa27106af37d0a5bae09d3d",
+     "standalone_digest": "720275847423840fcab219efe553c032850f458fbaa27106af37d0a5bae09d3d",
+     "match": true,
+     "outcome": "blue"
+    },
+    {
+     "label": "seat 7 vs seat 6",
+     "fought": true,
+     "seed": 221402946,
+     "lobby_digest": "bbcc76fc8df87141dfbe5fdce97b649a03996802a7b020475566c6b696475b8f",
+     "standalone_digest": "bbcc76fc8df87141dfbe5fdce97b649a03996802a7b020475566c6b696475b8f",
+     "match": true,
+     "outcome": "red"
+    },
+    {
+     "label": "seat 1 vs seat 0",
+     "fought": true,
+     "seed": 339390925,
+     "lobby_digest": "1f202b0906770837823d718d143b9e37f67afb97f3f41ff0b2c75445db8ba482",
+     "standalone_digest": "1f202b0906770837823d718d143b9e37f67afb97f3f41ff0b2c75445db8ba482",
+     "match": true,
+     "outcome": "blue"
+    }
+   ],
+   "eliminated_release": [
+    {
+     "seat": 7,
+     "copies_returned": {
+      "DA_Amumu19": 1,
+      "DA_Karthus19": 1,
+      "DA_Kayn19": 1,
+      "DA_Neeko19": 1,
+      "DA_RenataGlasc19": 1,
+      "DA_Yone19": 1,
+      "DA_Yorick19": 1
+     },
+     "expected_from_holdings_and_shop": {
+      "DA_Amumu19": 1,
+      "DA_Karthus19": 1,
+      "DA_Kayn19": 1,
+      "DA_Neeko19": 1,
+      "DA_RenataGlasc19": 1,
+      "DA_Yone19": 1,
+      "DA_Yorick19": 1
+     }
+    }
+   ],
+   "after": {
+    "0": {
+     "hp": 26,
+     "gold": 39,
+     "level": 7,
+     "xp": 12
+    },
+    "1": {
+     "hp": 55,
+     "gold": 62,
+     "level": 8,
+     "xp": 30
+    },
+    "2": {
+     "hp": 39,
+     "gold": 9,
+     "level": 8,
+     "xp": 4
+    },
+    "3": {
+     "hp": 30,
+     "gold": 39,
+     "level": 6,
+     "xp": 6
+    },
+    "4": {
+     "hp": 62,
+     "gold": 63,
+     "level": 8,
+     "xp": 2
+    },
+    "5": {
+     "hp": 13,
+     "gold": 6,
+     "level": 8,
+     "xp": 42
+    },
+    "6": {
+     "hp": 44,
+     "gold": 18,
+     "level": 8,
+     "xp": 52
+    },
+    "7": {
+     "hp": -5,
+     "gold": 42,
+     "level": 9,
+     "xp": 0
+    }
+   }
+  },
+  {
+   "stage": "4-6",
+   "type": "pvp",
+   "rotation": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "live_before": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "eliminated": [],
+   "conservation_errors": [],
+   "pairings": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "ghost": [
+    3,
+    6
+   ],
+   "fights": [
+    {
+     "label": "seat 0 vs seat 5",
+     "seed": 149613238,
+     "blue_board": {
+      "name": "seat 0 4-6",
+      "level": 7,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4",
+        "item": "DA_Component_GiantsBelt"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Karthus19@r4c3"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_19_Ahri@r4c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_Yunara19@r4c5"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 5 4-6",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 2,
+        "row": 3,
+        "col": 4,
+        "slot": "DA_Neeko19@r3c4"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 24.2857,
+     "blue_left": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "3ecc121476eefcf96f353472fe6f1593009e5eb84f4d488d69cc4bb546f5babb",
+     "blue": 0,
+     "red": 5,
+     "blue_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4,
+       "item": "DA_Component_GiantsBelt",
+       "bonus_hp": 150
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 5
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 0,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 26,
+       "hp_after": 26,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 1
+       }
+      },
+      {
+       "seat": 5,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 13,
+       "hp_after": 1,
+       "hp_change": -12,
+       "streak_after": {
+        "type": "loss",
+        "length": 5
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 3,
+       "col": 4
+      }
+     ]
+    },
+    {
+     "label": "seat 6 vs seat 4",
+     "seed": 135094839,
+     "blue_board": {
+      "name": "seat 6 4-6",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_19_Ahri@r4c4"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_19_Ahri@r4c5",
+        "item": "DA_Component_GiantsBelt"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 4 4-6",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Taric19@r1c3"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 2,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_Karthus19@r4c5"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 6,
+        "slot": "DA_Yunara19@r4c6"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "red",
+     "winner": "red",
+     "end_reason": "elimination",
+     "duration": 12.2821,
+     "blue_left": [],
+     "red_left": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2
+     ],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "4667c4e0113e25388fe8b078df806b9bfe41c0b726918cc67b526d36b0fd9373",
+     "blue": 6,
+     "red": 4,
+     "blue_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 5,
+       "item": "DA_Component_GiantsBelt",
+       "bonus_hp": 150
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 6,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 44,
+       "hp_after": 29,
+       "hp_change": -15,
+       "streak_after": {
+        "type": "loss",
+        "length": 1
+       }
+      },
+      {
+       "seat": 4,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 62,
+       "hp_after": 62,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 4
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 5
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 6
+      }
+     ]
+    },
+    {
+     "label": "seat 2 vs seat 1",
+     "seed": 381253399,
+     "blue_board": {
+      "name": "seat 2 4-6",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 3,
+        "col": 3,
+        "slot": "DA_Neeko19@r3c3"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Neeko19@r4c3"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 2,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 1 4-6",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 2,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 3,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 2,
+        "slot": "DA_Karthus19@r4c2"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Yunara19@r4c4"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "red",
+     "winner": "red",
+     "end_reason": "elimination",
+     "duration": 21.5385,
+     "blue_left": [],
+     "red_left": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "5d3d18555f40dbde99c6a6dde5c36ae8e4225de7912d4d67340671c843c2673a",
+     "blue": 2,
+     "red": 1,
+     "blue_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 3,
+       "col": 3
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 2,
+       "row": 4,
+       "col": 4
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 2,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 39,
+       "hp_after": 25,
+       "hp_change": -14,
+       "streak_after": {
+        "type": "loss",
+        "length": 2
+       }
+      },
+      {
+       "seat": 1,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 55,
+       "hp_after": 55,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 5
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 3,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 2
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      }
+     ]
+    },
+    {
+     "label": "seat 3 vs ghost of seat 6",
+     "seed": 429010552,
+     "blue_board": {
+      "name": "seat 3 4-6",
+      "level": 6,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 2,
+        "row": 1,
+        "col": 2,
+        "slot": "DA_Annie19@r1c2"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 2,
+        "row": 2,
+        "col": 4,
+        "slot": "DA_Neeko19@r2c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 2,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "ghost of seat 6 4-6",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_19_Ahri@r4c4"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_19_Ahri@r4c5",
+        "item": "DA_Component_GiantsBelt"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 16.7143,
+     "blue_left": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "5698685e673d2fcd1381931903b24da02d822cfde0379792b3666a847a825c82",
+     "blue": 3,
+     "red": "ghost of seat 6",
+     "blue_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 2
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 2,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 2,
+       "row": 4,
+       "col": 3
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 3,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 30,
+       "hp_after": 30,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 2
+       }
+      }
+     ],
+     "ghost_of": 6,
+     "red_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 5,
+       "item": "DA_Component_GiantsBelt",
+       "bonus_hp": 150
+      }
+     ]
+    }
+   ],
+   "cross_check": [
+    {
+     "label": "seat 0 vs seat 5",
+     "fought": true,
+     "seed": 149613238,
+     "lobby_digest": "3ecc121476eefcf96f353472fe6f1593009e5eb84f4d488d69cc4bb546f5babb",
+     "standalone_digest": "3ecc121476eefcf96f353472fe6f1593009e5eb84f4d488d69cc4bb546f5babb",
+     "match": true,
+     "outcome": "blue"
+    },
+    {
+     "label": "seat 6 vs seat 4",
+     "fought": true,
+     "seed": 135094839,
+     "lobby_digest": "4667c4e0113e25388fe8b078df806b9bfe41c0b726918cc67b526d36b0fd9373",
+     "standalone_digest": "4667c4e0113e25388fe8b078df806b9bfe41c0b726918cc67b526d36b0fd9373",
+     "match": true,
+     "outcome": "red"
+    },
+    {
+     "label": "seat 2 vs seat 1",
+     "fought": true,
+     "seed": 381253399,
+     "lobby_digest": "5d3d18555f40dbde99c6a6dde5c36ae8e4225de7912d4d67340671c843c2673a",
+     "standalone_digest": "5d3d18555f40dbde99c6a6dde5c36ae8e4225de7912d4d67340671c843c2673a",
+     "match": true,
+     "outcome": "red"
+    },
+    {
+     "label": "seat 3 vs ghost of seat 6",
+     "fought": true,
+     "seed": 429010552,
+     "lobby_digest": "5698685e673d2fcd1381931903b24da02d822cfde0379792b3666a847a825c82",
+     "standalone_digest": "5698685e673d2fcd1381931903b24da02d822cfde0379792b3666a847a825c82",
+     "match": true,
+     "outcome": "blue"
+    }
+   ],
+   "ghost_check": {
+    "donor": 6,
+    "donor_real_fight": "seat 6 vs seat 4",
+    "donor_hp_change": -15,
+    "donor_real_fight_hp_change": -15,
+    "ghost_outcomes_seats": [
+     3
+    ],
+    "ghost_board_is_donor_board": true
+   },
+   "eliminated_release": [],
+   "after": {
+    "0": {
+     "hp": 26,
+     "gold": 49,
+     "level": 7,
+     "xp": 14
+    },
+    "1": {
+     "hp": 55,
+     "gold": 63,
+     "level": 8,
+     "xp": 44
+    },
+    "2": {
+     "hp": 25,
+     "gold": 15,
+     "level": 8,
+     "xp": 6
+    },
+    "3": {
+     "hp": 30,
+     "gold": 36,
+     "level": 6,
+     "xp": 8
+    },
+    "4": {
+     "hp": 62,
+     "gold": 63,
+     "level": 8,
+     "xp": 4
+    },
+    "5": {
+     "hp": 1,
+     "gold": 13,
+     "level": 8,
+     "xp": 44
+    },
+    "6": {
+     "hp": 29,
+     "gold": 24,
+     "level": 8,
+     "xp": 54
+    }
+   }
+  },
+  {
+   "stage": "4-7",
+   "type": "pve",
+   "rotation": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    0,
+    1
+   ],
+   "live_before": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "eliminated": [
+    {
+     "seat": 5,
+     "hp": -2,
+     "placement": 7,
+     "copies_returned": {
+      "DA_Annie19": 2,
+      "DA_Aurora19": 1,
+      "DA_Bard19": 1,
+      "DA_Gnar19": 1,
+      "DA_Nasus19": 1,
+      "DA_Neeko19": 3,
+      "DA_Swain19": 1,
+      "DA_Taric19": 1
+     }
+    }
+   ],
+   "conservation_errors": [],
+   "provenance": "scenario-specified for this development fixture: no sourced Set 19 PvE monster stats or loot tables; results, HP losses and rewards constructed",
+   "outcomes": [
+    {
+     "seat": 0,
+     "result": "win",
+     "hp_before": 26,
+     "hp_after": 26,
+     "hp_change": 0,
+     "rewards": {
+      "gold": 1,
+      "items": [
+       "DA_Component_GiantsBelt"
+      ]
+     },
+     "champions_granted": [],
+     "streak_after": {
+      "type": "win",
+      "length": 1
+     }
+    },
+    {
+     "seat": 1,
+     "result": "win",
+     "hp_before": 55,
+     "hp_after": 55,
+     "hp_change": 0,
+     "rewards": {
+      "gold": 2
+     },
+     "champions_granted": [],
+     "streak_after": {
+      "type": "win",
+      "length": 5
+     }
+    },
+    {
+     "seat": 2,
+     "result": "win",
+     "hp_before": 25,
+     "hp_after": 25,
+     "hp_change": 0,
+     "rewards": {
+      "gold": 1,
+      "items": [
+       "DA_Component_GiantsBelt"
+      ]
+     },
+     "champions_granted": [],
+     "streak_after": {
+      "type": "loss",
+      "length": 2
+     }
+    },
+    {
+     "seat": 3,
+     "result": "win",
+     "hp_before": 30,
+     "hp_after": 30,
+     "hp_change": 0,
+     "rewards": {
+      "gold": 2
+     },
+     "champions_granted": [],
+     "streak_after": {
+      "type": "win",
+      "length": 2
+     }
+    },
+    {
+     "seat": 4,
+     "result": "win",
+     "hp_before": 62,
+     "hp_after": 62,
+     "hp_change": 0,
+     "rewards": {
+      "gold": 2
+     },
+     "champions_granted": [],
+     "streak_after": {
+      "type": "win",
+      "length": 4
+     }
+    },
+    {
+     "seat": 5,
+     "result": "loss",
+     "hp_before": 1,
+     "hp_after": -2,
+     "hp_change": -3,
+     "rewards": {
+      "gold": 1
+     },
+     "champions_granted": [],
+     "streak_after": {
+      "type": "loss",
+      "length": 5
+     }
+    },
+    {
+     "seat": 6,
+     "result": "win",
+     "hp_before": 29,
+     "hp_after": 29,
+     "hp_change": 0,
+     "rewards": {
+      "gold": 2
+     },
+     "champions_granted": [],
+     "streak_after": {
+      "type": "loss",
+      "length": 1
+     }
+    }
+   ],
+   "eliminated_release": [
+    {
+     "seat": 5,
+     "copies_returned": {
+      "DA_Annie19": 2,
+      "DA_Aurora19": 1,
+      "DA_Bard19": 1,
+      "DA_Gnar19": 1,
+      "DA_Nasus19": 1,
+      "DA_Neeko19": 3,
+      "DA_Swain19": 1,
+      "DA_Taric19": 1
+     },
+     "expected_from_holdings_and_shop": {
+      "DA_Annie19": 2,
+      "DA_Aurora19": 1,
+      "DA_Bard19": 1,
+      "DA_Gnar19": 1,
+      "DA_Nasus19": 1,
+      "DA_Neeko19": 3,
+      "DA_Swain19": 1,
+      "DA_Taric19": 1
+     }
+    }
+   ],
+   "after": {
+    "0": {
+     "hp": 26,
+     "gold": 60,
+     "level": 7,
+     "xp": 16
+    },
+    "1": {
+     "hp": 55,
+     "gold": 65,
+     "level": 8,
+     "xp": 58
+    },
+    "2": {
+     "hp": 25,
+     "gold": 23,
+     "level": 8,
+     "xp": 8
+    },
+    "3": {
+     "hp": 30,
+     "gold": 41,
+     "level": 6,
+     "xp": 10
+    },
+    "4": {
+     "hp": 62,
+     "gold": 64,
+     "level": 8,
+     "xp": 6
+    },
+    "5": {
+     "hp": -2,
+     "gold": 14,
+     "level": 8,
+     "xp": 44
+    },
+    "6": {
+     "hp": 29,
+     "gold": 33,
+     "level": 8,
+     "xp": 56
+    }
+   }
+  }
+ ],
+ "seats": [
+  {
+   "seat": 0,
+   "alive": true,
+   "placement": null,
+   "hp": 26,
+   "gold": 60,
+   "gold_from_ledger": 60,
+   "level": 7,
+   "xp": 16,
+   "board": 5,
+   "bench": 1,
+   "shop_open": [
+    "DA_Senna19",
+    "DA_Qiyana19",
+    "DA_Yorick19",
+    "DA_Zoe19",
+    "DA_Lucian19"
+   ],
+   "units_held": 6,
+   "items": [
+    "DA_Component_GiantsBelt"
+   ]
+  },
+  {
+   "seat": 1,
+   "alive": true,
+   "placement": null,
+   "hp": 55,
+   "gold": 65,
+   "gold_from_ledger": 65,
+   "level": 8,
+   "xp": 58,
+   "board": 4,
+   "bench": 1,
+   "shop_open": [
+    "DA_Amumu19",
+    "DA_Bard19",
+    "DA_Kaisa19",
+    "DA_Yuumi19",
+    "DA_Viego19"
+   ],
+   "units_held": 5,
+   "items": []
+  },
+  {
+   "seat": 2,
+   "alive": true,
+   "placement": null,
+   "hp": 25,
+   "gold": 23,
+   "gold_from_ledger": 23,
+   "level": 8,
+   "xp": 8,
+   "board": 5,
+   "bench": 2,
+   "shop_open": [
+    "DA_Draven19",
+    "DA_Lillia19",
+    "DA_Malzahar19",
+    "DA_19_Ahri",
+    "DA_Amumu19"
+   ],
+   "units_held": 7,
+   "items": [
+    "DA_Component_GiantsBelt"
+   ]
+  },
+  {
+   "seat": 3,
+   "alive": true,
+   "placement": null,
+   "hp": 30,
+   "gold": 40,
+   "gold_from_ledger": 40,
+   "level": 6,
+   "xp": 10,
+   "board": 4,
+   "bench": 3,
+   "shop_open": [
+    "DA_Zoe19",
+    "DA_Nasus19",
+    "DA_Galio19",
+    null,
+    "DA_RenataGlasc19"
+   ],
+   "units_held": 7,
+   "items": []
+  },
+  {
+   "seat": 4,
+   "alive": true,
+   "placement": null,
+   "hp": 62,
+   "gold": 62,
+   "gold_from_ledger": 62,
+   "level": 8,
+   "xp": 6,
+   "board": 6,
+   "bench": 0,
+   "shop_open": [
+    "DA_Yorick19",
+    "DA_Kaisa19",
+    "DA_Jax19",
+    "DA_Camille19",
+    "DA_Taric19"
+   ],
+   "units_held": 6,
+   "items": []
+  },
+  {
+   "seat": 5,
+   "alive": false,
+   "placement": 7,
+   "hp": -2,
+   "gold": 14,
+   "gold_from_ledger": 14,
+   "level": 8,
+   "xp": 44,
+   "board": 0,
+   "bench": 0,
+   "shop_open": null,
+   "units_held": 0,
+   "items": []
+  },
+  {
+   "seat": 6,
+   "alive": true,
+   "placement": null,
+   "hp": 29,
+   "gold": 33,
+   "gold_from_ledger": 33,
+   "level": 8,
+   "xp": 56,
+   "board": 4,
+   "bench": 0,
+   "shop_open": [
+    "DA_Yuumi19",
+    "DA_Ekko19",
+    "DA_Xayah19",
+    "DA_Ezreal19",
+    "DA_Galio19"
+   ],
+   "units_held": 4,
+   "items": []
+  },
+  {
+   "seat": 7,
+   "alive": false,
+   "placement": 8,
+   "hp": -5,
+   "gold": 42,
+   "gold_from_ledger": 42,
+   "level": 9,
+   "xp": 0,
+   "board": 0,
+   "bench": 0,
+   "shop_open": null,
+   "units_held": 0,
+   "items": []
+  }
+ ],
+ "belts": [
+  {
+   "seat": 0,
+   "holder": {
+    "champion": "DA_Taric19",
+    "star": 2,
+    "location": "board"
+   },
+   "loose": 1,
+   "holder_hex": [
+    1,
+    4
+   ],
+   "why_loose": "seat 0 already has its one equipped DA_Component_GiantsBelt (belt-v3: max_equipped_per_seat 1)"
+  },
+  {
+   "seat": 2,
+   "holder": null,
+   "loose": 1,
+   "holder_hex": null,
+   "why_loose": "auto-equip runs at the seat's first turn with a loose Belt; in the 5-1 rotation [3, 4, 6, 0, 1, 2] seat 2 acts after seat 0, so it has not had that turn"
+  },
+  {
+   "seat": 6,
+   "holder": {
+    "champion": "DA_19_Ahri",
+    "star": 1,
+    "location": "board"
+   },
+   "loose": 0,
+   "holder_hex": [
+    4,
+    5
+   ]
+  }
+ ],
+ "conservation_errors": [],
+ "formation_errors": [],
+ "replay_log_identical": true,
+ "restore_from_each_coach_decision": [
+  {
+   "stage": "4-5",
+   "identical": true
+  },
+  {
+   "stage": "4-6",
+   "identical": true
+  },
+  {
+   "stage": "4-7",
+   "identical": true
+  },
+  {
+   "stage": "5-1",
+   "identical": true
+  }
+ ],
+ "coach_observation": {
+  "stage": "5-1",
+  "hp": 26,
+  "gold": 60,
+  "level": 7,
+  "xp": 16,
+  "board": [
+   {
+    "champion": "DA_Annie19",
+    "star": 1,
+    "location": "board",
+    "items": 0,
+    "hex": [
+     1,
+     3
+    ]
+   },
+   {
+    "champion": "DA_Taric19",
+    "star": 2,
+    "location": "board",
+    "items": 1,
+    "hex": [
+     1,
+     4
+    ]
+   },
+   {
+    "champion": "DA_Karthus19",
+    "star": 1,
+    "location": "board",
+    "items": 0,
+    "hex": [
+     4,
+     3
+    ]
+   },
+   {
+    "champion": "DA_19_Ahri",
+    "star": 1,
+    "location": "board",
+    "items": 0,
+    "hex": [
+     4,
+     4
+    ]
+   },
+   {
+    "champion": "DA_Yunara19",
+    "star": 1,
+    "location": "board",
+    "items": 0,
+    "hex": [
+     4,
+     5
+    ]
+   }
+  ],
+  "bench": [
+   {
+    "champion": "DA_19_Ahri",
+    "star": 1,
+    "location": "bench",
+    "items": 0
+   }
+  ],
+  "equipment": {
+   "profile": "belt-v3",
+   "component": "DA_Component_GiantsBelt",
+   "loose": 1,
+   "holder": {
+    "champion": "DA_Taric19",
+    "star": 2,
+    "location": "board"
+   },
+   "bonus": {
+    "hp": 150
+   },
+   "inert": 0
+  },
+  "legal_actions": {
+   "bench": 5,
+   "buy": 5,
+   "buy_xp": 1,
+   "field": 1,
+   "hold": 1,
+   "lock": 1,
+   "move": 115,
+   "refresh": 1,
+   "sell": 6
+  },
+  "keys": [
+   "bench",
+   "bench_free",
+   "board",
+   "equipment",
+   "fielded_board",
+   "gold",
+   "hp",
+   "item_bench",
+   "legal_actions",
+   "level",
+   "owned_copies",
+   "phase",
+   "refresh_cost",
+   "shop",
+   "shop_locked",
+   "shop_slots",
+   "stage",
+   "streak",
+   "xp",
+   "xp_purchase_amount",
+   "xp_purchase_cost",
+   "xp_to_next"
+  ]
+ }
+}
