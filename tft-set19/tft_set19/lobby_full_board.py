@@ -53,6 +53,7 @@ from . import four_unit_v2 as V
 from . import full_board as FB
 from . import kda_three as KDA
 from . import lobby as L
+from . import lobby_armor as ARMOR
 from . import opponent_positioning as OP
 from . import selection_draft as DRAFT
 from .four_unit import BELT, BoardError
@@ -113,6 +114,7 @@ class FullBoardSpec(L.LobbySpec):
     kda_three: str | None = None
     formation_actions: str = "default_hex"
     drafts: dict[str, list[dict[str, Any]]] = dataclasses.field(default_factory=dict)
+    xayah_floor: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -146,6 +148,9 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
     song = doc.get("experimental_kda_three")
     if song is not None and (type(song) is not str or song not in KDA.MODES or profile != FB.PROFILE):
         raise L.LobbyError(f"{p.name}: experimental_kda_three needs {FB.PROFILE} and one of {KDA.MODES}")
+    floor = doc.get("experimental_xayah_floor")
+    if floor is not None and (type(floor) is not str or floor not in ARMOR.MODES or profile != FB.PROFILE):
+        raise L.LobbyError(f"{p.name}: experimental_xayah_floor needs {FB.PROFILE} and one of {ARMOR.MODES}")
     formation_actions = doc.get("formation_actions", "default_hex")
     if formation_actions not in ("default_hex", "all_hexes"):
         raise L.LobbyError(f"{p.name}: formation_actions must be default_hex or all_hexes")
@@ -189,7 +194,7 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
         # The base calendar enters decision-bearing phases without awarding selection income.
         fields["calendar"] = [dataclasses.replace(r, planning=True) if r.stage in drafts else r for r in base.calendar]
     return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning,
-                         kda_three=song, formation_actions=formation_actions, drafts=drafts)
+                         kda_three=song, formation_actions=formation_actions, drafts=drafts, xayah_floor=floor)
 
 
 # ---------------------------------------------------------------------------
@@ -527,9 +532,11 @@ class FullBoardLobby(L.Lobby):
                     "duration": 0.0, "blue_left": [u["star"] for u in bd["units"]] if w == "blue" else [],
                     "red_left": [u["star"] for u in rd["units"]] if w == "red" else [], "digest": None}
         try:
-            rec = _standalone_fight(bd, rd, seed, self.profile_name, self.spec.kda_three)
+            rec = _standalone_fight(bd, rd, seed, self.profile_name, self.spec.kda_three, self.spec.xayah_floor)
             if "experiment" in rec:
                 out["experimental_kda_three"] = self.spec.kda_three
+            if "armor_experiment" in rec:
+                out["experimental_xayah_floor"] = self.spec.xayah_floor
         except BoardError as exc:
             return {**out, "outcome": "refused", "reason": f"illegal board: {exc}"}
         left = {"blue": [], "red": []}
@@ -633,6 +640,8 @@ class FullBoardLobby(L.Lobby):
         r["formations"] = copy.deepcopy(self.formations)
         if self.spec.kda_three is not None:
             r["combat"]["experimental_kda_three"] = self.spec.kda_three
+        if self.spec.xayah_floor is not None:
+            r["combat"]["experimental_xayah_floor"] = self.spec.xayah_floor
         if self.spec.formation_actions != "default_hex":
             r["formation_actions"] = self.spec.formation_actions
         if self.spec.drafts:
@@ -727,7 +736,10 @@ def settled_round(lb: FullBoardLobby, stage: str) -> dict[str, Any]:
     return entry["settlement"]
 
 
-def _standalone_fight(blue: dict, red: dict, seed: int, profile: str, song: str | None) -> dict:
+def _standalone_fight(blue: dict, red: dict, seed: int, profile: str, song: str | None,
+                      floor: str | None = None) -> dict:
+    if floor is not None:
+        return ARMOR.fight(blue, red, seed=seed, profile_name=profile, floor=floor, song=song, trace=True)
     if song is None:
         return FB.fight(blue, red, seed=seed, profile_name=profile, trace=True)
     return KDA.fight(blue, red, seed=seed, profile_name=profile, variant=song, trace=True)
@@ -749,7 +761,8 @@ def cross_check(settlement: dict[str, Any], boards_dir: Path | None = None) -> l
             pb.write_text(json.dumps(bd, indent=1) + "\n", encoding="utf-8")
             pr.write_text(json.dumps(rd, indent=1) + "\n", encoding="utf-8")
             bd, rd = V.read_board(pb), V.read_board(pr)
-        rec = _standalone_fight(bd, rd, f["seed"], f["profile"], f.get("experimental_kda_three"))
+        rec = _standalone_fight(bd, rd, f["seed"], f["profile"], f.get("experimental_kda_three"),
+                                f.get("experimental_xayah_floor"))
         rows.append({"label": f["label"], "fought": True, "seed": f["seed"], "lobby_digest": f["digest"],
                      "standalone_digest": FB.digest(rec), "match": FB.digest(rec) == f["digest"],
                      "outcome": rec["outcome"]})
@@ -1285,6 +1298,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--coach", default="[]", help="the coach's actions as a JSON list, in order (then hold)")
     c.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     c.add_argument("--selection-draft", type=Path)
+    ARMOR.add_options(c)
     c.add_argument("--fixture", type=Path, default=None,
                    help=f"a full-board calendar fixture (default {CALENDAR_FIXTURE.relative_to(ROOT)})")
     c.add_argument("--stop", default=None, help="stop at the coach's first planning turn of this stage "
@@ -1313,7 +1327,7 @@ def main(argv: list[str] | None = None) -> int:
             patch = {"opponent_positioning": {"behavior_seed": a.seed, **pos}}
         if a.formation_actions:
             patch = {**(patch or {}), "formation_actions": a.formation_actions}
-        patch = DRAFT.with_file(patch, a.selection_draft)
+        patch = DRAFT.with_file(ARMOR.with_modes(patch, a), a.selection_draft)
         stop = a.stop or (SELECTION_STOP if fx.resolve() == SELECTION_FIXTURE.resolve() else CALENDAR_STOP)
         d = calendar_demo(a.seed, acts, spec=load_full_board_lobby(fx, patch), stop=stop)
         print(render_calendar(d), end="")

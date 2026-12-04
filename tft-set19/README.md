@@ -130,6 +130,16 @@ python -m tft_set19.lobby_full_board positioning --formation-actions all_hexes -
 
 The example exchanges frontline Taric with backline Ahri. Over 64 paired 4-5 fights, each formation won 50. The individual winner changed four times, twice in each direction. The coach's HP loss differed in seven fights. The comparison checks opponent formations at the moment of combat, including the ghost donor when present.
 
+### Settling a lobby fight when Xayah reduces armor below zero
+
+```bash
+python -m tft_set19.lobby_armor examples/lobby_armor/blue.json examples/lobby_armor/red.json --seed 804197262 --floor agreement --song agreement
+```
+
+The strict evidence profile reports a missing armor floor when physical damage first needs the value. Set `--experimental-xayah-floor agreement` on an arena, rollout, calendar or policy comparison to continue an affected fight under the two existing hypotheses. Each replay uses the same boards and seed. Agreement requires the same winner and the same surviving star levels on both sides. The representative trace identifies which rule produced its event times and HP values. When K/DA is also active with an uncertain second mana discount, the resolver checks all six combinations if a song arm needs the armor rule. Unrelated refusals keep their original cause.
+
+In the example, both armor rules yield a red victory at 19.0667 s with four 1-star and four 2-star units alive. In a second test, replacing the red Annie with a 2-star Ahri activates the uncertain song. The six replays disagree on settlement. The simulator withholds a winner in that case. The negative-armor formula comes from League of Legends and is treated as a hypothesis for TFT. [Existing Set 19 source review](research/combat-19.1/xayah_armor_floor_evidence.json).
+
 ## Quick start
 
 ```bash

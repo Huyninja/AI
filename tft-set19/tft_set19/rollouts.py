@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 from typing import Any, Callable
 
+from . import lobby_armor
+
 from .lobby import LobbySpec, load_lobby
 from .lobby_full_board import load_full_board_lobby
 from .opening_cases import with_opening
@@ -72,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scouts-per-decision", type=int, default=1)
     ap.add_argument("--stop-before", help="stop at the first coach choice in this planning stage")
     ap.add_argument("--selection-draft", type=Path)
+    lobby_armor.add_options(ap)
     ap.add_argument("--opening-case", type=int)
     ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS), default="hold",
                     help="deterministic controls for testing the training interface")
@@ -87,7 +90,8 @@ def main(argv: list[str] | None = None) -> int:
                     return i
         return next(i for i, a in enumerate(actions) if a["type"] == "hold")
 
-    patch = with_opening(args.fixture, args.opening_case, with_file(None, args.selection_draft))
+    patch = with_file(lobby_armor.with_modes(None, args), args.selection_draft)
+    patch = with_opening(args.fixture, args.opening_case, patch)
     spec = load_full_board_lobby(args.fixture, patch) if patch else load_lobby(args.fixture)
     result = run_episode(spec, args.seed, choose, scouts_per_decision=args.scouts_per_decision,
                          stop_before=args.stop_before, record=args.record is not None)

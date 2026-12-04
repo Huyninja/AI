@@ -106,7 +106,7 @@ def _agreement(arms: dict[str, dict]) -> dict:
 
 
 def _play(record: dict, blue: dict, red: dict, seed: int, variant: str, trace: bool,
-          prismatic_quests: dict | None) -> dict:
+          prismatic_quests: dict | None, *, armor_floor: str | None = None) -> dict:
     profile_name = record["profile"]
     if not trace:
         record.pop("trace", None)
@@ -114,6 +114,8 @@ def _play(record: dict, blue: dict, red: dict, seed: int, variant: str, trace: b
     effect = TraitImpl(TRAIT, "stat_tiers", tiers=({"count": 3, "team": {},
                         "members": {"mana_max": -100 * FIRST_REDUCTION}},), formula="multiplicative")
     flex = dataclasses.replace(flex, trait_impls=(*flex.trait_impls, effect))
+    if armor_floor is not None:
+        flex = dataclasses.replace(flex, xayah_armor_floor=armor_floor)
     bb, rb = V.check_legal(blue, profile_name), V.check_legal(red, profile_name)
     quests = V.check_quests(prismatic_quests, flex.catalog)
     fx = object.__new__(SongFight)
@@ -124,6 +126,8 @@ def _play(record: dict, blue: dict, red: dict, seed: int, variant: str, trace: b
             "assumptions": ["mana costs keep fractional precision", "existing mana is retained",
                             "the eight-second song precedes other events at that timestamp"],
             "source_sha256": LOADED["tft_set19/kda_three.py"], "base_profile_sha256": record["profile_sha256"]}
+    if armor_floor is not None:
+        meta["xayah_armor_floor"] = armor_floor
     record["experiment"] = meta
     record["guarantee"] = "experimental_kda_three"
     record["profile_sha256"] = hashlib.sha256(json.dumps(meta, sort_keys=True).encode()).hexdigest()

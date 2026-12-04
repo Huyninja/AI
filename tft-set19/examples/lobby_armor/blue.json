@@ -1,0 +1,42 @@
+{
+  "name": "seat 1 6-5",
+  "level": 9,
+  "units": [
+    {
+      "champion": "DA_Annie19",
+      "star": 2,
+      "row": 1,
+      "col": 3,
+      "slot": "DA_Annie19@r1c3",
+      "item": "DA_Component_GiantsBelt"
+    },
+    {
+      "champion": "DA_Taric19",
+      "star": 3,
+      "row": 1,
+      "col": 4,
+      "slot": "DA_Taric19@r1c4"
+    },
+    {
+      "champion": "DA_Karthus19",
+      "star": 1,
+      "row": 4,
+      "col": 2,
+      "slot": "DA_Karthus19@r4c2"
+    },
+    {
+      "champion": "DA_Yunara19",
+      "star": 2,
+      "row": 4,
+      "col": 4,
+      "slot": "DA_Yunara19@r4c4"
+    },
+    {
+      "champion": "DA_Karthus19",
+      "star": 1,
+      "row": 4,
+      "col": 5,
+      "slot": "DA_Karthus19@r4c5"
+    }
+  ]
+}

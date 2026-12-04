@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Iterable
 
 from . import LOADED, four_unit_v2
-from .kda_three import MODES
+from . import lobby_armor
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .matchup_net import _write as write_json_atomic
 from .opening_cases import with_opening
@@ -42,7 +42,7 @@ def digest(obj) -> str:
 def inputs(spec: FullBoardSpec, baseline: str, candidate: str, stop_before: str | None) -> dict:
     modules = ("seat_sweep", "seat_comparison", "arena", "scouting", "lobby_full_board", "full_board",
                "opponent_policies", "opponent_positioning", "kda_three", "selection_draft", "opening_cases",
-               "lobby", "episode", "engine", "scenario", "ruleset", "holdings", "quests")
+               "lobby", "episode", "engine", "scenario", "ruleset", "holdings", "quests", "lobby_armor")
     # Hash the compiled seat configurations, calendar, scenario outcomes and parsed rules. Exclude the checkout path.
     state = {f.name: getattr(spec, f.name) for f in dataclasses.fields(spec) if f.name != "path"}
     sources = {n: LOADED["tft_set19/" + n + ".py"] for n in modules}
@@ -138,11 +138,11 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=16)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--stop-before")
-    ap.add_argument("--experimental-kda-three", choices=MODES)
+    lobby_armor.add_options(ap)
     ap.add_argument("--selection-draft", type=Path)
     ap.add_argument("--opening-case", type=int)
     args = ap.parse_args(argv)
-    patch = {"experimental_kda_three": args.experimental_kda_three} if args.experimental_kda_three else None
+    patch = lobby_armor.with_modes(None, args)
     patch = with_file(patch, args.selection_draft)
     patch = with_opening(args.fixture, args.opening_case, patch)
     spec = load_full_board_lobby(args.fixture, patch)

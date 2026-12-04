@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 from typing import Any, Callable, Mapping
 
+from . import lobby_armor
+
 from .lobby import MAX_ACTIONS_PER_PLANNING
 from .lobby_full_board import CombatRefused, FullBoardLobby, FullBoardSpec, load_full_board_lobby
 from .opening_cases import with_opening
@@ -147,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--decision-limit", type=int)
     ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     ap.add_argument("--selection-draft", type=Path)
+    lobby_armor.add_options(ap)
     ap.add_argument("--opening-case", type=int, help="development board/economy assignment, 0 to 63")
     args = ap.parse_args(argv)
 
@@ -160,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         return next(i for i, a in enumerate(choices) if a["type"] == "hold")
 
     patch = {"formation_actions": args.formation_actions} if args.formation_actions else None
-    patch = with_file(patch, args.selection_draft)
+    patch = with_file(lobby_armor.with_modes(patch, args), args.selection_draft)
     patch = with_opening(args.fixture, args.opening_case, patch)
     result = run_arena(load_full_board_lobby(args.fixture, patch), args.seed, dict.fromkeys(args.controlled, control),
                        scouts_per_decision=args.scouts_per_decision, stop_before=args.stop_before,

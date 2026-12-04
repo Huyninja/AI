@@ -8,7 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from . import LOADED
-from .kda_three import MODES
+from . import lobby_armor
 from .lobby_full_board import load_full_board_lobby
 from .matchup_net import _write as write_json_atomic
 from .opening_cases import N_CASES, assignments, with_opening
@@ -83,12 +83,12 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--baseline", choices=POLICIES, required=True)
     ap.add_argument("--candidate", choices=POLICIES, required=True)
-    ap.add_argument("--experimental-kda-three", choices=MODES)
+    lobby_armor.add_options(ap)
     ap.add_argument("--selection-draft", type=Path)
     ap.add_argument("--stop-before")
     ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args(argv)
-    patch = {"experimental_kda_three": args.experimental_kda_three} if args.experimental_kda_three else None
+    patch = lobby_armor.with_modes(None, args)
     result, stats = benchmark(args.fixture, args.cases, range(args.first_seed, args.first_seed + args.seeds),
                               args.baseline, args.candidate, args.cache, patch=with_file(patch, args.selection_draft),
                               workers=args.workers, stop_before=args.stop_before)

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 from .arena import Policy, run_arena
-from .kda_three import MODES as KDA_MODES
+from . import lobby_armor
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .opponent_policies import SEATS, make_policy
 from .opening_cases import with_opening
@@ -133,15 +133,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seeds", type=int, default=4)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--stop-before")
-    ap.add_argument("--experimental-kda-three", choices=KDA_MODES)
+    lobby_armor.add_options(ap)
     ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     ap.add_argument("--selection-draft", type=Path)
     ap.add_argument("--opening-case", type=int)
     ap.add_argument("--json", type=Path)
     args = ap.parse_args(argv)
-    patch = {}
-    if args.experimental_kda_three:
-        patch["experimental_kda_three"] = args.experimental_kda_three
+    patch = lobby_armor.with_modes({}, args)
     if args.formation_actions:
         patch["formation_actions"] = args.formation_actions
     patch = with_file(patch, args.selection_draft)
