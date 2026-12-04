@@ -3,7 +3,8 @@ import json
 import pytest
 
 from tft_set19.lobby import Lobby, LobbyError, load_lobby
-from tft_set19.scouting import ScoutingEnv, main
+from tft_set19.scouting import ScoutingCombatRefused, ScoutingEnv, decision_actions, main
+from tft_set19 import lobby_full_board as full
 
 from .conftest import AHRI, ROOT
 
@@ -124,3 +125,68 @@ def test_scouting_budget_replays_then_renews_on_the_next_coach_action():
     with pytest.raises(LobbyError, match="budget"):
         blind.step(SCOUT)
     assert blind.observation()["scouting"]["last_seen"] == []
+
+
+def test_full_board_scout_uses_true_hexes_and_keeps_opponent_moves_unseen():
+    base = json.loads(full.FIXTURE.read_text(encoding="utf-8"))
+    units = base["seats"][6]["holdings"]
+    moving = next(u for u in units if u["location"] == "board" and u["champion"] == AHRI and u["col"] == 4)
+    moving["col"] = 1
+    shifted = full.load_full_board_lobby(full.FIXTURE, {"seats": {"6": {"holdings": units}}})
+    env = ScoutingEnv(load_lobby(full.FIXTURE), 19)
+    other = ScoutingEnv(shifted, 19)
+    assert env.observation() == other.observation()
+    assert env.step({"type": "scout", "seat": 1}) == other.step({"type": "scout", "seat": 1})
+    sights = [e.step(SCOUT)["scouting"]["last_seen"][-1] for e in (env, other)]
+    assert [[u["hex"] for u in s["board"] if u["champion"] == AHRI] for s in sights] == [
+        [[4, 4]], [[4, 1]]]
+    assert all("hex" not in u for s in sights for u in s["bench"])
+    direct = full.replay(full.load_full_board_lobby(), 19, [], stop_after=1)
+    next_view = env.step(HOLD)
+    assert next_view["hp"] == 26 and next_view["gold"] == 39 and next_view["stage"] == "4-6"
+    assert next_view["scouting"]["last_seen"][-1] == sights[0]
+    assert env.lobby.rounds_log == direct.rounds_log and env.lobby.conservation_errors() == []
+    back = ScoutingEnv.restore(json.loads(json.dumps(env.save())))
+    assert back.observation() == next_view
+    refreshed = env.step(SCOUT)
+    assert back.step(SCOUT) == refreshed
+    current = refreshed["scouting"]["last_seen"][-1]
+    assert [u["hex"] for u in current["board"] if u["champion"] == AHRI] == [[4, 4], [4, 5]]
+
+
+def test_opponent_equipment_is_attached_to_the_right_visible_hex():
+    # Move the coach role to seat 1 so the fixture's Belt holder in seat 0 is scoutable.
+    raw = json.loads(full.FIXTURE.read_text(encoding="utf-8"))
+    policy = raw["seats"][1]["policy"]
+    patch = {"coach_seat": 1, "seats": {"0": {"policy": policy}, "1": {"policy": None}}}
+    env = ScoutingEnv(full.load_full_board_lobby(full.FIXTURE, patch), 19)
+    seen, = env.step({"type": "scout", "seat": 0})["scouting"]["last_seen"]
+    holder, = [u for u in seen["board"] if u.get("item")]
+    assert (holder["champion"], holder["star"], holder["item_count"], holder["item"], holder["hex"]) == (
+        "DA_Taric19", 2, 1, full.BELT, [1, 4])
+
+
+def test_refusal_in_a_scripted_turn_restores_the_coach_and_hides_private_reasons():
+    patch = {"seats": {"7": {"holdings": [{"champion": "DA_Lux19", "location": "board", "star": 1, "row": 3, "col": 4}]}}}
+    env = ScoutingEnv(full.load_full_board_lobby(full.FIXTURE, patch), 19, scouts_per_decision=1)
+    view = env.step(SCOUT)
+    before = env.lobby.save()
+    save = env.save()
+    for _ in range(2):
+        with pytest.raises(ScoutingCombatRefused, match="^unsupported combat at 4-5$"):
+            env.step(HOLD)
+        assert env.observation() == view and env.lobby.save() == before and env.save() == save
+    assert env.step({"type": "refresh"})["stage"] == "4-5"
+
+
+def test_public_candidates_respect_time_budget_and_eliminations():
+    env = ScoutingEnv(load_lobby(FIXTURE), 115, scouts_per_decision=2)
+    def scout_seats(view):
+        return [a["seat"] for a in decision_actions(view) if a["type"] == "scout"]
+    assert scout_seats(env.observation()) == list(range(1, 8))
+    assert 6 not in scout_seats(env.step(SCOUT))
+    assert scout_seats(env.step({"type": "scout", "seat": 7})) == []
+    next_view = env.step(HOLD)
+    assert scout_seats(next_view) == list(range(1, 7))
+    assert all(a in decision_actions(next_view) for a in next_view["legal_actions"])
+    assert decision_actions(None) == []

@@ -37,9 +37,19 @@ python -m tft_set19.scouting lobbies/ahri_lobby_4-5.json examples/scouting/ahri_
 
 At 4-5, seat 6 has one 1★ Ahri on its board and another on its bench. After the coach holds, its 4-6 observation still shows the 4-5 sighting. Scouting seat 6 again reveals a 2★ Ahri and an empty bench.
 
-Training code can wrap a lobby fixture with `ScoutingEnv(spec, seed)`, read `observation()`, and pass normal coach actions or `{"type": "scout", "seat": 6}` to `step()`. Scouting takes no turn in this training environment. The coach sees which opponents are alive. Each requested sighting records board and bench champions, stars, item counts, level and HP. The stage and coach action count timestamp the sighting. Opponent shops, exact gold, XP and the shared pool stay private. This version records holdings without board coordinates. A save replays the command prefix to reconstruct what the coach knew.
+Training code can wrap a lobby fixture with `ScoutingEnv(spec, seed)`, read `observation()`, and pass normal coach actions or `{"type": "scout", "seat": 6}` to `step()`. Scouting takes no turn in this training environment. The coach sees which opponents are alive. Each requested sighting records board and bench champions, stars, item counts, the named pilot component when known, level and HP. The stage and coach action count timestamp the sighting. Opponent shops, exact gold, XP and the shared pool stay private. A save replays the command prefix to reconstruct what the coach knew.
 
 For matched training experiments, set `scouts_per_decision=0` to disable scouting or `1` to allow one inspection before each ordinary coach action. The default allows unlimited inspections. The CLI accepts the same training parameter as `--scouts-per-decision`.
+
+To scout full-board positions, run the following replay.
+
+```bash
+python -m tft_set19.scouting lobbies/full_board_dev_4-5.json examples/scouting/ahri_contest.json --seed 19 --scouts-per-decision 1
+```
+
+Each fielded unit carries its hex in its owner's frame, with row 1 at the front. Bench units have no hex. At 4-5, seat 6 shows Ahri on [4, 4] and a second copy on its bench. At 4-6, scouting again reveals both copies on the board, at [4, 4] and [4, 5].
+
+`decision_actions(view)` builds the policy's candidates directly from its observation. It includes ordinary lobby actions and affordable inspections of opponents it can still learn about this decision. If an action reaches an unsupported fight, `step()` raises `ScoutingCombatRefused` and restores the previous coach decision. Exclude that rollout from outcome labels.
 
 ## Quick start
 
