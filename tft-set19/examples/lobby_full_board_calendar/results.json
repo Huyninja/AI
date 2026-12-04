@@ -27,6 +27,12 @@
   "status": "assumption",
   "stop": "coach's first 5-1 planning turn"
  },
+ "coach_actions": [],
+ "end": {
+  "kind": "coach_decision",
+  "stage": "5-1",
+  "prefix": 3
+ },
  "stopped_at": {
   "stage": "5-1",
   "acting_seat": 0,
@@ -2195,18 +2201,22 @@
  "restore_from_each_coach_decision": [
   {
    "stage": "4-5",
+   "prefix": 0,
    "identical": true
   },
   {
    "stage": "4-6",
+   "prefix": 1,
    "identical": true
   },
   {
    "stage": "4-7",
+   "prefix": 2,
    "identical": true
   },
   {
    "stage": "5-1",
+   "prefix": 3,
    "identical": true
   }
  ],

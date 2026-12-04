@@ -64,10 +64,12 @@ def test_the_two_round_fixture_and_its_publication_are_unchanged():
 def test_the_slice_reaches_the_coach_s_5_1_decision_with_exact_accounting(demo):
     assert [(r["stage"], r["type"]) for r in demo["rounds"]] == [("4-5", "pvp"), ("4-6", "pvp"), ("4-7", "pve")]
     assert demo["stopped_at"]["stage"] == "5-1" and demo["stopped_at"]["acting_seat"] == 0
+    assert demo["end"] == {"kind": "coach_decision", "stage": "5-1", "prefix": 3}
     assert demo["conservation_errors"] == [] and demo["formation_errors"] == []
     assert all(r["conservation_errors"] == [] for r in demo["rounds"])
     assert demo["replay_log_identical"]
-    assert [r["stage"] for r in demo["restore_from_each_coach_decision"]] == ["4-5", "4-6", "4-7", "5-1"]
+    assert [(r["stage"], r["prefix"]) for r in demo["restore_from_each_coach_decision"]] == \
+        [("4-5", 0), ("4-6", 1), ("4-7", 2), ("5-1", 3)]
     assert all(r["identical"] for r in demo["restore_from_each_coach_decision"])
     for r in demo["rounds"]:
         assert all(c["match"] for c in r.get("cross_check", []))
@@ -91,7 +93,7 @@ def test_seven_survivors_fight_three_real_pairings_and_a_ghost(demo):
 
 
 def test_ghost_fights_do_not_move_copies_or_items(played):
-    lb, pre, _ = played
+    lb, pre, _, _ = played
     before = F.FullBoardLobby.restore(json.loads(json.dumps(pre["4-6"])))
     plan = before.plan_fights()
     assert plan["ghost"] == [3, 6]
@@ -214,16 +216,72 @@ def test_unsupported_fight_at_4_6_is_named_and_leaves_the_pre_settlement_state()
 
 
 def test_pairings_are_the_same_after_restore_and_replay(played):
-    lb, pre, decisions = played
+    lb, pre, decisions, end = played
     for d in decisions:
         back = F.FullBoardLobby.restore(json.loads(json.dumps(d["save"])))
-        F.play_calendar_from(back, [])
+        assert F.continue_calendar(back, [], d["prefix"]) == end
         for st in ("4-5", "4-6"):
             a, b = F.settled_round(lb, st), F.settled_round(back, st)
             assert (a["pairings"], a["ghost"], [f["digest"] for f in a["fights"]]) == \
                    (b["pairings"], b["ghost"], [f["digest"] for f in b["fights"]])
     again = F.replay_log(cal_spec(), F.DEMO_SEED, lb.actions)
     assert L.norm_result(again) == L.norm_result(lb)
+
+
+# ---- every coach decision, by action prefix -------------------------------------------------------------------------
+
+REFRESH_HOLD = [{"type": "refresh"}, {"type": "hold"}]
+
+
+def test_every_coach_decision_is_recorded_by_prefix_including_two_at_4_5():
+    sp = cal_spec()
+    lb, pre, decisions, end = F.play_calendar(sp, F.DEMO_SEED, REFRESH_HOLD)
+    assert [(d["stage"], d["prefix"]) for d in decisions] == [("4-5", 0), ("4-5", 1), ("4-6", 2), ("4-7", 3),
+                                                              ("5-1", 4)]
+    assert end == {"kind": "coach_decision", "stage": "5-1", "prefix": 4}
+    coach = [a for a in lb.actions if a["seat"] == 0 and not a.get("auto")]
+    assert [(a["stage"], a["type"]) for a in coach] == [("4-5", "refresh"), ("4-5", "hold"), ("4-6", "hold"),
+                                                         ("4-7", "hold")]
+    # the save before the hold that followed the accepted refresh: the refresh is applied, the hold is not
+    second = F.FullBoardLobby.restore(json.loads(json.dumps(decisions[1]["save"])))
+    first = F.FullBoardLobby.restore(json.loads(json.dumps(decisions[0]["save"])))
+    assert second.sessions[0].gold == first.sessions[0].gold - first.sessions[0].cp.refresh_cost
+    assert second.sessions[0].shop != first.sessions[0].shop and second.acting_seat() == 0
+    assert [a["type"] for a in second.actions if a["seat"] == 0] == ["refresh"]
+    for d in decisions:  # restore at every decision and replay the rest of the same coach input
+        back = F.FullBoardLobby.restore(json.loads(json.dumps(d["save"])))
+        assert F.continue_calendar(back, REFRESH_HOLD, d["prefix"]) == end
+        assert L.norm_result(back) == L.norm_result(lb)
+    # restoring the second 4-5 decision with the wrong prefix would replay the refresh: it diverges
+    wrong = F.FullBoardLobby.restore(json.loads(json.dumps(decisions[1]["save"])))
+    F.continue_calendar(wrong, REFRESH_HOLD, 0)
+    assert L.norm_result(wrong) != L.norm_result(lb)
+    d = F.calendar_demo(F.DEMO_SEED, REFRESH_HOLD)
+    assert [(r["stage"], r["prefix"], r["identical"]) for r in d["restore_from_each_coach_decision"]] == \
+        [("4-5", 0, True), ("4-5", 1, True), ("4-6", 2, True), ("4-7", 3, True), ("5-1", 4, True)]
+    assert d["coach_observation"]["gold"] == 55  # 60 at the default decision, less one refresh
+
+
+def test_a_coach_eliminated_before_5_1_ends_without_a_5_1_decision():
+    sp = cal_spec({"seats": {"0": {"hp": 5}}})  # the coach loses 14 HP to seat 1 at 4-5 (HP -9, below seat 7)
+    lb, pre, decisions, end = F.play_calendar(sp, F.DEMO_SEED, [])
+    assert end == {"kind": "coach_eliminated", "stage": "5-1", "eliminated_at": "4-5", "coach_placement": 8,
+                   "prefix": 1}
+    assert [(d["stage"], d["prefix"]) for d in decisions] == [("4-5", 0)]  # no decision after elimination
+    assert not lb.alive[0] and lb.stage == "5-1" and lb.phase == "planning" and lb.acting_seat() != 0
+    assert lb.planning_actions == {i: 0 for i in lb.turn_order}  # stopped as 5-1 planning begins
+    d = F.calendar_demo(F.DEMO_SEED, spec=sp)
+    assert d["end"]["kind"] == "coach_eliminated" and d["coach_observation"] is None
+    assert all(r["identical"] for r in d["restore_from_each_coach_decision"]) and d["replay_log_identical"]
+    text = F.render_calendar(d)
+    assert "no coach decision: the coach was eliminated at 4-5 (placement 8)" in text
+    assert "Coach's 5-1 observation" not in text
+
+
+def test_a_lobby_that_ends_before_the_stop_stage_is_reported_as_ended():
+    lb, _, decisions, end = F.play_calendar(cal_spec(), F.DEMO_SEED, [], stop="6-1")
+    assert end["kind"] == "lobby_done" and end["coach_alive"] and lb.done
+    assert decisions[-1]["stage"] == "5-1"  # the coach's 5-1 decision was played, then the calendar's cutoff ended it
 
 
 # ---- publication --------------------------------------------------------------------------------------------------

@@ -40,7 +40,8 @@ Calendar (assumption): 4-5 pvp, 4-6 pvp, 4-7 pve, 5-1 pvp; stop at the coach's f
    after (HP/gold/level/xp): 0: 26/60/7/16  1: 55/65/8/58  2: 25/23/8/8  3: 30/41/6/10  4: 62/64/8/6  5: -2/14/8/44  6: 29/33/8/56
    copy accounting after settlement: exact
 
-Stopped at 5-1 planning, seat 0 to act (rotation [3, 4, 6, 0, 1, 2])
+Coach actions supplied: [] (then hold)
+Stopped at 5-1 planning, seat 0 to act (rotation [3, 4, 6, 0, 1, 2]): the coach's 5-1 decision
 
 seat  alive  place  HP   gold (ledger)  lvl  xp   board bench  items
    0  True       -   26    60 ( 60)     7   16      5     1  Component_GiantsBelt
@@ -62,5 +63,5 @@ Coach's 5-1 observation: HP 26, gold 60, level 7, xp 16
   legal actions: bench 5, buy 5, buy_xp 1, field 1, hold 1, lock 1, move 115, refresh 1, sell 6
   keys: bench, bench_free, board, equipment, fielded_board, gold, hp, item_bench, legal_actions, level, owned_copies, phase, refresh_cost, shop, shop_locked, shop_slots, stage, streak, xp, xp_purchase_amount, xp_purchase_cost, xp_to_next
 
-Copy accounting: exact; formation errors: none; replay from the action log identical: True; restore at each coach decision 4-5 True, 4-6 True, 4-7 True, 5-1 True
+Copy accounting: exact; formation errors: none; replay from the action log identical: True; restore at each of the 4 coach decisions (stage/actions applied before it) and replay the rest: 4-5/0 True, 4-6/1 True, 4-7/2 True, 5-1/3 True
 ```
