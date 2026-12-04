@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -325,9 +326,8 @@ def ledger(version: str, variant: str, *, seed: int = WORKED["seed"], trial: int
     return {"winner": r.winner, "duration": r.duration, "taric_casts": casts, "ahri_casts": ahri,
             "taric_at_ahri_final_cast": final, "taric_mana_max": 90, "taric_alive": taric["alive"],
             "variant_withheld_mana": blocked, "self_shield_breaks": f.breaks, "event_order": order,
-            "command": (f"python -m tft_set19 fight boards/{BOARDS['ahri2']} boards/red_taric3.json --seed {seed} "
-                        f"--trial {trial} --timing-profile live" + ("" if version == BAL.LAUNCH else f" --balance {version}")
-                        + ("" if variant == "baseline" else f"  # + variant {variant} (python -m tft_set19.tank_mana)"))}
+            "command": (f"python -m tft_set19.tank_mana replay --balance {version} --variant {variant} "
+                        f"--seed {seed} --trial {trial} --order {order}")}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -611,7 +611,21 @@ def write(res: dict[str, Any], out: Path = OUT) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["replay"]:
+        replay = argparse.ArgumentParser(prog="python -m tft_set19.tank_mana replay",
+                                         description="Replay one tank-mana fight and print its event ledger as JSON.")
+        replay.add_argument("--balance", choices=VERSIONS, default=BAL.LAUNCH)
+        replay.add_argument("--variant", choices=VARIANTS, default="baseline")
+        replay.add_argument("--seed", type=int, default=WORKED["seed"])
+        replay.add_argument("--trial", type=int, default=WORKED["trial"])
+        replay.add_argument("--order", choices=ORDERS, default="after_absorption")
+        args = replay.parse_args(argv[1:])
+        print(json.dumps(ledger(args.balance, args.variant, seed=args.seed, trial=args.trial, order=args.order),
+                         indent=2))
+        return 0
     ap = argparse.ArgumentParser(prog="python -m tft_set19.tank_mana", description=__doc__.split("\n\n")[0])
+    ap.epilog = "Run the replay subcommand with --help to inspect a single fight."
     ap.add_argument("--trials", type=int, default=TRIALS, help="combat streams per board and shop trials per plan")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--out", type=Path, default=None,
@@ -623,7 +637,12 @@ def main(argv: list[str] | None = None) -> int:
                  f"({OUT.relative_to(ROOT)} holds the {TRIALS:,}-trial, seed {SEED} run only)")
     res = collect(trials=a.trials, seed=a.seed)
     write(res, a.out or OUT)
-    print(render(res))
+    report = render(res)
+    try:
+        print(report)
+    except UnicodeEncodeError as exc:
+        # Windows redirects stdout using the active code page. The saved report remains UTF-8.
+        print(report.encode(exc.encoding, errors="backslashreplace").decode(exc.encoding))
     return 0
 
 

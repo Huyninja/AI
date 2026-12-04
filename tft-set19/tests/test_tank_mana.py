@@ -126,14 +126,18 @@ def test_reduced_run_needs_an_output_directory_outside_the_publication(tmp_path)
 
 
 def test_public_cli_reduced_budget_compares_against_a_matched_baseline(tmp_path):
+    import os
     import subprocess
     import sys
     outs = []
     for name in ("a", "b"):
         out = tmp_path / name
+        encoding = "cp1252" if name == "a" else "utf-8"
         p = subprocess.run([sys.executable, "-m", "tft_set19.tank_mana", "--trials", "30", "--out", str(out)],
-                           cwd=ROOT, capture_output=True, text=True)
+                           cwd=ROOT, capture_output=True, encoding=encoding,
+                           env={**os.environ, "PYTHONIOENCODING": encoding})
         assert p.returncode == 0, p.stderr
+        assert "30 trials per plan" in p.stdout
         outs.append(((out / "results.json").read_bytes(), (out / "report.md").read_bytes()))
     assert outs[0] == outs[1]  # deterministic: no runtime or other run-to-run field
     res = json.loads(outs[0][0])
@@ -151,6 +155,17 @@ def test_public_cli_reduced_budget_compares_against_a_matched_baseline(tmp_path)
     assert "30 trials per plan" in md and "20,000 trials" not in md
     total = sum(c["action_changes"] for c in ran)
     assert f"{sum(c['lobbies'] for c in ran if c['variant'] == 'pre_zero')} lobby runs" in md and total >= 0
+
+
+def test_worked_replay_commands_execute_the_exact_recorded_variants(capsys):
+    import shlex
+    for variants in T.worked().values():
+        for row in variants.values():
+            prefix = ["python", "-m", "tft_set19.tank_mana"]
+            command = shlex.split(row["command"])
+            assert command[:len(prefix)] == prefix
+            assert T.main(command[len(prefix):]) == 0
+            assert json.loads(capsys.readouterr().out) == row
 
 
 def test_evidence_records_each_component_separately():

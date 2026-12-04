@@ -479,7 +479,7 @@
      }
     ],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant baseline --seed 19 --trial 572 --order after_absorption"
    },
    "self_shield_lock": {
     "winner": "blue",
@@ -548,7 +548,7 @@
     },
     "self_shield_breaks": [],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant self_shield_lock --seed 19 --trial 572 --order after_absorption"
    },
    "damage_overflow_discarded": {
     "winner": "red",
@@ -641,7 +641,7 @@
      }
     ],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant damage_overflow_discarded (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant damage_overflow_discarded --seed 19 --trial 572 --order after_absorption"
    },
    "pre_zero": {
     "winner": "blue",
@@ -708,7 +708,7 @@
     "variant_withheld_mana": {},
     "self_shield_breaks": [],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant pre_zero (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant pre_zero --seed 19 --trial 572 --order after_absorption"
    },
    "no_cap": {
     "winner": "red",
@@ -798,7 +798,7 @@
      }
     ],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant no_cap (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant no_cap --seed 19 --trial 572 --order after_absorption"
    },
    "self_shield_lock/before_absorption": {
     "winner": "blue",
@@ -867,7 +867,7 @@
     },
     "self_shield_breaks": [],
     "event_order": "before_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant self_shield_lock --seed 19 --trial 572 --order before_absorption"
    }
   },
   "19.1-2026-12-02": {
@@ -936,7 +936,7 @@
     "variant_withheld_mana": {},
     "self_shield_breaks": [],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant baseline --seed 19 --trial 572 --order after_absorption"
    },
    "self_shield_lock": {
     "winner": "blue",
@@ -1005,7 +1005,7 @@
     },
     "self_shield_breaks": [],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant self_shield_lock --seed 19 --trial 572 --order after_absorption"
    },
    "damage_overflow_discarded": {
     "winner": "blue",
@@ -1075,7 +1075,7 @@
     },
     "self_shield_breaks": [],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant damage_overflow_discarded (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant damage_overflow_discarded --seed 19 --trial 572 --order after_absorption"
    },
    "pre_zero": {
     "winner": "blue",
@@ -1142,7 +1142,7 @@
     "variant_withheld_mana": {},
     "self_shield_breaks": [],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant pre_zero (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant pre_zero --seed 19 --trial 572 --order after_absorption"
    },
    "no_cap": {
     "winner": "blue",
@@ -1209,7 +1209,7 @@
     "variant_withheld_mana": {},
     "self_shield_breaks": [],
     "event_order": "after_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant no_cap (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant no_cap --seed 19 --trial 572 --order after_absorption"
    },
    "self_shield_lock/before_absorption": {
     "winner": "blue",
@@ -1278,7 +1278,7 @@
     },
     "self_shield_breaks": [],
     "event_order": "before_absorption",
-    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant self_shield_lock --seed 19 --trial 572 --order before_absorption"
    }
   }
  },

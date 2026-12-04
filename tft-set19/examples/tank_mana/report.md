@@ -55,8 +55,8 @@ Taric's mana is read from the engine at two named events of Ahri's final cast, a
 | 19.1-2026-12-02 | self_shield_lock/before_absorption | blue | 25.5000 | 10 s: 30 + 31.112 | 76.500 at 25 s / 76.500 at 25.5 s | none |
 
 ```
-python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live
-python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02
+python -m tft_set19.tank_mana replay --balance 19.1-launch --variant baseline --seed 19 --trial 572 --order after_absorption
+python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant baseline --seed 19 --trial 572 --order after_absorption
 ```
 
 ## Every combat stream of the decision's boards (20,000 k per board, seed 19, live timing)
