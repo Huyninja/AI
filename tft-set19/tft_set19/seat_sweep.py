@@ -14,6 +14,7 @@ from typing import Iterable
 
 from . import LOADED, four_unit_v2
 from . import lobby_armor
+from . import lobby_balance
 from . import scout_strategies
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .matchup_net import _write as write_json_atomic
@@ -44,11 +45,12 @@ def inputs(spec: FullBoardSpec, baseline: str, candidate: str, stop_before: str 
     modules = ("seat_sweep", "seat_comparison", "arena", "scouting", "lobby_full_board", "full_board",
                "opponent_policies", "opponent_positioning", "kda_three", "selection_draft", "opening_cases",
                "lobby", "episode", "engine", "scenario", "ruleset", "holdings", "quests", "lobby_armor",
-               "player_history", "scout_strategies")
+               "player_history", "scout_strategies", "lobby_balance")
     # Hash the compiled seat configurations, calendar, scenario outcomes and parsed rules. Exclude the checkout path.
     state = {f.name: getattr(spec, f.name) for f in dataclasses.fields(spec) if f.name != "path"}
     sources = {n: LOADED["tft_set19/" + n + ".py"] for n in modules}
     return {"schema": "tft-set19-seat-sweep/2", "fixture_sha256": spec.sha256, "spec_sha256": digest(state),
+            **lobby_balance.stamp(spec.combat_profile),
             "profile_sha256": four_unit_v2.profile(spec.combat_profile)["sha256"], "sources": sources,
             "python": platform.python_version(), "baseline": baseline, "candidate": candidate, "stop_before": stop_before,
             "observe_fights": any(n in scout_strategies.NAMES for n in (baseline, candidate))}

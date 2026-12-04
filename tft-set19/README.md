@@ -551,12 +551,17 @@ See [research/combat-19.1/roll-vs-hold-taric3.md](research/combat-19.1/roll-vs-h
   change; the heart does not. Outputs carry `balance`, `effective` and `balance_sha256`, and the advisor's fight cache
   is keyed by them.
 
-A version only replaces listed values; timing, movement, targeting and rules are untouched. No other December 2 line
-touches modelled content. The v2 four-unit and board profiles still use launch values.
+The full-board lobby, policy arena, rollouts and seat benchmarks also accept `--balance 19.1-2026-12-02`.
+Their dated combat profile derives Ahri's unit record from this same balance change. The remaining unit data and
+combat rules come from the launch board profile. Historical profile names continue to select launch values.
+An eight-player result records the effective date and hash of the dated change. The standalone full-board
+equivalent is `--profile flex-v2-board-dec02`. The K/DA and Xayah experimental fight commands also accept
+`--balance` so the same dated fight can be reproduced outside its lobby.
 
 ```bash
 python -m tft_set19 fight boards/blue_taric1_ahri2.json boards/red_karthus3.json --seed 19 --balance 19.1-2026-12-02
 python -m tft_set19.balance_compare   # writes examples/balance_2026_12_02 (about 5 minutes)
+python -m tft_set19.arena lobbies/full_board_dev_4-5_through_stage6.json --controlled 0 --seed 970000 --balance 19.1-2026-12-02
 ```
 
 With identical seeds, boards and budgets, [the comparison](examples/balance_2026_12_02/report.md) finds:

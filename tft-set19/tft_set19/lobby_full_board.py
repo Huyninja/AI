@@ -54,6 +54,7 @@ from . import full_board as FB
 from . import kda_three as KDA
 from . import lobby as L
 from . import lobby_armor as ARMOR
+from . import lobby_balance as BALANCE
 from . import opponent_positioning as OP
 from . import selection_draft as DRAFT
 from .four_unit import BELT, BoardError
@@ -143,13 +144,17 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
     if doc.get("field_mode", "auto_lineup") != "auto_lineup":
         raise L.LobbyError(f"{p.name}: the full-board mode fields from holdings itself (no field_mode)")
     profile = doc.get("combat_profile", FB.PROFILE)
+    try:
+        profile = BALANCE.select(profile, doc.get("balance"))
+    except BALANCE.BalanceError as exc:
+        raise L.LobbyError(str(exc)) from exc
     if profile not in V.profile_names() or V.profile(profile).get("board_legality") is None:
         raise L.LobbyError(f"{p.name}: combat_profile {profile!r} is not a full-board profile")
     song = doc.get("experimental_kda_three")
-    if song is not None and (type(song) is not str or song not in KDA.MODES or profile != FB.PROFILE):
+    if song is not None and (type(song) is not str or song not in KDA.MODES or profile not in BALANCE.BOARD_PROFILES):
         raise L.LobbyError(f"{p.name}: experimental_kda_three needs {FB.PROFILE} and one of {KDA.MODES}")
     floor = doc.get("experimental_xayah_floor")
-    if floor is not None and (type(floor) is not str or floor not in ARMOR.MODES or profile != FB.PROFILE):
+    if floor is not None and (type(floor) is not str or floor not in ARMOR.MODES or profile not in BALANCE.BOARD_PROFILES):
         raise L.LobbyError(f"{p.name}: experimental_xayah_floor needs {FB.PROFILE} and one of {ARMOR.MODES}")
     formation_actions = doc.get("formation_actions", "default_hex")
     if formation_actions not in ("default_hex", "all_hexes"):
@@ -521,7 +526,8 @@ class FullBoardLobby(L.Lobby):
         bd, rd = self.board_doc(blue, f"seat {blue} {self.stage}"), self.board_doc(red, f"{red_label} {self.stage}")
         seed = self.fight_seed(k)
         out = {"label": f"seat {blue} vs {red_label}", "blue": blue, "red": red_label if red_label != f"seat {red}"
-               else red, "seed": seed, "blue_board": bd, "red_board": rd, "profile": self.profile_name}
+               else red, "seed": seed, "blue_board": bd, "red_board": rd, "profile": self.profile_name,
+               **BALANCE.stamp(self.profile_name)}
         bad = [f"{side} {u['slot']}: equipped item not modelled by the full-board resolver"
                for side, d in (("blue", bd), ("red", rd)) for u in d["units"] if u.get("item") == "unmodelled"]
         if bad:
@@ -642,6 +648,7 @@ class FullBoardLobby(L.Lobby):
             r["combat"]["experimental_kda_three"] = self.spec.kda_three
         if self.spec.xayah_floor is not None:
             r["combat"]["experimental_xayah_floor"] = self.spec.xayah_floor
+        r["combat"].update(BALANCE.stamp(self.profile_name))
         if self.spec.formation_actions != "default_hex":
             r["formation_actions"] = self.spec.formation_actions
         if self.spec.drafts:
@@ -1081,6 +1088,8 @@ def calendar_demo(seed: int = DEMO_SEED, coach_actions: list[dict[str, Any]] | N
         elif e["type"] == "selection":
             row.update({k: st[k] for k in ("provenance", "pick_order", "pick_order_rule", "picks", "stock", "items",
                                            "economy_on_entry")})
+            if st.get("mode") == "player_choice":
+                row.update(mode=st["mode"], offers=st["offers"])
         else:
             row.update({"provenance": st["provenance"], "outcomes": st["outcomes"]})
         row["eliminated_release"] = [
@@ -1123,8 +1132,14 @@ def calendar_demo(seed: int = DEMO_SEED, coach_actions: list[dict[str, Any]] | N
         restore_rows.append({"stage": d["stage"], "prefix": d["prefix"],
                              "identical": L.norm_result(back) == L.norm_result(lb) and end2 == end})
     again = replay_log(spec, seed, lb.actions)
+    note = SELECTION_NOTE if any(r.type == "selection" for r in spec.calendar) else CALENDAR_NOTE
+    if spec.drafts:
+        note += " At " + ", ".join(sorted(spec.drafts)) + " the surviving players choose from shared scenario offers."
+    version = BALANCE.stamp(spec.combat_profile)
+    if version:
+        note += f" This run applies {version['balance']} with combat profile {spec.combat_profile}."
     return {"fixture": L._portable(spec.path), "fixture_sha256": spec.sha256, "seed": seed,
-            "note": SELECTION_NOTE if any(r.type == "selection" for r in spec.calendar) else CALENDAR_NOTE,
+            **version, "note": note,
             "calendar": {"rounds": [[r.stage, r.type] for r in spec.calendar], "status": spec.calendar_meta["status"],
                          "stop": f"coach's first {stop} planning turn"},
             "coach_actions": coach_actions, "end": end, "refused": refused, "entry_economy": entry_economy,

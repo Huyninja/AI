@@ -13,6 +13,7 @@ from . import LOADED
 from . import four_unit_v2 as V
 from . import full_board as FB
 from . import kda_three as KDA
+from . import lobby_balance
 
 
 FLOORS = ("cap_zero", "below_zero_league")
@@ -21,12 +22,13 @@ SOURCE_RECORD = "research/combat-19.1/xayah_armor_floor_evidence.json"
 
 
 def add_options(parser):
+    parser.add_argument("--balance", choices=lobby_balance.VERSIONS)
     parser.add_argument("--experimental-kda-three", choices=KDA.MODES)
     parser.add_argument("--experimental-xayah-floor", choices=MODES)
 
 
 def with_modes(patch, args):
-    chosen = {name: getattr(args, name) for name in ("experimental_kda_three", "experimental_xayah_floor")
+    chosen = {name: getattr(args, name) for name in ("experimental_kda_three", "experimental_xayah_floor", "balance")
               if getattr(args, name) is not None}
     return {**(patch or {}), **chosen} if chosen else patch
 
@@ -90,7 +92,7 @@ def _summarize(arms, floor, song):
 @V.operation
 def fight(blue, red, *, seed, floor="agreement", song=None, profile_name=FB.PROFILE, trace=False,
           prismatic_quests=None):
-    if profile_name != FB.PROFILE or floor not in MODES or (song is not None and song not in KDA.MODES):
+    if profile_name not in lobby_balance.BOARD_PROFILES or floor not in MODES or (song is not None and song not in KDA.MODES):
         raise ValueError("unsupported lobby armor experiment settings")
     kw = {"seed": seed, "profile_name": profile_name, "prismatic_quests": prismatic_quests}
     record = (KDA.fight(blue, red, variant=song, trace=trace, **kw) if song
@@ -129,9 +131,10 @@ def main(argv=None):
     ap.add_argument("--floor", choices=MODES, default="agreement")
     ap.add_argument("--song", choices=KDA.MODES)
     ap.add_argument("--trace", action="store_true")
+    ap.add_argument("--balance", choices=lobby_balance.VERSIONS)
     args = ap.parse_args(argv)
     record = fight(V.read_board(args.blue), V.read_board(args.red), seed=args.seed, floor=args.floor,
-                   song=args.song, trace=args.trace)
+                   song=args.song, trace=args.trace, profile_name=lobby_balance.select(FB.PROFILE, args.balance))
     print(json.dumps(record, sort_keys=True))
     return 0
 

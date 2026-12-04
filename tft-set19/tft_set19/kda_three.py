@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from . import LOADED, four_unit_v2 as V, full_board as FB
+from . import lobby_balance
 from .combat.data import MissingData
 from .combat.flex2 import FlexFight2, TraitImpl
 from .combat.sim import NotModeled, UnresolvedRule
@@ -61,7 +62,7 @@ class SongFight(FlexFight2):
 def fight(blue: dict, red: dict, *, seed: int, variant: str, profile_name: str = FB.PROFILE,
           trace: bool = False, prismatic_quests: dict | None = None) -> dict[str, Any]:
     """Resolve the single named tier-3 gap. Every other construction refusal retains the normal engine result."""
-    if variant not in MODES or profile_name != FB.PROFILE:
+    if variant not in MODES or profile_name not in lobby_balance.BOARD_PROFILES:
         raise ValueError(f"K/DA experiments require {FB.PROFILE} and one of {MODES}")
     record = FB.fight(blue, red, seed=seed, profile_name=profile_name, trace=trace, prismatic_quests=prismatic_quests)
     refusal = record.get("unsupported") or {}
@@ -159,8 +160,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=19)
     ap.add_argument("--variant", choices=MODES, required=True)
     ap.add_argument("--trace", action="store_true")
+    ap.add_argument("--balance", choices=lobby_balance.VERSIONS)
     args = ap.parse_args(argv)
-    rec = fight(V.read_board(args.blue), V.read_board(args.red), seed=args.seed, variant=args.variant, trace=args.trace)
+    rec = fight(V.read_board(args.blue), V.read_board(args.red), seed=args.seed, variant=args.variant, trace=args.trace,
+                profile_name=lobby_balance.select(FB.PROFILE, args.balance))
     print(json.dumps(rec, sort_keys=True))
     return 0
 

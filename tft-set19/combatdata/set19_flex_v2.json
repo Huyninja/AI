@@ -805,6 +805,52 @@
     "gnar.rock_attack_speed": "stack_now",
     "xayah.armor_floor": "cap_zero"
    }
+  },
+  "flex-v2-board-dec02": {
+   "purpose": "Full-board Set 19 combat with Riot's December 2 balance update and the launch board rules.",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "comparison_fixture": null,
+    "board_legality": {
+     "level": "required",
+     "levels": [
+      1,
+      10
+     ],
+     "max_units": "level",
+     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected. Three of a kind combine at once (game rule, as implemented in tft_set19/holdings.py).",
+     "combine": "three_of_a_kind"
+    },
+    "rules.unit_identity.value": "board_state",
+    "unit_files": [
+     "combatdata/set19_units.json",
+     "combatdata/set19_units_experimental_v2.json",
+     "combatdata/set19_units_board_v3.json",
+     "combatdata/set19_units_board_dec02.json"
+    ],
+    "roster": [
+     "DA_Taric19",
+     "DA_19_Ahri",
+     "DA_Karthus19",
+     "DA_Neeko19",
+     "DA_Annie19",
+     "DA_Yunara19",
+     "DA_Xayah19",
+     "DA_Gnar19"
+    ],
+    "excluded": {
+     "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved",
+     "DA_Elise19": "Cocoon is recorded (wiki revision 4098926 and OP.GG agree on stats, traits and values) but its first step is undefined: 'gaining 280/330/400% AP Health' does not say maximum or current Health; then the webbing target ('the enemy that dealt the most damage this round') has no tie or zero-damage rule, 'the first enemy hit' has no path, and stun is not modelled",
+     "DA_Kennen19": "build card only: no mana values, and no source says where the flat damage reduction applies relative to Armor, Magic Resist, Durability and shields; the reduction acts on every hit from the start of combat"
+    },
+    "excluded_fields": {
+     "DA_Syndra19": "ability.bounce_target",
+     "DA_Elise19": "ability.spider_form_health",
+     "DA_Kennen19": "passive.damage_reduction_order"
+    }
+   }
   }
  }
 }

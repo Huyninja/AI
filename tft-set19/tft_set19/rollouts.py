@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import lobby_armor
+from . import lobby_balance
 from . import scout_strategies
 
 from .lobby import LobbySpec, load_lobby
@@ -62,6 +63,7 @@ def run_episode(spec: LobbySpec, seed: int, policy: Callable[[dict[str, Any], li
               "patch_sha256": hashlib.sha256(patch_bytes).hexdigest(), "seed": seed,
               "coach_seat": spec.coach_seat, "scouts_per_decision": scouts_per_decision, "stop_before": stop_before,
               "accepted_decisions": accepted, "outcome": outcome}
+    result.update(lobby_balance.stamp(getattr(env.lobby.spec, "combat_profile", None)))
     if observe_fights:
         result["observe_fights"] = True
     if record:
