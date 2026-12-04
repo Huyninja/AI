@@ -61,6 +61,16 @@ Call `run_episode(spec, seed, policy)` from Python. The policy receives its deta
 
 Only a winner or eliminated coach has a final placement. A living coach at the end of the fixture is labelled `cutoff_alive`. An explicit planning stop is labelled `planning_checkpoint`. An unresolvable fight is labelled `unsupported` and the attempted action is recorded as unaccepted. All three have a null placement. Training can use these distinctions when selecting examples for a placement objective.
 
+### Running independent policies in the same lobby
+
+```bash
+python -m tft_set19.arena lobbies/full_board_dev_4-5_to_5-1.json --seed 19 --policy scout-hold --stop-before 5-1
+```
+
+`run_arena(spec, seed, policies)` takes a mapping from seat number to a policy with the same inputs as `run_episode`. Supply the coach and any of the seven other seats. The fixture's scripts play the remaining seats. Each policy sees its own shop, holdings, legal actions and last-seen scouting information. Give recurrent policies separate memory per seat. The eight seats share the shop pool, planning turn order, pairings and fight resolver.
+
+For stepwise training, `PolicyArena.actor` names the seat to call. Pass that policy's index from `decision_actions(arena.observation())` to `arena.step(seat, index)`. At the end, `arena.result()` contains each seat's HP, actual placement when known, and the reason play stopped. A surviving player at a planning checkpoint, fixture boundary, safety limit or unsupported fight has a null placement. The optional `record=True` parameter of `run_arena` records a separate observation and action history for every controlled seat.
+
 ## Quick start
 
 ```bash

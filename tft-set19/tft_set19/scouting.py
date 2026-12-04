@@ -32,13 +32,59 @@ def decision_actions(view: dict[str, Any] | None) -> list[dict[str, Any]]:
     return actions
 
 
+class SeatScouting:
+    """A single seat's private memory of its public inspections."""
+
+    def __init__(self, seat: int, budget: int | None):
+        if budget is not None and (type(budget) is not int or budget < 0):
+            raise LobbyError("scouts_per_decision must be a nonnegative integer or None")
+        self.seat = seat
+        self.budget = budget
+        self.used = 0
+        self.actions_taken = 0
+        self.seen: dict[int, dict[str, Any]] = {}
+
+    def view(self, lb: Lobby) -> dict[str, Any]:
+        obs = lb.observation(self.seat)
+        obs["scouting"] = {
+            "coach_actions_taken": self.actions_taken,
+            "available_seats": [i for i in lb.live() if i != self.seat],
+            "remaining_scouts": None if self.budget is None else self.budget - self.used,
+            "last_seen": copy.deepcopy([self.seen[i] for i in sorted(self.seen)]),
+        }
+        return obs
+
+    def inspect(self, lb: Lobby, target: int) -> None:
+        if type(target) is not int or target == self.seat or target not in lb.live():
+            raise LobbyError(f"scout requires a living opponent seat, got {target!r}")
+        if self.budget is not None and self.used >= self.budget:
+            raise LobbyError("scouting budget exhausted for this coach decision")
+        # Whitelist visible fields. Legacy auto-lineups may include units on the bench.
+        board, bench = [], []
+        for unit in lb._units(target):
+            visible = {"champion": unit["champion"], "star": unit["star"], "item_count": unit["items"]}
+            if "hex" in unit:
+                visible["hex"] = list(unit["hex"])
+            if unit["items"] == 1 and lb.spec.item_profile:
+                visible["item"] = lb.spec.item_profile["component"]
+            (board if unit["location"] == "board" else bench).append(visible)
+        self.seen[target] = {
+            "seat": target, "observed_stage": lb.stage, "after_coach_actions": self.actions_taken,
+            "hp": lb.hp[target], "level": lb.sessions[target].level, "board": board, "bench": bench,
+        }
+        self.used += 1
+
+    def acted(self) -> None:
+        self.actions_taken += 1
+        self.used = 0
+
+
 class ScoutingEnv:
     """One coach controls the ordinary lobby and can inspect opponents during planning."""
 
     def __init__(self, spec: LobbySpec, seed: int = 19, *, overrides: dict[int, str] | None = None,
                  scouts_per_decision: int | None = None, stop_on_elimination: bool = False):
-        if scouts_per_decision is not None and (type(scouts_per_decision) is not int or scouts_per_decision < 0):
-            raise LobbyError("scouts_per_decision must be a nonnegative integer or None")
+        self._memory = SeatScouting(spec.coach_seat, scouts_per_decision)
         if not isinstance(spec, FullBoardSpec):
             # Bare load_lobby also accepts full-board fixtures. Honour their declared resolver.
             fixture = json.loads(spec.path.read_text(encoding="utf-8"))
@@ -52,9 +98,6 @@ class ScoutingEnv:
         self.coach = spec.coach_seat
         self.scouts_per_decision = scouts_per_decision
         self.stop_on_elimination = stop_on_elimination
-        self._scouts_used = 0
-        self._seen: dict[int, dict[str, Any]] = {}
-        self._actions_taken = 0
         self._commands: list[dict[str, Any]] = []
         self._advance()
 
@@ -86,36 +129,7 @@ class ScoutingEnv:
         lb = self.lobby
         if lb.done or not lb.alive[self.coach]:
             return None
-        view = lb.observation(self.coach)
-        view["scouting"] = {
-            "coach_actions_taken": self._actions_taken,
-            "available_seats": [seat for seat in lb.live() if seat != self.coach],
-            "remaining_scouts": (None if self.scouts_per_decision is None
-                                 else self.scouts_per_decision - self._scouts_used),
-            "last_seen": copy.deepcopy([self._seen[seat] for seat in sorted(self._seen)]),
-        }
-        return view
-
-    def _scout(self, seat: int) -> None:
-        lb = self.lobby
-        if type(seat) is not int or seat == self.coach or seat not in lb.live():
-            raise LobbyError(f"scout requires a living opponent seat, got {seat!r}")
-        if self.scouts_per_decision is not None and self._scouts_used >= self.scouts_per_decision:
-            raise LobbyError("scouting budget exhausted for this coach decision")
-        # Use the actual planning holdings. Legacy auto-lineups can pull a carry off the bench.
-        # Whitelist each visible field here so newly added session fields stay private by default.
-        board, bench = [], []
-        for unit in lb._units(seat):
-            visible = {"champion": unit["champion"], "star": unit["star"], "item_count": unit["items"]}
-            if "hex" in unit:
-                visible["hex"] = list(unit["hex"])
-            if unit["items"] == 1 and lb.spec.item_profile:
-                visible["item"] = lb.spec.item_profile["component"]
-            (board if unit["location"] == "board" else bench).append(visible)
-        self._seen[seat] = {
-            "seat": seat, "observed_stage": lb.stage, "after_coach_actions": self._actions_taken,
-            "hp": lb.hp[seat], "level": lb.sessions[seat].level, "board": board, "bench": bench,
-        }
+        return self._memory.view(lb)
 
     def step(self, action: dict[str, Any]) -> dict[str, Any] | None:
         lb = self.lobby
@@ -124,8 +138,7 @@ class ScoutingEnv:
         if action.get("type") == "scout":
             if set(action) != {"type", "seat"}:
                 raise LobbyError("a scout action takes exactly one seat")
-            self._scout(action["seat"])
-            self._scouts_used += 1
+            self._memory.inspect(lb, action["seat"])
         else:
             try:
                 lb.step(action, self.coach)
@@ -135,8 +148,7 @@ class ScoutingEnv:
                 # Replay the accepted commands only on refusal, without copying the lobby each turn.
                 self.lobby = self.restore(self.save()).lobby
                 raise ScoutingCombatRefused(exc.record["stage"]) from None
-            self._actions_taken += 1
-            self._scouts_used = 0
+            self._memory.acted()
         self._commands.append(copy.deepcopy(action))
         return self.observation()
 
