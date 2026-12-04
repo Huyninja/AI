@@ -121,6 +121,7 @@ def render_choice(r: dict[str, Any]) -> str:
 
 
 def cmd_choice(args) -> int:
+    _refuse_full_board(args.fixture)
     r = choice_effect(load_lobby(args.fixture), args.seed, args.plan_a, args.plan_b)
     print(render_choice(r))
     if args.json:
@@ -166,6 +167,7 @@ def render_shop_effect(r: dict[str, Any]) -> str:
 
 def cmd_shop_effect(args) -> int:
     from .lobby_cli import _coach as coach_of
+    _refuse_full_board(args.fixture)
     r = shop_effect(load_lobby(args.fixture), args.seed, coach_of(args.coach_policy), args.seat, args.champion)
     print(render_shop_effect(r))
     if args.json:
@@ -181,7 +183,16 @@ def cmd_shop_effect(args) -> int:
     return 0
 
 
+def _refuse_full_board(fixture: str | None, saved: dict | None = None) -> None:
+    """The full-board combat mode (lobby_full_board.py) is opt-in by fixture key; the legacy commands would
+    silently fight such a fixture with the legacy lineup, so they refuse it instead."""
+    doc = saved if saved is not None else json.loads(Path(fixture).read_text(encoding="utf-8")) if fixture else {}
+    if doc.get("combat_mode") == "full_board" or "full_board" in doc:
+        raise LobbyError("this fixture or save uses the full-board combat mode: run python -m tft_set19.lobby_full_board")
+
+
 def cmd_lobby(args) -> int:
+    _refuse_full_board(args.fixture)
     if args.replay_log:
         rec = json.loads(Path(args.replay_log).read_text(encoding="utf-8"))
         lb = replay_log(load_lobby(args.fixture), rec["seed"], rec["actions"])
@@ -198,7 +209,9 @@ def cmd_lobby(args) -> int:
         print(f"\nReplay of {args.replay}: {len(rec['actions'])} actions; result identical: {same}")
         return 0 if same else 1
     if args.restore:
-        lb = Lobby.restore(json.loads(Path(args.restore).read_text(encoding="utf-8")))
+        saved = json.loads(Path(args.restore).read_text(encoding="utf-8"))
+        _refuse_full_board(None, saved)
+        lb = Lobby.restore(saved)
         print(f"Restored {args.restore}: {lb.phase} at {lb.stage}, {len(lb.actions)} actions so far")
     else:
         lb = Lobby(load_lobby(args.fixture), args.seed, overrides=_overrides(args.override_seat))

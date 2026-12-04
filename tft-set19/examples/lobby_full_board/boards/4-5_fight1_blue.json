@@ -1,0 +1,41 @@
+{
+ "name": "seat 3 4-5",
+ "level": 6,
+ "units": [
+  {
+   "champion": "DA_Annie19",
+   "star": 1,
+   "row": 1,
+   "col": 2,
+   "slot": "DA_Annie19@r1c2"
+  },
+  {
+   "champion": "DA_Annie19",
+   "star": 1,
+   "row": 1,
+   "col": 3,
+   "slot": "DA_Annie19@r1c3"
+  },
+  {
+   "champion": "DA_Taric19",
+   "star": 2,
+   "row": 1,
+   "col": 4,
+   "slot": "DA_Taric19@r1c4"
+  },
+  {
+   "champion": "DA_Neeko19",
+   "star": 2,
+   "row": 2,
+   "col": 4,
+   "slot": "DA_Neeko19@r2c4"
+  },
+  {
+   "champion": "DA_Yunara19",
+   "star": 2,
+   "row": 4,
+   "col": 3,
+   "slot": "DA_Yunara19@r4c3"
+  }
+ ]
+}

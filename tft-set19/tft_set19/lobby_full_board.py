@@ -1,0 +1,745 @@
+"""Opt-in full-board PvP combat for the eight-seat lobby (fixture key ``"combat_mode": "full_board"``).
+
+``lobby.Lobby`` fields at most a Taric and one carry on fixed hexes and fights them in the small combat engine.
+``FullBoardLobby`` keeps every other part of the lobby (planning rotation, shops, shared pool, pairings, HP,
+streaks, gold, eliminations, economy, save and restore) and changes only what reaches combat:
+
+* **Holdings to boards.** Each seat's fielded holdings (champion, star, an equipped pilot Belt) sit on hexes of its
+  own side, in its own frame (row 1 = front row, columns 1-7). The *formation* is that hex list. It is kept beside
+  the holdings and reconciled with them after every action, so copies live only in the holdings (the shared-pool
+  accounting in ``lobby.py`` is unchanged) and a formation can never hold a unit the seat does not own.
+* **Combat.** Each PvP pairing is fought by ``full_board.fight`` (``four_unit_v2.fight`` with full-board legality,
+  profile ``flex-v2-board`` by default) on two board documents built from those formations, with the seat's level.
+  Each document is written in its owner's frame; the resolver mirrors the red side once (``to_global``), so the lobby
+  never mirrors anything itself.
+* **Settlement.** Winners, survivors' star levels, HP, streaks and win gold go through ``Lobby._apply_result`` and
+  ``Lobby._resolve_round`` as in every lobby.
+* **Refusal.** Before the hold that would end planning, every fight of the round is resolved. If any pairing has no
+  settled outcome (``unsupported``, ``unresolved`` or ``assumption_dependent``, an illegal board, or an equipped item
+  the resolver does not model), the hold is refused with ``CombatRefused`` naming each reason, and nothing changes:
+  no seat's HP, gold, streak, placement, formation or elimination, and the hold itself is not logged.
+
+``lobby.py`` is not edited: it is part of the v2 combat profile fingerprint (``four_unit_v2.SOURCES``) and of the
+coach-data manifests, and every legacy fixture, frozen start and public replay keeps its exact output.
+
+``python -m tft_set19.lobby_full_board replay`` plays the development fixture's 4-5 round from a recorded coach
+action list, prints the four fights and the settlement, cross-checks each fight against the standalone resolver,
+and prints the coach's next planning observation.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import dataclasses
+import json
+import random
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable
+
+from . import four_unit_v2 as V
+from . import full_board as FB
+from . import lobby as L
+from .four_unit import BELT, BoardError
+from .scenario import deep_merge
+
+ROOT = L.ROOT
+FIXTURE = ROOT / "lobbies" / "full_board_dev_4-5.json"
+OUT = ROOT / "examples" / "lobby_full_board"
+COMBAT_MODE = "full_board"
+ROWS, COLS = 4, 7
+SETTLED = ("blue", "red", "draw")
+SAVE_KEY = "full_board"
+# Hex preference for ``field``: Tanks fill the front row from the centre, everyone else the back row from the centre.
+_CENTRE = (4, 3, 5, 2, 6, 1, 7)
+FRONT_FIRST = [(r, c) for r in (1, 2, 3, 4) for c in _CENTRE]
+BACK_FIRST = [(r, c) for r in (4, 3, 2, 1) for c in _CENTRE]
+
+
+class CombatRefused(L.LobbyError):
+    """The round cannot be settled; ``record`` names every pairing's reason. Nothing was changed."""
+
+    def __init__(self, record: dict[str, Any]):
+        self.record = record
+        reasons = "; ".join(f"{f['label']}: {f['reason']}" for f in record["fights"] if f.get("reason"))
+        super().__init__(f"{record['stage']}: combat refused, no seat changed ({reasons})")
+
+
+@dataclass
+class FullBoardSpec(L.LobbySpec):
+    formations0: dict[int, list[dict[str, Any]]] = dataclasses.field(default_factory=dict)
+    combat_profile: str = FB.PROFILE
+
+
+# ---------------------------------------------------------------------------
+# Fixture
+# ---------------------------------------------------------------------------
+
+def _merged_doc(path: Path, patch: dict[str, Any] | None) -> dict[str, Any]:
+    """The fixture as ``load_lobby`` sees it after a patch (seat patches merged per seat)."""
+    doc = json.loads(path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8"))
+    patch = copy.deepcopy(patch or {})
+    seats_patch = patch.pop("seats", None)
+    if patch:
+        doc = deep_merge(doc, patch)
+    for k, sp in (seats_patch or {}).items():
+        doc["seats"][int(k)] = deep_merge(doc["seats"][int(k)], sp)
+    return doc
+
+
+def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | None = None, *,
+                          expected_sha256: str | None = None) -> FullBoardSpec:
+    """``lobby.load_lobby`` plus the formation of every seat (its board holdings' hexes)."""
+    p = Path(path).resolve()
+    doc = _merged_doc(p, patch)
+    if doc.get("combat_mode") != COMBAT_MODE:
+        raise L.LobbyError(f"{p.name}: a full-board lobby declares \"combat_mode\": \"{COMBAT_MODE}\"")
+    if doc.get("field_mode", "auto_lineup") != "auto_lineup" or doc.get("calendar"):
+        raise L.LobbyError(f"{p.name}: the full-board mode fields from holdings itself (no field_mode) and supports "
+                           "the two-round fixture form (no calendar) in this checkpoint")
+    profile = doc.get("combat_profile", FB.PROFILE)
+    if profile not in V.profile_names() or V.profile(profile).get("board_legality") is None:
+        raise L.LobbyError(f"{p.name}: combat_profile {profile!r} is not a full-board profile")
+    base = L.load_lobby(p, patch, expected_sha256=expected_sha256)
+    formations: dict[int, list[dict[str, Any]]] = {}
+    for s in doc["seats"]:
+        i, seen, rows = s["seat"], set(), []
+        for k, h in enumerate(s["holdings"]):
+            if h.get("location") != "board":
+                if "row" in h or "col" in h:
+                    raise L.LobbyError(f"seat {i} holdings[{k}]: a bench unit has no hex")
+                continue
+            if int(h.get("count", 1)) != 1:
+                raise L.LobbyError(f"seat {i} holdings[{k}]: give each fielded unit its own entry and hex")
+            r, c = h.get("row"), h.get("col")
+            if not (isinstance(r, int) and isinstance(c, int) and 1 <= r <= ROWS and 1 <= c <= COLS):
+                raise L.LobbyError(f"seat {i} holdings[{k}]: a fielded unit needs row 1-{ROWS} and col 1-{COLS} "
+                                   f"(its own side, row 1 = front), got row {r!r}, col {c!r}")
+            if (r, c) in seen:
+                raise L.LobbyError(f"seat {i}: two fielded units on row {r} col {c}")
+            seen.add((r, c))
+            rows.append({"champion": h["champion"], "star": int(h["star"]), "items": int(h.get("items", 0) or 0),
+                         "row": r, "col": c})
+        formations[i] = rows
+    fields = {f.name: getattr(base, f.name) for f in dataclasses.fields(L.LobbySpec)}
+    fields["field_mode"] = "fielded"
+    return FullBoardSpec(**fields, formations0=formations, combat_profile=profile)
+
+
+# ---------------------------------------------------------------------------
+# Lobby
+# ---------------------------------------------------------------------------
+
+def _key(u: dict[str, Any]) -> tuple[str, int, int]:
+    return (u["champion"], u["star"], u["items"])
+
+
+class FullBoardLobby(L.Lobby):
+    IDENTIFYING = {**L.Lobby.IDENTIFYING, "field": ("index", "hex"), "move": ("index", "hex")}
+
+    def __init__(self, spec: FullBoardSpec, seed: int = 19, **kw: Any):
+        if not isinstance(spec, FullBoardSpec):
+            raise L.LobbyError("FullBoardLobby needs a spec from load_full_board_lobby")
+        self.formations: dict[int, list[dict[str, Any]]] = copy.deepcopy(spec.formations0)
+        self.profile_name = spec.combat_profile
+        rec, units, _, _ = V.fight_inputs(spec.combat_profile)
+        self.fieldable = tuple(rec["roster"])
+        self.roles = {c: units[c].role_category for c in self.fieldable}
+        self._planned: dict[str, Any] | None = None
+        super().__init__(spec, seed, **kw)
+        for i in range(8):
+            self._reconcile(i)
+            errs = self.formation_errors(i)
+            if errs:
+                raise L.LobbyError(f"seat {i}: " + "; ".join(errs))
+
+    # ---- formation <-> holdings ---------------------------------------------
+    def _board_units(self, seat: int) -> list[dict[str, Any]]:
+        return [{"champion": self.ids[u[0]], "star": u[1], "items": u[3]}
+                for u in self.sessions[seat].units if u[2] == "board"]
+
+    def formation_errors(self, seat: int) -> list[str]:
+        """Empty when the formation and the seat's board holdings are the same multiset, on distinct legal hexes."""
+        a = sorted(_key(u) for u in self.formations[seat])
+        b = sorted(_key(u) for u in self._board_units(seat)) if self.alive[seat] else []
+        errs = [] if a == b else [f"formation {a} != board holdings {b}"]
+        hexes = [(u["row"], u["col"]) for u in self.formations[seat]]
+        if len(set(hexes)) != len(hexes):
+            errs.append("two fielded units share a hex")
+        if any(not (1 <= r <= ROWS and 1 <= c <= COLS) for r, c in hexes):
+            errs.append("a fielded unit is off its side of the board")
+        return errs
+
+    def _free_hexes(self, seat: int, order: list[tuple[int, int]]) -> list[tuple[int, int]]:
+        taken = {(u["row"], u["col"]) for u in self.formations[seat]}
+        return [h for h in order if h not in taken]
+
+    def _preferred(self, champion: str) -> list[tuple[int, int]]:
+        return FRONT_FIRST if self.roles.get(champion) == "Tank" else BACK_FIRST
+
+    def _reconcile(self, seat: int) -> None:
+        """Keep every formation entry that still matches a board holding (in order); a board holding with no entry
+        (a combine on the board) takes the first hex released by its champion, else its role's first free hex."""
+        left = self._board_units(seat) if self.alive[seat] else []
+        kept, released = [], []
+        for e in self.formations[seat]:
+            m = next((u for u in left if _key(u) == _key(e)), None)
+            if m is None:
+                released.append(e)
+                continue
+            left.remove(m)
+            kept.append(e)
+        self.formations[seat] = kept
+        for u in left:
+            own = [(e["row"], e["col"]) for e in released if e["champion"] == u["champion"]]
+            hx = (self._free_hexes(seat, own) or self._free_hexes(seat, self._preferred(u["champion"])))[0]
+            kept.append({**u, "row": hx[0], "col": hx[1]})
+
+    def _units(self, seat: int) -> list[dict[str, Any]]:
+        """Board units carry their hex and are ordered by it (row, col): the index in a board action is unambiguous
+        even for identical copies. Bench units are ordered as in lobby.py."""
+        board = [{"champion": e["champion"], "star": e["star"], "location": "board", "items": e["items"],
+                  "hex": [e["row"], e["col"]]} for e in sorted(self.formations[seat], key=lambda e: (e["row"], e["col"]))]
+        bench = sorted(({"champion": self.ids[u[0]], "star": u[1], "location": "bench", "items": u[3]}
+                        for u in self.sessions[seat].units if u[2] == "bench"),
+                       key=lambda u: (u["champion"], -u["star"]))
+        return board + bench
+
+    def _entry(self, seat: int, index: int) -> dict[str, Any]:
+        return sorted(self.formations[seat], key=lambda e: (e["row"], e["col"]))[index]
+
+    def _session_unit(self, seat: int, e: dict[str, Any], loc: str) -> list:
+        return next(u for u in self.sessions[seat].units
+                    if (self.ids[u[0]], u[1], u[2], u[3]) == (e["champion"], e["star"], loc, e["items"]))
+
+    # ---- what fights -----------------------------------------------------------
+    def lineup(self, seat: int) -> list[dict[str, Any]]:
+        return [{"champion": e["champion"], "star": e["star"], "row": e["row"], "col": e["col"], **self._bonus(e)}
+                for e in sorted(self.formations[seat], key=lambda e: (e["row"], e["col"]))]
+
+    def _bonus(self, unit: dict[str, Any]) -> dict[str, Any]:
+        prof = self.spec.item_profile
+        if not unit.get("items"):
+            return {}
+        if prof is None:
+            return {"item": "unmodelled"}
+        return {"item": prof["component"], "bonus_hp": prof["bonus"].get("hp", 0)}
+
+    def board_doc(self, seat: int, name: str) -> dict[str, Any]:
+        """The seat's fielded board as a full-board document, in the seat's own frame."""
+        units = []
+        for e in sorted(self.formations[seat], key=lambda e: (e["row"], e["col"])):
+            d = {"champion": e["champion"], "star": e["star"], "row": e["row"], "col": e["col"],
+                 "slot": f"{e['champion']}@r{e['row']}c{e['col']}"}
+            if e["items"]:
+                d["item"] = self._item_name(e)
+            units.append(d)
+        return {"name": name, "level": self.sessions[seat].level, "units": units}
+
+    def _item_name(self, e: dict[str, Any]) -> str:
+        prof = self.spec.item_profile
+        belt_hp = V._snapshot()["belt"]["bonus"]["hp"]
+        if prof is None or prof["component"] != BELT or prof["bonus"].get("hp") != belt_hp or e["items"] != 1:
+            return "unmodelled"
+        return BELT
+
+    # ---- actions ----------------------------------------------------------------
+    def _field_actions(self, seat: int, snap: dict[str, Any]) -> list[dict[str, Any]]:
+        s = self.sessions[seat]
+        acts = []
+        board = snap["board"]
+        for k, u in enumerate(snap["bench"]):
+            c = u["champion"]
+            if c not in self.fieldable:
+                continue
+            if len(board) < s.level:
+                hx = self._free_hexes(seat, self._preferred(c))[0]
+                acts.append({"type": "field", "index": k, "champion": c, "star": u["star"], "hex": list(hx),
+                             "replaces": None})
+            else:
+                for b in board:
+                    acts.append({"type": "field", "index": k, "champion": c, "star": u["star"], "hex": b["hex"],
+                                 "replaces": {"champion": b["champion"], "star": b["star"]}})
+        if s.bench_free >= 1:
+            for k, u in enumerate(board):
+                acts.append({"type": "bench", "index": k, "champion": u["champion"], "star": u["star"]})
+        free = self._free_hexes(seat, [(r, c) for r in range(1, ROWS + 1) for c in range(1, COLS + 1)])
+        for k, u in enumerate(board):
+            for hx in free:
+                acts.append({"type": "move", "index": k, "champion": u["champion"], "star": u["star"],
+                             "from": u["hex"], "hex": list(hx)})
+        return acts
+
+    def _equip_actions(self, seat: int, snap: dict[str, Any]) -> list[dict[str, Any]]:
+        prof = self.spec.item_profile
+        if not prof or prof["component"] not in self.items[seat] or self._holder(seat) is not None:
+            return []
+        return [{"type": "equip", "location": loc, "index": k, "champion": u["champion"], "star": u["star"],
+                 "item": prof["component"]}
+                for loc in ("board", "bench") for k, u in enumerate(snap[loc])
+                if u["champion"] in self.fieldable and not u["items"]]
+
+    def _maybe_auto_equip(self) -> None:
+        prof = self.spec.item_profile
+        if not prof or prof.get("auto_equip") != "fielded_frontline" or self.phase != "planning":
+            return
+        seat = self.acting_seat()
+        if seat is None:
+            return
+        for a in self._equip_actions(seat, self.snapshot(seat)):
+            if a["location"] == "board" and self.roles.get(a["champion"]) == "Tank":
+                self._equip(seat, a, auto=True)
+                return
+
+    def _equip(self, seat: int, action: dict[str, Any], *, auto: bool = False) -> None:
+        e = self._entry(seat, action["index"]) if action.get("location") == "board" else None
+        super()._equip(seat, action, auto=auto)
+        if e is not None:
+            e["items"] = 1
+        self._reconcile(seat)
+
+    def step(self, action: dict[str, Any], seat: int | None = None) -> None:
+        seat = self.acting_seat() if seat is None else seat
+        if self.phase != "planning" or seat != self.acting_seat():
+            raise L.LobbyError(f"seat {seat} cannot act now (acting: {self.acting_seat()}, phase {self.phase})")
+        t = action.get("type")
+        if t in ("field", "bench", "move"):
+            return self._step_board(seat, action)
+        if t == "hold" and len(self.turn_order) == 1 and self.round_spec.type == "pvp":
+            self._match(seat, action)
+            plan = self.plan_fights()
+            if plan["refused"]:
+                raise CombatRefused(plan)
+            self._planned = plan
+        drop = None
+        if t == "sell" and action.get("location") == "board":
+            drop = self._entry(seat, self._match(seat, action)["index"])
+        try:
+            super().step(action, seat)
+        finally:
+            self._planned = None
+        if drop is not None:
+            self.formations[seat].remove(drop)
+        self._reconcile(seat)
+
+    def _step_board(self, seat: int, action: dict[str, Any]) -> None:
+        a = self._match(seat, action)
+        self.planning_actions[seat] += 1
+        if self.planning_actions[seat] > L.MAX_ACTIONS_PER_PLANNING:
+            raise L.LobbyError(f"seat {seat} exceeded {L.MAX_ACTIONS_PER_PLANNING} actions in one planning phase")
+        s, t = self.sessions[seat], a["type"]
+        if t == "field":
+            full = next(x for x in self.legal_actions(seat) if x["type"] == "field" and x["index"] == a["index"]
+                        and x["hex"] == a["hex"])
+            pos = self._unit_pos(seat, "bench", a["index"])
+            u = s.units[pos]
+            out = None
+            if full["replaces"] is not None:
+                out = next(e for e in self.formations[seat] if [e["row"], e["col"]] == a["hex"])
+                self._session_unit(seat, out, "board")[2] = "bench"
+                self.formations[seat].remove(out)
+            else:
+                s.bench_free += 1
+            u[2] = "board"
+            self.formations[seat].append({"champion": self.ids[u[0]], "star": u[1], "items": u[3],
+                                          "row": a["hex"][0], "col": a["hex"][1]})
+            self.actions.append({"stage": self.stage, "seat": seat, **a, "champion": self.ids[u[0]], "star": u[1]})
+            self._log(seat, "planning", "field", champion=self.ids[u[0]], star=u[1], hex=list(a["hex"]),
+                      replaced=None if out is None else {"champion": out["champion"], "star": out["star"]})
+        elif t == "bench":
+            e = self._entry(seat, a["index"])
+            self._session_unit(seat, e, "board")[2] = "bench"
+            s.bench_free -= 1
+            self.formations[seat].remove(e)
+            self.actions.append({"stage": self.stage, "seat": seat, **a, "champion": e["champion"], "star": e["star"]})
+            self._log(seat, "planning", "bench", champion=e["champion"], star=e["star"], hex=[e["row"], e["col"]])
+        else:  # move
+            e = self._entry(seat, a["index"])
+            old = [e["row"], e["col"]]
+            e["row"], e["col"] = a["hex"]
+            self.actions.append({"stage": self.stage, "seat": seat, **a, "champion": e["champion"], "star": e["star"]})
+            self._log(seat, "planning", "move", champion=e["champion"], star=e["star"], hex=[old, list(a["hex"])])
+        self._reconcile(seat)
+        self.turn_idx = (self.turn_idx + 1) % len(self.turn_order)
+        self._maybe_auto_equip()
+
+    # ---- combat -------------------------------------------------------------------
+    def fight_seed(self, k: int) -> int:
+        return L._seed_int(f"tft-set19-lobby-full-board|{self.seed}|{self.stage}|fight {k}") % 1_000_000_007
+
+    def _resolve(self, blue: int, red: int, red_label: str, k: int) -> dict[str, Any]:
+        bd, rd = self.board_doc(blue, f"seat {blue} {self.stage}"), self.board_doc(red, f"{red_label} {self.stage}")
+        seed = self.fight_seed(k)
+        out = {"label": f"seat {blue} vs {red_label}", "blue": blue, "red": red_label if red_label != f"seat {red}"
+               else red, "seed": seed, "blue_board": bd, "red_board": rd, "profile": self.profile_name}
+        bad = [f"{side} {u['slot']}: equipped item not modelled by the full-board resolver"
+               for side, d in (("blue", bd), ("red", rd)) for u in d["units"] if u.get("item") == "unmodelled"]
+        if bad:
+            return {**out, "outcome": "refused", "reason": "; ".join(bad)}
+        if not bd["units"] or not rd["units"]:
+            w = None if not bd["units"] and not rd["units"] else ("red" if not bd["units"] else "blue")
+            return {**out, "outcome": w or "draw", "winner": w, "end_reason": "empty board" if w else "both boards empty",
+                    "duration": 0.0, "blue_left": [u["star"] for u in bd["units"]] if w == "blue" else [],
+                    "red_left": [u["star"] for u in rd["units"]] if w == "red" else [], "digest": None}
+        try:
+            rec = FB.fight(bd, rd, seed=seed, profile_name=self.profile_name, trace=True)  # digest as the CLI's
+        except BoardError as exc:
+            return {**out, "outcome": "refused", "reason": f"illegal board: {exc}"}
+        left = {"blue": [], "red": []}
+        for u in rec["units"] or []:
+            if u["alive"]:
+                left[u["unit"].split(":")[0]].append(u["star"])
+        res = {**out, "outcome": rec["outcome"], "winner": rec["winner"], "end_reason": rec["end_reason"],
+               "duration": rec["duration"], "blue_left": sorted(left["blue"]), "red_left": sorted(left["red"]),
+               "guarantee": rec["guarantee"], "profile_sha256": rec["profile_sha256"], "digest": FB.digest(rec)}
+        if rec["outcome"] not in SETTLED:
+            u = rec.get("unsupported") or {}
+            why = (f"{rec['outcome']}: {u.get('entity', '')} {u.get('field', '')} ({u.get('stage', '')})".strip()
+                   if u else f"{rec['outcome']}: deciding assumptions "
+                             f"{(rec.get('assumption_check') or {}).get('deciding_assumptions')}")
+            res["reason"] = why
+        return res
+
+    def plan_fights(self) -> dict[str, Any]:
+        """Every fight of the current PvP round, resolved before anything is applied (pure: no state changes)."""
+        saved_attempt = self._pairing_attempt
+        pairs, ghost = self._pairings()
+        attempt = self._pairing_attempt
+        self._pairing_attempt = saved_attempt
+        fights = [self._resolve(a, b, f"seat {b}", k) for k, (a, b) in enumerate(pairs)]
+        if ghost:
+            fights.append(self._resolve(ghost[0], ghost[1], f"ghost of seat {ghost[1]}", len(pairs)))
+        refused = [f for f in fights if f["outcome"] not in SETTLED]
+        return {"stage": self.stage, "pairings": [list(p) for p in pairs], "ghost": list(ghost) if ghost else None,
+                "pairing_attempt": attempt, "fights": fights, "refused": bool(refused),
+                "experimental": sorted({f.get("guarantee") for f in fights if f.get("guarantee")})}
+
+    def _settle_pvp(self, used: dict[str, str]) -> dict[str, Any]:
+        plan = self._planned or self.plan_fights()
+        if plan["refused"]:  # only reachable when settlement is entered another way; nothing has been applied yet
+            raise CombatRefused(plan)
+        self._pairing_attempt = plan["pairing_attempt"]
+        out = []
+        for f in plan["fights"]:
+            a = f["blue"]
+            res_a = {"blue": "win", "red": "loss"}.get(f["winner"], "draw")
+            rec = {**{k: v for k, v in f.items() if k not in ("blue", "red")}, "blue": a, "red": f["red"],
+                   "blue_lineup": self.lineup(a), "outcomes": [self._apply_result(a, res_a, f["red_left"], used)]}
+            if isinstance(f["red"], int):
+                b = f["red"]
+                rec["red_lineup"] = self.lineup(b)
+                rec["outcomes"].append(self._apply_result(b, {"blue": "loss", "red": "win"}.get(f["winner"], "draw"),
+                                                          f["blue_left"], used))
+                self.last_opponent[a], self.last_opponent[b] = b, a
+            else:
+                src = plan["ghost"][1]
+                rec.update({"ghost_of": src, "red_lineup": self.lineup(src)})
+                self.last_opponent[a] = src
+            out.append(rec)
+        return {"pairings": plan["pairings"], "ghost": plan["ghost"], "pairing_attempt": plan["pairing_attempt"],
+                "combat": {"mode": COMBAT_MODE, "profile": self.profile_name, "guarantee": plan["experimental"]},
+                "fights": out}
+
+    def _eliminate(self, used: dict[str, str]) -> list[dict[str, Any]]:
+        out = super()._eliminate(used)
+        for e in out:
+            self.formations[e["seat"]] = []
+        return out
+
+    # ---- results, save, restore ---------------------------------------------------
+    def result(self) -> dict[str, Any]:
+        r = super().result()
+        r.pop("combat_roster", None)
+        r.pop("excluded_from_combat", None)
+        r["combat"] = {"mode": COMBAT_MODE, "profile": self.profile_name,
+                       "profile_sha256": V.profile(self.profile_name)["sha256"], "fieldable": list(self.fieldable)}
+        r["formations"] = copy.deepcopy(self.formations)
+        return r
+
+    def save(self) -> dict[str, Any]:
+        d = super().save()
+        d[SAVE_KEY] = {"combat_mode": COMBAT_MODE, "formations": copy.deepcopy(self.formations)}
+        return d
+
+    @classmethod
+    def restore(cls, saved: dict[str, Any]) -> "FullBoardLobby":
+        if saved.get("schema") != L.SAVE_SCHEMA or (saved.get(SAVE_KEY) or {}).get("combat_mode") != COMBAT_MODE:
+            raise L.LobbyError("not a full-board lobby save")
+        fx = Path(saved["fixture"])
+        spec = load_full_board_lobby(fx if fx.is_absolute() else ROOT / fx, saved.get("patch") or None,
+                                     expected_sha256=saved["fixture_sha256"])
+        saved = json.loads(json.dumps(saved))
+        lb = cls(spec, saved["seed"], overrides=saved.get("overrides"), _fresh=False)
+        intkeys = lambda d: {int(k): v for k, v in d.items()}  # noqa: E731
+        lb.pool[:] = saved["pool"]
+        for s, f in zip(lb.sessions, saved["seats"]):
+            for k, v in f.items():
+                setattr(s, k, v)
+        lb._share_tier_stock()
+        lb.hp, lb.streak, lb.alive = intkeys(saved["hp"]), intkeys(saved["streak"]), intkeys(saved["alive"])
+        lb.placement, lb.last_opponent = intkeys(saved["placement"]), intkeys(saved["last_opponent"])
+        lb.planning_actions = intkeys(saved["planning_actions"])
+        lb.items = intkeys(saved.get("items") or {str(i): [] for i in range(8)})
+        for k in ("round", "phase", "shop_draws", "actions", "ledger", "rounds_log", "turn_order", "turn_idx"):
+            setattr(lb, k, saved[k])
+        lb.formations = intkeys(saved[SAVE_KEY]["formations"])
+        errs = lb.conservation_errors() + [f"seat {i}: {e}" for i in range(8) for e in lb.formation_errors(i)]
+        if errs:
+            raise L.LobbyError("restored lobby breaks copy accounting: " + "; ".join(errs))
+        return lb
+
+
+# ---------------------------------------------------------------------------
+# Replay, cross-check, positioning comparison
+# ---------------------------------------------------------------------------
+
+def replay(spec: FullBoardSpec, seed: int, coach_actions: list[dict[str, Any]], *, stop_after: int = 1
+           ) -> FullBoardLobby:
+    """Play from the start: scripted seats by their policies, the coach seat from ``coach_actions`` (then hold),
+    until ``stop_after`` rounds have settled and the next planning phase reaches the coach (or the lobby ends)."""
+    lb = FullBoardLobby(spec, seed)
+    coach = L.coach_from_actions(coach_actions)
+    while not lb.done:
+        seat = lb.advance()
+        if seat is None or len(lb.rounds_log) > stop_after:  # the coach's first turn after the last settled round
+            break
+        lb.step(coach(lb.observation(seat)), seat)
+    return lb
+
+
+def replay_log(spec: FullBoardSpec, seed: int, actions: list[dict[str, Any]]) -> FullBoardLobby:
+    """Re-derive every scripted action from its policy and apply the logged coach actions; any divergence raises."""
+    lb = FullBoardLobby(spec, seed)
+    for k, a in enumerate(actions):
+        if a.get("auto"):
+            if k >= len(lb.actions) or lb.actions[k] != a:
+                raise L.LobbyError(f"replay diverged at action {k}: automatic {a} was not re-created")
+            continue
+        seat = lb.acting_seat()
+        if seat is None or a["seat"] != seat or a["stage"] != lb.stage:
+            raise L.LobbyError(f"replay diverged at action {k}: log says seat {a['seat']} at {a['stage']}, lobby has "
+                               f"seat {seat} at {lb.stage}")
+        if seat != spec.coach_seat:
+            mine = lb.policies[seat](lb.observation(seat))
+            if lb._match(seat, mine) != lb._match(seat, a):
+                raise L.LobbyError(f"replay diverged at action {k}: seat {seat} policy chose {mine}, log has {a}")
+        lb.step(a, seat)
+    return lb
+
+
+def settled_round(lb: FullBoardLobby, stage: str) -> dict[str, Any]:
+    entry = next(e for e in lb.rounds_log if e["stage"] == stage)
+    return entry["settlement"]
+
+
+def cross_check(settlement: dict[str, Any], boards_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Each fought pairing again through the standalone resolver (``full_board.fight``) on the same concrete board
+    documents and seed; with ``boards_dir`` the documents are written there and read back first (the CLI path).
+    Digests are over the full record with its trace, as ``python -m tft_set19.full_board fight`` prints them."""
+    rows = []
+    for k, f in enumerate(settlement["fights"]):
+        if f.get("digest") is None:
+            rows.append({"label": f["label"], "fought": False, "why": f["end_reason"]})
+            continue
+        bd, rd = f["blue_board"], f["red_board"]
+        if boards_dir is not None:
+            boards_dir.mkdir(parents=True, exist_ok=True)
+            pb, pr = boards_dir / f"{settlement['stage']}_fight{k}_blue.json", boards_dir / f"{settlement['stage']}_fight{k}_red.json"
+            pb.write_text(json.dumps(bd, indent=1) + "\n", encoding="utf-8")
+            pr.write_text(json.dumps(rd, indent=1) + "\n", encoding="utf-8")
+            bd, rd = V.read_board(pb), V.read_board(pr)
+        rec = FB.fight(bd, rd, seed=f["seed"], profile_name=f["profile"], trace=True)
+        rows.append({"label": f["label"], "fought": True, "seed": f["seed"], "lobby_digest": f["digest"],
+                     "standalone_digest": FB.digest(rec), "match": FB.digest(rec) == f["digest"],
+                     "outcome": rec["outcome"]})
+    return rows
+
+
+DEV_SEEDS = tuple(range(970000, 970064))
+# The coach's two placements of the same holdings (Taric 2-star with the Belt stays on row 1, col 4):
+# A: as fixed in the fixture (Annie beside Taric on the front row); B: Annie moved to the back row, col 2.
+PLACEMENTS = {"A_fixture": [], "B_annie_back": [{"type": "move", "index": 0, "hex": [4, 2]}]}
+
+
+def positioning(seeds=DEV_SEEDS, placements: dict[str, list[dict[str, Any]]] = PLACEMENTS) -> dict[str, Any]:
+    """The coach's 4-5 result under two placements of the same holdings, every seed matched: the same pairings,
+    the same opponent boards and the same fight seeds; only the coach's hexes differ."""
+    spec = load_full_board_lobby(FIXTURE)
+    names = list(placements)
+    rows = []
+    for sd in seeds:
+        out = {}
+        for name in names:
+            lb = replay(spec, sd, placements[name], stop_after=1)
+            st = settled_round(lb, "4-5")
+            f = next(x for x in st["fights"] if spec.coach_seat in (x["blue"], x["red"]))
+            side = "blue" if f["blue"] == spec.coach_seat else "red"
+            o = next(x for x in f["outcomes"] if x["seat"] == spec.coach_seat)
+            opp = next((x for x in f["outcomes"] if x["seat"] != spec.coach_seat), None)
+            out[name] = {"result": o["result"], "hp_change": o["hp_change"],
+                         "opponent": f["red"] if side == "blue" else f["blue"],
+                         "opponent_hp_change": None if opp is None else opp["hp_change"], "side": side,
+                         "seed": f["seed"], "outcome": f["outcome"], "duration": f["duration"],
+                         "coach_board": f[f"{side}_board"]["units"],
+                         "others": {i: lb.lineup(i) for i in range(8) if i != spec.coach_seat},
+                         "pairings": st["pairings"]}
+        a, b = (out[n] for n in names)
+        rows.append({"lobby_seed": sd, **{n: {k: v for k, v in out[n].items() if k not in ("others", "coach_board")}
+                                          for n in names},
+                     "matched": a["others"] == b["others"] and a["pairings"] == b["pairings"]
+                     and a["seed"] == b["seed"] and a["opponent"] == b["opponent"],
+                     "holdings_equal": sorted((u["champion"], u["star"], u.get("item")) for u in a["coach_board"])
+                     == sorted((u["champion"], u["star"], u.get("item")) for u in b["coach_board"])})
+    na, nb = names
+    n = len(rows)
+    tally = lambda name, r: sum(x[name]["result"] == r for x in rows)  # noqa: E731
+    changed = [x for x in rows if x[na]["result"] != x[nb]["result"]]
+    return {"seeds": [seeds[0], seeds[-1]], "n": n, "placements": placements, "rows": rows,
+            "matched": sum(x["matched"] for x in rows), "holdings_equal": sum(x["holdings_equal"] for x in rows),
+            "results": {name: {r: tally(name, r) for r in ("win", "loss", "draw")} for name in names},
+            "result_changed": len(changed),
+            "loss_to_win": sum(x[na]["result"] == "loss" and x[nb]["result"] == "win" for x in changed),
+            "win_to_loss": sum(x[na]["result"] == "win" and x[nb]["result"] == "loss" for x in changed),
+            "coach_hp_change_total": {name: sum(x[name]["hp_change"] for x in rows) for name in names},
+            "opponent_hp_change_total": {name: sum(x[name]["opponent_hp_change"] or 0 for x in rows) for name in names},
+            "coach_hp_differs": sum(x[na]["hp_change"] != x[nb]["hp_change"] for x in rows),
+            "opponent_hp_differs": sum(x[na]["opponent_hp_change"] != x[nb]["opponent_hp_change"] for x in rows)}
+
+
+# ---------------------------------------------------------------------------
+# Public replay
+# ---------------------------------------------------------------------------
+
+DEMO_SEED = 19
+
+
+def demo(seed: int = DEMO_SEED, boards_dir: Path | None = None) -> dict[str, Any]:
+    spec = load_full_board_lobby(FIXTURE)
+    coach = PLACEMENTS["A_fixture"]
+    lb = replay(spec, seed, coach, stop_after=1)
+    st = settled_round(lb, "4-5")
+    again = replay_log(spec, seed, lb.actions)
+    saved = FullBoardLobby.restore(json.loads(json.dumps(lb.save())))
+    obs = lb.observation(spec.coach_seat) if lb.acting_seat() == spec.coach_seat else None
+    return {"fixture": L._portable(spec.path), "fixture_sha256": spec.sha256, "seed": seed,
+            "settlement": st, "cross_check": cross_check(st, boards_dir),
+            "replay_log_identical": L.norm_result(again) == L.norm_result(lb),
+            "restore_identical": L.norm_result(saved) == L.norm_result(lb)
+            and (obs is None or saved.observation(spec.coach_seat) == obs),
+            "conservation_errors": lb.conservation_errors(),
+            "formation_errors": [e for i in range(8) for e in lb.formation_errors(i)],
+            "next_observation": obs}
+
+
+def _side_units(units: list[dict[str, Any]]) -> str:
+    return ", ".join(f"{u['champion'].replace('DA_', '').replace('19', '').strip('_')}{u['star']}*"
+                     f"@r{u['row']}c{u['col']}" + ("+Belt" if u.get("item") == BELT else "") for u in units) or "(empty)"
+
+
+def render_demo(d: dict[str, Any]) -> str:
+    st = d["settlement"]
+    L_ = [f"Full-board lobby replay: {d['fixture']} (sha256 {d['fixture_sha256'][:12]}), lobby seed {d['seed']}",
+          f"Round {st['stage']}: pairings {st['pairings']}, ghost {st['ghost']}; combat {st['combat']}", ""]
+    for f, c in zip(st["fights"], d["cross_check"]):
+        L_.append(f"{f['label']}  (fight seed {f['seed']})")
+        L_.append(f"  blue  {_side_units(f['blue_board']['units'])}  [level {f['blue_board']['level']}]")
+        L_.append(f"  red   {_side_units(f['red_board']['units'])}  [level {f['red_board']['level']}]")
+        L_.append(f"  outcome {f['outcome']} ({f['end_reason']}, {f['duration']} s); survivors' stars blue "
+                  f"{f['blue_left']} red {f['red_left']}")
+        for o in f["outcomes"]:
+            L_.append(f"  seat {o['seat']}: {o['result']}, HP {o['hp_before']} -> {o['hp_after']}, streak "
+                      f"{o['streak_after']['type']} {o['streak_after']['length']}")
+        L_.append(f"  standalone resolver: {'same record (digest ' + c['standalone_digest'][:12] + ')' if c.get('match') else c}")
+    L_ += ["", f"Eliminated: {st['eliminated'] or 'none'}; copy accounting errors: {d['conservation_errors'] or 'none'}; "
+               f"formation errors: {d['formation_errors'] or 'none'}",
+           f"Replay from the action log identical: {d['replay_log_identical']}; save -> restore identical: "
+           f"{d['restore_identical']}", ""]
+    o = d["next_observation"]
+    if o is not None:
+        L_ += [f"Next planning observation (coach seat, {o['stage']}): gold {o['gold']}, level {o['level']}, HP {o['hp']}, "
+               f"streak {o['streak']['type']} {o['streak']['length']}",
+               "  board: " + ", ".join(f"{u['champion']} {u['star']}* @{u['hex']}" + (" (Belt)" if u['items'] else "")
+                                       for u in o["board"]),
+               "  bench: " + (", ".join(f"{u['champion']} {u['star']}*" for u in o["bench"]) or "(empty)"),
+               "  shop: " + ", ".join(str(s["champion"]) for s in o["shop_slots"]),
+               f"  legal actions: {len(o['legal_actions'])} ("
+               + ", ".join(f"{t} {sum(a['type'] == t for a in o['legal_actions'])}"
+                           for t in sorted({a['type'] for a in o['legal_actions']})) + ")",
+               "  keys: " + ", ".join(sorted(o))]
+    return "\n".join(L_) + "\n"
+
+
+def collect() -> dict[str, Any]:
+    return {"schema": "tft-set19-lobby-full-board/v1", "experimental": True,
+            "note": "Development fixture and seeds; outcomes are under the flex-v2-board profile (guarantee "
+                    "frozen_assumptions), not certified results.",
+            "demo": demo(DEMO_SEED), "positioning": positioning()}
+
+
+def render(res: dict[str, Any]) -> str:
+    d, p = res["demo"], res["positioning"]
+    na, nb = list(p["placements"])
+    L_ = ["# Full-board PvP lobby: one settled round (development checkpoint)", "",
+          res["note"], "",
+          "```", "python -m tft_set19.lobby_full_board replay        # this round, the cross-check and the next "
+          "observation", "python -m tft_set19.lobby_full_board positioning   # the matched comparison below",
+          "python -m tft_set19.lobby_full_board publish       # rewrites this directory", "```", "",
+          "## The round", "", "```", render_demo(d).rstrip("\n"), "```", "",
+          "## Positioning: the coach's two placements of the same holdings", "",
+          f"Lobby seeds {p['seeds'][0]}-{p['seeds'][1]} ({p['n']} lobbies). Placement {na}: the fixture's hexes. "
+          f"Placement {nb}: {json.dumps(p['placements'][nb])} (Annie from the front row to the back row). Every "
+          f"seed is matched: same pairings, opponent boards and fight seeds in {p['matched']} of {p['n']}; the same "
+          f"fielded holdings in {p['holdings_equal']} of {p['n']}.", "",
+          "| Placement | Coach wins | Losses | Draws | Coach HP change (sum) | Opponent HP change (sum) |",
+          "|---|---:|---:|---:|---:|---:|"]
+    for n in (na, nb):
+        r = p["results"][n]
+        L_.append(f"| {n} | {r['win']} | {r['loss']} | {r['draw']} | {p['coach_hp_change_total'][n]} | "
+                  f"{p['opponent_hp_change_total'][n]} |")
+    L_ += ["", f"The coach's result differs in {p['result_changed']} of {p['n']} matched lobbies ({p['loss_to_win']} "
+               f"loss → win, {p['win_to_loss']} win → loss). The coach's HP change differs in {p['coach_hp_differs']} "
+               f"and the opponent's in {p['opponent_hp_differs']} of {p['n']}. One fight per lobby and two placements "
+               "are a small development sample: this measures the integration, not a positioning rule.", ""]
+    return "\n".join(L_) + "\n"
+
+
+def publish(out: Path = OUT) -> dict[str, Any]:
+    res = collect()
+    out.mkdir(parents=True, exist_ok=True)
+    cross_check(res["demo"]["settlement"], out / "boards")
+    (out / "results.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    (out / "report.md").write_text(render(res), encoding="utf-8")
+    return res
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m tft_set19.lobby_full_board", description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("replay", help="settle the development fixture's 4-5 round and print the next observation")
+    r.add_argument("--seed", type=int, default=DEMO_SEED)
+    r.add_argument("--json", type=Path, help="write the full demo record")
+    r.add_argument("--boards", type=Path, help="write each fight's concrete boards here (read back for the cross-check)")
+    p = sub.add_parser("positioning", help="the coach's two placements on the development seeds, matched")
+    p.add_argument("--json", type=Path)
+    sub.add_parser("publish", help=f"write {OUT.relative_to(ROOT)} (results.json, report.md, boards/)")
+    a = ap.parse_args(argv)
+    if a.cmd == "publish":
+        publish()
+        print(f"wrote {OUT.relative_to(ROOT)}")
+        return 0
+    if a.cmd == "replay":
+        d = demo(a.seed, a.boards)
+        print(render_demo(d), end="")
+        if a.json:
+            a.json.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
+        return 0 if all(c.get("match", True) for c in d["cross_check"]) else 1
+    res = positioning()
+    print(json.dumps({k: v for k, v in res.items() if k != "rows"}, indent=1))
+    if a.json:
+        a.json.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

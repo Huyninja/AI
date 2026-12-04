@@ -1,0 +1,7576 @@
+{
+ "schema": "tft-set19-lobby-full-board/v1",
+ "experimental": true,
+ "note": "Development fixture and seeds; outcomes are under the flex-v2-board profile (guarantee frozen_assumptions), not certified results.",
+ "demo": {
+  "fixture": "lobbies/full_board_dev_4-5.json",
+  "fixture_sha256": "cfbdd2d18d8f7ac64f2eea83bd4e10f1efc582292e65794a8cec2423ea09b6e7",
+  "seed": 19,
+  "settlement": {
+   "stage": "4-5",
+   "pairings": [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "ghost": null,
+   "pairing_attempt": 0,
+   "combat": {
+    "mode": "full_board",
+    "profile": "flex-v2-board",
+    "guarantee": [
+     "frozen_assumptions"
+    ]
+   },
+   "fights": [
+    {
+     "label": "seat 4 vs seat 5",
+     "seed": 820423364,
+     "blue_board": {
+      "name": "seat 4 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Taric19@r1c3"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 2,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 6,
+        "slot": "DA_Yunara19@r4c6"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 5 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 2,
+        "row": 3,
+        "col": 4,
+        "slot": "DA_Neeko19@r3c4"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 26.8571,
+     "blue_left": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "e10947b4121ed972978b20d6a4a64d21ea933cb677b94e7b7c2f0b47cb074461",
+     "blue": 4,
+     "red": 5,
+     "blue_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 6
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 4,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 62,
+       "hp_after": 62,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 3
+       }
+      },
+      {
+       "seat": 5,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 25,
+       "hp_after": 13,
+       "hp_change": -12,
+       "streak_after": {
+        "type": "loss",
+        "length": 4
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 3,
+       "col": 4
+      }
+     ]
+    },
+    {
+     "label": "seat 3 vs seat 2",
+     "seed": 712506017,
+     "blue_board": {
+      "name": "seat 3 4-5",
+      "level": 6,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 2,
+        "slot": "DA_Annie19@r1c2"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 2,
+        "row": 2,
+        "col": 4,
+        "slot": "DA_Neeko19@r2c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 2,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 2 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 5,
+        "slot": "DA_Annie19@r1c5"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 3,
+        "col": 3,
+        "slot": "DA_Neeko19@r3c3"
+       },
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Neeko19@r4c3"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 2,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 36.5,
+     "blue_left": [
+      2
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "720275847423840fcab219efe553c032850f458fbaa27106af37d0a5bae09d3d",
+     "blue": 3,
+     "red": 2,
+     "blue_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 2
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 2,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 2,
+       "row": 4,
+       "col": 3
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 3,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 30,
+       "hp_after": 30,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 1
+       }
+      },
+      {
+       "seat": 2,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 48,
+       "hp_after": 39,
+       "hp_change": -9,
+       "streak_after": {
+        "type": "loss",
+        "length": 1
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 3,
+       "col": 3
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 2,
+       "row": 4,
+       "col": 4
+      }
+     ]
+    },
+    {
+     "label": "seat 7 vs seat 6",
+     "seed": 221402946,
+     "blue_board": {
+      "name": "seat 7 4-5",
+      "level": 9,
+      "units": [
+       {
+        "champion": "DA_Neeko19",
+        "star": 1,
+        "row": 3,
+        "col": 4,
+        "slot": "DA_Neeko19@r3c4"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Karthus19@r4c4"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 6 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Taric19",
+        "star": 1,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Yunara19@r4c3"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_19_Ahri@r4c4"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_19_Ahri@r4c5"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "red",
+     "winner": "red",
+     "end_reason": "elimination",
+     "duration": 8.5714,
+     "blue_left": [],
+     "red_left": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "8002f1695e9d5db9dd58486bd37105452f0dfe31702b0218f9e7e56b46bffac8",
+     "blue": 7,
+     "red": 6,
+     "blue_lineup": [
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 3,
+       "col": 4
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 7,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 6,
+       "hp_after": -5,
+       "hp_change": -11,
+       "streak_after": {
+        "type": "loss",
+        "length": 5
+       }
+      },
+      {
+       "seat": 6,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 44,
+       "hp_after": 44,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 1
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 5
+      }
+     ]
+    },
+    {
+     "label": "seat 1 vs seat 0",
+     "seed": 339390925,
+     "blue_board": {
+      "name": "seat 1 4-5",
+      "level": 8,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 2,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 3,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 2,
+        "slot": "DA_Karthus19@r4c2"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_Yunara19@r4c4"
+       }
+      ]
+     },
+     "red_board": {
+      "name": "seat 0 4-5",
+      "level": 7,
+      "units": [
+       {
+        "champion": "DA_Annie19",
+        "star": 1,
+        "row": 1,
+        "col": 3,
+        "slot": "DA_Annie19@r1c3"
+       },
+       {
+        "champion": "DA_Taric19",
+        "star": 2,
+        "row": 1,
+        "col": 4,
+        "slot": "DA_Taric19@r1c4",
+        "item": "DA_Component_GiantsBelt"
+       },
+       {
+        "champion": "DA_Karthus19",
+        "star": 1,
+        "row": 4,
+        "col": 3,
+        "slot": "DA_Karthus19@r4c3"
+       },
+       {
+        "champion": "DA_19_Ahri",
+        "star": 1,
+        "row": 4,
+        "col": 4,
+        "slot": "DA_19_Ahri@r4c4"
+       },
+       {
+        "champion": "DA_Yunara19",
+        "star": 1,
+        "row": 4,
+        "col": 5,
+        "slot": "DA_Yunara19@r4c5"
+       }
+      ]
+     },
+     "profile": "flex-v2-board",
+     "outcome": "blue",
+     "winner": "blue",
+     "end_reason": "elimination",
+     "duration": 28.4167,
+     "blue_left": [
+      1,
+      1,
+      2,
+      3
+     ],
+     "red_left": [],
+     "guarantee": "frozen_assumptions",
+     "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+     "digest": "1f202b0906770837823d718d143b9e37f67afb97f3f41ff0b2c75445db8ba482",
+     "blue": 1,
+     "red": 0,
+     "blue_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 3,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 2
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      }
+     ],
+     "outcomes": [
+      {
+       "seat": 1,
+       "result": "win",
+       "counted_as": "win",
+       "hp_before": 55,
+       "hp_after": 55,
+       "hp_change": 0,
+       "streak_after": {
+        "type": "win",
+        "length": 4
+       }
+      },
+      {
+       "seat": 0,
+       "result": "loss",
+       "counted_as": "loss",
+       "hp_before": 40,
+       "hp_after": 26,
+       "hp_change": -14,
+       "streak_after": {
+        "type": "loss",
+        "length": 3
+       }
+      }
+     ],
+     "red_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4,
+       "item": "DA_Component_GiantsBelt",
+       "bonus_hp": 150
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 5
+      }
+     ]
+    }
+   ],
+   "eliminated": [
+    {
+     "seat": 7,
+     "hp": -5,
+     "placement": 8,
+     "copies_returned": {
+      "DA_Amumu19": 1,
+      "DA_Karthus19": 1,
+      "DA_Kayn19": 1,
+      "DA_Neeko19": 1,
+      "DA_RenataGlasc19": 1,
+      "DA_Yone19": 1,
+      "DA_Yorick19": 1
+     }
+    }
+   ],
+   "rules_used": {
+    "auto_xp_per_round": "assumption",
+    "eliminated_at_hp": "assumption",
+    "interest_cap": "assumption",
+    "interest_per_gold": "assumption",
+    "passive_income": "assumption",
+    "pvp_win_gold": "assumption",
+    "shop_lock": "assumption",
+    "stage_damage": "assumption",
+    "streak_gold": "assumption",
+    "unit_damage_by_star": "assumption"
+   },
+   "after": {
+    "0": {
+     "seat": 0,
+     "stage": "4-6",
+     "phase": "planning",
+     "gold": 39,
+     "level": 7,
+     "xp": 12,
+     "xp_to_next": 60,
+     "hp": 26,
+     "streak": {
+      "type": "loss",
+      "length": 3
+     },
+     "shop": [
+      "DA_Draven19",
+      "DA_Olaf19",
+      "DA_Swain19",
+      "DA_Syndra19",
+      "DA_Kennen19"
+     ],
+     "shop_locked": false,
+     "board": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "location": "board",
+       "items": 1,
+       "hex": [
+        1,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        3
+       ]
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        5
+       ]
+      }
+     ],
+     "bench": [
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      }
+     ],
+     "bench_free": 8,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "location": "board"
+      },
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4,
+       "item": "DA_Component_GiantsBelt",
+       "bonus_hp": 150
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 5
+      }
+     ]
+    },
+    "1": {
+     "seat": 1,
+     "stage": "4-6",
+     "phase": "planning",
+     "gold": 62,
+     "level": 8,
+     "xp": 30,
+     "xp_to_next": 68,
+     "hp": 55,
+     "streak": {
+      "type": "win",
+      "length": 4
+     },
+     "shop": [
+      "DA_Camille19",
+      "DA_Lillia19",
+      "DA_KSante19",
+      "DA_Ezreal19",
+      "DA_KSante19"
+     ],
+     "shop_locked": false,
+     "board": [
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 3,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        2
+       ]
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        4
+       ]
+      }
+     ],
+     "bench": [
+      {
+       "champion": "DA_Lux19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      }
+     ],
+     "bench_free": 8,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": null,
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 3,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 2
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      }
+     ]
+    },
+    "2": {
+     "seat": 2,
+     "stage": "4-6",
+     "phase": "planning",
+     "gold": 9,
+     "level": 8,
+     "xp": 4,
+     "xp_to_next": 68,
+     "hp": 39,
+     "streak": {
+      "type": "loss",
+      "length": 1
+     },
+     "shop": [
+      "DA_Lux19",
+      "DA_Briar19",
+      "DA_Camille19",
+      "DA_Amumu19",
+      "DA_Aurora19"
+     ],
+     "shop_locked": false,
+     "board": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        5
+       ]
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        3,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        4
+       ]
+      }
+     ],
+     "bench": [
+      {
+       "champion": "DA_Swain19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      },
+      {
+       "champion": "DA_Swain19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      }
+     ],
+     "bench_free": 7,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": null,
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 3,
+       "col": 3
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 2,
+       "row": 4,
+       "col": 4
+      }
+     ]
+    },
+    "3": {
+     "seat": 3,
+     "stage": "4-6",
+     "phase": "planning",
+     "gold": 39,
+     "level": 6,
+     "xp": 6,
+     "xp_to_next": 36,
+     "hp": 30,
+     "streak": {
+      "type": "win",
+      "length": 1
+     },
+     "shop": [
+      "DA_Ekko19",
+      "DA_Gragas19",
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Neeko19"
+     ],
+     "shop_locked": false,
+     "board": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        2
+       ]
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        2,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        3
+       ]
+      }
+     ],
+     "bench": [
+      {
+       "champion": "DA_Elise19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      },
+      {
+       "champion": "DA_Elise19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      },
+      {
+       "champion": "DA_Lux19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      },
+      {
+       "champion": "DA_Lux19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      },
+      {
+       "champion": "DA_Swain19",
+       "star": 1,
+       "location": "bench",
+       "items": 0
+      }
+     ],
+     "bench_free": 4,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": null,
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 2
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 2,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 2,
+       "row": 4,
+       "col": 3
+      }
+     ]
+    },
+    "4": {
+     "seat": 4,
+     "stage": "4-6",
+     "phase": "planning",
+     "gold": 63,
+     "level": 8,
+     "xp": 2,
+     "xp_to_next": 68,
+     "hp": 62,
+     "streak": {
+      "type": "win",
+      "length": 3
+     },
+     "shop": [
+      "DA_Briar19",
+      "DA_Galio19",
+      "DA_Yone19",
+      "DA_Locke19",
+      "DA_Ziggs19"
+     ],
+     "shop_locked": false,
+     "board": [
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        5
+       ]
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        6
+       ]
+      }
+     ],
+     "bench": [],
+     "bench_free": 9,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": null,
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 2,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 2,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_Karthus19",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 6
+      }
+     ]
+    },
+    "5": {
+     "seat": 5,
+     "stage": "4-6",
+     "phase": "planning",
+     "gold": 6,
+     "level": 8,
+     "xp": 42,
+     "xp_to_next": 68,
+     "hp": 13,
+     "streak": {
+      "type": "loss",
+      "length": 4
+     },
+     "shop": [
+      "DA_19_Ahri",
+      "DA_Aurora19",
+      "DA_DrMundo19",
+      "DA_Yuumi19",
+      "DA_Ekko19"
+     ],
+     "shop_locked": false,
+     "board": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        3
+       ]
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        5
+       ]
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        3,
+        4
+       ]
+      }
+     ],
+     "bench": [],
+     "bench_free": 9,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": null,
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": [
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 3
+      },
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Annie19",
+       "star": 1,
+       "row": 1,
+       "col": 5
+      },
+      {
+       "champion": "DA_Neeko19",
+       "star": 2,
+       "row": 3,
+       "col": 4
+      }
+     ]
+    },
+    "6": {
+     "seat": 6,
+     "stage": "4-6",
+     "phase": "planning",
+     "gold": 18,
+     "level": 8,
+     "xp": 52,
+     "xp_to_next": 68,
+     "hp": 44,
+     "streak": {
+      "type": "win",
+      "length": 1
+     },
+     "shop": [
+      "DA_Ekko19",
+      "DA_Malzahar19",
+      "DA_Garen19",
+      "DA_Leona19",
+      "DA_Amumu19"
+     ],
+     "shop_locked": false,
+     "board": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        1,
+        4
+       ]
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        3
+       ]
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        4
+       ]
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "location": "board",
+       "items": 0,
+       "hex": [
+        4,
+        5
+       ]
+      }
+     ],
+     "bench": [],
+     "bench_free": 9,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": null,
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": [
+      {
+       "champion": "DA_Taric19",
+       "star": 1,
+       "row": 1,
+       "col": 4
+      },
+      {
+       "champion": "DA_Yunara19",
+       "star": 1,
+       "row": 4,
+       "col": 3
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 4
+      },
+      {
+       "champion": "DA_19_Ahri",
+       "star": 1,
+       "row": 4,
+       "col": 5
+      }
+     ]
+    },
+    "7": {
+     "seat": 7,
+     "stage": "4-6",
+     "phase": "eliminated",
+     "gold": 42,
+     "level": 9,
+     "xp": 0,
+     "xp_to_next": 68,
+     "hp": -5,
+     "streak": {
+      "type": "loss",
+      "length": 5
+     },
+     "shop": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "shop_locked": false,
+     "board": [],
+     "bench": [],
+     "bench_free": 9,
+     "item_bench": [],
+     "equipment": {
+      "profile": "belt-v3",
+      "component": "DA_Component_GiantsBelt",
+      "loose": 0,
+      "holder": null,
+      "bonus": {
+       "hp": 150
+      },
+      "inert": 0
+     },
+     "combat_lineup": []
+    }
+   },
+   "conservation_errors": []
+  },
+  "cross_check": [
+   {
+    "label": "seat 4 vs seat 5",
+    "fought": true,
+    "seed": 820423364,
+    "lobby_digest": "e10947b4121ed972978b20d6a4a64d21ea933cb677b94e7b7c2f0b47cb074461",
+    "standalone_digest": "e10947b4121ed972978b20d6a4a64d21ea933cb677b94e7b7c2f0b47cb074461",
+    "match": true,
+    "outcome": "blue"
+   },
+   {
+    "label": "seat 3 vs seat 2",
+    "fought": true,
+    "seed": 712506017,
+    "lobby_digest": "720275847423840fcab219efe553c032850f458fbaa27106af37d0a5bae09d3d",
+    "standalone_digest": "720275847423840fcab219efe553c032850f458fbaa27106af37d0a5bae09d3d",
+    "match": true,
+    "outcome": "blue"
+   },
+   {
+    "label": "seat 7 vs seat 6",
+    "fought": true,
+    "seed": 221402946,
+    "lobby_digest": "8002f1695e9d5db9dd58486bd37105452f0dfe31702b0218f9e7e56b46bffac8",
+    "standalone_digest": "8002f1695e9d5db9dd58486bd37105452f0dfe31702b0218f9e7e56b46bffac8",
+    "match": true,
+    "outcome": "red"
+   },
+   {
+    "label": "seat 1 vs seat 0",
+    "fought": true,
+    "seed": 339390925,
+    "lobby_digest": "1f202b0906770837823d718d143b9e37f67afb97f3f41ff0b2c75445db8ba482",
+    "standalone_digest": "1f202b0906770837823d718d143b9e37f67afb97f3f41ff0b2c75445db8ba482",
+    "match": true,
+    "outcome": "blue"
+   }
+  ],
+  "replay_log_identical": true,
+  "restore_identical": true,
+  "conservation_errors": [],
+  "formation_errors": [],
+  "next_observation": {
+   "stage": "4-6",
+   "phase": "planning",
+   "gold": 39,
+   "level": 7,
+   "xp": 12,
+   "xp_to_next": 60,
+   "hp": 26,
+   "streak": {
+    "type": "loss",
+    "length": 3
+   },
+   "shop": [
+    "DA_Draven19",
+    "DA_Olaf19",
+    "DA_Swain19",
+    "DA_Syndra19",
+    "DA_Kennen19"
+   ],
+   "shop_locked": false,
+   "board": [
+    {
+     "champion": "DA_Annie19",
+     "star": 1,
+     "location": "board",
+     "items": 0,
+     "hex": [
+      1,
+      3
+     ]
+    },
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "location": "board",
+     "items": 1,
+     "hex": [
+      1,
+      4
+     ]
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "location": "board",
+     "items": 0,
+     "hex": [
+      4,
+      3
+     ]
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "location": "board",
+     "items": 0,
+     "hex": [
+      4,
+      4
+     ]
+    },
+    {
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "location": "board",
+     "items": 0,
+     "hex": [
+      4,
+      5
+     ]
+    }
+   ],
+   "bench": [
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "location": "bench",
+     "items": 0
+    }
+   ],
+   "bench_free": 8,
+   "item_bench": [],
+   "equipment": {
+    "profile": "belt-v3",
+    "component": "DA_Component_GiantsBelt",
+    "loose": 0,
+    "holder": {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "location": "board"
+    },
+    "bonus": {
+     "hp": 150
+    },
+    "inert": 0
+   },
+   "owned_copies": {
+    "DA_19_Ahri": 2,
+    "DA_Annie19": 1,
+    "DA_Karthus19": 1,
+    "DA_Taric19": 3,
+    "DA_Yunara19": 1
+   },
+   "refresh_cost": 2,
+   "xp_purchase_cost": 4,
+   "xp_purchase_amount": 4,
+   "shop_slots": [
+    {
+     "slot": 0,
+     "champion": "DA_Draven19",
+     "price": 3,
+     "affordable": true,
+     "fits": true,
+     "buyable": true,
+     "combines_on_buy": false
+    },
+    {
+     "slot": 1,
+     "champion": "DA_Olaf19",
+     "price": 1,
+     "affordable": true,
+     "fits": true,
+     "buyable": true,
+     "combines_on_buy": false
+    },
+    {
+     "slot": 2,
+     "champion": "DA_Swain19",
+     "price": 3,
+     "affordable": true,
+     "fits": true,
+     "buyable": true,
+     "combines_on_buy": false
+    },
+    {
+     "slot": 3,
+     "champion": "DA_Syndra19",
+     "price": 3,
+     "affordable": true,
+     "fits": true,
+     "buyable": true,
+     "combines_on_buy": false
+    },
+    {
+     "slot": 4,
+     "champion": "DA_Kennen19",
+     "price": 1,
+     "affordable": true,
+     "fits": true,
+     "buyable": true,
+     "combines_on_buy": false
+    }
+   ],
+   "fielded_board": [
+    {
+     "champion": "DA_Annie19",
+     "star": 1,
+     "row": 1,
+     "col": 3,
+     "slot": "DA_Annie19",
+     "bonus_hp": 0
+    },
+    {
+     "champion": "DA_Taric19",
+     "star": 2,
+     "row": 1,
+     "col": 4,
+     "slot": "DA_Taric19",
+     "bonus_hp": 150
+    },
+    {
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "row": 4,
+     "col": 3,
+     "slot": "DA_Karthus19",
+     "bonus_hp": 0
+    },
+    {
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "row": 4,
+     "col": 4,
+     "slot": "DA_19_Ahri",
+     "bonus_hp": 0
+    },
+    {
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "row": 4,
+     "col": 5,
+     "slot": "DA_Yunara19",
+     "bonus_hp": 0
+    }
+   ],
+   "legal_actions": [
+    {
+     "type": "hold"
+    },
+    {
+     "type": "refresh"
+    },
+    {
+     "type": "buy",
+     "slot": 0,
+     "champion": "DA_Draven19"
+    },
+    {
+     "type": "buy",
+     "slot": 1,
+     "champion": "DA_Olaf19"
+    },
+    {
+     "type": "buy",
+     "slot": 2,
+     "champion": "DA_Swain19"
+    },
+    {
+     "type": "buy",
+     "slot": 3,
+     "champion": "DA_Syndra19"
+    },
+    {
+     "type": "buy",
+     "slot": 4,
+     "champion": "DA_Kennen19"
+    },
+    {
+     "type": "sell",
+     "location": "bench",
+     "index": 0,
+     "champion": "DA_19_Ahri",
+     "star": 1
+    },
+    {
+     "type": "sell",
+     "location": "board",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1
+    },
+    {
+     "type": "sell",
+     "location": "board",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2
+    },
+    {
+     "type": "sell",
+     "location": "board",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1
+    },
+    {
+     "type": "sell",
+     "location": "board",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1
+    },
+    {
+     "type": "sell",
+     "location": "board",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1
+    },
+    {
+     "type": "buy_xp"
+    },
+    {
+     "type": "lock"
+    },
+    {
+     "type": "field",
+     "index": 0,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "hex": [
+      4,
+      2
+     ],
+     "replaces": null
+    },
+    {
+     "type": "bench",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1
+    },
+    {
+     "type": "bench",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2
+    },
+    {
+     "type": "bench",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1
+    },
+    {
+     "type": "bench",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1
+    },
+    {
+     "type": "bench",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      1,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      1,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      2,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      2,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      2,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      2,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      3,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      3,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      3,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      4,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      4,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 0,
+     "champion": "DA_Annie19",
+     "star": 1,
+     "from": [
+      1,
+      3
+     ],
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      1,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      1,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      2,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      2,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      2,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      2,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      3,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      3,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      3,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      4,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      4,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 1,
+     "champion": "DA_Taric19",
+     "star": 2,
+     "from": [
+      1,
+      4
+     ],
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      1,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      1,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      2,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      2,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      2,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      2,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      3,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      3,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      3,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      4,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      4,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 2,
+     "champion": "DA_Karthus19",
+     "star": 1,
+     "from": [
+      4,
+      3
+     ],
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      1,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      1,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      2,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      2,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      2,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      2,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      3,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      3,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      3,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      4,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      4,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 3,
+     "champion": "DA_19_Ahri",
+     "star": 1,
+     "from": [
+      4,
+      4
+     ],
+     "hex": [
+      4,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      1,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      1,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      1,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      2,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      2,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      2,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      2,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      3,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      3,
+      3
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      3,
+      7
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      4,
+      1
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      4,
+      2
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      4,
+      6
+     ]
+    },
+    {
+     "type": "move",
+     "index": 4,
+     "champion": "DA_Yunara19",
+     "star": 1,
+     "from": [
+      4,
+      5
+     ],
+     "hex": [
+      4,
+      7
+     ]
+    }
+   ]
+  }
+ },
+ "positioning": {
+  "seeds": [
+   970000,
+   970063
+  ],
+  "n": 64,
+  "placements": {
+   "A_fixture": [],
+   "B_annie_back": [
+    {
+     "type": "move",
+     "index": 0,
+     "hex": [
+      4,
+      2
+     ]
+    }
+   ]
+  },
+  "rows": [
+   {
+    "lobby_seed": 970000,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 183264364,
+     "outcome": "red",
+     "duration": 20.0,
+     "pairings": [
+      [
+       5,
+       0
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 183264364,
+     "outcome": "red",
+     "duration": 20.5,
+     "pairings": [
+      [
+       5,
+       0
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970001,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -14,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 895969638,
+     "outcome": "blue",
+     "duration": 25.7333,
+     "pairings": [
+      [
+       7,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -12,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 895969638,
+     "outcome": "blue",
+     "duration": 28.0,
+     "pairings": [
+      [
+       7,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970002,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 735100817,
+     "outcome": "red",
+     "duration": 14.5714,
+     "pairings": [
+      [
+       2,
+       4
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 735100817,
+     "outcome": "red",
+     "duration": 15.25,
+     "pairings": [
+      [
+       2,
+       4
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970003,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 408271611,
+     "outcome": "blue",
+     "duration": 15.25,
+     "pairings": [
+      [
+       7,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       0,
+       6
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 408271611,
+     "outcome": "blue",
+     "duration": 14.5714,
+     "pairings": [
+      [
+       7,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       0,
+       6
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970004,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -15,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 667571503,
+     "outcome": "blue",
+     "duration": 25.0,
+     "pairings": [
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -15,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 667571503,
+     "outcome": "blue",
+     "duration": 25.0,
+     "pairings": [
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970005,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 788739761,
+     "outcome": "blue",
+     "duration": 20.1667,
+     "pairings": [
+      [
+       6,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 788739761,
+     "outcome": "blue",
+     "duration": 20.2271,
+     "pairings": [
+      [
+       6,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970006,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -12,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 657845291,
+     "outcome": "blue",
+     "duration": 23.7095,
+     "pairings": [
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -14,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 657845291,
+     "outcome": "blue",
+     "duration": 22.1667,
+     "pairings": [
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970007,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 240836293,
+     "outcome": "blue",
+     "duration": 15.5,
+     "pairings": [
+      [
+       7,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 240836293,
+     "outcome": "blue",
+     "duration": 15.5667,
+     "pairings": [
+      [
+       7,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970008,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 650301351,
+     "outcome": "red",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       7,
+       0
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 650301351,
+     "outcome": "red",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       7,
+       0
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970009,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 814884677,
+     "outcome": "red",
+     "duration": 15.25,
+     "pairings": [
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       6,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 814884677,
+     "outcome": "red",
+     "duration": 15.0,
+     "pairings": [
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       6,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970010,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 416788335,
+     "outcome": "blue",
+     "duration": 15.25,
+     "pairings": [
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 416788335,
+     "outcome": "blue",
+     "duration": 15.3846,
+     "pairings": [
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970011,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 829147542,
+     "outcome": "blue",
+     "duration": 20.0,
+     "pairings": [
+      [
+       1,
+       5
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 829147542,
+     "outcome": "blue",
+     "duration": 20.5,
+     "pairings": [
+      [
+       1,
+       5
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970012,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -11,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 967219012,
+     "outcome": "red",
+     "duration": 32.4,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -11,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 967219012,
+     "outcome": "red",
+     "duration": 33.0667,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970013,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -12,
+     "side": "blue",
+     "seed": 996806403,
+     "outcome": "blue",
+     "duration": 21.881,
+     "pairings": [
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 996806403,
+     "outcome": "blue",
+     "duration": 23.3,
+     "pairings": [
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970014,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 193023308,
+     "outcome": "blue",
+     "duration": 6.9,
+     "pairings": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 193023308,
+     "outcome": "blue",
+     "duration": 6.9,
+     "pairings": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970015,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -13,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 274316629,
+     "outcome": "red",
+     "duration": 23.6333,
+     "pairings": [
+      [
+       0,
+       4
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -13,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 274316629,
+     "outcome": "red",
+     "duration": 20.0905,
+     "pairings": [
+      [
+       0,
+       4
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970016,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 914181032,
+     "outcome": "blue",
+     "duration": 25.5,
+     "pairings": [
+      [
+       4,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 914181032,
+     "outcome": "blue",
+     "duration": 25.5,
+     "pairings": [
+      [
+       4,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970017,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 252194117,
+     "outcome": "red",
+     "duration": 14.75,
+     "pairings": [
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 252194117,
+     "outcome": "red",
+     "duration": 15.9,
+     "pairings": [
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970018,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -9,
+     "opponent": 3,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 812203333,
+     "outcome": "red",
+     "duration": 40.0,
+     "pairings": [
+      [
+       2,
+       6
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -11,
+     "opponent": 3,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 812203333,
+     "outcome": "red",
+     "duration": 36.5,
+     "pairings": [
+      [
+       2,
+       6
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970019,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -14,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 21502721,
+     "outcome": "blue",
+     "duration": 28.0897,
+     "pairings": [
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -14,
+     "opponent": 1,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 21502721,
+     "outcome": "blue",
+     "duration": 28.4,
+     "pairings": [
+      [
+       6,
+       5
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970020,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -10,
+     "side": "red",
+     "seed": 281620686,
+     "outcome": "red",
+     "duration": 32.8571,
+     "pairings": [
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -10,
+     "side": "red",
+     "seed": 281620686,
+     "outcome": "red",
+     "duration": 31.5,
+     "pairings": [
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970021,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 245215057,
+     "outcome": "red",
+     "duration": 16.8,
+     "pairings": [
+      [
+       1,
+       3
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 245215057,
+     "outcome": "red",
+     "duration": 16.8,
+     "pairings": [
+      [
+       1,
+       3
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970022,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 338800815,
+     "outcome": "blue",
+     "duration": 24.6154,
+     "pairings": [
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 338800815,
+     "outcome": "blue",
+     "duration": 25.9833,
+     "pairings": [
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970023,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -9,
+     "side": "blue",
+     "seed": 984488162,
+     "outcome": "blue",
+     "duration": 31.5,
+     "pairings": [
+      [
+       1,
+       7
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -10,
+     "side": "blue",
+     "seed": 984488162,
+     "outcome": "blue",
+     "duration": 31.5,
+     "pairings": [
+      [
+       1,
+       7
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970024,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 441597288,
+     "outcome": "blue",
+     "duration": 25.5,
+     "pairings": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -10,
+     "side": "blue",
+     "seed": 441597288,
+     "outcome": "blue",
+     "duration": 31.5667,
+     "pairings": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970025,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 336094209,
+     "outcome": "red",
+     "duration": 15.25,
+     "pairings": [
+      [
+       5,
+       2
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 336094209,
+     "outcome": "red",
+     "duration": 15.3846,
+     "pairings": [
+      [
+       5,
+       2
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970026,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -12,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 796184557,
+     "outcome": "blue",
+     "duration": 25.0952,
+     "pairings": [
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -12,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 796184557,
+     "outcome": "blue",
+     "duration": 25.3333,
+     "pairings": [
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970027,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 209660899,
+     "outcome": "red",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       7,
+       0
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 209660899,
+     "outcome": "red",
+     "duration": 6.25,
+     "pairings": [
+      [
+       7,
+       0
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970028,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -12,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 763870515,
+     "outcome": "red",
+     "duration": 26.3714,
+     "pairings": [
+      [
+       5,
+       3
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -12,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 763870515,
+     "outcome": "red",
+     "duration": 29.0,
+     "pairings": [
+      [
+       5,
+       3
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970029,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -12,
+     "side": "red",
+     "seed": 559216144,
+     "outcome": "red",
+     "duration": 20.0513,
+     "pairings": [
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       7
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "red",
+     "seed": 559216144,
+     "outcome": "red",
+     "duration": 23.3,
+     "pairings": [
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       7
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970030,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -10,
+     "opponent": 2,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 178460663,
+     "outcome": "red",
+     "duration": 32.2,
+     "pairings": [
+      [
+       4,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -8,
+     "side": "blue",
+     "seed": 178460663,
+     "outcome": "blue",
+     "duration": 31.5,
+     "pairings": [
+      [
+       4,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       3,
+       7
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970031,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -12,
+     "side": "blue",
+     "seed": 705184416,
+     "outcome": "blue",
+     "duration": 25.0,
+     "pairings": [
+      [
+       4,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 705184416,
+     "outcome": "blue",
+     "duration": 24.2333,
+     "pairings": [
+      [
+       4,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970032,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 4,
+     "opponent_hp_change": -9,
+     "side": "red",
+     "seed": 326655157,
+     "outcome": "red",
+     "duration": 31.5667,
+     "pairings": [
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 4,
+     "opponent_hp_change": -9,
+     "side": "red",
+     "seed": 326655157,
+     "outcome": "red",
+     "duration": 31.6333,
+     "pairings": [
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970033,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 760462791,
+     "outcome": "red",
+     "duration": 20.0,
+     "pairings": [
+      [
+       5,
+       0
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       7,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "red",
+     "seed": 760462791,
+     "outcome": "red",
+     "duration": 24.1381,
+     "pairings": [
+      [
+       5,
+       0
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       7,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970034,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -9,
+     "side": "blue",
+     "seed": 393708817,
+     "outcome": "blue",
+     "duration": 37.0,
+     "pairings": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -11,
+     "opponent": 3,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 393708817,
+     "outcome": "red",
+     "duration": 36.5,
+     "pairings": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970035,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 694626765,
+     "outcome": "red",
+     "duration": 15.25,
+     "pairings": [
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       6,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 694626765,
+     "outcome": "red",
+     "duration": 15.9,
+     "pairings": [
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       6,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970036,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 244695694,
+     "outcome": "blue",
+     "duration": 23.75,
+     "pairings": [
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 244695694,
+     "outcome": "blue",
+     "duration": 26.3333,
+     "pairings": [
+      [
+       6,
+       4
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970037,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 883306081,
+     "outcome": "red",
+     "duration": 13.8462,
+     "pairings": [
+      [
+       3,
+       2
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       5
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 883306081,
+     "outcome": "red",
+     "duration": 15.25,
+     "pairings": [
+      [
+       3,
+       2
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       5
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970038,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 747066964,
+     "outcome": "blue",
+     "duration": 20.5,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 747066964,
+     "outcome": "blue",
+     "duration": 20.7333,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970039,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -10,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 677275082,
+     "outcome": "blue",
+     "duration": 27.5429,
+     "pairings": [
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -10,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 677275082,
+     "outcome": "blue",
+     "duration": 30.0,
+     "pairings": [
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970040,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -10,
+     "side": "blue",
+     "seed": 51506394,
+     "outcome": "blue",
+     "duration": 24.4048,
+     "pairings": [
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 51506394,
+     "outcome": "blue",
+     "duration": 24.8333,
+     "pairings": [
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970041,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 295675309,
+     "outcome": "blue",
+     "duration": 6.1538,
+     "pairings": [
+      [
+       6,
+       2
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 295675309,
+     "outcome": "blue",
+     "duration": 6.1538,
+     "pairings": [
+      [
+       6,
+       2
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970042,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 25022831,
+     "outcome": "red",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       2,
+       1
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 25022831,
+     "outcome": "red",
+     "duration": 6.9,
+     "pairings": [
+      [
+       2,
+       1
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970043,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 754484307,
+     "outcome": "blue",
+     "duration": 15.25,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 754484307,
+     "outcome": "blue",
+     "duration": 14.0769,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970044,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -12,
+     "side": "red",
+     "seed": 957979474,
+     "outcome": "red",
+     "duration": 20.2372,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "red",
+     "seed": 957979474,
+     "outcome": "red",
+     "duration": 21.1667,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970045,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -12,
+     "side": "red",
+     "seed": 360987170,
+     "outcome": "red",
+     "duration": 19.5,
+     "pairings": [
+      [
+       5,
+       7
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "red",
+     "seed": 360987170,
+     "outcome": "red",
+     "duration": 22.4,
+     "pairings": [
+      [
+       5,
+       7
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970046,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 147295818,
+     "outcome": "blue",
+     "duration": 15.8974,
+     "pairings": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       4,
+       7
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 147295818,
+     "outcome": "blue",
+     "duration": 15.25,
+     "pairings": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       4,
+       7
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970047,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -12,
+     "side": "blue",
+     "seed": 441061260,
+     "outcome": "blue",
+     "duration": 25.5449,
+     "pairings": [
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 441061260,
+     "outcome": "blue",
+     "duration": 25.8881,
+     "pairings": [
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       6
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970048,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -12,
+     "side": "blue",
+     "seed": 768527527,
+     "outcome": "blue",
+     "duration": 20.1667,
+     "pairings": [
+      [
+       5,
+       3
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 768527527,
+     "outcome": "blue",
+     "duration": 20.8333,
+     "pairings": [
+      [
+       5,
+       3
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970049,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 55359178,
+     "outcome": "red",
+     "duration": 15.25,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 6,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 55359178,
+     "outcome": "red",
+     "duration": 13.5,
+     "pairings": [
+      [
+       3,
+       7
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970050,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 92661362,
+     "outcome": "blue",
+     "duration": 20.2619,
+     "pairings": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 92661362,
+     "outcome": "blue",
+     "duration": 20.5897,
+     "pairings": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970051,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -11,
+     "opponent": 3,
+     "opponent_hp_change": 0,
+     "side": "blue",
+     "seed": 399850620,
+     "outcome": "red",
+     "duration": 34.2857,
+     "pairings": [
+      [
+       0,
+       3
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       7
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -9,
+     "side": "blue",
+     "seed": 399850620,
+     "outcome": "blue",
+     "duration": 37.0,
+     "pairings": [
+      [
+       0,
+       3
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       7
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970052,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -12,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 799903628,
+     "outcome": "blue",
+     "duration": 26.7143,
+     "pairings": [
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -10,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 799903628,
+     "outcome": "blue",
+     "duration": 31.6333,
+     "pairings": [
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       7,
+       3
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970053,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 291146782,
+     "outcome": "blue",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       5,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 291146782,
+     "outcome": "blue",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       5,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970054,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 4,
+     "opponent_hp_change": -10,
+     "side": "red",
+     "seed": 69753851,
+     "outcome": "red",
+     "duration": 31.5667,
+     "pairings": [
+      [
+       7,
+       6
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 4,
+     "opponent_hp_change": -9,
+     "side": "red",
+     "seed": 69753851,
+     "outcome": "red",
+     "duration": 31.5667,
+     "pairings": [
+      [
+       7,
+       6
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970055,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 516806651,
+     "outcome": "red",
+     "duration": 21.4286,
+     "pairings": [
+      [
+       1,
+       7
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 516806651,
+     "outcome": "red",
+     "duration": 20.7167,
+     "pairings": [
+      [
+       1,
+       7
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970056,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -10,
+     "side": "red",
+     "seed": 371097921,
+     "outcome": "red",
+     "duration": 21.25,
+     "pairings": [
+      [
+       4,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 2,
+     "opponent_hp_change": -11,
+     "side": "red",
+     "seed": 371097921,
+     "outcome": "red",
+     "duration": 20.119,
+     "pairings": [
+      [
+       4,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970057,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 722736927,
+     "outcome": "blue",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       6,
+       4
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 7,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 722736927,
+     "outcome": "blue",
+     "duration": 6.6667,
+     "pairings": [
+      [
+       6,
+       4
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970058,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "red",
+     "seed": 430149002,
+     "outcome": "red",
+     "duration": 23.5667,
+     "pairings": [
+      [
+       5,
+       0
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 430149002,
+     "outcome": "red",
+     "duration": 20.5,
+     "pairings": [
+      [
+       5,
+       0
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970059,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -13,
+     "side": "red",
+     "seed": 522354036,
+     "outcome": "red",
+     "duration": 23.75,
+     "pairings": [
+      [
+       3,
+       0
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       6,
+       4
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 3,
+     "opponent_hp_change": -11,
+     "side": "red",
+     "seed": 522354036,
+     "outcome": "red",
+     "duration": 25.5,
+     "pairings": [
+      [
+       3,
+       0
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       6,
+       4
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970060,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -13,
+     "side": "blue",
+     "seed": 341016044,
+     "outcome": "blue",
+     "duration": 23.5667,
+     "pairings": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 341016044,
+     "outcome": "blue",
+     "duration": 25.5667,
+     "pairings": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970061,
+    "A_fixture": {
+     "result": "loss",
+     "hp_change": -10,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 905307586,
+     "outcome": "blue",
+     "duration": 32.3,
+     "pairings": [
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "loss",
+     "hp_change": -10,
+     "opponent": 4,
+     "opponent_hp_change": 0,
+     "side": "red",
+     "seed": 905307586,
+     "outcome": "blue",
+     "duration": 29.1381,
+     "pairings": [
+      [
+       4,
+       0
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970062,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -12,
+     "side": "blue",
+     "seed": 576883297,
+     "outcome": "blue",
+     "duration": 23.6333,
+     "pairings": [
+      [
+       0,
+       5
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 576883297,
+     "outcome": "blue",
+     "duration": 25.5,
+     "pairings": [
+      [
+       0,
+       5
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   },
+   {
+    "lobby_seed": 970063,
+    "A_fixture": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 397965571,
+     "outcome": "blue",
+     "duration": 25.5,
+     "pairings": [
+      [
+       7,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    "B_annie_back": {
+     "result": "win",
+     "hp_change": 0,
+     "opponent": 5,
+     "opponent_hp_change": -11,
+     "side": "blue",
+     "seed": 397965571,
+     "outcome": "blue",
+     "duration": 25.5,
+     "pairings": [
+      [
+       7,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    "matched": true,
+    "holdings_equal": true
+   }
+  ],
+  "matched": 64,
+  "holdings_equal": 64,
+  "results": {
+   "A_fixture": {
+    "win": 50,
+    "loss": 14,
+    "draw": 0
+   },
+   "B_annie_back": {
+    "win": 51,
+    "loss": 13,
+    "draw": 0
+   }
+  },
+  "result_changed": 3,
+  "loss_to_win": 2,
+  "win_to_loss": 1,
+  "coach_hp_change_total": {
+   "A_fixture": -165,
+   "B_annie_back": -155
+  },
+  "opponent_hp_change_total": {
+   "A_fixture": -606,
+   "B_annie_back": -597
+  },
+  "coach_hp_differs": 7,
+  "opponent_hp_differs": 23
+ }
+}

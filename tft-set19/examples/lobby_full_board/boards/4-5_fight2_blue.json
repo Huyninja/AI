@@ -1,0 +1,20 @@
+{
+ "name": "seat 7 4-5",
+ "level": 9,
+ "units": [
+  {
+   "champion": "DA_Neeko19",
+   "star": 1,
+   "row": 3,
+   "col": 4,
+   "slot": "DA_Neeko19@r3c4"
+  },
+  {
+   "champion": "DA_Karthus19",
+   "star": 1,
+   "row": 4,
+   "col": 4,
+   "slot": "DA_Karthus19@r4c4"
+  }
+ ]
+}

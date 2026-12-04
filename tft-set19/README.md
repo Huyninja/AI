@@ -488,6 +488,36 @@ The last command replays the same game without one opponent purchase. It shows t
 
 See [research/LOBBY_4-5.md](research/LOBBY_4-5.md).
 
+### Full-board PvP round (opt-in, development checkpoint)
+
+A fixture with `"combat_mode": "full_board"` (here [`lobbies/full_board_dev_4-5.json`](lobbies/full_board_dev_4-5.json))
+runs the same eight-seat lobby, but each PvP pairing is fought by `full_board.fight` on the seats' actual fielded
+holdings: champion, star, own-side hex (row 1 = front) and an equipped pilot Belt, at the seat's level. Results go
+through the lobby's normal settlement (HP, streaks, win gold, eliminations, economy). `tft_set19/lobby_full_board.py`
+subclasses `Lobby`; `lobby.py` itself is unchanged, because it is part of the v2 profile fingerprint, and legacy
+fixtures, frozen starts and public replays keep their exact output. The legacy `lobby` commands refuse a full-board
+fixture rather than fight it with the legacy lineup.
+
+- Planning adds `move` (a fielded unit to any free hex of its side) to `field` and `bench`. `field` uses the first free
+  hex of the unit's role, or swaps with a fielded unit when the board is full. Only champions in the resolver's roster
+  can be fielded by an action.
+- Each seat's hexes are written in its own frame; the resolver mirrors the red side once.
+- If any pairing has no settled outcome (an unsupported champion or mechanic, an unresolved fight, an item the resolver
+  does not model), the hold that would end planning raises `CombatRefused` with the named reasons, and no seat changes.
+- Outcomes are under `flex-v2-board` (guarantee `frozen_assumptions`): development results, not certified ones.
+
+```bash
+python -m tft_set19.lobby_full_board replay        # settle 4-5, cross-check the 4 fights, print the next observation
+python -m tft_set19.lobby_full_board positioning   # the coach's two placements, 64 matched development seeds
+python -m pytest tests/test_lobby_full_board.py -q
+```
+
+[The published round](examples/lobby_full_board/report.md) settles four fights; each one reproduces in the standalone
+resolver with the same digest (`python -m tft_set19.full_board fight` on `examples/lobby_full_board/boards/`). Moving
+the coach's Annie from the front row to the back row, with the same holdings, on lobby seeds 970000-970063, changes
+the coach's result in 3 of 64 matched lobbies (2 losses become wins, 1 win becomes a loss). The coach's total HP loss
+goes from 165 to 155.
+
 ### Round calendar: 4-5 to entry to 6-1
 
 Lobby fixtures with a `"calendar"` follow `calendars/set19_4-5_to_6-1.json` (PvP, PvE and selection rounds; status: assumption). They stop early when one seat remains. In `"field_mode": "fielded"`, only units placed on the board fight, and seats move units with `field` and `bench` actions. PvE and selection outcomes are scenario inputs labelled with their provenance.
@@ -579,6 +609,7 @@ tft-set19/
   tft_set19/advisor.py      shop plan -> fielded board -> next fight; the advise command
   tft_set19/balance.py      --balance overlays; balance_compare.py: launch vs December 2, paired
   tft_set19/tank_mana.py    experimental tank damage-mana variants (examples/tank_mana)
+  tft_set19/lobby_full_board.py  opt-in full-board PvP combat for the lobby (examples/lobby_full_board)
   decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```
