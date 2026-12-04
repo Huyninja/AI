@@ -1,5 +1,5 @@
 {
- "schema": "tft-set19-tank-mana/v1",
+ "schema": "tft-set19-tank-mana/v2",
  "experimental": true,
  "variants": {
   "baseline": "none (the published rule)",
@@ -292,16 +292,100 @@
   },
   "self_shield": {
    "baseline": {
-    "shield_left": 285.714286,
+    "t": 1.75,
     "mana_before": 0,
-    "mana_after_three_hits": 9.428571,
-    "t": 1.75
+    "hits": [
+     {
+      "hit": "absorbed, shield holds",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 71.429,
+      "shield_after": 428.571,
+      "gain": 3.142857
+     },
+     {
+      "hit": "breaks the shield",
+      "raw": 700.0,
+      "post": 500.0,
+      "absorbed": 428.571,
+      "shield_after": 0,
+      "gain": 22.0
+     },
+     {
+      "hit": "next hit, no shield",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 0.0,
+      "shield_after": 0,
+      "gain": 3.142857
+     }
+    ],
+    "mana_after": 28.285714,
+    "event_order": null
    },
    "self_shield_lock": {
-    "shield_left": 285.714286,
+    "t": 1.75,
     "mana_before": 0,
-    "mana_after_three_hits": 0,
-    "t": 1.75
+    "hits": [
+     {
+      "hit": "absorbed, shield holds",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 71.429,
+      "shield_after": 428.571,
+      "gain": 0
+     },
+     {
+      "hit": "breaks the shield",
+      "raw": 700.0,
+      "post": 500.0,
+      "absorbed": 428.571,
+      "shield_after": 0,
+      "gain": 22.0
+     },
+     {
+      "hit": "next hit, no shield",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 0.0,
+      "shield_after": 0,
+      "gain": 3.142857
+     }
+    ],
+    "mana_after": 25.142857,
+    "event_order": "after_absorption"
+   },
+   "self_shield_lock/before_absorption": {
+    "t": 1.75,
+    "mana_before": 0,
+    "hits": [
+     {
+      "hit": "absorbed, shield holds",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 71.429,
+      "shield_after": 428.571,
+      "gain": 0
+     },
+     {
+      "hit": "breaks the shield",
+      "raw": 700.0,
+      "post": 500.0,
+      "absorbed": 428.571,
+      "shield_after": 0,
+      "gain": 0
+     },
+     {
+      "hit": "next hit, no shield",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 0.0,
+      "shield_after": 0,
+      "gain": 3.142857
+     }
+    ],
+    "mana_after": 3.142857,
+    "event_order": "before_absorption"
    }
   }
  },
@@ -337,9 +421,64 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 90.24,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": true,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [
+     {
+      "break_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      },
+      "next_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      }
+     }
+    ],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live"
    },
    "self_shield_lock": {
@@ -363,9 +502,52 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 83.26,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
    },
    "damage_overflow_discarded": {
@@ -398,9 +580,67 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 90.0,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 0.0,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 0.0,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": true,
+    "variant_withheld_mana": {
+     "blue:Taric1*": 1.256,
+     "red:Taric3*": 0.24
+    },
+    "self_shield_breaks": [
+     {
+      "break_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      },
+      "next_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      }
+     }
+    ],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant damage_overflow_discarded (python -m tft_set19.tank_mana)"
    },
    "pre_zero": {
@@ -424,9 +664,50 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 79.464,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 79.464,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.7692
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 79.464,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.7692
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant pre_zero (python -m tft_set19.tank_mana)"
    },
    "no_cap": {
@@ -459,10 +740,134 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 90.24,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": true,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [
+     {
+      "break_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      },
+      "next_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      }
+     }
+    ],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant no_cap (python -m tft_set19.tank_mana)"
+   },
+   "self_shield_lock/before_absorption": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 9.2308,
+      "mana_after": 0.077,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 30.076
+      },
+      "shield_at": 9.7308
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "before_absorption",
+    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
    }
   },
   "19.1-2026-12-02": {
@@ -487,9 +892,50 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 89.894,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02"
    },
    "self_shield_lock": {
@@ -513,9 +959,52 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 76.5,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
    },
    "damage_overflow_discarded": {
@@ -539,9 +1028,53 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 88.78,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 88.78,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 88.78,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": false,
+    "variant_withheld_mana": {
+     "blue:Taric1*": 1.256,
+     "red:Taric3*": 18.437
+    },
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant damage_overflow_discarded (python -m tft_set19.tank_mana)"
    },
    "pre_zero": {
@@ -565,9 +1098,50 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 77.921,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 77.921,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.7692
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 77.921,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.7692
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant pre_zero (python -m tft_set19.tank_mana)"
    },
    "no_cap": {
@@ -591,10 +1165,120 @@
      20.5,
      25.5
     ],
-    "taric_mana_before_last_ahri_cast": 89.894,
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
     "taric_mana_max": 90,
     "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
     "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant no_cap (python -m tft_set19.tank_mana)"
+   },
+   "self_shield_lock/before_absorption": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.0,
+      "mana_after": 1.114,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 31.112
+      },
+      "shield_at": 10.5
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "before_absorption",
+    "command": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 572 --timing-profile live --balance 19.1-2026-12-02  # + variant self_shield_lock (python -m tft_set19.tank_mana)"
    }
   }
  },
@@ -864,6 +1548,9 @@
     }
    },
    "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
    "action_changes": 0,
    "rows": [
     {
@@ -1323,6 +2010,9 @@
     }
    },
    "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
    "action_changes": 0,
    "rows": [
     {
@@ -1782,6 +2472,9 @@
     }
    },
    "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
    "action_changes": 0,
    "rows": [
     {
@@ -2231,7 +2924,9 @@
    "variant": "no_cap",
    "balance": "19.1-launch",
    "skipped": true,
-   "why": "0 of the decision's fights change (both boards, every k), so every lobby's result equals the published baseline by construction"
+   "trials": 20000,
+   "seed": 19,
+   "why": "0 of the decision's fights change (both boards, every k), so every lobby's result equals the baseline at the same budget by construction"
   },
   {
    "variant": "self_shield_lock",
@@ -2247,6 +2942,9 @@
     }
    },
    "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
    "action_changes": 0,
    "rows": [
     {
@@ -2706,6 +3404,9 @@
     }
    },
    "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
    "action_changes": 0,
    "rows": [
     {
@@ -3165,6 +3866,9 @@
     }
    },
    "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
    "action_changes": 0,
    "rows": [
     {
@@ -3614,7 +4318,59 @@
    "variant": "no_cap",
    "balance": "19.1-2026-12-02",
    "skipped": true,
-   "why": "0 of the decision's fights change (both boards, every k), so every lobby's result equals the published baseline by construction"
+   "trials": 20000,
+   "seed": 19,
+   "why": "0 of the decision's fights change (both boards, every k), so every lobby's result equals the baseline at the same budget by construction"
   }
- ]
+ ],
+ "order_sensitivity": {
+  "19.1-launch": {
+   "ahri1": {
+    "fights": 20000,
+    "wins": 0,
+    "baseline_wins": 0,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 10.99876154,
+    "first_shield_moved": 0
+   },
+   "ahri2": {
+    "fights": 20000,
+    "wins": 20000,
+    "baseline_wins": 20000,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 9.73103076,
+    "first_shield_moved": 0
+   }
+  },
+  "19.1-2026-12-02": {
+   "ahri1": {
+    "fights": 20000,
+    "wins": 0,
+    "baseline_wins": 0,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 10.9988,
+    "first_shield_moved": 0
+   },
+   "ahri2": {
+    "fights": 20000,
+    "wins": 20000,
+    "baseline_wins": 20000,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 9.749272340000001,
+    "first_shield_moved": 0
+   }
+  }
+ }
 }

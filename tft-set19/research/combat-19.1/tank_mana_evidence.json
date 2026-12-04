@@ -8,6 +8,13 @@
   "full_board": "tft_set19/combat/flex2.py FlexFight2.deal_damage (same formula; post includes Durability)"
  },
  "sources": {
+  "riot_11_9": {
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-11-9-notes/",
+   "published": "2021-04-27T18:00:00Z",
+   "publisher": "Riot Games",
+   "heading": "Systems > Mana Generation",
+   "finding": "introduces the pre + post split; no cap, shield, lock or overflow line"
+  },
   "riot_14_15": {
    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-15-notes/",
    "published": "2024-07-30T18:00:00Z",
@@ -52,8 +59,11 @@
    "finding": "no such line (nearest: a bug fix making Adaptive Helm and Promised Protection mana generation multiplicative)"
   },
   "riot_16_1": {
-   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-1-notes/",
-   "finding": "HTTP 404; set 16 launch notes not read"
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-1/",
+   "published": "2025-12-02T19:00:00Z",
+   "publisher": "Riot Games",
+   "finding": "no line on damage mana, Tank mana, mana lock, overflow or shield mana (main notes and the December 8 and 16 mid-patch sections); mana lines are unit mana totals and item/augment mana regeneration only",
+   "note": "the earlier '-notes' URL returned 404; this is the correct URL"
   },
   "wiki_mana": {
    "url": "https://wiki.leagueoflegends.com/en-us/TFT:Mana?oldid=4052922",
@@ -65,6 +75,14 @@
    "url": "https://wiki.leagueoflegends.com/en-us/TFT:Taric",
    "publisher": "League of Legends Wiki (community)",
    "note": "Set 19 entry (ACTIVE): Good Reverberations, 'Grant 275 / 350 / 500 / 650% AP Shield to Taric and a nearby damaged ally for 4 seconds.' 30/90 mana, Magic Tank; no mana-lock wording"
+  },
+  "tftflow_taric": {
+   "url": "https://tftflow.com/champions/set19/taric",
+   "publisher": "tftflow.com (third party, not Riot)",
+   "claimed_patch": "19.1",
+   "field": "Experimental: \"Mana Lock\" = \"Shield expires\"",
+   "verification": "not fetched here: DNS lookup failed from this environment on 2026-12-04 (getaddrinfo ENOTFOUND); the field and its patch label are as reported by the owner's reviewer on Windows, not read in this session",
+   "confidence": "third-party lead, unverified here; the site labels the field Experimental and does not cite a source"
   }
  },
  "components": [
@@ -84,7 +102,7 @@
      "text": "Tank: ... Generates Mana from taking damage."
     }
    ],
-   "set19": "not restated in 17.1, 18.1 or 19.1 notes (16.1 page 404); the Set 19 Taric entry lists the Magic Tank role"
+   "set19": "not restated in 16.1, 17.1, 18.1 or 19.1 notes; the Set 19 Taric entry lists the Magic Tank role"
   },
   {
    "component": "post-mitigation rate 3%",
@@ -102,21 +120,45 @@
      "text": "1% of pre-mitigation damage taken and 3% of post-mitigation damage taken"
     }
    ],
-   "set19": "15.1 restricts damage mana to Tanks without restating any rate; no later Riot rate found"
+   "set19": "15.1 restricts damage mana to Tanks without restating any rate; 16.1, 17.1, 18.1 and 19.1 have no rate line",
+   "history": [
+    {
+     "rate": "7%",
+     "source": "riot_11_9",
+     "date": "2021-04-27",
+     "text": "New: 1% pre-mitigation and 7% post-mitigation damage taken is gained as mana"
+    },
+    {
+     "rate": "5%",
+     "source": null,
+     "date": "unknown",
+     "text": "a 7% -> 5% change was not located; 14.23 starts from 5%"
+    },
+    {
+     "rate": "3%",
+     "source": "riot_14_23",
+     "date": "2024-11-19",
+     "text": "Mana gained from post-mitigation damage 5% => 3%"
+    }
+   ]
   },
   {
    "component": "pre-mitigation rate 1%",
    "engine": "damage_mana_pre = 0.01",
-   "status": "community only",
-   "latest_source": "wiki TFT:Mana (2026-08-21)",
-   "applies_from": "unknown (no Riot text found)",
+   "status": "historical Riot, carried forward",
+   "latest_source": "Riot 11.9",
+   "applies_from": "2021-04-27 (11.9)",
    "quotes": [
+    {
+     "source": "riot_11_9",
+     "text": "New: 1% pre-mitigation and 7% post-mitigation damage taken is gained as mana"
+    },
     {
      "source": "wiki_mana",
      "text": "1% of pre-mitigation damage taken"
     }
    ],
-   "set19": "no Riot text; 14.23 names only the post-mitigation rate"
+   "set19": "no later Riot note found changes or restates the pre-mitigation term (14.23 changes only the post rate; 15.1 only who gains it); the notes between 11.9 and 14.23 were not all read. Variant pre_zero"
   },
   {
    "component": "cap 42.5 per damage instance",
@@ -130,7 +172,7 @@
      "text": "up to 42.5 Mana, depending on the pre-mitigated damage"
     }
    ],
-   "set19": "no Riot text; the wiki does not say 'per instance'. A web search surfaced only a 2019 developer remark (cap 50 per damage source, secondary source, not read) and a fandom page with the same 42.5 cap but 7% post (older)"
+   "set19": "no Riot text; the wiki does not say 'per instance'. A web search surfaced only a 2019 developer remark (cap 50 per damage source, secondary source, not read) and a fandom page with the same 42.5 cap but 7% post (older); Riot 11.9, which introduced the pre + post split, states no cap"
   },
   {
    "component": "shield-absorbed damage counts",
@@ -181,21 +223,26 @@
   {
    "component": "mana lock while self-shielded",
    "engine": "NOT implemented (gains continue while Taric's own shield is up)",
-   "status": "historical Riot, carried forward; conflicts with the engine",
-   "latest_source": "Riot 14.15",
+   "status": "historical Riot (14.15), carried forward; Set 19 third-party lead agrees (unverified here); conflicts with the engine",
+   "latest_source": "Riot 14.15; tftflow Set 19 Taric page (third party, 19.1 label, Experimental field)",
    "applies_from": "2024-07-30 (14.15)",
    "quotes": [
     {
      "source": "riot_14_15",
      "text": "Note that units are mana-locked when self-shielded"
+    },
+    {
+     "source": "tftflow_taric",
+     "text": "Mana Lock: Shield expires (Experimental field; reported, not fetched here)"
     }
    ],
-   "set19": "not restated; the Set 19 Taric tooltip has no lock wording; tftflow.com (reported cast and lock fields) did not resolve from this environment. Variant self_shield_lock; the engine default is kept until a 19.1 source settles it"
+   "set19": "no Riot 19.1 text; the wiki Set 19 Taric tooltip has no lock wording; tftflow's 19.1 Taric page has an Experimental 'Mana Lock: Shield expires' field (third-party lead, not Riot confirmation; not fetched here). Variant self_shield_lock; when the hit that breaks the shield gains mana is unresolved (ORDERS). The engine default is kept until a Riot or measured 19.1 source settles it",
+   "event_order": "unresolved: whether the hit that breaks the self shield gains mana (after_absorption, the variant's default) or not (before_absorption); measured on the decision boards in examples/tank_mana"
   }
  ],
  "footage": {
   "status": "unavailable",
   "note": "The only bundled footage (pre-test showcase, research/combat-19.1/timing-verification.md) has no readable tank mana bar with a game clock, so incoming damage, the tank's own attacks, other mana sources and UI rounding cannot be separated. No patch-identifiable 19.1 recording with measurable tank mana and HP was found or analysed in this session."
  },
- "conclusion": "No 19.1 source restates any component. Role eligibility is the newest Riot statement (15.1); 3% post and shield counting are Riot 14.x carry-forwards; 1% pre, the 42.5 cap and the 1 s lock are community values; Riot's 14.15 self-shield mana lock is carried forward in no direction and is absent from both engines. The rules record stays a carry-forward, not launch confirmation."
+ "conclusion": "No 19.1 Riot source restates any component. Role eligibility is the newest Riot statement (15.1); the 1% pre term is Riot 11.9 (2021-04-27) and the 3% post rate Riot 14.23 (from 7% in 11.9, via 5% at an unlocated date), both carried forward; shield counting is Riot 14.15; the 42.5 cap and the 1 s post-cast lock are community values. Riot's 14.15 self-shield mana lock is absent from both engines; a third-party Set 19 page (tftflow, Experimental field, not fetched here) agrees with it. The rules record stays a carry-forward, not launch confirmation."
 }

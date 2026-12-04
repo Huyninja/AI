@@ -448,16 +448,18 @@ With identical seeds, boards and budgets, [the comparison](examples/balance_2026
 ### Tank mana from damage (experimental check)
 
 [`research/combat-19.1/tank_mana_evidence.json`](research/combat-19.1/tank_mana_evidence.json) records the evidence for
-each part of the rule separately, with the date it applies from. None is restated for 19.1, so each is carried forward.
-`python -m tft_set19.tank_mana` (about 9 minutes) writes [examples/tank_mana](examples/tank_mana/report.md). The run
-includes:
-- a hand example checked in both engines;
-- the seed 19, trial 572 Taric threshold;
+each part of the rule separately, with the date it applies from (the 1% pre term from Riot 11.9, 2021-04-27; the 3%
+post rate from 14.23). None is restated for 19.1, so each is carried forward. `python -m tft_set19.tank_mana` (about
+11 minutes) writes [examples/tank_mana](examples/tank_mana/report.md). The run includes:
+- a hand example checked in both engines, including the hit that breaks a self shield and the hit after it;
+- the seed 19, trial 572 Taric threshold, with Taric's mana read from the engine at Ahri's final cast;
 - four explicitly experimental variants, each changing one factor: self-shield mana lock, damage overflow discarded,
   no 1% pre-mitigation term, no cap.
 
-Launch and dated balance outputs are unchanged. Two variants each remove Taric 3★'s second shield and double R's win
-rate: the self-shield lock and dropping the 1% term. Neither changes the coach's action in any of the 19 lobbies.
+Launch and dated balance outputs are unchanged. Matched fights whose winner changes (of 80,000 per variant): 20,843
+for the self-shield lock, 20,843 for dropping the 1% term, 92 for discarding damage overflow, 0 for removing the cap.
+None changes the coach's recommended plan in any of the 19 lobbies. A reduced budget
+(`--trials N --out DIR`) compares against a baseline computed at the same trials and seed.
 
 ## Headless episode (4-5 to entry to 4-7)
 
