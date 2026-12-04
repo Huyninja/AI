@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import lobby_armor
+from . import scout_strategies
 
 from .lobby import LobbySpec, load_lobby
 from .lobby_full_board import load_full_board_lobby
@@ -20,11 +21,12 @@ from .selection_draft import DRAFT_CONTROLS, draft_control, with_file
 
 def run_episode(spec: LobbySpec, seed: int, policy: Callable[[dict[str, Any], list[dict[str, Any]]], int],
                 *, scouts_per_decision: int = 1, stop_before: str | None = None,
-                record: bool = False) -> dict[str, Any]:
+                record: bool = False, observe_fights: bool = False) -> dict[str, Any]:
     """The policy returns the index of a visible candidate. Only completed placements receive a rank."""
     if stop_before is not None and not any(r.stage == stop_before and r.planning for r in spec.calendar):
         raise ValueError(f"{stop_before!r} is not a planning stage in this fixture")
-    env = ScoutingEnv(spec, seed, scouts_per_decision=scouts_per_decision, stop_on_elimination=True)
+    env = ScoutingEnv(spec, seed, scouts_per_decision=scouts_per_decision, stop_on_elimination=True,
+                      observe_fights=observe_fights)
     view = env.observation()
     steps = []
     accepted = 0
@@ -60,6 +62,8 @@ def run_episode(spec: LobbySpec, seed: int, policy: Callable[[dict[str, Any], li
               "patch_sha256": hashlib.sha256(patch_bytes).hexdigest(), "seed": seed,
               "coach_seat": spec.coach_seat, "scouts_per_decision": scouts_per_decision, "stop_before": stop_before,
               "accepted_decisions": accepted, "outcome": outcome}
+    if observe_fights:
+        result["observe_fights"] = True
     if record:
         result["steps"] = steps
         if outcome["kind"] in ("planning_checkpoint", "selection_checkpoint"):
@@ -74,14 +78,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scouts-per-decision", type=int, default=1)
     ap.add_argument("--stop-before", help="stop at the first coach choice in this planning stage")
     ap.add_argument("--selection-draft", type=Path)
+    ap.add_argument("--observe-fights", action="store_true")
     lobby_armor.add_options(ap)
     ap.add_argument("--opening-case", type=int)
-    ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS), default="hold",
+    ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS, *scout_strategies.NAMES), default="hold",
                     help="deterministic controls for testing the training interface")
     ap.add_argument("--record", type=Path, help="write player observations and accepted or refused choices as JSON")
     args = ap.parse_args(argv)
+    scout_policy = scout_strategies.ScoutPolicy(args.policy) if args.policy in scout_strategies.NAMES else None
 
     def choose(view, actions):
+        if scout_policy is not None:
+            return scout_policy(view, actions)
         if view["phase"] == "selection" and args.policy in DRAFT_CONTROLS:
             return draft_control(args.policy, actions)
         if args.policy == "scout-hold":
@@ -94,7 +102,8 @@ def main(argv: list[str] | None = None) -> int:
     patch = with_opening(args.fixture, args.opening_case, patch)
     spec = load_full_board_lobby(args.fixture, patch) if patch else load_lobby(args.fixture)
     result = run_episode(spec, args.seed, choose, scouts_per_decision=args.scouts_per_decision,
-                         stop_before=args.stop_before, record=args.record is not None)
+                         stop_before=args.stop_before, record=args.record is not None,
+                         observe_fights=args.observe_fights or scout_policy is not None)
     if args.record:
         args.record.write_text(json.dumps(result, ensure_ascii=True, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k not in ("steps", "checkpoint_observation")}, sort_keys=True))

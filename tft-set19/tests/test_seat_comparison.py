@@ -19,7 +19,7 @@ def test_nonfocal_actors_and_start_are_held_fixed(monkeypatch):
     assert row["seed"] == 983000 and row["seat"] == 6 and row["comparable"]
     assert len(calls) == 2
     for s, seed, policies, kw in calls:
-        assert s is spec and seed == 983000 and kw == {"stop_before": "5-1"}
+        assert s is spec and seed == 983000 and kw == {"stop_before": "5-1", "observe_fights": False}
         assert set(policies) == {0, 6} and policies[0] is comparison.hold
     assert calls[0][2][6] is not calls[1][2][6]
 

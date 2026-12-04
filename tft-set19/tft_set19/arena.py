@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 
 from . import lobby_armor
+from . import scout_strategies
 
 from .lobby import MAX_ACTIONS_PER_PLANNING
 from .lobby_full_board import CombatRefused, FullBoardLobby, FullBoardSpec, load_full_board_lobby
@@ -25,12 +26,12 @@ class PolicyArena:
     """Turn-based environment. Each call to observation exposes only the acting player's view."""
 
     def __init__(self, spec: FullBoardSpec, seed: int, *, scouts_per_decision: int = 1,
-                 stop_before: str | None = None, decision_limit: int | None = None):
+                 stop_before: str | None = None, decision_limit: int | None = None, observe_fights: bool = False):
         if stop_before is not None and not any(r.stage == stop_before and r.planning for r in spec.calendar):
             raise ValueError(f"{stop_before!r} is not a planning stage in this fixture")
         if decision_limit is not None and (type(decision_limit) is not int or decision_limit < 0):
             raise ValueError("decision_limit must be a nonnegative integer or None")
-        self._memory = [SeatScouting(i, scouts_per_decision) for i in range(8)]
+        self._memory = [SeatScouting(i, scouts_per_decision, observe_fights=observe_fights) for i in range(8)]
         self._lobby = FullBoardLobby(spec, seed)
         self._seed = seed
         self._stop_before = stop_before
@@ -104,18 +105,19 @@ class PolicyArena:
                 "patch_sha256": hashlib.sha256(patch).hexdigest(), "seed": self._seed,
                 "stop": self._stop, "stage": lb.stage, "stop_before": self._stop_before,
                 "decision_limit": self._limit, "scouts_per_decision": self._memory[0].budget, "seats": seats,
+                **({"observe_fights": True} if self._memory[0].observe_fights else {}),
                 **({"refusal": copy.deepcopy(self._refusal)} if self._refusal is not None else {})}
 
 
 def run_arena(spec: FullBoardSpec, seed: int, policies: Mapping[int, Policy], *,
               scouts_per_decision: int = 1, stop_before: str | None = None, decision_limit: int | None = None,
-              record: bool = False) -> dict[str, Any]:
+              record: bool = False, observe_fights: bool = False) -> dict[str, Any]:
     """Override one to eight seats. Others use their fixture scripts. Supply per-seat recurrent state in callbacks."""
     if (spec.coach_seat not in policies or any(type(i) is not int or i not in range(8) for i in policies)
             or not all(callable(p) for p in policies.values())):
         raise ValueError("policies must map seat numbers 0..7 to callbacks and include the fixture's coach seat")
     env = PolicyArena(spec, seed, scouts_per_decision=scouts_per_decision, stop_before=stop_before,
-                      decision_limit=decision_limit)
+                      decision_limit=decision_limit, observe_fights=observe_fights)
     histories: list[list[dict[str, Any]]] = [[] for _ in range(8)]
     while (seat := env.actor) is not None:
         lb = env._lobby
@@ -143,17 +145,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("fixture", type=Path)
     ap.add_argument("--seed", type=int, default=19)
     ap.add_argument("--controlled", type=int, nargs="+", default=list(range(8)), metavar="SEAT")
-    ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS), default="hold")
+    ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS, *scout_strategies.NAMES), default="hold")
     ap.add_argument("--scouts-per-decision", type=int, default=1)
     ap.add_argument("--stop-before")
     ap.add_argument("--decision-limit", type=int)
     ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     ap.add_argument("--selection-draft", type=Path)
+    ap.add_argument("--observe-fights", action="store_true")
     lobby_armor.add_options(ap)
     ap.add_argument("--opening-case", type=int, help="development board/economy assignment, 0 to 63")
     args = ap.parse_args(argv)
+    scout_policy = scout_strategies.ScoutPolicy(args.policy) if args.policy in scout_strategies.NAMES else None
 
     def control(view, choices):
+        if scout_policy is not None:
+            return scout_policy(view, choices)
         if view["phase"] == "selection" and args.policy in DRAFT_CONTROLS:
             return draft_control(args.policy, choices)
         if args.policy == "scout-hold":
@@ -167,7 +173,7 @@ def main(argv: list[str] | None = None) -> int:
     patch = with_opening(args.fixture, args.opening_case, patch)
     result = run_arena(load_full_board_lobby(args.fixture, patch), args.seed, dict.fromkeys(args.controlled, control),
                        scouts_per_decision=args.scouts_per_decision, stop_before=args.stop_before,
-                       decision_limit=args.decision_limit)
+                       decision_limit=args.decision_limit, observe_fights=args.observe_fights or scout_policy is not None)
     print(json.dumps(result, sort_keys=True))
     return 0
 

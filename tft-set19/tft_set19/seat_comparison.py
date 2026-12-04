@@ -14,10 +14,11 @@ from . import lobby_armor
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .opponent_policies import SEATS, make_policy
 from .opening_cases import with_opening
+from . import scout_strategies
 from .selection_draft import DRAFT_CONTROLS, draft_control, scripted_pick, with_file
 
 
-POLICIES = ("hold", *SEATS, *DRAFT_CONTROLS)
+POLICIES = ("hold", *SEATS, *DRAFT_CONTROLS, *scout_strategies.NAMES)
 OBSERVED_STOPS = {"finished", "cutoff", "planning_checkpoint", "selection_checkpoint"}
 
 
@@ -28,6 +29,8 @@ def hold(view, choices):
 def builtin(name: str) -> Policy:
     if name == "hold":
         return hold
+    if name in scout_strategies.NAMES:
+        return scout_strategies.ScoutPolicy(name)
     if name in DRAFT_CONTROLS:
         return lambda view, choices: (draft_control(name, choices) if view["phase"] == "selection"
                                      else hold(view, choices))
@@ -47,14 +50,14 @@ def _focal_result(result: dict, seat: int) -> dict:
 
 
 def compare_pair(spec: FullBoardSpec, seed: int, seat: int, baseline: Callable[[], Policy],
-                 candidate: Callable[[], Policy], *, stop_before: str | None = None) -> dict:
+                 candidate: Callable[[], Policy], *, stop_before: str | None = None, observe_fights: bool = False) -> dict:
     """Create fresh callbacks in each arm. The focal seat's observations are the only inputs to its policy."""
     if type(seat) is not int or seat not in range(8):
         raise ValueError("focal seat must be an integer from 0 to 7")
     arms = []
     for make in (baseline, candidate):
         policies = {spec.coach_seat: hold, seat: make()}
-        result = run_arena(spec, seed, policies, stop_before=stop_before)
+        result = run_arena(spec, seed, policies, stop_before=stop_before, observe_fights=observe_fights)
         arms.append(_focal_result(result, seat))
     base, cand = arms
     pair = {"seed": seed, "seat": seat, "baseline": base, "candidate": cand}
@@ -96,8 +99,9 @@ def aggregate(rows: list[dict]) -> dict:
 
 def _seed_rows(job):
     spec, seed, baseline, candidate, stop_before = job
+    history = any(n in scout_strategies.NAMES for n in (baseline, candidate))
     return [compare_pair(spec, seed, seat, lambda: builtin(baseline), lambda: builtin(candidate),
-                         stop_before=stop_before) for seat in range(8)]
+                         stop_before=stop_before, observe_fights=history) for seat in range(8)]
 
 
 def compare_seats(spec: FullBoardSpec, seeds: Iterable[int], baseline: str, candidate: str,

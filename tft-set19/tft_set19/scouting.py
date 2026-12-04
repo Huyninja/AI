@@ -10,6 +10,7 @@ from typing import Any
 
 from .lobby import ROOT, Lobby, LobbyError, LobbySpec, load_lobby
 from .lobby_full_board import COMBAT_MODE, CombatRefused, FullBoardLobby, FullBoardSpec, load_full_board_lobby
+from .player_history import personal_fights, standings
 
 
 class ScoutingCombatRefused(LobbyError):
@@ -35,10 +36,13 @@ def decision_actions(view: dict[str, Any] | None) -> list[dict[str, Any]]:
 class SeatScouting:
     """A single seat's private memory of its public inspections."""
 
-    def __init__(self, seat: int, budget: int | None):
+    def __init__(self, seat: int, budget: int | None, *, observe_fights: bool = False):
         if budget is not None and (type(budget) is not int or budget < 0):
             raise LobbyError("scouts_per_decision must be a nonnegative integer or None")
         self.seat = seat
+        if type(observe_fights) is not bool:
+            raise LobbyError("observe_fights must be a boolean")
+        self.observe_fights = observe_fights
         self.budget = budget
         self.used = 0
         self.actions_taken = 0
@@ -54,6 +58,11 @@ class SeatScouting:
         }
         if lb.phase == "selection":
             obs["scouting"].update(available_seats=[], remaining_scouts=0)
+        if self.observe_fights:
+            if not isinstance(lb, FullBoardLobby):
+                raise LobbyError("personal fight observations require the full-board lobby")
+            obs["standings"] = standings(lb)
+            obs["personal_fights"] = personal_fights(lb, self.seat)
         return obs
 
     def inspect(self, lb: Lobby, target: int) -> None:
@@ -87,8 +96,9 @@ class ScoutingEnv:
     """One coach controls the ordinary lobby and can inspect opponents during planning."""
 
     def __init__(self, spec: LobbySpec, seed: int = 19, *, overrides: dict[int, str] | None = None,
-                 scouts_per_decision: int | None = None, stop_on_elimination: bool = False):
-        self._memory = SeatScouting(spec.coach_seat, scouts_per_decision)
+                 scouts_per_decision: int | None = None, stop_on_elimination: bool = False,
+                 observe_fights: bool = False):
+        self._memory = SeatScouting(spec.coach_seat, scouts_per_decision, observe_fights=observe_fights)
         if not isinstance(spec, FullBoardSpec):
             # Bare load_lobby also accepts full-board fixtures. Honour their declared resolver.
             fixture = json.loads(spec.path.read_text(encoding="utf-8"))
@@ -98,6 +108,8 @@ class ScoutingEnv:
             elif mode is not None:
                 raise LobbyError(f"unsupported scouting lobby combat mode {mode!r}")
         lobby_type = FullBoardLobby if isinstance(spec, FullBoardSpec) else Lobby
+        if observe_fights and lobby_type is not FullBoardLobby:
+            raise LobbyError("personal fight observations require the full-board lobby")
         self.lobby = lobby_type(spec, seed, overrides=overrides)
         self.coach = spec.coach_seat
         self.scouts_per_decision = scouts_per_decision
@@ -165,6 +177,7 @@ class ScoutingEnv:
                               "fixture_sha256": spec.sha256, "patch": spec.patch, "seed": self.lobby.seed,
                               "overrides": self.lobby.overrides, "scouts_per_decision": self.scouts_per_decision,
                               **({"stop_on_elimination": True} if self.stop_on_elimination else {}),
+                              **({"observe_fights": True} if self._memory.observe_fights else {}),
                               "commands": self._commands})
 
     @classmethod
@@ -173,7 +186,8 @@ class ScoutingEnv:
             raise LobbyError("not a scouting save")
         spec = load_lobby(ROOT / saved["fixture"], saved["patch"], expected_sha256=saved["fixture_sha256"])
         env = cls(spec, saved["seed"], overrides=saved["overrides"], scouts_per_decision=saved["scouts_per_decision"],
-                  stop_on_elimination=saved.get("stop_on_elimination", False))
+                  stop_on_elimination=saved.get("stop_on_elimination", False),
+                  observe_fights=saved.get("observe_fights", False))
         for command in saved["commands"]:
             env.step(command)
         return env

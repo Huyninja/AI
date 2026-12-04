@@ -73,6 +73,16 @@ For stepwise training, `PolicyArena.actor` names the seat to call. Pass that pol
 
 ### Comparing a decision policy across seats
 
+For training policies that remember their own fights, enable `observe_fights=True` in `PolicyArena`, `run_arena`, `ScoutingEnv` or `run_episode`. Each policy then sees the HP and elimination status of all seats and a dated list of its own completed PvP fights, including the opponent's fielded starting units, their hexes, and its own result. Coordinates use the opponent's side of the board. A player facing a ghost remembers that board. The donor remembers the fight that actually counted for its own HP. A scouting action remains necessary to inspect an opponent's bench. Old combat and scouting observations retain their timestamps when an opponent repositions.
+
+```bash
+python -m tft_set19.rollouts lobbies/full_board_dev_4-5_through_stage6.json --seed 970000 --policy scout-pivot --stop-before 5-1 --record scouting-decisions.json
+```
+
+The two development controls `scout-commit` and `scout-pivot` inspect one opponent per planning round when the budget allows. They look at a previously unseen opponent first, then the opponent whose last inspection is oldest. Both see the same permitted fields. The first script continues its Ahri plan. The second switches to the existing fast-leveling script when it owns fewer than two Ahris and its recent sightings contain at least three opposing copies. The threshold is a test policy. It uses public sightings from this planning round or the most recently observed PvP round. A combat board supersedes an earlier scouting view of that seat and leaves its bench unknown. The experiment measures responses to simulated observations. Human opponent preferences have yet to be calibrated.
+
+### Paired comparisons
+
 ```bash
 python -m tft_set19.seat_comparison lobbies/full_board_dev_4-5_to_5-1.json --candidate seat6_ahri_contest --first-seed 983000 --seeds 32 --workers 4 --stop-before 5-1 --json paired.json
 ```
