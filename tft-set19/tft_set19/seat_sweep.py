@@ -16,8 +16,8 @@ from . import LOADED, four_unit_v2
 from .kda_three import MODES
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .matchup_net import _write as write_json_atomic
-from .opponent_policies import SEATS
-from .seat_comparison import _seed_rows, aggregate
+from .seat_comparison import POLICIES, _seed_rows, aggregate
+from .selection_draft import with_file
 
 
 def _encode(obj):
@@ -40,7 +40,7 @@ def digest(obj) -> str:
 
 def inputs(spec: FullBoardSpec, baseline: str, candidate: str, stop_before: str | None) -> dict:
     modules = ("seat_sweep", "seat_comparison", "arena", "scouting", "lobby_full_board", "full_board",
-               "opponent_positioning", "kda_three")
+               "opponent_positioning", "kda_three", "selection_draft")
     # Hash the compiled seat configurations, calendar, scenario outcomes and parsed rules. Exclude the checkout path.
     state = {f.name: getattr(spec, f.name) for f in dataclasses.fields(spec) if f.name != "path"}
     sources = {n: LOADED["tft_set19/" + n + ".py"] for n in modules}
@@ -80,7 +80,7 @@ def sweep(spec: FullBoardSpec, seeds: Iterable[int], baseline: str, candidate: s
         raise ValueError("provide distinct integer seeds")
     if type(workers) is not int or workers <= 0:
         raise ValueError("workers must be a positive integer")
-    if any(name != "hold" and name not in SEATS for name in (baseline, candidate)):
+    if any(name not in POLICIES for name in (baseline, candidate)):
         raise ValueError("unknown comparison policy")
     if stop_before is not None and not any(r.stage == stop_before and r.planning for r in spec.calendar):
         raise ValueError(f"{stop_before!r} is not a planning stage")
@@ -113,15 +113,17 @@ def main(argv=None):
     ap.add_argument("fixture", type=Path)
     ap.add_argument("--cache", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
-    ap.add_argument("--baseline", choices=("hold", *SEATS), default="hold")
-    ap.add_argument("--candidate", choices=("hold", *SEATS), required=True)
+    ap.add_argument("--baseline", choices=POLICIES, default="hold")
+    ap.add_argument("--candidate", choices=POLICIES, required=True)
     ap.add_argument("--first-seed", type=int, default=984000)
     ap.add_argument("--seeds", type=int, default=16)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--stop-before")
     ap.add_argument("--experimental-kda-three", choices=MODES)
+    ap.add_argument("--selection-draft", type=Path)
     args = ap.parse_args(argv)
     patch = {"experimental_kda_three": args.experimental_kda_three} if args.experimental_kda_three else None
+    patch = with_file(patch, args.selection_draft)
     spec = load_full_board_lobby(args.fixture, patch)
     manifest, stats = sweep(spec, range(args.first_seed, args.first_seed + args.seeds), args.baseline, args.candidate,
                             args.cache, stop_before=args.stop_before, workers=args.workers)

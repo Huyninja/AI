@@ -52,9 +52,13 @@ class SeatScouting:
             "remaining_scouts": None if self.budget is None else self.budget - self.used,
             "last_seen": copy.deepcopy([self.seen[i] for i in sorted(self.seen)]),
         }
+        if lb.phase == "selection":
+            obs["scouting"].update(available_seats=[], remaining_scouts=0)
         return obs
 
     def inspect(self, lb: Lobby, target: int) -> None:
+        if lb.phase == "selection":
+            raise LobbyError("scouting is unavailable during the selection draft")
         if type(target) is not int or target == self.seat or target not in lb.live():
             raise LobbyError(f"scout requires a living opponent seat, got {target!r}")
         if self.budget is not None and self.used >= self.budget:

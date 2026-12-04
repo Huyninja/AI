@@ -12,6 +12,7 @@ from typing import Any, Callable, Mapping
 from .lobby import MAX_ACTIONS_PER_PLANNING
 from .lobby_full_board import CombatRefused, FullBoardLobby, FullBoardSpec, load_full_board_lobby
 from .scouting import SeatScouting, decision_actions
+from .selection_draft import DRAFT_CONTROLS, draft_control, with_file
 
 
 Policy = Callable[[dict[str, Any], list[dict[str, Any]]], int]
@@ -41,7 +42,7 @@ class PolicyArena:
         if lb.done:
             self._stop = "finished" if len(lb.live()) <= 1 else "cutoff"
         elif lb.stage == self._stop_before:
-            self._stop = "planning_checkpoint"
+            self._stop = "selection_checkpoint" if lb.phase == "selection" else "planning_checkpoint"
         elif self._limit is not None and sum(self._counts) >= self._limit:
             self._stop = "decision_limit"
 
@@ -139,14 +140,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("fixture", type=Path)
     ap.add_argument("--seed", type=int, default=19)
     ap.add_argument("--controlled", type=int, nargs="+", default=list(range(8)), metavar="SEAT")
-    ap.add_argument("--policy", choices=("hold", "scout-hold"), default="hold")
+    ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS), default="hold")
     ap.add_argument("--scouts-per-decision", type=int, default=1)
     ap.add_argument("--stop-before")
     ap.add_argument("--decision-limit", type=int)
     ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
+    ap.add_argument("--selection-draft", type=Path)
     args = ap.parse_args(argv)
 
     def control(view, choices):
+        if view["phase"] == "selection" and args.policy in DRAFT_CONTROLS:
+            return draft_control(args.policy, choices)
         if args.policy == "scout-hold":
             scout = next((i for i, a in enumerate(choices) if a["type"] == "scout"), None)
             if scout is not None:
@@ -154,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
         return next(i for i, a in enumerate(choices) if a["type"] == "hold")
 
     patch = {"formation_actions": args.formation_actions} if args.formation_actions else None
+    patch = with_file(patch, args.selection_draft)
     result = run_arena(load_full_board_lobby(args.fixture, patch), args.seed, dict.fromkeys(args.controlled, control),
                        scouts_per_decision=args.scouts_per_decision, stop_before=args.stop_before,
                        decision_limit=args.decision_limit)

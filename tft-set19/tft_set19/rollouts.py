@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .lobby import LobbySpec, load_lobby
+from .lobby_full_board import load_full_board_lobby
 from .scouting import ScoutingCombatRefused, ScoutingEnv, decision_actions
+from .selection_draft import DRAFT_CONTROLS, draft_control, with_file
 
 
 def run_episode(spec: LobbySpec, seed: int, policy: Callable[[dict[str, Any], list[dict[str, Any]]], int],
@@ -25,7 +27,8 @@ def run_episode(spec: LobbySpec, seed: int, policy: Callable[[dict[str, Any], li
     accepted = 0
     while view is not None:
         if view["stage"] == stop_before:
-            outcome = {"kind": "planning_checkpoint", "stage": stop_before, "hp": view["hp"], "placement": None}
+            kind = "selection_checkpoint" if view["phase"] == "selection" else "planning_checkpoint"
+            outcome = {"kind": kind, "stage": stop_before, "hp": view["hp"], "placement": None}
             break
         actions = decision_actions(view)
         policy_view, policy_actions = copy.deepcopy((view, actions))
@@ -56,7 +59,7 @@ def run_episode(spec: LobbySpec, seed: int, policy: Callable[[dict[str, Any], li
               "accepted_decisions": accepted, "outcome": outcome}
     if record:
         result["steps"] = steps
-        if outcome["kind"] == "planning_checkpoint":
+        if outcome["kind"] in ("planning_checkpoint", "selection_checkpoint"):
             result["checkpoint_observation"] = view
     return result
 
@@ -67,19 +70,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=19)
     ap.add_argument("--scouts-per-decision", type=int, default=1)
     ap.add_argument("--stop-before", help="stop at the first coach choice in this planning stage")
-    ap.add_argument("--policy", choices=("hold", "scout-hold"), default="hold",
+    ap.add_argument("--selection-draft", type=Path)
+    ap.add_argument("--policy", choices=("hold", "scout-hold", *DRAFT_CONTROLS), default="hold",
                     help="deterministic controls for testing the training interface")
     ap.add_argument("--record", type=Path, help="write player observations and accepted or refused choices as JSON")
     args = ap.parse_args(argv)
 
     def choose(view, actions):
+        if view["phase"] == "selection" and args.policy in DRAFT_CONTROLS:
+            return draft_control(args.policy, actions)
         if args.policy == "scout-hold":
             for i, action in enumerate(actions):
                 if action["type"] == "scout":
                     return i
         return next(i for i, a in enumerate(actions) if a["type"] == "hold")
 
-    result = run_episode(load_lobby(args.fixture), args.seed, choose, scouts_per_decision=args.scouts_per_decision,
+    spec = (load_full_board_lobby(args.fixture, with_file(None, args.selection_draft))
+            if args.selection_draft else load_lobby(args.fixture))
+    result = run_episode(spec, args.seed, choose, scouts_per_decision=args.scouts_per_decision,
                          stop_before=args.stop_before, record=args.record is not None)
     if args.record:
         args.record.write_text(json.dumps(result, ensure_ascii=True, indent=1) + "\n", encoding="utf-8")

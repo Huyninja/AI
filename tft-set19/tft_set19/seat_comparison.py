@@ -13,6 +13,11 @@ from .arena import Policy, run_arena
 from .kda_three import MODES as KDA_MODES
 from .lobby_full_board import FullBoardSpec, load_full_board_lobby
 from .opponent_policies import SEATS, make_policy
+from .selection_draft import DRAFT_CONTROLS, draft_control, scripted_pick, with_file
+
+
+POLICIES = ("hold", *SEATS, *DRAFT_CONTROLS)
+OBSERVED_STOPS = {"finished", "cutoff", "planning_checkpoint", "selection_checkpoint"}
 
 
 def hold(view, choices):
@@ -22,8 +27,11 @@ def hold(view, choices):
 def builtin(name: str) -> Policy:
     if name == "hold":
         return hold
+    if name in DRAFT_CONTROLS:
+        return lambda view, choices: (draft_control(name, choices) if view["phase"] == "selection"
+                                     else hold(view, choices))
     script = make_policy(name)
-    return lambda view, choices: choices.index(script(view))
+    return lambda view, choices: choices.index(scripted_pick(choices) if view["phase"] == "selection" else script(view))
 
 
 def _focal_result(result: dict, seat: int) -> dict:
@@ -49,9 +57,8 @@ def compare_pair(spec: FullBoardSpec, seed: int, seat: int, baseline: Callable[[
         arms.append(_focal_result(result, seat))
     base, cand = arms
     pair = {"seed": seed, "seat": seat, "baseline": base, "candidate": cand}
-    valid = {"finished", "cutoff", "planning_checkpoint"}
     # A player who already placed retains that known result if the remaining lobby later refuses a fight.
-    if any(a["stop"] not in valid and a["placement"] is None for a in arms):
+    if any(a["stop"] not in OBSERVED_STOPS and a["placement"] is None for a in arms):
         return {**pair, "comparable": False}
     lo = base["rank_bounds"][0] - cand["rank_bounds"][1]
     hi = base["rank_bounds"][1] - cand["rank_bounds"][0]
@@ -72,7 +79,7 @@ def aggregate(rows: list[dict]) -> dict:
                   if rows else None)
     return {"pairs": len(rows), "comparable": n, "excluded": len(rows) - n,
             "comparable_after_other_players_stopped": sum(
-                any(r[a]["stop"] not in ("finished", "cutoff", "planning_checkpoint") for a in ("baseline", "candidate"))
+                any(r[a]["stop"] not in OBSERVED_STOPS for a in ("baseline", "candidate"))
                 for r in comparable),
             "stop_counts": {side: dict(sorted(Counter(r[side]["stop"] for r in rows).items()))
                             for side in ("baseline", "candidate")},
@@ -101,7 +108,7 @@ def compare_seats(spec: FullBoardSpec, seeds: Iterable[int], baseline: str, cand
     if type(workers) is not int or workers < 1:
         raise ValueError("workers must be a positive integer")
     for name in (baseline, candidate):
-        if name != "hold" and name not in SEATS:
+        if name not in POLICIES:
             raise ValueError(f"unknown built-in policy {name!r}")
     jobs = [(spec, seed, baseline, candidate, stop_before) for seed in chosen]
     if workers == 1:
@@ -119,14 +126,15 @@ def compare_seats(spec: FullBoardSpec, seeds: Iterable[int], baseline: str, cand
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("fixture", type=Path)
-    ap.add_argument("--baseline", choices=("hold", *SEATS), default="hold")
-    ap.add_argument("--candidate", choices=("hold", *SEATS), required=True)
+    ap.add_argument("--baseline", choices=POLICIES, default="hold")
+    ap.add_argument("--candidate", choices=POLICIES, required=True)
     ap.add_argument("--first-seed", type=int, default=983000)
     ap.add_argument("--seeds", type=int, default=4)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--stop-before")
     ap.add_argument("--experimental-kda-three", choices=KDA_MODES)
     ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
+    ap.add_argument("--selection-draft", type=Path)
     ap.add_argument("--json", type=Path)
     args = ap.parse_args(argv)
     patch = {}
@@ -134,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         patch["experimental_kda_three"] = args.experimental_kda_three
     if args.formation_actions:
         patch["formation_actions"] = args.formation_actions
+    patch = with_file(patch, args.selection_draft)
     result = compare_seats(load_full_board_lobby(args.fixture, patch), range(args.first_seed, args.first_seed + args.seeds),
                            args.baseline, args.candidate, stop_before=args.stop_before, workers=args.workers)
     if args.json:

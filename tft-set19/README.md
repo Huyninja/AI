@@ -97,6 +97,18 @@ For a longer paired evaluation, save one verified shard for each seed. Repeating
 python -m tft_set19.seat_sweep lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --first-seed 984000 --seeds 512 --workers 4 --cache sweep-cache --output sweep.json
 ```
 
+The 512-seed experiment produced 4,096 paired comparisons. The Ahri policy placed better in 201, worse in 689 and tied in 3,044. Sixteen comparable pairs had overlapping rank intervals and 146 pairs had an unsupported outcome for an unplaced focal player. Across all requested pairs, the fast-leveling policy finished ahead by 0.035 to 0.237 places on average, allowing every unresolved result its entire feasible rank range. The effect changed direction across the eight starting boards. The interval describes missing final placements on this fixture. [Per-seat results and exact revision](research/TERMINAL_POLICY_COMPARISON.md).
+
+### Choosing from shared offers at 5-4
+
+```bash
+python -m tft_set19.rollouts lobbies/full_board_dev_4-5_to_5-5.json --selection-draft lobbies/selection_draft_dev.json --seed 970000 --policy pick-belt --stop-before 5-5 --record choices.json
+```
+
+At the selection round, each surviving policy sees the remaining public offers and earlier picks. The action mask allows a pass or one available slot whose champion fits the player's holdings. A successful pick takes one copy from the shared pool and puts any attached component on that player's item bench. The copy can immediately complete an upgrade. Every remaining seat then sees the reduced selection. Passing costs nothing. The round grants no entry income, refresh or scouting opportunity. Planning resumes at 5-5. The offer list, priority by lower HP with ties ordered by seat, and full-bench treatment are scenario assumptions.
+
+All eight seats can use the same interface through `arena`. The example policies `pick-first` and `pick-belt` hold during planning. At selection they take the first legal offer or prefer the legal offer with a component, respectively. Existing economic scripts take the first legal offer. Fixtures with preset picks retain their original behavior.
+
 ### Choosing a formation directly
 
 Set `formation_actions` to `all_hexes` on a full-board fixture or pass the option below. A bench unit can take any empty hex while below the level cap or exchange with an occupied hex. At the cap, fielding requires an exchange. Two distinct fielded units can swap places directly, including when the bench is full. The item follows its holder. Each change costs zero gold and takes one simulated planning turn. These are training action and turn-order choices.

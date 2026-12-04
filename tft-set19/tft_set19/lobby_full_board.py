@@ -54,6 +54,7 @@ from . import full_board as FB
 from . import kda_three as KDA
 from . import lobby as L
 from . import opponent_positioning as OP
+from . import selection_draft as DRAFT
 from .four_unit import BELT, BoardError
 from .scenario import deep_merge
 
@@ -111,6 +112,7 @@ class FullBoardSpec(L.LobbySpec):
     positioning: dict[str, Any] | None = None  # opt-in opponent positioning behaviours (opponent_positioning.py)
     kda_three: str | None = None
     formation_actions: str = "default_hex"
+    drafts: dict[str, list[dict[str, Any]]] = dataclasses.field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -182,8 +184,12 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
             raise L.LobbyError(f"{p.name}: {exc}") from exc
     fields = {f.name: getattr(base, f.name) for f in dataclasses.fields(L.LobbySpec)}
     fields["field_mode"] = "fielded"
+    drafts = DRAFT.configured(base)
+    if drafts:
+        # The base calendar enters decision-bearing phases without awarding selection income.
+        fields["calendar"] = [dataclasses.replace(r, planning=True) if r.stage in drafts else r for r in base.calendar]
     return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning,
-                         kda_three=song, formation_actions=formation_actions)
+                         kda_three=song, formation_actions=formation_actions, drafts=drafts)
 
 
 # ---------------------------------------------------------------------------
@@ -195,7 +201,8 @@ def _key(u: dict[str, Any]) -> tuple[str, int, int]:
 
 
 class FullBoardLobby(L.Lobby):
-    IDENTIFYING = {**L.Lobby.IDENTIFYING, "field": ("index", "hex"), "move": ("index", "hex"), "swap": ("index", "hex")}
+    IDENTIFYING = {**L.Lobby.IDENTIFYING, "field": ("index", "hex"), "move": ("index", "hex"), "swap": ("index", "hex"),
+                   "pick": ("slot",)}
 
     def __init__(self, spec: FullBoardSpec, seed: int = 19, **kw: Any):
         if not isinstance(spec, FullBoardSpec):
@@ -213,6 +220,8 @@ class FullBoardLobby(L.Lobby):
             self.behaviors = OP.assign(spec.positioning, sorted(self.policies), L._seed_int)
             for i, b in self.behaviors.items():
                 self.policies[i] = OP.PositioningPolicy(self.policies[i], b, self._own_history(i), self.roles)
+        if spec.drafts:
+            self.policies = {i: DRAFT.WithSelection(p) for i, p in self.policies.items()}
         for i in range(8):
             self._reconcile(i)
             errs = self.formation_errors(i)
@@ -319,6 +328,28 @@ class FullBoardLobby(L.Lobby):
         return BELT
 
     # ---- actions ----------------------------------------------------------------
+    def _begin_planning(self):
+        if self.stage in self.spec.drafts:
+            DRAFT.open_draft(self, self.spec.drafts[self.stage])
+        else:
+            super()._begin_planning()
+
+    def acting_seat(self):
+        if self.phase == "selection":
+            return self.turn_order[self.turn_idx] if self.turn_idx < len(self.turn_order) else None
+        return super().acting_seat()
+
+    def legal_actions(self, seat):
+        if self.phase == "selection":
+            return DRAFT.choices(self, seat) if seat == self.acting_seat() else []
+        return super().legal_actions(seat)
+
+    def observation(self, seat):
+        obs = super().observation(seat)
+        if self.phase == "selection":
+            obs["selection"] = DRAFT.public_view(self)
+        return obs
+
     def _field_actions(self, seat: int, snap: dict[str, Any]) -> list[dict[str, Any]]:
         s = self.sessions[seat]
         acts = []
@@ -396,6 +427,12 @@ class FullBoardLobby(L.Lobby):
 
     def step(self, action: dict[str, Any], seat: int | None = None) -> None:
         seat = self.acting_seat() if seat is None else seat
+        if self.phase == "selection":
+            if (not isinstance(action, dict) or action.get("stage", self.stage) != self.stage
+                    or type(action.get("seat", seat)) is not int or action.get("seat", seat) != seat):
+                raise L.LobbyError("selection action must match the current round and seat")
+            DRAFT.apply(self, seat, {k: v for k, v in action.items() if k not in ("stage", "seat")})
+            return
         if self.phase != "planning" or seat != self.acting_seat():
             raise L.LobbyError(f"seat {seat} cannot act now (acting: {self.acting_seat()}, phase {self.phase})")
         errs = action_type_errors(action)
@@ -551,6 +588,9 @@ class FullBoardLobby(L.Lobby):
                 "fights": out}
 
     def _settle_pve(self, used: dict[str, str]) -> dict[str, Any]:
+        if self.stage in self.spec.drafts:
+            # Non-PvP decision phases share the base calendar's transition and economy settlement.
+            return DRAFT.settlement(self)
         rec = super()._settle_pve(used)
         for i in range(8):  # a rewarded copy can combine onto the board: it takes its champion's released hex
             self._reconcile(i)
@@ -595,6 +635,8 @@ class FullBoardLobby(L.Lobby):
             r["combat"]["experimental_kda_three"] = self.spec.kda_three
         if self.spec.formation_actions != "default_hex":
             r["formation_actions"] = self.spec.formation_actions
+        if self.spec.drafts:
+            r["selection_draft_stages"] = sorted(self.spec.drafts)
         if self.spec.positioning is not None:
             r["positioning"] = {**copy.deepcopy(self.spec.positioning),
                                 "behaviors": {str(i): b for i, b in sorted(self.behaviors.items())}}
@@ -633,6 +675,7 @@ class FullBoardLobby(L.Lobby):
                 isinstance(v, list) for v in fm.values()):
             raise L.LobbyError("full-board save: formations must list every seat 0-7")
         lb.formations = intkeys(fm)
+        DRAFT.validate_restored(lb)
         if saved[SAVE_KEY].get("behaviors", {}) != {str(i): b for i, b in sorted(lb.behaviors.items())}:
             raise L.LobbyError("full-board save: the recorded opponent behaviours differ from the fixture's assignment")
         errs = lb.conservation_errors() + [f"seat {i}: {e}" for i in range(8) for e in lb.formation_errors(i)]
@@ -1241,6 +1284,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--json", type=Path, help="write the full record")
     c.add_argument("--coach", default="[]", help="the coach's actions as a JSON list, in order (then hold)")
     c.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
+    c.add_argument("--selection-draft", type=Path)
     c.add_argument("--fixture", type=Path, default=None,
                    help=f"a full-board calendar fixture (default {CALENDAR_FIXTURE.relative_to(ROOT)})")
     c.add_argument("--stop", default=None, help="stop at the coach's first planning turn of this stage "
@@ -1269,6 +1313,7 @@ def main(argv: list[str] | None = None) -> int:
             patch = {"opponent_positioning": {"behavior_seed": a.seed, **pos}}
         if a.formation_actions:
             patch = {**(patch or {}), "formation_actions": a.formation_actions}
+        patch = DRAFT.with_file(patch, a.selection_draft)
         stop = a.stop or (SELECTION_STOP if fx.resolve() == SELECTION_FIXTURE.resolve() else CALENDAR_STOP)
         d = calendar_demo(a.seed, acts, spec=load_full_board_lobby(fx, patch), stop=stop)
         print(render_calendar(d), end="")
