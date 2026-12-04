@@ -126,9 +126,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--stop-before")
     ap.add_argument("--experimental-kda-three", choices=KDA_MODES)
+    ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     ap.add_argument("--json", type=Path)
     args = ap.parse_args(argv)
-    patch = {"experimental_kda_three": args.experimental_kda_three} if args.experimental_kda_three else None
+    patch = {}
+    if args.experimental_kda_three:
+        patch["experimental_kda_three"] = args.experimental_kda_three
+    if args.formation_actions:
+        patch["formation_actions"] = args.formation_actions
     result = compare_seats(load_full_board_lobby(args.fixture, patch), range(args.first_seed, args.first_seed + args.seeds),
                            args.baseline, args.candidate, stop_before=args.stop_before, workers=args.workers)
     if args.json:

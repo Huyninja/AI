@@ -110,6 +110,7 @@ class FullBoardSpec(L.LobbySpec):
     combat_profile: str = FB.PROFILE
     positioning: dict[str, Any] | None = None  # opt-in opponent positioning behaviours (opponent_positioning.py)
     kda_three: str | None = None
+    formation_actions: str = "default_hex"
 
 
 # ---------------------------------------------------------------------------
@@ -143,6 +144,9 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
     song = doc.get("experimental_kda_three")
     if song is not None and (type(song) is not str or song not in KDA.MODES or profile != FB.PROFILE):
         raise L.LobbyError(f"{p.name}: experimental_kda_three needs {FB.PROFILE} and one of {KDA.MODES}")
+    formation_actions = doc.get("formation_actions", "default_hex")
+    if formation_actions not in ("default_hex", "all_hexes"):
+        raise L.LobbyError(f"{p.name}: formation_actions must be default_hex or all_hexes")
     for s in doc["seats"]:
         for k, h in enumerate(s.get("holdings") or []):
             bad = [f"{f}={h[f]!r}" for f in ("star", "count", "items", "row", "col") if f in h and not _is_int(h[f])]
@@ -178,7 +182,8 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
             raise L.LobbyError(f"{p.name}: {exc}") from exc
     fields = {f.name: getattr(base, f.name) for f in dataclasses.fields(L.LobbySpec)}
     fields["field_mode"] = "fielded"
-    return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning, kda_three=song)
+    return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning,
+                         kda_three=song, formation_actions=formation_actions)
 
 
 # ---------------------------------------------------------------------------
@@ -190,7 +195,7 @@ def _key(u: dict[str, Any]) -> tuple[str, int, int]:
 
 
 class FullBoardLobby(L.Lobby):
-    IDENTIFYING = {**L.Lobby.IDENTIFYING, "field": ("index", "hex"), "move": ("index", "hex")}
+    IDENTIFYING = {**L.Lobby.IDENTIFYING, "field": ("index", "hex"), "move": ("index", "hex"), "swap": ("index", "hex")}
 
     def __init__(self, spec: FullBoardSpec, seed: int = 19, **kw: Any):
         if not isinstance(spec, FullBoardSpec):
@@ -318,15 +323,19 @@ class FullBoardLobby(L.Lobby):
         s = self.sessions[seat]
         acts = []
         board = snap["board"]
+        all_hexes = self.spec.formation_actions == "all_hexes"
         for k, u in enumerate(snap["bench"]):
             c = u["champion"]
             if c not in self.fieldable:
                 continue
             if len(board) < s.level:
-                hx = self._free_hexes(seat, self._preferred(c))[0]
-                acts.append({"type": "field", "index": k, "champion": c, "star": u["star"], "hex": list(hx),
-                             "replaces": None})
-            else:
+                free_for_unit = self._free_hexes(seat, self._preferred(c))
+                if not all_hexes:
+                    free_for_unit = free_for_unit[:1]
+                for hx in free_for_unit:
+                    acts.append({"type": "field", "index": k, "champion": c, "star": u["star"], "hex": list(hx),
+                                 "replaces": None})
+            if len(board) >= s.level or all_hexes:
                 for b in board:
                     acts.append({"type": "field", "index": k, "champion": c, "star": u["star"], "hex": b["hex"],
                                  "replaces": {"champion": b["champion"], "star": b["star"]}})
@@ -338,6 +347,12 @@ class FullBoardLobby(L.Lobby):
             for hx in free:
                 acts.append({"type": "move", "index": k, "champion": u["champion"], "star": u["star"],
                              "from": u["hex"], "hex": list(hx)})
+        if all_hexes:
+            for k, u in enumerate(board):
+                for other in board[k + 1:]:
+                    if _key(u) != _key(other):
+                        acts.append({"type": "swap", "index": k, "champion": u["champion"], "star": u["star"],
+                                     "from": u["hex"], "hex": other["hex"]})
         return acts
 
     def _equip_actions(self, seat: int, snap: dict[str, Any]) -> list[dict[str, Any]]:
@@ -387,7 +402,7 @@ class FullBoardLobby(L.Lobby):
         if errs:
             raise L.LobbyError(f"seat {seat}: malformed action {action!r} at {self.stage}: " + "; ".join(errs))
         t = action.get("type")
-        if t in ("field", "bench", "move"):
+        if t in ("field", "bench", "move", "swap"):
             return self._step_board(seat, action)
         if t == "hold" and len(self.turn_order) == 1 and self.round_spec.type == "pvp":
             self._match(seat, action)
@@ -441,12 +456,17 @@ class FullBoardLobby(L.Lobby):
             self.formations[seat].remove(e)
             self.actions.append({"stage": self.stage, "seat": seat, **a, "champion": e["champion"], "star": e["star"]})
             self._log(seat, "planning", "bench", champion=e["champion"], star=e["star"], hex=[e["row"], e["col"]])
-        else:  # move
+        else:  # move to an empty hex or exchange two occupied hexes
             e = self._entry(seat, a["index"])
             old = [e["row"], e["col"]]
+            exchanged = {}
+            if t == "swap":
+                other = next(p for p in self.formations[seat] if [p["row"], p["col"]] == a["hex"])
+                other["row"], other["col"] = old
+                exchanged = {"other": {"champion": other["champion"], "star": other["star"], "items": other["items"]}}
             e["row"], e["col"] = a["hex"]
             self.actions.append({"stage": self.stage, "seat": seat, **a, "champion": e["champion"], "star": e["star"]})
-            self._log(seat, "planning", "move", champion=e["champion"], star=e["star"], hex=[old, list(a["hex"])])
+            self._log(seat, "planning", t, champion=e["champion"], star=e["star"], hex=[old, list(a["hex"])], **exchanged)
         self._reconcile(seat)
         self.turn_idx = (self.turn_idx + 1) % len(self.turn_order)
         self._maybe_auto_equip()
@@ -573,6 +593,8 @@ class FullBoardLobby(L.Lobby):
         r["formations"] = copy.deepcopy(self.formations)
         if self.spec.kda_three is not None:
             r["combat"]["experimental_kda_three"] = self.spec.kda_three
+        if self.spec.formation_actions != "default_hex":
+            r["formation_actions"] = self.spec.formation_actions
         if self.spec.positioning is not None:
             r["positioning"] = {**copy.deepcopy(self.spec.positioning),
                                 "behaviors": {str(i): b for i, b in sorted(self.behaviors.items())}}
@@ -697,10 +719,14 @@ DEV_SEEDS = tuple(range(970000, 970064))
 PLACEMENTS = {"A_fixture": [], "B_annie_back": [{"type": "move", "index": 0, "hex": [4, 2]}]}
 
 
-def positioning(seeds=DEV_SEEDS, placements: dict[str, list[dict[str, Any]]] = PLACEMENTS) -> dict[str, Any]:
+def positioning(seeds=DEV_SEEDS, placements: dict[str, list[dict[str, Any]]] = PLACEMENTS, *,
+                spec: FullBoardSpec | None = None) -> dict[str, Any]:
     """The coach's 4-5 result under two placements of the same holdings, every seed matched: the same pairings,
     the same opponent boards and the same fight seeds; only the coach's hexes differ."""
-    spec = load_full_board_lobby(FIXTURE)
+    spec = spec or load_full_board_lobby(FIXTURE)
+    seeds = tuple(seeds)
+    if not seeds or not isinstance(placements, dict) or len(placements) != 2:
+        raise ValueError("positioning requires at least one seed and two named placement plans")
     names = list(placements)
     rows = []
     for sd in seeds:
@@ -717,12 +743,13 @@ def positioning(seeds=DEV_SEEDS, placements: dict[str, list[dict[str, Any]]] = P
                          "opponent_hp_change": None if opp is None else opp["hp_change"], "side": side,
                          "seed": f["seed"], "outcome": f["outcome"], "duration": f["duration"],
                          "coach_board": f[f"{side}_board"]["units"],
-                         "others": {i: lb.lineup(i) for i in range(8) if i != spec.coach_seat},
-                         "pairings": st["pairings"]}
+                         "others": {g[team]: g[f"{team}_board"]["units"] for g in st["fights"]
+                                    for team in ("blue", "red") if type(g[team]) is int and g[team] != spec.coach_seat},
+                         "pairings": st["pairings"], "ghost": st["ghost"]}
         a, b = (out[n] for n in names)
-        rows.append({"lobby_seed": sd, **{n: {k: v for k, v in out[n].items() if k not in ("others", "coach_board")}
+        rows.append({"lobby_seed": sd, **{n: {k: v for k, v in out[n].items() if k not in ("others", "coach_board", "ghost")}
                                           for n in names},
-                     "matched": a["others"] == b["others"] and a["pairings"] == b["pairings"]
+                     "matched": a["others"] == b["others"] and a["pairings"] == b["pairings"] and a["ghost"] == b["ghost"]
                      and a["seed"] == b["seed"] and a["opponent"] == b["opponent"],
                      "holdings_equal": sorted((u["champion"], u["star"], u.get("item")) for u in a["coach_board"])
                      == sorted((u["champion"], u["star"], u.get("item")) for u in b["coach_board"])})
@@ -1206,11 +1233,14 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--boards", type=Path, help="write each fight's concrete boards here (read back for the cross-check)")
     p = sub.add_parser("positioning", help="the coach's two placements on the development seeds, matched")
     p.add_argument("--json", type=Path)
+    p.add_argument("--placements", type=Path, help="JSON object mapping two plan names to coach action lists")
+    p.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     sub.add_parser("publish", help=f"write {OUT.relative_to(ROOT)} and {CALENDAR_OUT.relative_to(ROOT)}")
     c = sub.add_parser("calendar", help="play the calendar fixture from 4-5 to the coach's first 5-1 decision")
     c.add_argument("--seed", type=int, default=DEMO_SEED)
     c.add_argument("--json", type=Path, help="write the full record")
     c.add_argument("--coach", default="[]", help="the coach's actions as a JSON list, in order (then hold)")
+    c.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     c.add_argument("--fixture", type=Path, default=None,
                    help=f"a full-board calendar fixture (default {CALENDAR_FIXTURE.relative_to(ROOT)})")
     c.add_argument("--stop", default=None, help="stop at the coach's first planning turn of this stage "
@@ -1237,6 +1267,8 @@ def main(argv: list[str] | None = None) -> int:
             pos = json.loads((a.positioning if a.positioning.is_absolute() else ROOT / a.positioning).read_text(
                 encoding="utf-8"))
             patch = {"opponent_positioning": {"behavior_seed": a.seed, **pos}}
+        if a.formation_actions:
+            patch = {**(patch or {}), "formation_actions": a.formation_actions}
         stop = a.stop or (SELECTION_STOP if fx.resolve() == SELECTION_FIXTURE.resolve() else CALENDAR_STOP)
         d = calendar_demo(a.seed, acts, spec=load_full_board_lobby(fx, patch), stop=stop)
         print(render_calendar(d), end="")
@@ -1252,7 +1284,9 @@ def main(argv: list[str] | None = None) -> int:
         if a.json:
             a.json.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
         return 0 if all(c.get("match", True) for c in d["cross_check"]) else 1
-    res = positioning()
+    placements = json.loads(a.placements.read_text(encoding="utf-8")) if a.placements else PLACEMENTS
+    spec = load_full_board_lobby(FIXTURE, {"formation_actions": a.formation_actions}) if a.formation_actions else None
+    res = positioning(placements=placements, spec=spec)
     print(json.dumps({k: v for k, v in res.items() if k != "rows"}, indent=1))
     if a.json:
         a.json.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")

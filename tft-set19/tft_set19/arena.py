@@ -143,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scouts-per-decision", type=int, default=1)
     ap.add_argument("--stop-before")
     ap.add_argument("--decision-limit", type=int)
+    ap.add_argument("--formation-actions", choices=("default_hex", "all_hexes"))
     args = ap.parse_args(argv)
 
     def control(view, choices):
@@ -152,7 +153,8 @@ def main(argv: list[str] | None = None) -> int:
                 return scout
         return next(i for i, a in enumerate(choices) if a["type"] == "hold")
 
-    result = run_arena(load_full_board_lobby(args.fixture), args.seed, dict.fromkeys(args.controlled, control),
+    patch = {"formation_actions": args.formation_actions} if args.formation_actions else None
+    result = run_arena(load_full_board_lobby(args.fixture, patch), args.seed, dict.fromkeys(args.controlled, control),
                        scouts_per_decision=args.scouts_per_decision, stop_before=args.stop_before,
                        decision_limit=args.decision_limit)
     print(json.dumps(result, sort_keys=True))

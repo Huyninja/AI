@@ -91,6 +91,16 @@ This fixture continues from the same 4-5 state through a maximum of 6-7. The sev
 
 When comparing two policies, an unresolved fight between other players preserves any focal placement already earned. The summary reports bounds both for the comparable pairs and across all requested pairs, including the possible ranks of surviving players at a refusal. The K/DA three-star trait experiment can be enabled with `--experimental-kda-three agreement` in `seat_comparison`. [Trait evidence and replay commands](research/KDA_THREE_19_1.md).
 
+### Choosing a formation directly
+
+Set `formation_actions` to `all_hexes` on a full-board fixture or pass the option below. A bench unit can take any empty hex while below the level cap or exchange with an occupied hex. At the cap, fielding requires an exchange. Two distinct fielded units can swap places directly, including when the bench is full. The item follows its holder. Each change costs zero gold and takes one simulated planning turn. These are training action and turn-order choices.
+
+```bash
+python -m tft_set19.lobby_full_board positioning --formation-actions all_hexes --placements examples/lobby_full_board/swap_front_carry.json
+```
+
+The example exchanges frontline Taric with backline Ahri. Over 64 paired 4-5 fights, each formation won 50. The individual winner changed four times, twice in each direction. The coach's HP loss differed in seven fights. The comparison checks opponent formations at the moment of combat, including the ghost donor when present.
+
 ## Quick start
 
 ```bash
