@@ -27,6 +27,20 @@ assistant. ([TFT game policy](https://developer.riotgames.com/docs/tft#game-poli
 * Pure Python 3.10+ standard library. You need `pytest` only to run the tests.
 * It needs no Riot login and no network access.
 
+### Scouting in the training lobby
+
+From `tft-set19/`, replay a coach scouting an opponent on either side of a round transition.
+
+```bash
+python -m tft_set19.scouting lobbies/ahri_lobby_4-5.json examples/scouting/ahri_contest.json --seed 115
+```
+
+At 4-5, seat 6 has one 1★ Ahri on its board and another on its bench. After the coach holds, its 4-6 observation still shows the 4-5 sighting. Scouting seat 6 again reveals a 2★ Ahri and an empty bench.
+
+Training code can wrap a lobby fixture with `ScoutingEnv(spec, seed)`, read `observation()`, and pass normal coach actions or `{"type": "scout", "seat": 6}` to `step()`. Scouting takes no turn in this training environment. The coach sees which opponents are alive. Each requested sighting records board and bench champions, stars, item counts, level and HP. The stage and coach action count timestamp the sighting. Opponent shops, exact gold, XP and the shared pool stay private. This version records holdings without board coordinates. A save replays the command prefix to reconstruct what the coach knew.
+
+For matched training experiments, set `scouts_per_decision=0` to disable scouting or `1` to allow one inspection before each ordinary coach action. The default allows unlimited inspections. The CLI accepts the same training parameter as `--scouts-per-decision`.
+
 ## Quick start
 
 ```bash
