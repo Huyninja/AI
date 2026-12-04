@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .. import balance as BAL
 from .board import BoardError, load_board
 from .compare import compare, load_matchup, render_compare
 from .data import (
@@ -14,7 +15,7 @@ from .data import (
 )
 from .sim import NotModeled, UnresolvedRule, run_fight
 
-COMBAT_ERRORS = (CombatDataError, BoardError, NotModeled, UnresolvedRule)
+COMBAT_ERRORS = (CombatDataError, BoardError, NotModeled, UnresolvedRule, BAL.BalanceError)
 
 
 def _rule_overrides(items: list[str] | None, no_crit: bool) -> dict[str, Any]:
@@ -33,7 +34,7 @@ def _rule_overrides(items: list[str] | None, no_crit: bool) -> dict[str, Any]:
 
 
 def _setup(args):
-    units = apply_unit_assumptions(load_units(), parse_assumptions(args.assume))
+    units = apply_unit_assumptions(BAL.apply(load_units(), args.balance), parse_assumptions(args.assume))
     rules = load_rules().with_overrides(_rule_overrides(args.rule, args.no_crit)).with_timing_profile(args.timing_profile)
     return units, rules
 
@@ -63,6 +64,8 @@ def cmd_fight(args: argparse.Namespace) -> int:
     blue, red = load_board(args.blue), load_board(args.red)
     res = run_fight(blue, red, units, rules, seed=args.seed, trial=args.trial, trace=True)
     print(f"Fight: blue '{blue.name}' vs red '{red.name}' | seed {args.seed}, trial {args.trial} | Set 19 patch 19.1 data")
+    if args.balance != BAL.LAUNCH:
+        print(f"  {BAL.describe(args.balance)}")
     print(f"  blue: {blue.describe()}")
     print(f"  red:  {red.describe()}")
     print("  Combat outcome only (simulated). Basic-attack crits are the only random element; "
@@ -95,7 +98,7 @@ def cmd_fight(args: argparse.Namespace) -> int:
             "blue": blue.describe(), "red": red.describe(), "seed": args.seed, "trial": args.trial,
             "winner": res.winner, "duration": res.duration, "end_reason": res.end_reason,
             "survivors": res.survivors, "units": res.units, "trace": res.trace,
-            "rule_overrides": rules.overrides,
+            "rule_overrides": rules.overrides, **BAL.stamp(args.balance),
         }, indent=1) + "\n", encoding="utf-8")
         print(f"Trace JSON written to {args.trace_json}")
     print("Rules not documented by Riot for 19.1 (status = value):")
@@ -109,6 +112,9 @@ def cmd_upgrade(args: argparse.Namespace) -> int:
     m = load_matchup(args.matchup)
     res = compare(m, units, rules, rules_document(), trials=args.trials, seed=args.seed,
                   sensitivity=not args.no_sensitivity)
+    res.update(BAL.stamp(args.balance))
+    if args.balance != BAL.LAUNCH:
+        print(BAL.describe(args.balance))
     print(render_compare(res))
     if args.json:
         Path(args.json).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
@@ -126,6 +132,9 @@ def add_parsers(sub) -> None:
     common.add_argument("--no-crit", action="store_true", help="crit chance 0: a fully deterministic fight")
     common.add_argument("--timing-profile", default="original", choices=["original", "live"],
                         help="combat timing profile (live: Requiem lands 0.90 s after mana spend)")
+    common.add_argument("--balance", default=BAL.LAUNCH, choices=BAL.versions(),
+                        help="dated balance version (default: the 19.1 launch snapshot); "
+                             "19.1-2026-12-02 applies the December 2 Ahri fox-fire change")
 
     f = sub.add_parser("fight", parents=[common], help="simulate one fight between two editable boards")
     f.add_argument("blue", help="blue board JSON")

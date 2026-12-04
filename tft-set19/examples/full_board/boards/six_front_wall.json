@@ -1,0 +1,13 @@
+{
+ "name": "six_front_wall",
+ "description": "Level 6, six distinct champions: Taric 2★ (Belt) and Annie 2★ hold the front row, Neeko 1★ behind them, and Karthus 2★, Ahri 1★ and Yunara 2★ across the back row. Active traits: Arcanist 2 (Annie, Karthus) and Juggernaut 2 (Taric, Annie). K/DA 2 star levels, Ionic Spark 2 and the single-member traits stay inactive.",
+ "level": 6,
+ "units": [
+  {"champion": "DA_Taric19", "star": 2, "row": 1, "col": 3, "item": "DA_Component_GiantsBelt"},
+  {"champion": "DA_Annie19", "star": 2, "row": 1, "col": 5},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 4},
+  {"champion": "DA_Karthus19", "star": 2, "row": 4, "col": 2},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 4},
+  {"champion": "DA_Yunara19", "star": 2, "row": 4, "col": 6}
+ ]
+}

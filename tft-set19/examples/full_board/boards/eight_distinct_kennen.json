@@ -1,0 +1,15 @@
+{
+ "name": "eight_distinct_kennen",
+ "description": "Level 8, eight distinct champions: the alternative to eight_distinct_gnar, with Kennen (build card only) in Elise's slot (r1c5). Refused before combat (passive.damage_reduction_order).",
+ "level": 8,
+ "units": [
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 3},
+  {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 4},
+  {"champion": "DA_Kennen19", "star": 1, "row": 1, "col": 5},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 4},
+  {"champion": "DA_Xayah19", "star": 1, "row": 4, "col": 2},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 3},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 5},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6}
+ ]
+}

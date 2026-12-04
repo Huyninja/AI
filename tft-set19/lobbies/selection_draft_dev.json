@@ -1,0 +1,16 @@
+{
+  "5-4": {
+    "provenance": "Constructed shared offers for headless training. The champion list, attached Belt, order of picks and handling of a full bench are scenario assumptions.",
+    "pick_mode": "player_choice",
+    "offers": [
+      {"champion": "DA_19_Ahri"},
+      {"champion": "DA_Taric19", "item": "DA_Component_GiantsBelt"},
+      {"champion": "DA_Karthus19"},
+      {"champion": "DA_Yunara19"},
+      {"champion": "DA_Annie19"},
+      {"champion": "DA_Xayah19"},
+      {"champion": "DA_Neeko19"},
+      {"champion": "DA_Taric19"}
+    ]
+  }
+}

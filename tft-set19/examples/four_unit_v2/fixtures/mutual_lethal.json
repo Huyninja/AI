@@ -1,0 +1,7 @@
+{
+ "name": "mutual_lethal",
+ "description": "Two adjacent Taric 1★ with 1 HP each attack at the same instant (t=1/0.65). Sequentially the first in initiative kills the other; under the simultaneous-damage alternative both attacks resolve and both die.",
+ "blue": {"name": "blue-taric", "units": [{"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4}]},
+ "red": {"name": "red-taric", "units": [{"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4}]},
+ "setup": {"blue:DA_Taric19": {"hp": 1}, "red:DA_Taric19": {"hp": 1}}
+}

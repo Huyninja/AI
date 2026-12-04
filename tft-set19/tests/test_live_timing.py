@@ -4,6 +4,7 @@ import math
 
 import pytest
 
+from tft_set19 import balance
 from tft_set19.advisor import FightCache, load_decision, run_decision
 from tft_set19.combat.board import board_from_dict, load_board
 from tft_set19.combat.data import CombatDataError, load_rules, load_units
@@ -104,7 +105,12 @@ def test_cache_key_includes_profile():
     dec = load_decision(CONTROL)
     cache = FightCache(dec, load_units(), load_rules().with_timing_profile("live"), 19)
     cache.fight(dec.plans[0].miss, 0)
-    assert list(cache.cache)[0][0] == "live"
+    # the key carries the timing profile and the balance version's hash (launch by default)
+    assert list(cache.cache)[0][0] == ("live", balance.identity(balance.LAUNCH)["balance_sha256"])
+    dec2 = FightCache(dec, balance.apply(load_units(), "19.1-2026-12-02"), load_rules().with_timing_profile("live"),
+                      19, "19.1-2026-12-02")
+    dec2.fight(dec.plans[0].miss, 0)
+    assert list(dec2.cache)[0][0] != list(cache.cache)[0][0] and list(dec2.cache)[0][1:] == list(cache.cache)[0][1:]
 
 
 def test_continuous_regen_matches_launch_footage():

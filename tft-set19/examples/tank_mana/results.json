@@ -1,0 +1,4376 @@
+{
+ "schema": "tft-set19-tank-mana/v2",
+ "experimental": true,
+ "variants": {
+  "baseline": "none (the published rule)",
+  "self_shield_lock": "mana lock while self-shielded",
+  "damage_overflow_discarded": "overflow from damage taken",
+  "pre_zero": "pre-mitigation rate 1% -> 0%",
+  "no_cap": "per-instance cap 42.5 -> none"
+ },
+ "evidence": "research/combat-19.1/tank_mana_evidence.json",
+ "hand": {
+  "expected": [
+   {
+    "step": "unshielded physical",
+    "post": 71.42857142857143,
+    "absorbed": 0.0,
+    "gain": 3.142857142857143,
+    "mana": 33.142857142857146,
+    "hp": 2196.5714285714284
+   },
+   {
+    "step": "same hit into a 50 shield",
+    "post": 71.42857142857143,
+    "absorbed": 50.0,
+    "gain": 3.142857142857143,
+    "mana": 36.28571428571429,
+    "hp": 2175.142857142857
+   },
+   {
+    "step": "large magic hit (capped)",
+    "post": 1071.4285714285713,
+    "absorbed": 0.0,
+    "gain": 42.5,
+    "mana": 78.78571428571429,
+    "hp": 1103.7142857142856
+   },
+   {
+    "step": "hit that overflows max mana",
+    "post": 428.57142857142856,
+    "absorbed": 0.0,
+    "gain": 18.857142857142854,
+    "mana": 97.64285714285714,
+    "hp": 675.142857142857
+   },
+   {
+    "step": "non-tank control: caster hit",
+    "post": 71.42857142857143,
+    "absorbed": 0.0,
+    "gain": 0.0,
+    "mana": 0.0,
+    "hp": 778.5714285714286
+   }
+  ],
+  "core": {
+   "baseline": {
+    "rows": [
+     {
+      "step": "unshielded physical",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 3.142857,
+      "mana": 33.142857,
+      "hp": 2196.571429
+     },
+     {
+      "step": "same hit into a 50 shield",
+      "post": 71.429,
+      "absorbed": 50.0,
+      "gain": 3.142857,
+      "mana": 36.285714,
+      "hp": 2175.142857
+     },
+     {
+      "step": "large magic hit (capped)",
+      "post": 1071.429,
+      "absorbed": 0.0,
+      "gain": 42.5,
+      "mana": 78.785714,
+      "hp": 1103.714286
+     },
+     {
+      "step": "hit that overflows max mana",
+      "post": 428.571,
+      "absorbed": 0.0,
+      "gain": 18.857143,
+      "mana": 97.642857,
+      "hp": 675.142857
+     },
+     {
+      "step": "non-tank control: caster hit",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 0,
+      "mana": 0,
+      "hp": 778.571429
+     }
+    ],
+    "overflow_after_cast_start": 7.642857,
+    "gain_during_cast": 0.0,
+    "engine": "TankManaFight"
+   },
+   "damage_overflow_discarded": {
+    "rows": [
+     {
+      "step": "unshielded physical",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 3.142857,
+      "mana": 33.142857,
+      "hp": 2196.571429
+     },
+     {
+      "step": "same hit into a 50 shield",
+      "post": 71.429,
+      "absorbed": 50.0,
+      "gain": 3.142857,
+      "mana": 36.285714,
+      "hp": 2175.142857
+     },
+     {
+      "step": "large magic hit (capped)",
+      "post": 1071.429,
+      "absorbed": 0.0,
+      "gain": 42.5,
+      "mana": 78.785714,
+      "hp": 1103.714286
+     },
+     {
+      "step": "hit that overflows max mana",
+      "post": 428.571,
+      "absorbed": 0.0,
+      "gain": 11.214286,
+      "mana": 90.0,
+      "hp": 675.142857
+     },
+     {
+      "step": "non-tank control: caster hit",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 0,
+      "mana": 0,
+      "hp": 778.571429
+     }
+    ],
+    "overflow_after_cast_start": 0.0,
+    "gain_during_cast": 0.0,
+    "engine": "TankManaFight"
+   },
+   "pre_zero": {
+    "rows": [
+     {
+      "step": "unshielded physical",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 2.142857,
+      "mana": 32.142857,
+      "hp": 2196.571429
+     },
+     {
+      "step": "same hit into a 50 shield",
+      "post": 71.429,
+      "absorbed": 50.0,
+      "gain": 2.142857,
+      "mana": 34.285714,
+      "hp": 2175.142857
+     },
+     {
+      "step": "large magic hit (capped)",
+      "post": 1071.429,
+      "absorbed": 0.0,
+      "gain": 32.142857,
+      "mana": 66.428571,
+      "hp": 1103.714286
+     },
+     {
+      "step": "hit that overflows max mana",
+      "post": 428.571,
+      "absorbed": 0.0,
+      "gain": 12.857143,
+      "mana": 79.285714,
+      "hp": 675.142857
+     },
+     {
+      "step": "non-tank control: caster hit",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 0,
+      "mana": 0,
+      "hp": 778.571429
+     }
+    ],
+    "overflow_after_cast_start": 0.0,
+    "gain_during_cast": 0.0,
+    "engine": "TankManaFight"
+   },
+   "no_cap": {
+    "rows": [
+     {
+      "step": "unshielded physical",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 3.142857,
+      "mana": 33.142857,
+      "hp": 2196.571429
+     },
+     {
+      "step": "same hit into a 50 shield",
+      "post": 71.429,
+      "absorbed": 50.0,
+      "gain": 3.142857,
+      "mana": 36.285714,
+      "hp": 2175.142857
+     },
+     {
+      "step": "large magic hit (capped)",
+      "post": 1071.429,
+      "absorbed": 0.0,
+      "gain": 47.142857,
+      "mana": 83.428571,
+      "hp": 1103.714286
+     },
+     {
+      "step": "hit that overflows max mana",
+      "post": 428.571,
+      "absorbed": 0.0,
+      "gain": 18.857143,
+      "mana": 102.285714,
+      "hp": 675.142857
+     },
+     {
+      "step": "non-tank control: caster hit",
+      "post": 71.429,
+      "absorbed": 0.0,
+      "gain": 0,
+      "mana": 0,
+      "hp": 778.571429
+     }
+    ],
+    "overflow_after_cast_start": 12.285714,
+    "gain_during_cast": 0.0,
+    "engine": "TankManaFight"
+   }
+  },
+  "flex2": {
+   "rows": [
+    {
+     "step": "unshielded physical",
+     "post": 71.429,
+     "absorbed": 0.0,
+     "gain": 3.142857,
+     "mana": 33.142857,
+     "hp": 2196.571429
+    },
+    {
+     "step": "same hit into a 50 shield",
+     "post": 71.429,
+     "absorbed": 50.0,
+     "gain": 3.142857,
+     "mana": 36.285714,
+     "hp": 2175.142857
+    },
+    {
+     "step": "large magic hit (capped)",
+     "post": 1071.429,
+     "absorbed": 0.0,
+     "gain": 42.5,
+     "mana": 78.785714,
+     "hp": 1103.714286
+    },
+    {
+     "step": "hit that overflows max mana",
+     "post": 428.571,
+     "absorbed": 0.0,
+     "gain": 18.857143,
+     "mana": 97.642857,
+     "hp": 675.142857
+    },
+    {
+     "step": "non-tank control: caster hit",
+     "post": 71.429,
+     "absorbed": 0.0,
+     "gain": 0,
+     "mana": 0,
+     "hp": 778.571429
+    }
+   ],
+   "overflow_after_cast_start": 7.642857,
+   "gain_during_cast": 0.0,
+   "engine": "FlexFight2",
+   "profile": "flex-v2-experimental"
+  },
+  "self_shield": {
+   "baseline": {
+    "t": 1.75,
+    "mana_before": 0,
+    "hits": [
+     {
+      "hit": "absorbed, shield holds",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 71.429,
+      "shield_after": 428.571,
+      "gain": 3.142857
+     },
+     {
+      "hit": "breaks the shield",
+      "raw": 700.0,
+      "post": 500.0,
+      "absorbed": 428.571,
+      "shield_after": 0,
+      "gain": 22.0
+     },
+     {
+      "hit": "next hit, no shield",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 0.0,
+      "shield_after": 0,
+      "gain": 3.142857
+     }
+    ],
+    "mana_after": 28.285714,
+    "event_order": null
+   },
+   "self_shield_lock": {
+    "t": 1.75,
+    "mana_before": 0,
+    "hits": [
+     {
+      "hit": "absorbed, shield holds",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 71.429,
+      "shield_after": 428.571,
+      "gain": 0
+     },
+     {
+      "hit": "breaks the shield",
+      "raw": 700.0,
+      "post": 500.0,
+      "absorbed": 428.571,
+      "shield_after": 0,
+      "gain": 22.0
+     },
+     {
+      "hit": "next hit, no shield",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 0.0,
+      "shield_after": 0,
+      "gain": 3.142857
+     }
+    ],
+    "mana_after": 25.142857,
+    "event_order": "after_absorption"
+   },
+   "self_shield_lock/before_absorption": {
+    "t": 1.75,
+    "mana_before": 0,
+    "hits": [
+     {
+      "hit": "absorbed, shield holds",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 71.429,
+      "shield_after": 428.571,
+      "gain": 0
+     },
+     {
+      "hit": "breaks the shield",
+      "raw": 700.0,
+      "post": 500.0,
+      "absorbed": 428.571,
+      "shield_after": 0,
+      "gain": 0
+     },
+     {
+      "hit": "next hit, no shield",
+      "raw": 100.0,
+      "post": 71.429,
+      "absorbed": 0.0,
+      "shield_after": 0,
+      "gain": 3.142857
+     }
+    ],
+    "mana_after": 3.142857,
+    "event_order": "before_absorption"
+   }
+  }
+ },
+ "worked": {
+  "19.1-launch": {
+   "baseline": {
+    "winner": "red",
+    "duration": 30.7692,
+    "taric_casts": [
+     {
+      "t": 9.2308,
+      "mana_after": 0.077,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 30.076
+      },
+      "shield_at": 9.7308
+     },
+     {
+      "t": 23.75,
+      "mana_after": 0.24,
+      "since_last_cast": {
+       "attack": 45.0,
+       "damage taken": 45.16
+      },
+      "shield_at": 24.25
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": true,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [
+     {
+      "break_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      },
+      "next_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      }
+     }
+    ],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant baseline --seed 19 --trial 572 --order after_absorption"
+   },
+   "self_shield_lock": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 9.2308,
+      "mana_after": 0.077,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 30.076
+      },
+      "shield_at": 9.7308
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant self_shield_lock --seed 19 --trial 572 --order after_absorption"
+   },
+   "damage_overflow_discarded": {
+    "winner": "red",
+    "duration": 30.7692,
+    "taric_casts": [
+     {
+      "t": 9.2308,
+      "mana_after": 0.077,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 30.076
+      },
+      "shield_at": 9.7308
+     },
+     {
+      "t": 23.75,
+      "mana_after": 0.0,
+      "since_last_cast": {
+       "attack": 45.0,
+       "damage taken": 44.92
+      },
+      "shield_at": 24.25
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 0.0,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 0.0,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": true,
+    "variant_withheld_mana": {
+     "blue:Taric1*": 1.256,
+     "red:Taric3*": 0.24
+    },
+    "self_shield_breaks": [
+     {
+      "break_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      },
+      "next_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      }
+     }
+    ],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant damage_overflow_discarded --seed 19 --trial 572 --order after_absorption"
+   },
+   "pre_zero": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.7692,
+      "mana_after": 3.671,
+      "since_last_cast": {
+       "attack": 35.0,
+       "damage taken": 28.67
+      },
+      "shield_at": 11.2692
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 79.464,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.7692
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 79.464,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.7692
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant pre_zero --seed 19 --trial 572 --order after_absorption"
+   },
+   "no_cap": {
+    "winner": "red",
+    "duration": 30.7692,
+    "taric_casts": [
+     {
+      "t": 9.2308,
+      "mana_after": 0.077,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 30.076
+      },
+      "shield_at": 9.7308
+     },
+     {
+      "t": 23.75,
+      "mana_after": 0.24,
+      "since_last_cast": {
+       "attack": 45.0,
+       "damage taken": 45.16
+      },
+      "shield_at": 24.25
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 0.24,
+       "casting": false,
+       "mana_blocked_until": 25.25,
+       "shield": 467.857,
+       "alive": true,
+       "self_shielded": true
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308,
+       23.75
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": true,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [
+     {
+      "break_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      },
+      "next_hit": {
+       "t": 25.5,
+       "source": "fox-fire",
+       "gain": 1.32
+      }
+     }
+    ],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant no_cap --seed 19 --trial 572 --order after_absorption"
+   },
+   "self_shield_lock/before_absorption": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 9.2308,
+      "mana_after": 0.077,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 30.076
+      },
+      "shield_at": 9.7308
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       9.2308
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 83.26,
+       "casting": false,
+       "mana_blocked_until": 10.7308,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       9.2308
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "before_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-launch --variant self_shield_lock --seed 19 --trial 572 --order before_absorption"
+   }
+  },
+  "19.1-2026-12-02": {
+   "baseline": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.0,
+      "mana_after": 1.114,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 31.112
+      },
+      "shield_at": 10.5
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant baseline --seed 19 --trial 572 --order after_absorption"
+   },
+   "self_shield_lock": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.0,
+      "mana_after": 1.114,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 31.112
+      },
+      "shield_at": 10.5
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant self_shield_lock --seed 19 --trial 572 --order after_absorption"
+   },
+   "damage_overflow_discarded": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.0,
+      "mana_after": 0.0,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 29.998
+      },
+      "shield_at": 10.5
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 88.78,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 88.78,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {
+     "blue:Taric1*": 1.256,
+     "red:Taric3*": 18.437
+    },
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant damage_overflow_discarded --seed 19 --trial 572 --order after_absorption"
+   },
+   "pre_zero": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.7692,
+      "mana_after": 3.071,
+      "since_last_cast": {
+       "attack": 35.0,
+       "damage taken": 28.068
+      },
+      "shield_at": 11.2692
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 77.921,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.7692
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 77.921,
+       "casting": false,
+       "mana_blocked_until": 12.2692,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.7692
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant pre_zero --seed 19 --trial 572 --order after_absorption"
+   },
+   "no_cap": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.0,
+      "mana_after": 1.114,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 31.112
+      },
+      "shield_at": 10.5
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 89.894,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {},
+    "self_shield_breaks": [],
+    "event_order": "after_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant no_cap --seed 19 --trial 572 --order after_absorption"
+   },
+   "self_shield_lock/before_absorption": {
+    "winner": "blue",
+    "duration": 25.5,
+    "taric_casts": [
+     {
+      "t": 10.0,
+      "mana_after": 1.114,
+      "since_last_cast": {
+       "attack": 30.0,
+       "damage taken": 31.112
+      },
+      "shield_at": 10.5
+     }
+    ],
+    "ahri_casts": [
+     5.0,
+     10.5,
+     15.5,
+     20.5,
+     25.5
+    ],
+    "taric_at_ahri_final_cast": {
+     "ahri_cast_start": {
+      "event": "ahri_cast_start",
+      "t": 25.0,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [
+       "attack blue:Ahri2*",
+       "mana blue:Ahri2*",
+       "mana red:Taric3*",
+       "damage blue:Ahri2*"
+      ],
+      "taric_casts_before": [
+       10.0
+      ]
+     },
+     "ahri_cast_resolve": {
+      "event": "ahri_cast_resolve",
+      "t": 25.5,
+      "taric": {
+       "mana": 76.5,
+       "casting": false,
+       "mana_blocked_until": 11.5,
+       "shield": 0,
+       "alive": true,
+       "self_shielded": false
+      },
+      "same_time_events_before": [],
+      "taric_casts_before": [
+       10.0
+      ]
+     }
+    },
+    "taric_mana_max": 90,
+    "taric_alive": false,
+    "variant_withheld_mana": {
+     "red:Taric3*": 13.394
+    },
+    "self_shield_breaks": [],
+    "event_order": "before_absorption",
+    "command": "python -m tft_set19.tank_mana replay --balance 19.1-2026-12-02 --variant self_shield_lock --seed 19 --trial 572 --order before_absorption"
+   }
+  }
+ },
+ "budget": {
+  "trials": 20000,
+  "seed": 19,
+  "timing": "live"
+ },
+ "sweep": {
+  "19.1-launch": {
+   "baseline": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.99876154,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 9495,
+     "baseline_wins": 9495,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.9999,
+     "first_red_shield_mean": 9.73103076,
+     "first_shield_moved": 0
+    }
+   },
+   "self_shield_lock": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.99876154,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 20000,
+     "baseline_wins": 9495,
+     "win_to_loss": 0,
+     "loss_to_win": 10505,
+     "fights_changed": 19998,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 9.73103076,
+     "first_shield_moved": 0
+    }
+   },
+   "damage_overflow_discarded": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.99876154,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 9497,
+     "baseline_wins": 9495,
+     "win_to_loss": 0,
+     "loss_to_win": 2,
+     "fights_changed": 3,
+     "red_shields_mean": 1.99975,
+     "first_red_shield_mean": 9.73103076,
+     "first_shield_moved": 0
+    }
+   },
+   "pre_zero": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 20000,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 12.251325660000001,
+     "first_shield_moved": 20000
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 20000,
+     "baseline_wins": 9495,
+     "win_to_loss": 0,
+     "loss_to_win": 10505,
+     "fights_changed": 20000,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 11.0863459,
+     "first_shield_moved": 20000
+    }
+   },
+   "no_cap": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.99876154,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 9495,
+     "baseline_wins": 9495,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.9999,
+     "first_red_shield_mean": 9.73103076,
+     "first_shield_moved": 0
+    }
+   }
+  },
+  "19.1-2026-12-02": {
+   "baseline": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.9988,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 9662,
+     "baseline_wins": 9662,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.98265,
+     "first_red_shield_mean": 9.749272340000001,
+     "first_shield_moved": 0
+    }
+   },
+   "self_shield_lock": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.9988,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 20000,
+     "baseline_wins": 9662,
+     "win_to_loss": 0,
+     "loss_to_win": 10338,
+     "fights_changed": 19653,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 9.749272340000001,
+     "first_shield_moved": 0
+    }
+   },
+   "damage_overflow_discarded": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.9988,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 9752,
+     "baseline_wins": 9662,
+     "win_to_loss": 0,
+     "loss_to_win": 90,
+     "fights_changed": 150,
+     "red_shields_mean": 1.97515,
+     "first_red_shield_mean": 9.749272340000001,
+     "first_shield_moved": 0
+    }
+   },
+   "pre_zero": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 20000,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 12.410193955,
+     "first_shield_moved": 20000
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 20000,
+     "baseline_wins": 9662,
+     "win_to_loss": 0,
+     "loss_to_win": 10338,
+     "fights_changed": 20000,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 11.18849384,
+     "first_shield_moved": 20000
+    }
+   },
+   "no_cap": {
+    "ahri1": {
+     "fights": 20000,
+     "wins": 0,
+     "baseline_wins": 0,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.0,
+     "first_red_shield_mean": 10.9988,
+     "first_shield_moved": 0
+    },
+    "ahri2": {
+     "fights": 20000,
+     "wins": 9662,
+     "baseline_wins": 9662,
+     "win_to_loss": 0,
+     "loss_to_win": 0,
+     "fights_changed": 0,
+     "red_shields_mean": 1.98265,
+     "first_red_shield_mean": 9.749272340000001,
+     "first_shield_moved": 0
+    }
+   }
+  }
+ },
+ "coach": [
+  {
+   "variant": "self_shield_lock",
+   "balance": "19.1-launch",
+   "fights": {
+    "ahri1": {
+     "fights": 20000,
+     "winner_changed": 0
+    },
+    "ahri2": {
+     "fights": 19975,
+     "winner_changed": 10496
+    }
+   },
+   "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
+   "action_changes": 0,
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.09145,
+      0.08745506035822677,
+      0.09544493964177324
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.09145
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0423
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.05835,
+      0.05510130353113277,
+      0.06159869646886723
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.05835
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0275
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0248,
+      0.022644655788176676,
+      0.026955344211823322
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0248
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0116
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.17385,
+      0.16859756421018934,
+      0.17910243578981067
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.17385
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.08225
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1146,
+      0.11018525098372038,
+      0.1190147490162796
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1146
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.05655
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0483,
+      0.045328555993706096,
+      0.05127144400629391
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0483
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0234
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.37455,
+      0.3678419676253547,
+      0.3812580323746453
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.37455
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.17675
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2593,
+      0.2532261175650544,
+      0.26537388243494553
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2593
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1211
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1133,
+      0.1089071410375831,
+      0.1176928589624169
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1133
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0533
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6119,
+      0.6051460786522076,
+      0.6186539213477924
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6119
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.2921
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.45215,
+      0.44525211338356224,
+      0.45904788661643775
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.45215
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.2183
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2154,
+      0.20970241317338645,
+      0.22109758682661357
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2154
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.10395
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.8485,
+      0.8435309176908765,
+      0.8534690823091236
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.8485
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.40305
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6999,
+      0.6935482273446704,
+      0.7062517726553296
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6999
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.33335
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.38925,
+      0.38249243861828486,
+      0.3960075613817151
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.38925
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.18445
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    }
+   ]
+  },
+  {
+   "variant": "damage_overflow_discarded",
+   "balance": "19.1-launch",
+   "fights": {
+    "ahri1": {
+     "fights": 20000,
+     "winner_changed": 0
+    },
+    "ahri2": {
+     "fights": 19975,
+     "winner_changed": 2
+    }
+   },
+   "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
+   "action_changes": 0,
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0423,
+      0.03951048386218716,
+      0.045089516137812834
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0423
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0423
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0275,
+      0.025233503239098877,
+      0.029766496760901123
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0275
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0275
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0116,
+      0.01011598150395563,
+      0.013084018496044368
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0116
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0116
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.08225,
+      0.07844220025258788,
+      0.08605779974741212
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.08225
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.08225
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.05655,
+      0.053348749201088855,
+      0.05975125079891115
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.05655
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.05655
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0234,
+      0.02130487355074662,
+      0.02549512644925338
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0234
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0234
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.17675,
+      0.1714632407752872,
+      0.18203675922471277
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.17675
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.17675
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1211,
+      0.11657846648171451,
+      0.1256215335182855
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1211
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1211
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0533,
+      0.050186751812751264,
+      0.056413248187248737
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0533
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0533
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2922,
+      0.28589711568874543,
+      0.2985028843112546
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2922
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.2921
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2183,
+      0.21257479720461855,
+      0.22402520279538143
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2183
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.2183
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.10395,
+      0.09972017577913955,
+      0.10817982422086045
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.10395
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.10395
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.40315,
+      0.3963515504044474,
+      0.4099484495955526
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.40315
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.40305
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.3334,
+      0.3268662967864085,
+      0.33993370321359145
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.3334
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.33335
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.18445,
+      0.1790746273580405,
+      0.1898253726419595
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.18445
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.18445
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    }
+   ]
+  },
+  {
+   "variant": "pre_zero",
+   "balance": "19.1-launch",
+   "fights": {
+    "ahri1": {
+     "fights": 20000,
+     "winner_changed": 0
+    },
+    "ahri2": {
+     "fights": 19975,
+     "winner_changed": 10496
+    }
+   },
+   "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
+   "action_changes": 0,
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.09145,
+      0.08745506035822677,
+      0.09544493964177324
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.09145
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0423
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.05835,
+      0.05510130353113277,
+      0.06159869646886723
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.05835
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0275
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0248,
+      0.022644655788176676,
+      0.026955344211823322
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0248
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0116
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.17385,
+      0.16859756421018934,
+      0.17910243578981067
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.17385
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.08225
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1146,
+      0.11018525098372038,
+      0.1190147490162796
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1146
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.05655
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0483,
+      0.045328555993706096,
+      0.05127144400629391
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0483
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0234
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.37455,
+      0.3678419676253547,
+      0.3812580323746453
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.37455
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.17675
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2593,
+      0.2532261175650544,
+      0.26537388243494553
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2593
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1211
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1133,
+      0.1089071410375831,
+      0.1176928589624169
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1133
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0533
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6119,
+      0.6051460786522076,
+      0.6186539213477924
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6119
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.2921
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.45215,
+      0.44525211338356224,
+      0.45904788661643775
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.45215
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.2183
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2154,
+      0.20970241317338645,
+      0.22109758682661357
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2154
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.10395
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.8485,
+      0.8435309176908765,
+      0.8534690823091236
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.8485
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.40305
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6999,
+      0.6935482273446704,
+      0.7062517726553296
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6999
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.33335
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.38925,
+      0.38249243861828486,
+      0.3960075613817151
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.38925
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.18445
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    }
+   ]
+  },
+  {
+   "variant": "no_cap",
+   "balance": "19.1-launch",
+   "skipped": true,
+   "trials": 20000,
+   "seed": 19,
+   "why": "0 of the decision's fights change (both boards, every k), so every lobby's result equals the baseline at the same budget by construction"
+  },
+  {
+   "variant": "self_shield_lock",
+   "balance": "19.1-2026-12-02",
+   "fights": {
+    "ahri1": {
+     "fights": 20000,
+     "winner_changed": 0
+    },
+    "ahri2": {
+     "fights": 19975,
+     "winner_changed": 10329
+    }
+   },
+   "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
+   "action_changes": 0,
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.09145,
+      0.08745506035822677,
+      0.09544493964177324
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.09145
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0428
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.05835,
+      0.05510130353113277,
+      0.06159869646886723
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.05835
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0278
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0248,
+      0.022644655788176676,
+      0.026955344211823322
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0248
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0118
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.17385,
+      0.16859756421018934,
+      0.17910243578981067
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.17385
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.08365
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1146,
+      0.11018525098372038,
+      0.1190147490162796
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1146
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0571
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0483,
+      0.045328555993706096,
+      0.05127144400629391
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0483
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0236
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.37455,
+      0.3678419676253547,
+      0.3812580323746453
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.37455
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1797
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2593,
+      0.2532261175650544,
+      0.26537388243494553
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2593
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1232
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1133,
+      0.1089071410375831,
+      0.1176928589624169
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1133
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.05445
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6119,
+      0.6051460786522076,
+      0.6186539213477924
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6119
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.29695
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.45215,
+      0.44525211338356224,
+      0.45904788661643775
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.45215
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.22155
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2154,
+      0.20970241317338645,
+      0.22109758682661357
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2154
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1058
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.8485,
+      0.8435309176908765,
+      0.8534690823091236
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.8485
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.41005
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6999,
+      0.6935482273446704,
+      0.7062517726553296
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6999
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.33985
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.38925,
+      0.38249243861828486,
+      0.3960075613817151
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.38925
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.18745
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    }
+   ]
+  },
+  {
+   "variant": "damage_overflow_discarded",
+   "balance": "19.1-2026-12-02",
+   "fights": {
+    "ahri1": {
+     "fights": 20000,
+     "winner_changed": 0
+    },
+    "ahri2": {
+     "fights": 19975,
+     "winner_changed": 90
+    }
+   },
+   "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
+   "action_changes": 0,
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.04335,
+      0.04052762290045332,
+      0.04617237709954668
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.04335
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0428
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.02815,
+      0.025857640273502937,
+      0.030442359726497066
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.02815
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0278
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.012,
+      0.010490917280120056,
+      0.013509082719879944
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.012
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0118
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0846,
+      0.08074313367981585,
+      0.08845686632018414
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0846
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.08365
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.05785,
+      0.05461439380175471,
+      0.06108560619824529
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.05785
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0571
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0239,
+      0.021783150133158003,
+      0.026016849866842
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0239
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0236
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1813,
+      0.1759604427408277,
+      0.18663955725917228
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1813
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1797
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.12445,
+      0.11987509713521254,
+      0.1290249028647875
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.12445
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1232
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0549,
+      0.05174304054231793,
+      0.058056959457682064
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0549
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.05445
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2996,
+      0.2932512544118086,
+      0.30594874558819135
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2996
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.29695
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.22355,
+      0.21777585035444183,
+      0.22932414964555817
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.22355
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.22155
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1069,
+      0.10261764321151358,
+      0.11118235678848641
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1069
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1058
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.41385,
+      0.40702394449664003,
+      0.42067605550335996
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.41385
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.41005
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.3429,
+      0.3363212493342542,
+      0.34947875066574574
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.3429
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.33985
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1893,
+      0.18387063118259783,
+      0.19472936881740216
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1893
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.18745
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    }
+   ]
+  },
+  {
+   "variant": "pre_zero",
+   "balance": "19.1-2026-12-02",
+   "fights": {
+    "ahri1": {
+     "fights": 20000,
+     "winner_changed": 0
+    },
+    "ahri2": {
+     "fights": 19975,
+     "winner_changed": 10329
+    }
+   },
+   "lobbies": 19,
+   "baseline": "published",
+   "trials": 20000,
+   "seed": 19,
+   "action_changes": 0,
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.09145,
+      0.08745506035822677,
+      0.09544493964177324
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.09145
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0428
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.05835,
+      0.05510130353113277,
+      0.06159869646886723
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.05835
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0278
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0248,
+      0.022644655788176676,
+      0.026955344211823322
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0248
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0118
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.17385,
+      0.16859756421018934,
+      0.17910243578981067
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.17385
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.08365
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1146,
+      0.11018525098372038,
+      0.1190147490162796
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1146
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0571
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.0483,
+      0.045328555993706096,
+      0.05127144400629391
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0483
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0236
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.37455,
+      0.3678419676253547,
+      0.3812580323746453
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.37455
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1797
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2593,
+      0.2532261175650544,
+      0.26537388243494553
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2593
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1232
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.1133,
+      0.1089071410375831,
+      0.1176928589624169
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.1133
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.05445
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6119,
+      0.6051460786522076,
+      0.6186539213477924
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6119
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.29695
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.45215,
+      0.44525211338356224,
+      0.45904788661643775
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.45215
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.22155
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.2154,
+      0.20970241317338645,
+      0.22109758682661357
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.2154
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.1058
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.8485,
+      0.8435309176908765,
+      0.8534690823091236
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.8485
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.41005
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.6999,
+      0.6935482273446704,
+      0.7062517726553296
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.6999
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.33985
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": "R (wins most)",
+     "top": "R",
+     "group": [
+      "R"
+     ],
+     "margin": [
+      0.38925,
+      0.38249243861828486,
+      0.3960075613817151
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.38925
+     },
+     "baseline_top": "R",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.18745
+     },
+     "action_changed": false
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": "tie H=R on win; most gold H",
+     "top": "H",
+     "group": [
+      "H",
+      "R"
+     ],
+     "margin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "baseline_top": "H",
+     "baseline_win": {
+      "H": 0.0,
+      "R": 0.0
+     },
+     "action_changed": false
+    }
+   ]
+  },
+  {
+   "variant": "no_cap",
+   "balance": "19.1-2026-12-02",
+   "skipped": true,
+   "trials": 20000,
+   "seed": 19,
+   "why": "0 of the decision's fights change (both boards, every k), so every lobby's result equals the baseline at the same budget by construction"
+  }
+ ],
+ "order_sensitivity": {
+  "19.1-launch": {
+   "ahri1": {
+    "fights": 20000,
+    "wins": 0,
+    "baseline_wins": 0,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 10.99876154,
+    "first_shield_moved": 0
+   },
+   "ahri2": {
+    "fights": 20000,
+    "wins": 20000,
+    "baseline_wins": 20000,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 9.73103076,
+    "first_shield_moved": 0
+   }
+  },
+  "19.1-2026-12-02": {
+   "ahri1": {
+    "fights": 20000,
+    "wins": 0,
+    "baseline_wins": 0,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 10.9988,
+    "first_shield_moved": 0
+   },
+   "ahri2": {
+    "fights": 20000,
+    "wins": 20000,
+    "baseline_wins": 20000,
+    "win_to_loss": 0,
+    "loss_to_win": 0,
+    "fights_changed": 0,
+    "red_shields_mean": 1.0,
+    "first_red_shield_mean": 9.749272340000001,
+    "first_shield_moved": 0
+   }
+  }
+ }
+}

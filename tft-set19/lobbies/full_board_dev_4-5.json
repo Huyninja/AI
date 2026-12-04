@@ -1,0 +1,447 @@
+{
+  "schema": "tft-set19-lobby/1",
+  "name": "full-board-dev-4-5",
+  "description": "Development start for the opt-in full-board PvP lobby (lobby_full_board.py): eight seats at 4-5 planning, every fielded unit on its own hex from the seat's holdings, the coach's 2-star Taric holding the pilot Belt. Plays 4-5 and 4-6 and stops at entry to 4-7. Constructed for development; not a real game and not a frozen start.",
+  "base_scenario": "../scenarios/ahri_third_copy_roll_vs_hold.json",
+  "settlement_rules": "../rulesets/episode_rules_19_1.json",
+  "rounds": [
+    "4-5",
+    "4-6"
+  ],
+  "cutoff": "4-7",
+  "timing_profile": "live",
+  "coach_seat": 0,
+  "combat_mode": "full_board",
+  "combat_profile": "flex-v2-board",
+  "item_profile": "belt-v3",
+  "assumptions": {
+    "starting_state": "Constructed 4-5 lobby for development. Holdings, hexes, gold, levels, HP and streaks are invented; copy accounting is checked against the shared pool.",
+    "planning_order": "As in lobby.py: one action at a time in rotated seat order; a seat leaves the rotation when it holds.",
+    "combat": "Each PvP pairing is fought by full_board.fight (profile flex-v2-board) on the two seats' fielded holdings: champion, star, own-side hex and an equipped pilot Belt. Each seat's hexes are in its own frame (row 1 = front); the resolver mirrors the red side once.",
+    "fielding": "field puts a bench unit on the first free hex of its role (Tanks: front row from the centre; others: back row from the centre), or swaps it with a fielded unit when the board is full; move puts a fielded unit on any free hex; only champions in the resolver's roster can be fielded by an action.",
+    "refusal": "If any pairing of the round has no settled outcome (unsupported mechanic, unresolved fight or an unsupported equipped item), the hold that would end planning is refused with the named reasons and no seat's HP, gold, streak, placement or elimination changes.",
+    "empty_board": "A seat with no fielded unit loses to any board; two empty boards draw (as in lobby.py).",
+    "pairing": "As in lobby.py.",
+    "ghost": "As in lobby.py; the ghost fights with the source seat's fielded board.",
+    "elimination": "As in lobby.py.",
+    "economy": "Settlement values come from rulesets/episode_rules_19_1.json (labelled assumptions)."
+  },
+  "seats": [
+    {
+      "seat": 0,
+      "label": "coach: Taric 2-star (Belt) front, four carries",
+      "policy": null,
+      "hp": 40,
+      "gold": 30,
+      "level": 7,
+      "xp": 10,
+      "streak": {
+        "type": "loss",
+        "length": 2
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "items": 1,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Annie19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 4
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "champion": "DA_Yunara19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 5
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ],
+      "shop": [
+        "DA_Elise19",
+        "DA_Camille19",
+        "DA_Amumu19",
+        "DA_Braum19",
+        "DA_Garen19"
+      ]
+    },
+    {
+      "seat": 1,
+      "label": "Taric 3-star front, Annie 2-star",
+      "policy": "seat1_econ_cap",
+      "hp": 55,
+      "gold": 58,
+      "level": 8,
+      "xp": 20,
+      "streak": {
+        "type": "win",
+        "length": 3
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 3,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Annie19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Yunara19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 4
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Lux19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ]
+    },
+    {
+      "seat": 2,
+      "label": "Karthus 2-star backline",
+      "policy": "seat2_fast8",
+      "hp": 48,
+      "gold": 40,
+      "level": 7,
+      "xp": 30,
+      "streak": {
+        "type": "win",
+        "length": 1
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Annie19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 4
+        },
+        {
+          "champion": "DA_Swain19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ]
+    },
+    {
+      "seat": 3,
+      "label": "three 2-stars, full bench",
+      "policy": "seat3_cheap_reroll",
+      "hp": 30,
+      "gold": 45,
+      "level": 6,
+      "xp": 4,
+      "streak": {
+        "type": "loss",
+        "length": 1
+      },
+      "bench_free_slots": 6,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Annie19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "champion": "DA_Yunara19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "champion": "DA_Lux19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Swain19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        },
+        {
+          "champion": "DA_Elise19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ]
+    },
+    {
+      "seat": 4,
+      "label": "two 2-stars across the front",
+      "policy": "seat4_slow_roll_50",
+      "hp": 62,
+      "gold": 70,
+      "level": 8,
+      "xp": 0,
+      "streak": {
+        "type": "win",
+        "length": 2
+      },
+      "bench_free_slots": 9,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Annie19",
+          "star": 2,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 4
+        },
+        {
+          "champion": "DA_Yunara19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 6
+        }
+      ]
+    },
+    {
+      "seat": 5,
+      "label": "Neeko pair",
+      "policy": "seat5_all_in_4_5",
+      "hp": 25,
+      "gold": 45,
+      "level": 8,
+      "xp": 40,
+      "streak": {
+        "type": "loss",
+        "length": 3
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Annie19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ]
+    },
+    {
+      "seat": 6,
+      "label": "second Ahri pair",
+      "policy": "seat6_ahri_contest",
+      "hp": 44,
+      "gold": 25,
+      "level": 8,
+      "xp": 50,
+      "streak": {
+        "type": "loss",
+        "length": 1
+      },
+      "bench_free_slots": 8,
+      "holdings": [
+        {
+          "champion": "DA_Taric19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Yunara19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 4
+        },
+        {
+          "champion": "DA_19_Ahri",
+          "star": 1,
+          "count": 1,
+          "location": "bench"
+        }
+      ]
+    },
+    {
+      "seat": 7,
+      "label": "two backliners, low HP",
+      "policy": "seat7_level9_greedy",
+      "hp": 6,
+      "gold": 50,
+      "level": 8,
+      "xp": 60,
+      "streak": {
+        "type": "loss",
+        "length": 4
+      },
+      "bench_free_slots": 9,
+      "holdings": [
+        {
+          "champion": "DA_Karthus19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 4,
+          "col": 4
+        },
+        {
+          "champion": "DA_Neeko19",
+          "star": 1,
+          "count": 1,
+          "location": "board",
+          "row": 3,
+          "col": 4
+        }
+      ]
+    }
+  ]
+}

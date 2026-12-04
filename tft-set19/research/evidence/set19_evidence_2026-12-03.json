@@ -1,0 +1,139 @@
+{
+ "schema": "tft-set19-evidence/v1",
+ "id": "evidence-2026-12-03",
+ "patch": "19.1",
+ "gathered": "2026-12-03",
+ "provenance": "Copied offline from the handoff 'finish the headless TFT Set 19 simulator' (evidence gathered on 2026-12-03). The simulator, tests and training read this file; none of them fetch the URLs below.",
+ "status_legend": {
+  "observed": "measured from a saved recording; carries a tolerance and the event it measures",
+  "riot": "stated by Riot (patch notes or set overview)",
+  "build_transcription": "community-published reading of build 19.1.0.6056524 game data; not verified Riot runtime code. Two transcriptions may share one upstream source.",
+  "conflict": "sources disagree; every value is kept and none is averaged",
+  "inference": "derived from a related field (for example a shared keyword); replace when a direct field is found",
+  "assumption": "a simulator choice with no evidence",
+  "missing": "no evidence; any outcome that needs it is unresolved",
+  "historical": "stated for an earlier patch with no 19.1 conversion"
+ },
+ "items": {
+  "movement": {
+   "observation": {
+    "status": "observed",
+    "source": "https://chzzk.naver.com/video/16468804?t=02:42:10",
+    "segment": "60 fps segment starting at 02:42:00, 1920x1080",
+    "event": "a red unit changes direction, traverses two hexes on a straight diagonal (the middle hex inferred from the grid), then stops beside another red unit",
+    "hp_bar_centres_px": [[624, [966, 183]], [644, [912, 241]], [664, [853, 303]]],
+    "stationary_through_frame": 672,
+    "turn_to_stop_frames": 40,
+    "tolerance_frames": 2,
+    "seconds_per_hex": {"value": 0.3333, "unit": "s/hex", "bounds": [0.3167, 0.35], "note": "40 +/- 2 frames over 2 hexes at 60 fps"},
+    "limits": ["one traversal only", "middle hex inferred, not observed", "repeated displayed frames", "unit modifiers (speed buffs) unknown", "includes neither the first-move delay nor a blocked wait"]
+   },
+   "riot_10_6": {
+    "status": "historical",
+    "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-10-6-notes/",
+    "facts": ["movement speed 500 engine units", "melee units start moving earlier", "a one-hex chase rule"],
+    "gap": "no 19.1 conversion from engine units to seconds per hex"
+   },
+   "fields": {
+    "step_seconds": {"value": 0.3333, "status": "observed", "unit": "s/hex", "scope": "ordinary unobstructed traversal"},
+    "first_move_delay_seconds": {"value": 0.0, "status": "missing", "unit": "s", "note": "not separated in the observation; 0 is an assumption"},
+    "melee_early_start": {"value": null, "status": "historical", "note": "10.6 only; not applied"},
+    "one_hex_chase_rule": {"value": null, "status": "historical", "note": "10.6 only; not applied"},
+    "dash": {"value": null, "status": "missing", "note": "no supported unit dashes"},
+    "speed_buffs": {"value": null, "status": "missing", "note": "Ahri's flow state 'moving faster' has no magnitude; ignored and listed as a gap"},
+    "global_default": {"status": "open", "note": "needs a second independent, identifiable, unbuffed walk before 1/3 s/hex replaces 0.5 as a global default"}
+   }
+  },
+  "annie": {
+   "unit": "DA_Annie19",
+   "sources": {
+    "tft_ninja": "https://tft.ninja/sets/19/units/annie",
+    "tftraits": "https://tftraits.com/set19/champions/annie/",
+    "tango_keywords": "https://tft.ninja/sets/19/traits/tango"
+   },
+   "fields": {
+    "shield": {"value": [325, 375, 525], "unit": "shield points at 100 AP, by star", "scales": "AP", "duration_s": 4.0, "status": "build_transcription", "agreement": "wiki, OP.GG, tft.ninja and tftraits agree"},
+    "cone_damage": {"value": [80, 120, 180], "unit": "magic damage at 100 AP before mitigation, by star", "scales": "AP", "status": "build_transcription",
+                    "conflict": {"wiki_extract": [325, 375, 525], "note": "the wiki repeats the shield triplet in the damage field; kept as a recorded conflict"},
+                    "agreement": "OP.GG, tft.ninja and the separately named tftraits Target Damage field; these may share one upstream source"},
+    "burn": {"value": 0.01, "unit": "fraction of target maximum HP dealt as true damage per second", "duration_s": 4.0, "status": "build_transcription",
+             "semantics_source": "Tango keyword tooltip in the same build: true damage based on target maximum HP each second"},
+    "burn_tick_schedule": {"status": "missing", "assumption_profile": "four complete ticks at +1, +2, +3, +4 s after application; a 1,000-max-HP target takes 10 per tick and 40 in total"},
+    "wound": {"value": 0.33, "unit": "fraction of healing received removed", "duration_s": 4.0, "status": "inference",
+              "note": "Annie's tooltip omits the percentage; Tango gives 33% Wound for the same keyword. A 100-point heal restores 67 HP. Shields are not healing and are unaffected."},
+    "cone_axis": {"status": "missing"}, "cone_angle": {"status": "missing"}, "cone_depth": {"status": "missing"},
+    "cone_edge_inclusion": {"status": "missing"}, "cone_sampling": {"status": "missing", "note": "positions at cast start or at impact"},
+    "repeat_application": {"status": "missing", "assumption_profile": "a new application replaces the running Burn or Wound from the same source and restarts its four ticks"},
+    "competing_sources": {"status": "missing", "assumption_profile": "one Burn and one Wound per target; the larger magnitude wins, ties go to the latest"}
+   }
+  },
+  "arcanist": {
+   "trait": "DA_Arcanist19",
+   "source": "https://tft.ninja/sets/19/traits/arcanist",
+   "status": "build_transcription",
+   "tiers": [
+    {"count": 2, "team_ap": 12, "member_ap": 25},
+    {"count": 4, "team_ap": 18, "member_ap": 50},
+    {"count": 6, "team_ap": 30, "member_ap": 75}
+   ],
+   "unit": "Ability Power points (100 = base); a member's value is its listed total, not team plus member",
+   "worked_case": "tier 2 at 100 AP: nonmember ally 112, Arcanist 125, enemy 100",
+   "counting": "unique champions; a duplicate counts once but every fielded copy receives the bonus",
+   "formula": {"status": "assumption", "value": "additive AP points", "alternative": "multiplicative (AP x 1.12)", "note": "identical at 100 AP; differs at any other starting AP"},
+   "mixed_source_stacking": {"status": "assumption", "value": "additive with other AP sources (Neeko on-kill AP)"}
+  },
+  "juggernaut": {
+   "trait": "DA_Juggernaut19",
+   "source": "https://tft.ninja/sets/19/traits/juggernaut",
+   "status": "build_transcription",
+   "tiers": [
+    {"count": 2, "durability": [0.18, 0.25]},
+    {"count": 4, "durability": [0.28, 0.35]},
+    {"count": 6, "durability": [0.35, 0.48]}
+   ],
+   "unit": "fraction of incoming damage removed; first value at full HP, second at the maximum, increasing with missing HP",
+   "curve": {"status": "missing", "assumption_profile": "linear in missing-HP fraction"},
+   "sampling": {"status": "missing", "assumption_profile": "HP sampled before the hit is applied"},
+   "durability_order": {"status": "assumption", "value": "applied after armor/MR mitigation and before shields"}
+  },
+  "event_order": {
+   "riot_targeting": {"status": "riot", "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-15-1-notes-2025/",
+                      "value": "equal distance: Tank first, then the middle role group, then Assassin", "note": "the 50/50 split it mentions describes behaviour before that change"},
+   "same_role_tiebreak": {"status": "missing"},
+   "simultaneous_event_order": {"status": "missing", "note": "server order of arrival, impact, cast, attack and death at one timestamp"},
+   "kept": "v1 priority sequence and initiative stream, versioned as an assumption; a declared simultaneous-damage alternative is compared"
+  },
+  "board_allowance": {
+   "status": "fixture",
+   "source": "https://github.com/Huyninja/AI/pull/9",
+   "value": "level 4, four fielded units, 17-gold unit ceiling, at most two 2-star units, at most one Giant's Belt",
+   "scope": "the published comparison fixture only; standard lobby legality checks board capacity, holdings and item inventory",
+   "spend": {"taric_front": 14, "annie_front": 17}
+  },
+  "ionic_spark": {
+   "trait": "DA_IonicSpark19",
+   "sources": {
+    "riot_overview": "https://teamfighttactics.leagueoflegends.com/en-au/news/media/tft-set-19-prismatic-tour-overview/",
+    "riot_19_1": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+    "transcription": "https://tft.ninja/sets/19/traits/ionic-spark"
+   },
+   "members": {"value": ["DA_Elise19", "DA_Yunara19", "DA_Annie19", "DA_Lux19", "DA_Briar19", "DA_Tibbers19", "DA_Aurora19", "DA_Jinx19", "DA_Shyvana19", "DA_Gwen19"], "status": "riot", "quote": "Elise, Yunara, Annie, Lux, Briar, Tibbers, Aurora, Jinx, Shyvana, Gwen", "source": "riot_overview, section IONIC SPARK (3|5|7), read 2026-12-03", "note": "Ten natural members. Ids confirmed in research/riot-16.23.1/tft-champion.json (costs 1, 1, 2, 2, 3, 3, 4, 4, 4, 5). Corrected 2026-12-03 after review of PR #10: the first version listed only Annie, Elise and Yunara. Five or seven natural members activate those tiers without emblems. Only Annie and Yunara have combat records here."},
+   "breakpoints": {"value": [3, 5, 7], "status": "build_transcription", "counts": "units"},
+   "prismatic": {"value": 10, "status": "build_transcription", "quest_gated": true, "riot_quote": "Prismatic Quest is a rare, trait-specific quest that, when completed, grants the player the prismatic tier of a Trait. You can obtain a Prismatic Quest through Augments.", "note": "Riot's overview lists Ionic Spark as (3|5|7) and does not name its quest. Whether a completed quest needs 10 members, and the prismatic effect, are unresolved; without a completed quest 10 members select tier 7."},
+   "member_bonus_hp": {"value": [100, 225, 400], "status": "build_transcription", "unit": "bonus HP per member by tier"},
+   "gift_cadence_s": {"value": 4, "status": "build_transcription"},
+   "tier_effects": {
+    "3": {"value": "a letter heals 2% Health and grants 7% attack speed", "status": "build_transcription", "missing": ["first gift time", "recipient selection", "refresh and stacking"]},
+    "5": {"value": "personalized gifts grant 22% AD or AP", "status": "build_transcription", "missing": ["recipient selection", "AD-or-AP choice", "stacking"]},
+    "7": {"value": "rewards include gold and a consumable every second player combat", "status": "build_transcription", "missing": ["reward tables"]}
+   },
+   "item": {"note": "the craftable Ionic Spark item is a separate id; not modelled here"}
+  },
+  "yunara": {
+   "unit": "DA_Yunara19",
+   "status": "bundled extracts",
+   "sources": {"wiki": "research/combat-19.1/wiki_unitdata_set19_extract.json", "opgg": "research/combat-19.1/opgg_set19_extract.json"},
+   "note": "Stats agree across the two bundled extracts except AD (wiki only). The orb coefficient conflicts: OP.GG 17/26/40 (AD and AP icons, one number) vs wiki 13/20/30% AD + 3/5/7% AP. Experimental only."
+  }
+ }
+}

@@ -1,0 +1,913 @@
+{
+ "schema": "tft-set19-traits/v2",
+ "patch": "19.1",
+ "build_label": "19.1.0.6056524 (community build transcriptions; some cards carry a PBE footer)",
+ "identity_source": "research/riot-16.23.1/tft-trait.json (Data Dragon 16.23.1, Standard19: 50 trait ids)",
+ "evidence_file": "research/evidence/set19_evidence_2026-12-03.json",
+ "note": "Identity for all 50 ids comes from the pinned export. Mechanics are build transcriptions; 'gaps' lists what is still missing. A trait whose effect is not implemented is refused by name when active. Never average conflicting values.",
+ "status_legend": {
+  "identity_only": "known id and name; no executable effect",
+  "implemented_experimental": "an executable effect in a flex-v2 experimental profile",
+  "registered_inactive_only": "thresholds known; inactive counts are accepted, any active tier is refused by name"
+ },
+ "traits": {
+  "DA_Akali_TrueDamage19_UniqueTrait": {
+   "name": "Freestyle",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/freestyle",
+   "evidence": "Akali A-side passive produces gold; B-side restores player HP.",
+   "gaps": [
+    "gold payout",
+    "player HP payout"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Alistar19_UniqueTrait": {
+   "name": "Country",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/country",
+   "evidence": "At combat start the strongest Alistar gains 15% Durability if bonus HP exceeds 450.",
+   "gaps": [
+    "boundary at exactly 450 vs 451 untested"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Amumu19_UniqueTrait": {
+   "name": "Emo",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/emo",
+   "evidence": "An isolated Amumu gains 25/40/55 armor and MR by star.",
+   "gaps": [
+    "isolation test timing (combat start adjacency)"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Arcanist19": {
+   "name": "Arcanist",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/arcanist",
+   "evidence": "Team/member AP at 2/4/6: 12/25%, 18/50%, 30/75%; member value is the listed total.",
+   "gaps": [
+    "additive vs multiplicative formula at non-100 AP",
+    "mixed-source stacking"
+   ],
+   "status": "implemented_experimental",
+   "implementation": "flex-v2: tiered team/member AP (build_transcription), additive formula (assumption)"
+  },
+  "DA_BaronNashor19_UniqueTrait": {
+   "name": "One Monster Band",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/one-monster-band",
+   "evidence": "Baron costs two fielding slots, is Unstoppable, steals 5/5/30% of AD, AP, AS and crit chance after his first cast.",
+   "gaps": [
+    "steal targets and duration"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Bodyguard19": {
+   "name": "Bodyguard",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/bodyguard",
+   "evidence": "While a Bodyguard lives the team gains 15 armor/MR; rows 2/4/6 list 22/55/105 for Bodyguards.",
+   "gaps": [
+    "whether member values replace or stack with the base"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Choreographer19": {
+   "name": "Choreographer",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/choreographer",
+   "evidence": "Pinned rows: front shield 150/225/375/550 or back-row amp 6/9/13/18%; double for members.",
+   "gaps": [
+    "unpinned tactics table differs at higher tiers (conflict)",
+    "front/back row definition",
+    "shield duration"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Collab19": {
+   "name": "Collab",
+   "kind": "standard",
+   "breakpoints": [
+    3,
+    5
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/collab",
+   "evidence": "Inspiration after 8 damage events gives 12% AD/AP at 3 or 22% at 5; 7 inspirations award copies.",
+   "gaps": [
+    "partner selection",
+    "copy award",
+    "eligible roster per game"
+   ],
+   "status": "identity_only"
+  },
+  "DA_DemonVision19": {
+   "name": "Rock",
+   "kind": "standard",
+   "breakpoints": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/rock",
+   "evidence": "3: summon the Idol; 4: heal it for 10% of Rock damage; 5: line blast; 7: two bolts per 3 s at 18% repeated damage.",
+   "gaps": [
+    "Idol stats",
+    "sampling",
+    "blast coefficients"
+   ],
+   "status": "identity_only"
+  },
+  "DA_DrMundo19_UniqueTrait": {
+   "name": "Record Mogul",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/record-mogul",
+   "evidence": "One contract initially and every 4 rounds; holder gains 5% amp; holder kills grant Mundo 25 lasting HP; bench or sale returns the contract.",
+   "gaps": [
+    "contract assignment choice"
+   ],
+   "status": "identity_only"
+  },
+  "DA_EDM19": {
+   "name": "EDM",
+   "kind": "standard",
+   "breakpoints": [
+    2
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/edm",
+   "evidence": "Tier 2 changes member spells (Jax, Vi variants); no global coefficient.",
+   "gaps": [
+    "per-unit spell variants",
+    "higher tiers"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Encore19": {
+   "name": "Encore",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/neeko",
+   "evidence": "Tiers 2 and 4 add a spell projectile at 25% and 50% effectiveness.",
+   "gaps": [
+    "which projectile effects repeat, spell by spell"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Frontman19": {
+   "name": "Frontman",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/frontman",
+   "evidence": "Team +100 HP; member HP before/after first cast at 2/4/6: 15->25%, 22->40%, 35->60%.",
+   "gaps": [
+    "interaction with flat HP"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Garen19_UniqueTrait": {
+   "name": "Synthwave",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/synthwave",
+   "evidence": "At 35% HP Garen shields for 6 s, amount 50% of healing and shielding received so far that combat.",
+   "gaps": [],
+   "status": "identity_only"
+  },
+  "DA_GlitterBomb19": {
+   "name": "Hyperpop",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/hyperpop",
+   "evidence": "HP 100/150/200/350 and AS 10/15/20/33%; base Hype 3/6/12/40 by stars plus 1 per takedown; tiers 3/4/5 multiply by 1.5/2.5/3.",
+   "gaps": [
+    "Hype reward table"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Gwen19_UniqueTrait": {
+   "name": "Melodic Heart",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/melodic-heart",
+   "evidence": "Strongest Gwen gets 12 s of protection from attack targeting; allies in her Mist get 10% Durability.",
+   "gaps": [
+    "Mist radius"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Heartsteel19": {
+   "name": "Heartsteel",
+   "kind": "standard",
+   "breakpoints": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/heartsteel",
+   "evidence": "Per-member bonuses at 1 (Sett 75 HP, Kayn 7% AD, Ezreal 10% crit, K'Sante 8 armor/MR, Alune 7% AP, Yone 5% omnivamp, Aphelios 6% AS); emblem 3% Durability; Sona 5% healing/shielding; bias choices at 3/5; at 7 members gain another 120% of active bonuses.",
+   "gaps": [
+    "quest effect record",
+    "bias choice semantics"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Heavenscale19": {
+   "name": "Gu Feng",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/wukong",
+   "evidence": "2: per player level 2% AD/AP and 2 armor/MR; 3: +2% HP per level; 4: choose a scroll.",
+   "gaps": [
+    "both scroll effects"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Hitmaker19": {
+   "name": "Hitmaker",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/hitmaker",
+   "evidence": "Members have 12% AD; at 2/4 designate 1/2 most-itemized Big Shots with 20/40% AD.",
+   "gaps": [
+    "ties for most-itemized",
+    "base/member stacking"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Illbeats19": {
+   "name": "Illbeats",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/illaoi",
+   "evidence": "Assign 10/15/18 Decibels, team gets 50% of the mix, mix amplified 65% at 4.",
+   "gaps": [
+    "per-slider stat coefficients"
+   ],
+   "status": "identity_only"
+  },
+  "DA_IonicSpark19": {
+   "name": "Ionic Spark",
+   "kind": "standard",
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": [
+    "DA_Elise19",
+    "DA_Yunara19",
+    "DA_Annie19",
+    "DA_Lux19",
+    "DA_Briar19",
+    "DA_Tibbers19",
+    "DA_Aurora19",
+    "DA_Jinx19",
+    "DA_Shyvana19",
+    "DA_Gwen19"
+   ],
+   "record": "https://tft.ninja/sets/19/traits/ionic-spark",
+   "evidence": "Ten natural members (Riot): Elise, Yunara, Annie, Lux, Briar, Tibbers, Aurora, Jinx, Shyvana, Gwen. Bonus HP 100/225/400; gifts every 4 s; 3: letter heals 2% HP and grants 7% AS; 5: 22% AD or AP; 7: gold and a consumable every second player combat. Prismatic 10 is quest-gated.",
+   "gaps": [
+    "first gift time",
+    "recipient selection",
+    "refresh/stacking",
+    "reward tables",
+    "count/quest interaction at 10",
+    "prismatic effect"
+   ],
+   "status": "registered_inactive_only",
+   "implementation": "flex-v2: thresholds registered; any active tier raises a named unsupported-effect error",
+   "prismatic": {
+    "count": 10,
+    "quest_gated": true,
+    "status": "build_transcription",
+    "activation": "a completed Prismatic Quest (Riot); the count requirement is unresolved"
+   }
+  },
+  "DA_Janna19_UniqueTrait": {
+   "name": "Windblessed",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/windblessed",
+   "evidence": "Strongest Janna's opening tornado knocks enemies up for 1.25/1.75/99 s by star.",
+   "gaps": [
+    "tornado path and width"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Jazz19": {
+   "name": "Jazz",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/lucian",
+   "evidence": "Pinned table: HP/amp per active nonunique trait at 2/3/4: 1/1%, 1.5/1.5%, 2/1.75%.",
+   "gaps": [
+    "unpinned tactics table differs (conflict); resolve version before strict use"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Juggernaut19": {
+   "name": "Juggernaut",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/juggernaut",
+   "evidence": "Durability 18-25%, 28-35%, 35-48%, increasing with missing HP.",
+   "gaps": [
+    "interpolation curve",
+    "HP sampling before or after the hit"
+   ],
+   "status": "implemented_experimental",
+   "implementation": "flex-v2: Durability endpoints (build_transcription); linear missing-HP curve and pre-hit sampling (assumptions)"
+  },
+  "DA_KDA19": {
+   "name": "K/DA",
+   "kind": "standard",
+   "breakpoints": [
+    3,
+    5,
+    7,
+    10,
+    13,
+    15,
+    21
+   ],
+   "counts": "star_levels",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/k-da",
+   "evidence": "Songs at start and 8 s. 3: -10% mana cost; 5: 12% HP shield 8 s; 7: decaying 45% AS over 8 s; 10: +25% to earlier effects; 13: 0.8 s stun; 15 (pinned): 8% max-HP magic damage over 8 s; 21: 4-star ascension.",
+   "gaps": [
+    "prismatic eligibility",
+    "15-star conflict with the unpinned table"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Malzahar19_UniqueTrait": {
+   "name": "Composer",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/composer",
+   "evidence": "Five instrument rarities; each instrument grants the team 3% AP (doubled for Malzahar); all five plus 60,000 damage unlock Baron.",
+   "gaps": [
+    "instrument shop odds"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Manager19": {
+   "name": "Manager",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/manager",
+   "evidence": "Spotlight holder gains effects at start and every 5 s: 2: 6% AD/AP; 3: also 8 mana; 4: also drops 1 gold.",
+   "gaps": [
+    "persistence across rounds"
+   ],
+   "status": "identity_only"
+  },
+  "DA_MissFortune19_UniqueTrait": {
+   "name": "8-Bit",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/8-bit",
+   "evidence": "Miss Fortune contributes triple to the damage score; rewards trigger on exceeding high scores.",
+   "gaps": [
+    "score thresholds",
+    "reward contents"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Mosher19": {
+   "name": "Slayer",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/slayer",
+   "evidence": "AS 20/35/55% and omnivamp 8/10/12%; missing HP improves the bonus up to 100%.",
+   "gaps": [
+    "which part scales",
+    "curve"
+   ],
+   "status": "identity_only"
+  },
+  "DA_MysticInstrument19": {
+   "name": "Mystical Instrument",
+   "kind": "inventory",
+   "breakpoints": null,
+   "counts": null,
+   "breakpoint_status": "missing",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/malzahar",
+   "evidence": "Inventory-only instrument collection linked to Composer and Baron; five instruments; not fieldable champions.",
+   "gaps": [
+    "per-instrument shop and reward data"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Nidalee19_UniqueTrait": {
+   "name": "Mariachi",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/mariachi",
+   "evidence": "Nidalee uses Cougar at cast above 75% HP; below 50% she retreats and returns to Human.",
+   "gaps": [
+    "form-specific abilities",
+    "retreat geometry"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Nunu19_UniqueTrait": {
+   "name": "Disco",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/disco",
+   "evidence": "Team heals 0.8% max HP per second; after 6 casts Disco Fever grants 125% team AS.",
+   "gaps": [
+    "whose casts count",
+    "buff duration"
+   ],
+   "status": "identity_only"
+  },
+  "DA_OceanSong19": {
+   "name": "Beach Pop",
+   "kind": "standard",
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/taric",
+   "evidence": "Adjacent empowered allies recover 2% HP every 3 s; tier 3/5 gives 1/2 instruments; empowered members gain AS and mana.",
+   "gaps": [
+    "coefficients omitted on the pinned card",
+    "tier-7 schedule (cross-check table: 25/45% AS, 5/9 mana, 10 s breeze 20% HP and 30 mana; conflict)"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Pentakill19": {
+   "name": "Pentakill",
+   "kind": "standard",
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/pentakill",
+   "evidence": "Member AD/AP 15/30/35%; execute up to 2/3/4 enemies below 10% HP; at 7 the first death summons the Iron Maiden.",
+   "gaps": [
+    "minion and quest variant stats"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Prodigy19": {
+   "name": "Prodigy",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/prodigy",
+   "evidence": "Team 1 mana regen; members 2/3/5/6; at 5 the lowest-HP ally heals for 10% of Prodigy spell damage.",
+   "gaps": [
+    "ties for lowest HP",
+    "tick cadence"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Rakan19_UniqueTrait": {
+   "name": "Boy Band",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/boy-band",
+   "evidence": "Rakan has 2/2/9 clones by star, each 50% of his max HP and 30% damage, copying enumerated item categories.",
+   "gaps": [
+    "board capacity for clones",
+    "copied effects"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Rell19_UniqueTrait": {
+   "name": "Beat Master",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/beat-master",
+   "evidence": "At 50% HP Rell mounts and heals fully over 1.5 s; max mana -45; every third mounted attack deals 70/105/500% of armor+MR as line magic damage.",
+   "gaps": [
+    "line geometry"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Renegade19": {
+   "name": "Renegade",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/renegade",
+   "evidence": "Crit chance/damage 15/12%, 20/16%, 25/20%, 35/22%; grants Precision; card also lists 10% Durability.",
+   "gaps": [
+    "tiers the Durability applies to"
+   ],
+   "status": "identity_only"
+  },
+  "DA_RnB19": {
+   "name": "R&B",
+   "kind": "standard",
+   "breakpoints": [
+    1,
+    2
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/rell",
+   "evidence": "1: team takes 6% less ability damage; 2: 70% of strongest Mel's incoming damage redirected to strongest Rell, Rell heals for 25% of Mel's damage.",
+   "gaps": [],
+   "status": "identity_only"
+  },
+  "DA_Seraphine19_IndieTrait": {
+   "name": "Indie",
+   "kind": "progression",
+   "breakpoints": null,
+   "counts": null,
+   "breakpoint_status": "missing",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/seraphine",
+   "evidence": "After combat give a random champion; one 3-star moves Seraphine to Rising Star.",
+   "gaps": [
+    "selection distribution",
+    "subscriber reward amounts"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Seraphine19_RisingStarTrait": {
+   "name": "Rising Star",
+   "kind": "progression",
+   "breakpoints": null,
+   "counts": null,
+   "breakpoint_status": "missing",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/seraphine",
+   "evidence": "State after the first qualifying 3-star; ability upgrade and subscriber payout.",
+   "gaps": [
+    "phase coefficients",
+    "payout table"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Seraphine19_SuperstarTrait": {
+   "name": "Superstar",
+   "kind": "progression",
+   "breakpoints": null,
+   "counts": null,
+   "breakpoint_status": "missing",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/units/seraphine",
+   "evidence": "Reached after four qualifying 3-star upgrades.",
+   "gaps": [
+    "state-specific spell and reward amounts",
+    "duplicate-upgrade accounting"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Sona19_UniqueTrait": {
+   "name": "Producer",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/producer",
+   "evidence": "Sona selects a featured band and converts bonus AD/AS to AP.",
+   "gaps": [
+    "conversion ratios ('all' is not a proven 1:1)"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Swiftstriker19": {
+   "name": "Swiftstriker",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/swiftstriker",
+   "evidence": "Team +10% AS; members 5/8/15/22% per stack at 2/3/4/5; one stack per 2 s, max five.",
+   "gaps": [
+    "first stack time"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Teemo19_UniqueTrait": {
+   "name": "Hype Man",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/hype-man",
+   "evidence": "Each 2,500 damage dealt or taken by a Hyperpop unit stores one extra Hype.",
+   "gaps": [
+    "separate counters and threshold crossings"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Trickshot19": {
+   "name": "Trickshot",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/trickshot",
+   "evidence": "Pinned rows: 1/1/2 bounces at 22/30/30% of preceding damage.",
+   "gaps": [
+    "unpinned table gives 33% in the latter rows (conflict)",
+    "bounce targeting"
+   ],
+   "status": "identity_only"
+  },
+  "DA_TrueDamage19": {
+   "name": "True Damage",
+   "kind": "standard",
+   "breakpoints": [
+    3,
+    5
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/true-damage",
+   "evidence": "Every 4 rounds cash out or continue. A-side 3/5: 18/30% bonus true damage, 2/4 Bling per kill, 15/20 per win; another '5' row says 67%, 10, 30. B-side 3: 20 + 4 per consecutive loss, -20% Bling after a win; 5: 2 player HP and 2 XP per round.",
+   "gaps": [
+    "which '5' row applies",
+    "quest payouts"
+   ],
+   "status": "identity_only"
+  },
+  "DA_TwistedFate19_UniqueTrait": {
+   "name": "Tango",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/tango",
+   "evidence": "Nearest ally partners Twisted Fate; both gain 15% AS; damage applies 1% Burn and 33% Wound for 3 s.",
+   "gaps": [
+    "partner tie-break"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Virtuosos19": {
+   "name": "Classical",
+   "kind": "standard",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "counts": "units",
+   "breakpoint_status": "build_transcription",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/classical",
+   "evidence": "Start at 8/20/35% amp; Captivation +1% per 6 s; 2: captivated enemies deal 10% less; 4: roses heal 10%; 6: 15% chance to acquire a dead enemy.",
+   "gaps": [
+    "member-specific Captivation"
+   ],
+   "status": "identity_only"
+  },
+  "DA_Zeri19_UniqueTrait": {
+   "name": "Goth",
+   "kind": "unique",
+   "breakpoints": [
+    1
+   ],
+   "counts": "units",
+   "breakpoint_status": "unique trait: active at 1 (assumption from the _UniqueTrait id)",
+   "members_known": null,
+   "record": "https://tft.ninja/sets/19/traits/goth",
+   "evidence": "On strongest Zeri's first damage to each enemy, bats steal 8% AD from it.",
+   "gaps": [
+    "per-enemy once-per-combat tracking"
+   ],
+   "status": "identity_only"
+  }
+ }
+}

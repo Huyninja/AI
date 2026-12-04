@@ -1,0 +1,14 @@
+{
+ "name": "seven_distinct_xayah",
+ "description": "Level 7, seven distinct fieldable champions: eight_distinct_xayah without Elise. Shows Xayah's ability through the real loader, roster check and fight path; not an eight-distinct board.",
+ "level": 7,
+ "units": [
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 3},
+  {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 4},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 4},
+  {"champion": "DA_Xayah19", "star": 1, "row": 4, "col": 2},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 3},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 5},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6}
+ ]
+}

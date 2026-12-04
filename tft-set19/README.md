@@ -27,6 +27,139 @@ assistant. ([TFT game policy](https://developer.riotgames.com/docs/tft#game-poli
 * Pure Python 3.10+ standard library. You need `pytest` only to run the tests.
 * It needs no Riot login and no network access.
 
+### Scouting in the training lobby
+
+From `tft-set19/`, replay a coach scouting an opponent on either side of a round transition.
+
+```bash
+python -m tft_set19.scouting lobbies/ahri_lobby_4-5.json examples/scouting/ahri_contest.json --seed 115
+```
+
+At 4-5, seat 6 has one 1★ Ahri on its board and another on its bench. After the coach holds, its 4-6 observation still shows the 4-5 sighting. Scouting seat 6 again reveals a 2★ Ahri and an empty bench.
+
+Training code can wrap a lobby fixture with `ScoutingEnv(spec, seed)`, read `observation()`, and pass normal coach actions or `{"type": "scout", "seat": 6}` to `step()`. Scouting takes no turn in this training environment. The coach sees which opponents are alive. Each requested sighting records board and bench champions, stars, item counts, the named pilot component when known, level and HP. The stage and coach action count timestamp the sighting. Opponent shops, exact gold, XP and the shared pool stay private. A save replays the command prefix to reconstruct what the coach knew.
+
+For matched training experiments, set `scouts_per_decision=0` to disable scouting or `1` to allow one inspection before each ordinary coach action. The default allows unlimited inspections. The CLI accepts the same training parameter as `--scouts-per-decision`.
+
+To scout full-board positions, run the following replay.
+
+```bash
+python -m tft_set19.scouting lobbies/full_board_dev_4-5.json examples/scouting/ahri_contest.json --seed 19 --scouts-per-decision 1
+```
+
+Each fielded unit carries its hex in its owner's frame, with row 1 at the front. Bench units have no hex. At 4-5, seat 6 shows Ahri on [4, 4] and a second copy on its bench. At 4-6, scouting again reveals both copies on the board, at [4, 4] and [4, 5].
+
+`decision_actions(view)` builds the policy's candidates directly from its observation. It includes ordinary lobby actions and affordable inspections of opponents it can still learn about this decision. If an action reaches an unsupported fight, `step()` raises `ScoutingCombatRefused` and restores the previous coach decision. Exclude that rollout from outcome labels.
+
+### Running a policy against seven simulated seats
+
+```bash
+python -m tft_set19.rollouts lobbies/full_board_dev_4-5.json --seed 19 --policy scout-hold --stop-before 4-6 --record decisions.json
+```
+
+Call `run_episode(spec, seed, policy)` from Python. The policy receives its detached player observation and a list of currently legal choices. It returns one integer index. The CLI provides hold-only and scout-then-hold controls. In the example the coach inspects one opponent and holds, reaching 4-6 at 26 HP before making its next choice. With `record=True` the output includes the observation used for every choice, its index, the selected action and whether it was applied. The seed and fixture identifiers are outside the policy inputs.
+
+Only a winner or eliminated coach has a final placement. A living coach at the end of the fixture is labelled `cutoff_alive`. An explicit planning stop is labelled `planning_checkpoint`. An unresolvable fight is labelled `unsupported` and the attempted action is recorded as unaccepted. All three have a null placement. Training can use these distinctions when selecting examples for a placement objective.
+
+### Running independent policies in the same lobby
+
+```bash
+python -m tft_set19.arena lobbies/full_board_dev_4-5_to_5-1.json --seed 19 --policy scout-hold --stop-before 5-1
+```
+
+`run_arena(spec, seed, policies)` takes a mapping from seat number to a policy with the same inputs as `run_episode`. Supply the coach and any of the seven other seats. The fixture's scripts play the remaining seats. Each policy sees its own shop, holdings, legal actions and last-seen scouting information. Give recurrent policies separate memory per seat. The eight seats share the shop pool, planning turn order, pairings and fight resolver.
+
+For stepwise training, `PolicyArena.actor` names the seat to call. Pass that policy's index from `decision_actions(arena.observation())` to `arena.step(seat, index)`. At the end, `arena.result()` contains each seat's HP, actual placement when known, and the reason play stopped. A surviving player at a planning checkpoint, fixture boundary, safety limit or unsupported fight has a null placement. The optional `record=True` parameter of `run_arena` records a separate observation and action history for every controlled seat.
+
+### Comparing a decision policy across seats
+
+For training policies that remember their own fights, enable `observe_fights=True` in `PolicyArena`, `run_arena`, `ScoutingEnv` or `run_episode`. Each policy then sees the HP and elimination status of all seats and a dated list of its own completed PvP fights, including the opponent's fielded starting units, their hexes, and its own result. Coordinates use the opponent's side of the board. A player facing a ghost remembers that board. The donor remembers the fight that actually counted for its own HP. A scouting action remains necessary to inspect an opponent's bench. Old combat and scouting observations retain their timestamps when an opponent repositions.
+
+```bash
+python -m tft_set19.rollouts lobbies/full_board_dev_4-5_through_stage6.json --seed 970000 --policy scout-pivot --stop-before 5-1 --record scouting-decisions.json
+```
+
+The two development controls `scout-commit` and `scout-pivot` inspect one opponent per planning round when the budget allows. They look at a previously unseen opponent first, then the opponent whose last inspection is oldest. Both see the same permitted fields. The first script continues its Ahri plan. The second switches to the existing fast-leveling script when it owns fewer than two Ahris and its recent sightings contain at least three opposing copies. The threshold is a test policy. It uses public sightings from this planning round or the most recently observed PvP round. A combat board supersedes an earlier scouting view of that seat and leaves its bench unknown. The experiment measures responses to simulated observations. Human opponent preferences have yet to be calibrated.
+
+### Paired comparisons
+
+```bash
+python -m tft_set19.seat_comparison lobbies/full_board_dev_4-5_to_5-1.json --candidate seat6_ahri_contest --first-seed 983000 --seeds 32 --workers 4 --stop-before 5-1 --json paired.json
+```
+
+Each policy plays each starting seat on the same seed against the same seven opponents. When the fixture's coach is outside the focal seat it holds in both arms. The report includes the result for every seat and seed, unsupported pairs, changes in survival and remaining HP, and bounds on placement. An eliminated player has an exact rank. A survivor with five places open has possible rank 1–5. Comparing these intervals can prove a placement improvement before the game ends, or leave the comparison unresolved. Refusals include a diagnostic fight and reason outside all player observations.
+
+On seeds 983000–983031, the Ahri-contest script survived to 5-1 in six cases where holding failed. Of 256 pairs, 245 reached the comparison horizon in both arms. Eleven candidate runs reached unsupported combat. Among the comparable pairs, 44 had equal known ranks and 201 had unresolved rank differences. This experiment measures a scripted policy in one development fixture.
+
+### Playing a late-game lobby to elimination
+
+```bash
+python -m tft_set19.arena lobbies/full_board_dev_4-5_through_stage6.json --seed 970000 --controlled 0
+```
+
+This fixture continues from the same 4-5 state through a maximum of 6-7. The seven scripts keep playing after the coach is eliminated. On seed 970000 the coach finishes fourth at 5-5, and seat 1 wins at 6-1 with 55 HP. On seed 19 the coach finishes third at 5-3 and seat 1 wins at 6-2. The fixture records each placement at elimination or victory. If several players survive to the 7-1 cutoff they keep null ranks. The later PvE rewards, selection picks and calendar pattern are declared scenario assumptions.
+
+When comparing two policies, an unresolved fight between other players preserves any focal placement already earned. The summary reports bounds both for the comparable pairs and across all requested pairs, including the possible ranks of surviving players at a refusal. The K/DA three-star trait experiment can be enabled with `--experimental-kda-three agreement` in `seat_comparison`. [Trait evidence and replay commands](research/KDA_THREE_19_1.md).
+
+For a longer paired evaluation, save one verified shard for each seed. Repeating the command resumes from the completed shards. The manifest records the compiled lobby state, combat profile, policy code and simulator versions, as well as the result for each starting seat.
+
+```bash
+python -m tft_set19.seat_sweep lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --first-seed 984000 --seeds 512 --workers 4 --cache sweep-cache --output sweep.json
+```
+
+The 512-seed experiment produced 4,096 paired comparisons. The Ahri policy placed better in 201, worse in 689 and tied in 3,044. Sixteen comparable pairs had overlapping rank intervals and 146 pairs had an unsupported outcome for an unplaced focal player. Across all requested pairs, the fast-leveling policy finished ahead by 0.035 to 0.237 places on average, allowing every unresolved result its entire feasible rank range. The effect changed direction across the eight starting boards. The interval describes missing final placements on this fixture. [Per-seat results and exact revision](research/TERMINAL_POLICY_COMPARISON.md).
+
+The full-board calendar, arena, rollouts and policy comparisons accept `--player-damage flat_survivors`.
+In this mode a lost PvP fight costs the stage's existing base damage plus one HP per surviving enemy champion.
+At stage 4, for example, two surviving 2★ enemies cost 9 HP. The original development fixtures charge 11 HP
+in that case. The mode is recorded as a historical carry-forward. Riot described this calculation in 16.1.
+Two Set 19 losses match the predicted totals, 9 HP with two surviving enemies and 8 HP with one. Their star
+levels remain unknown. [Launch footage observations](research/rounds-19.1/survivor-damage-observations.json).
+[Riot's player-damage rules](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-1/).
+
+### Choosing from shared offers at 5-4
+
+```bash
+python -m tft_set19.rollouts lobbies/full_board_dev_4-5_to_5-5.json --selection-draft lobbies/selection_draft_dev.json --seed 970000 --policy pick-belt --stop-before 5-5 --record choices.json
+```
+
+At the selection round, each surviving policy sees the remaining public offers and earlier picks. The action mask allows a pass or one available slot whose champion fits the player's holdings. A successful pick takes one copy from the shared pool and puts any attached component on that player's item bench. The copy can immediately complete an upgrade. Every remaining seat then sees the reduced selection. Passing costs nothing. The round grants no entry income, refresh or scouting opportunity. Planning resumes at 5-5. The offer list, priority by lower HP with ties ordered by seat, and full-bench treatment are scenario assumptions.
+
+All eight seats can use the same interface through `arena`. The example policies `pick-first` and `pick-belt` hold during planning. At selection they take the first legal offer or prefer the legal offer with a component, respectively. Existing economic scripts take the first legal offer. Fixtures with preset picks retain their original behavior.
+
+### Comparing policies across starting boards and economies
+
+The opening benchmark can also rotate eight starting boards and eight economic situations independently. Each physical seat plays every board with every economy once across 64 layouts. Holdings, hexes, equipment, bench space and any fixed opening shop move together. HP, level, XP, gold and streak move as a second group. Script identities, the coach seat, the scenario's future rewards and the calendar stay assigned to their original seats. Fresh opening shops still draw against the shared pool at the assigned level.
+
+```bash
+python -m tft_set19.arena lobbies/full_board_dev_4-5_through_stage6.json --opening-case 12 --controlled 0 --seed 988000
+python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --first-seed 988000 --seeds 8 --workers 4 --cache opening-cache --output opening-results.json
+```
+
+The second command plays 8,192 episodes across the 64 layouts using eight shared gameplay seeds, with both scripts playing all eight seats. The output groups the same paired results three ways, by physical seat, starting board and starting economy. The manifest records the compiled state and shard digests for each layout. Rerunning the command reads intact shards from the cache. The design measures a controlled rearrangement of one development fixture.
+
+The December 4 experiments compare placement across openings, scouting choices, the Ahri update and alternate player-damage rules. [Results, limits and reproduction commands](research/EIGHT_SEAT_SIMULATOR_CHECKPOINT.md).
+
+### Moving and swapping fielded units
+
+Set `formation_actions` to `all_hexes` on a full-board fixture or pass the option below. A bench unit can take any empty hex while below the level cap or exchange with an occupied hex. At the cap, fielding requires an exchange. Two distinct fielded units can swap places directly, including when the bench is full. The item follows its holder. Each change costs zero gold and takes one simulated planning turn. These are training action and turn-order choices.
+
+```bash
+python -m tft_set19.lobby_full_board positioning --formation-actions all_hexes --placements examples/lobby_full_board/swap_front_carry.json
+```
+
+The example exchanges frontline Taric with backline Ahri. Over 64 paired 4-5 fights, each formation won 50. The individual winner changed four times, twice in each direction. The coach's HP loss differed in seven fights. The comparison checks opponent formations at the moment of combat, including the ghost donor when present.
+
+### Settling a lobby fight when Xayah reduces armor below zero
+
+```bash
+python -m tft_set19.lobby_armor examples/lobby_armor/blue.json examples/lobby_armor/red.json --seed 804197262 --floor agreement --song agreement
+```
+
+The strict evidence profile reports a missing armor floor when physical damage first needs the value. Set `--experimental-xayah-floor agreement` on an arena, rollout, calendar or policy comparison to continue an affected fight under the two existing hypotheses. Each replay uses the same boards and seed. Agreement requires the same winner and the same surviving star levels on both sides. The representative trace identifies which rule produced its event times and HP values. When K/DA is also active with an uncertain second mana discount, the resolver checks all six combinations if a song arm needs the armor rule. Unrelated refusals keep their original cause.
+
+In the example, both armor rules yield a red victory at 19.0667 s with four 1-star and four 2-star units alive. In a second test, replacing the red Annie with a 2-star Ahri activates the uncertain song. The six replays disagree on settlement. The simulator withholds a winner in that case. The negative-armor formula comes from League of Legends and is treated as a hypothesis for TFT. [Existing Set 19 source review](research/combat-19.1/xayah_armor_floor_evidence.json).
+
 ## Quick start
 
 ```bash
@@ -417,6 +550,55 @@ python -m tft_set19 advise decisions/ahri_third_copy_vs_taric3.json --trials 200
 Rolling wins whenever a refresh is affordable and a copy is left. Holding wins only at the reserve, with an empty bag, or in the control.
 See [research/combat-19.1/roll-vs-hold-taric3.md](research/combat-19.1/roll-vs-hold-taric3.md).
 
+### Dated balance versions (December 2 Ahri change)
+
+`combatdata/set19_balance.json` holds two dated versions of 19.1. `--balance` selects one in `fight`, `upgrade`,
+`advise` and `advise-timing`:
+- `19.1-launch` (default): the launch data every earlier replay used. A launch output is unchanged and carries no
+  `balance` field.
+- `19.1-2026-12-02`: Riot's December 2 mid-patch line "Ahri Foxfire Damage: 28/42 AP → 27/40". Ahri's
+  `foxfire_damage` becomes 27/40/400. The 3-star 400 keeps its launch provenance. Ordinary and split (flow) fox-fires
+  change; the heart does not. Outputs carry `balance`, `effective` and `balance_sha256`, and the advisor's fight cache
+  is keyed by them.
+
+The full-board lobby, policy arena, rollouts and seat benchmarks also accept `--balance 19.1-2026-12-02`.
+Their dated combat profile derives Ahri's unit record from this same balance change. The remaining unit data and
+combat rules come from the launch board profile. Historical profile names continue to select launch values.
+An eight-player result records the effective date and hash of the dated change. The standalone full-board
+equivalent is `--profile flex-v2-board-dec02`. The K/DA and Xayah experimental fight commands also accept
+`--balance` so the same dated fight can be reproduced outside its lobby.
+
+```bash
+python -m tft_set19 fight boards/blue_taric1_ahri2.json boards/red_karthus3.json --seed 19 --balance 19.1-2026-12-02
+python -m tft_set19.balance_compare   # writes examples/balance_2026_12_02 (about 5 minutes)
+python -m tft_set19.arena lobbies/full_board_dev_4-5_through_stage6.json --controlled 0 --seed 970000 --balance 19.1-2026-12-02
+```
+
+With identical seeds, boards and budgets, [the comparison](examples/balance_2026_12_02/report.md) finds:
+- **Ahri upgrade comparisons:** no winner changes in any of the 12,000 paired trials. Karthus 3★ keeps 37 more HP
+  on average against Ahri 2★.
+- **Roll or hold vs Taric 3★:** no recommendation changes in 38 lobby runs (seeds 19 and 2026). Rolling gains slightly,
+  because Ahri 2★ wins more often: 9,479 → 9,646 of 19,975 fights at seed 19. Every loss that became a win had one
+  fewer Taric shield, since less damage means less mana for Taric. That direction rests on the carried-forward
+  mana-from-damage rule.
+- **Control vs Neeko 2★:** exact ties on win in all 12 lobby runs under both versions.
+
+### Tank mana from damage (experimental check)
+
+[`research/combat-19.1/tank_mana_evidence.json`](research/combat-19.1/tank_mana_evidence.json) records the evidence for
+each part of the rule separately, with the date it applies from (the 1% pre term from Riot 11.9, 2021-04-27; the 3%
+post rate from 14.23). None is restated for 19.1, so each is carried forward. `python -m tft_set19.tank_mana` (about
+11 minutes) writes [examples/tank_mana](examples/tank_mana/report.md). The run includes:
+- a hand example checked in both engines, including the hit that breaks a self shield and the hit after it;
+- the seed 19, trial 572 Taric threshold, with Taric's mana read from the engine at Ahri's final cast;
+- four explicitly experimental variants, each changing one factor: self-shield mana lock, damage overflow discarded,
+  no 1% pre-mitigation term, no cap.
+
+Launch and dated balance outputs are unchanged. Matched fights whose winner changes (of 80,000 per variant): 20,843
+for the self-shield lock, 20,843 for dropping the 1% term, 92 for discarding damage overflow, 0 for removing the cap.
+None changes the coach's recommended plan in any of the 19 lobbies. A reduced budget
+(`--trials N --out DIR`) compares against a baseline computed at the same trials and seed.
+
 ## Headless episode (4-5 to entry to 4-7)
 
 `episode` plays one scripted two-round episode from the Ahri pair vs Taric 3★ fixture. The player chooses one legal action at a time (hold, refresh, buy, buy XP, lock or unlock). The fielded board is derived from the holdings, both rounds are fought with the combat engine, and each round is settled with a traceable, idempotent record. Every settlement value is a labelled assumption.
@@ -443,6 +625,109 @@ python -m tft_set19 lobby-shop-effect lobbies/ahri_lobby_4-5.json --seed 115 --c
 The last command replays the same game without one opponent purchase. It shows the coach's 4-7 shop offering the Ahri that the opponent would otherwise have bought.
 
 See [research/LOBBY_4-5.md](research/LOBBY_4-5.md).
+
+### Full-board PvP round (opt-in, development checkpoint)
+
+A fixture with `"combat_mode": "full_board"` (here [`lobbies/full_board_dev_4-5.json`](lobbies/full_board_dev_4-5.json))
+runs the same eight-seat lobby, but each PvP pairing is fought by `full_board.fight` on the seats' actual fielded
+holdings: champion, star, own-side hex (row 1 = front) and an equipped pilot Belt, at the seat's level. Results go
+through the lobby's normal settlement (HP, streaks, win gold, eliminations, economy). `tft_set19/lobby_full_board.py`
+subclasses `Lobby`; `lobby.py` itself is unchanged, because it is part of the v2 profile fingerprint, and legacy
+fixtures, frozen starts and public replays keep their exact output. The legacy `lobby` commands refuse a full-board
+fixture rather than fight it with the legacy lineup.
+
+- Planning adds `move` (a fielded unit to any free hex of its side) to `field` and `bench`. `field` uses the first free
+  hex of the unit's role, or swaps with a fielded unit when the board is full. Only champions in the resolver's roster
+  can be fielded by an action.
+- Each seat's hexes are written in its own frame; the resolver mirrors the red side once.
+- If any pairing has no settled outcome (an unsupported champion or mechanic, an unresolved fight, an item the resolver
+  does not model), the hold that would end planning raises `CombatRefused` with the named reasons, and no seat changes.
+- Outcomes are under `flex-v2-board` (guarantee `frozen_assumptions`): development results, not certified ones.
+
+```bash
+python -m tft_set19.lobby_full_board replay        # settle 4-5, cross-check the 4 fights, print the next observation
+python -m tft_set19.lobby_full_board positioning   # the coach's two placements, 64 matched development seeds
+python -m pytest tests/test_lobby_full_board.py -q
+```
+
+[The published round](examples/lobby_full_board/report.md) settles four fights; each one reproduces in the standalone
+resolver with the same digest (`python -m tft_set19.full_board fight` on `examples/lobby_full_board/boards/`). Moving
+the coach's Annie from the front row to the back row, with the same holdings, on lobby seeds 970000-970063, changes
+the coach's result in 3 of 64 matched lobbies (2 losses become wins, 1 win becomes a loss). The coach's total HP loss
+goes from 165 to 155.
+
+Indices, slots, stars and hexes in fixtures, actions and full-board saves must be JSON integers (`true` and `1.0` are
+refused before any change). Selling a fielded Belt holder applies once and re-equips the returned Belt at most once.
+
+**Calendar slice (development).** [`lobbies/full_board_dev_4-5_to_5-1.json`](lobbies/full_board_dev_4-5_to_5-1.json)
+plays the same eight seats on the first four rounds of `calendars/set19_4-5_to_6-1.json` (status: assumption): 4-5 and
+4-6 PvP on holdings-backed boards, the 4-7 PvE/loot step from labelled scenario outcomes, and a stop at the coach's first
+5-1 planning turn. It is a finite slice with scripted opponent policies, not a full match and not a model of human play.
+
+```bash
+python -m tft_set19.lobby_full_board calendar      # the round audit below, cross-checks, restore checks
+python -m pytest tests/test_lobby_full_board_calendar.py -q
+```
+
+In [the published slice](examples/lobby_full_board_calendar/report.md) (seed 19), seat 7 is eliminated at 4-5. The
+seven survivors play three real fights and a ghost of seat 6 at 4-6, and seat 6's HP changes only through its own real
+fight. Seat 5 is eliminated by its labelled 4-7 PvE loss. Each elimination returns exactly the seat's holdings and shop
+to the pool. All eight fights match the standalone resolver. At the 5-1 decision, the coach's looted second Belt is
+loose (one equipped Belt per seat), and seat 2's looted Belt is loose because seat 2 acts after the coach in the 5-1
+rotation. Seat 6's Belt, which started on a bench Ahri, is on the board with that Ahri. A fight with an unsupported
+unit (a fielded Gnar at 4-6) is refused by name and leaves the state from just before settlement.
+
+**Calendar slice to 5-5 (development).** [`lobbies/full_board_dev_4-5_to_5-5.json`](lobbies/full_board_dev_4-5_to_5-5.json)
+keeps the same seats and 4-7 outcomes and plays the first eight rounds of the shared calendar: 5-1, 5-2 and 5-3 PvP on
+the same holdings-backed boards, then the 5-4 selection round, stopping at the coach's first 5-5 planning turn. The 5-4
+picks are an explicitly labelled scenario (supported champions and the pilot Belt only), not a live Set 19 carousel. The
+pick order (lowest HP first, then seat number) and the rest of the selection rules are assumptions. Selection gives no
+income or shop on entry. The 5-5 planning round's income and shop come once.
+
+```bash
+python -m tft_set19.lobby_full_board calendar --fixture lobbies/full_board_dev_4-5_to_5-5.json --seed 970000
+python -m tft_set19.lobby_full_board calendar --fixture lobbies/full_board_dev_4-5_to_5-5.json --seed 19 \
+    --positioning lobbies/opponent_positioning_dev.json      # optional opponent positioning profile
+python -m pytest tests/test_lobby_full_board_5_5.py -q
+```
+
+In [the published runs](examples/lobby_full_board_5-5/report.md), seed 19's coach is eliminated at 5-3 (placement 3).
+That run stops at the start of 5-5 planning with no coach decision, and the two survivors pick at 5-4. Seed 970000 is
+the first development seed whose coach reaches its 5-5 decision. Its 5-4 picks run seats 2, 0, 4 and 1. The coach's
+picked Ahri combines into its fielded Ahri 2★, which keeps its hex. Seat 4's selection Belt is auto-equipped at its
+5-5 turn. Seat 1's Belt is still loose because seat 1 acts later in the 5-5 rotation. Ranks are real for eliminated
+seats and null for survivors. Every PvP fight matches the standalone resolver. Direct continuation, save and restore at
+5-1 and 5-5, and replay from the action log all agree. A Gnar fielded at 5-1 is refused by name, and the run keeps the
+4-5 to 4-7 results.
+
+**Opponent positioning behaviours (opt-in, training assumptions).** A full-board fixture or patch with
+`"opponent_positioning"` wraps each scripted seat's economic policy in a named positioning behaviour
+(`tft_set19/opponent_positioning.py`). The behaviours are `stay`, `carry_corner` (move the carry to a back-row corner)
+and `front_spread` (open a gap in an adjacent front line). A behaviour acts only where the seat would hold, with at most
+one legal `move` per planning phase: no gold, one planning turn, as for the coach. Behaviours are fixed per seat or
+drawn at episode creation from `weights` on a per-seat stream seeded by `behavior_seed`, kept apart from shop, combat
+and pairing draws. A behaviour reads only the seat's player view and its own prior actions. The assignment is in saves
+and results but never in an observation. The behaviours and weights are invented for training variety, with no claim
+about real player frequencies. Fixtures without the key, and every old policy, play exactly as before.
+
+[The matched comparison](examples/opponent_variation/report.md) plays the calendar slice on development lobby seeds
+970000-970063. The baseline arm uses only the fixture's policies. The varied arm adds
+`lobbies/opponent_positioning_dev.json` (equal weights, `behavior_seed` = lobby seed). The coach holds throughout in both
+arms. All 64 pairs are comparable, with no unsupported episode.
+
+- 233 of 448 scripted seat-episodes moved: 271 moves, against 0 in the baseline. Fielded formations at settlement
+  differ in all 64 episodes.
+- 103 of 512 matched fights change outcome or HP, in 56 episodes. Pairings never change.
+- The coach is alive at 5-1 in all 64 episodes in both arms. Its HP differs in 10 (4 higher, 6 lower; total 2147 vs
+  2125).
+- Shop draws and non-move planning actions differ in 16 episodes. Every economic difference follows a changed fight or
+  elimination: a move's spent planning turn draws nothing and leaves the other seats' turn order intact.
+
+```bash
+python -m tft_set19.opponent_variation episode --seed 970000   # one varied episode: behaviours, moves, round audit
+python -m tft_set19.opponent_variation compare                 # the matched comparison
+python -m pytest tests/test_opponent_positioning.py tests/test_opponent_variation.py -q
+```
 
 ### Round calendar: 4-5 to entry to 6-1
 
@@ -524,7 +809,8 @@ tft-set19/
   research/                 SET_19.md, SHOP_EDGE_CASES.md, riot-16.23.1/*.json (bundled snapshots)
   rulesets/                 set19_patch19_1.json  (files, hashes, expectations, rules + evidence)
   scenarios/                midgame_ahri_syndra.json, tibbers_quest.json
-  combatdata/               set19_units.json (unit values + source status), set19_rules.json (combat rules + evidence)
+  combatdata/               set19_units.json (unit values + source status), set19_rules.json (combat rules + evidence),
+                            set19_balance.json (dated 19.1 balance versions)
   boards/, matchups/        editable fight boards and 1-star vs 2-star matchups
   research/combat-19.1/     launch-day extracts of the wiki and OP.GG Set 19 unit records
   examples/                 real runs (text + JSON)
@@ -532,6 +818,12 @@ tft-set19/
                             coverage, experiment, report, cli
   tft_set19/combat/         data, board, sim (event-driven fight engine), compare, cli
   tft_set19/advisor.py      shop plan -> fielded board -> next fight; the advise command
+  tft_set19/balance.py      --balance overlays; balance_compare.py: launch vs December 2, paired
+  tft_set19/tank_mana.py    experimental tank damage-mana variants (examples/tank_mana)
+  tft_set19/lobby_full_board.py  opt-in full-board PvP combat for the lobby (examples/lobby_full_board,
+                                 examples/lobby_full_board_calendar)
+  tft_set19/opponent_positioning.py  opt-in positioning behaviours for scripted full-board opponents
+  tft_set19/opponent_variation.py  baseline vs varied opponents on development seeds (examples/opponent_variation)
   decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```

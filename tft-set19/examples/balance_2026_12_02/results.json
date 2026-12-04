@@ -1,0 +1,3373 @@
+{
+ "schema": "tft-set19-balance-compare/v1",
+ "versions": [
+  "19.1-launch",
+  "19.1-2026-12-02"
+ ],
+ "overlay": {
+  "template_differences": [
+   {
+    "unit": "DA_19_Ahri",
+    "field": "ability_params.foxfire_damage",
+    "launch": [
+     28,
+     42,
+     400
+    ],
+    "december": [
+     27,
+     40,
+     400
+    ]
+   }
+  ],
+  "heart_damage": [
+   235,
+   350,
+   2000
+  ],
+  "rules": "identical: a balance version takes no rules input; both arms use load_rules() with the same overrides and timing profile",
+  "identities": {
+   "19.1-launch": {
+    "balance": "19.1-launch",
+    "effective": "2026-12-01",
+    "balance_sha256": "a7b705df14f593da9b67082a52cd74868cc73c27f087b0d858292cb5999104db"
+   },
+   "19.1-2026-12-02": {
+    "balance": "19.1-2026-12-02",
+    "effective": "2026-12-02",
+    "balance_sha256": "e64a91864c05bc307001b95ed98a335ab712c8e6d1575ecd58570d9c68720117"
+   }
+  }
+ },
+ "patch_overlap": {
+  "note": "every other December 2 line, checked on 2026-12-04 against combatdata/, rulesets/ and the simulator code; none changes a modelled value",
+  "modelled_content": "combat units Ahri, Karthus, Neeko, Syndra, Taric (combatdata/set19_units.json) and the v2 board roster; implemented combat traits Arcanist, Juggernaut, Ionic Spark; items in rulesets/item_profiles_v3.json",
+  "lines": [
+   {
+    "line": "Collab: Reward value lowered on Stage 3/4/5",
+    "modelled": false,
+    "why": "trait DA_Collab19 is listed in the frozen trait catalog combatdata/set19_traits_v2.json (trait names, members and thresholds; no unit stats); no Collab reward system exists in the shop, lobby or combat code"
+   },
+   {
+    "line": "Collab: Lowered the chance of 3-cost rewards on Stage 3/4",
+    "modelled": false,
+    "why": "same: no Collab reward system"
+   },
+   {
+    "line": "Seraphine 3-star Ability Damage: 1240 AP \u2192 1160 AP",
+    "modelled": false,
+    "why": "Seraphine appears only through her unique traits in the frozen trait catalog combatdata/set19_traits_v2.json (trait names, members and thresholds; no unit stats); no Seraphine combat record (combatdata/set19_units*.json) exists"
+   },
+   {
+    "line": "Kayle: Bonus Ability Damage Per Sword: 42/63 AP \u2192 45/68 AP",
+    "modelled": false,
+    "why": "Kayle appears nowhere in combatdata, rulesets or code"
+   },
+   {
+    "line": "Yone % Strikes on Primary Target: 50% \u2192 60%",
+    "modelled": false,
+    "why": "Yone appears only in a trait's evidence text in the frozen trait catalog combatdata/set19_traits_v2.json (trait names, members and thresholds; no unit stats); no Yone combat record"
+   },
+   {
+    "line": "Yone Ability Damage Small Strikes: 40/60 AD/AP \u2192 42/63 AD/AP",
+    "modelled": false,
+    "why": "no Yone combat record"
+   },
+   {
+    "line": "Yone Primary Target Damage: 185/280 AD/AP \u2192 200/300 AD/AP",
+    "modelled": false,
+    "why": "no Yone combat record"
+   },
+   {
+    "line": "Sona KDA Mana Regen Per 3: 30 \u2192 22",
+    "modelled": false,
+    "why": "no Sona combat record; Sona is in the shop pool (rulesets/set19_patch19_1.json, 5-cost), whose odds and costs this line does not touch; the K/DA trait has no implemented combat effect"
+   },
+   {
+    "line": "Sona Total Mana: 220 \u2192 240",
+    "modelled": false,
+    "why": "no Sona combat record (shop pool only, unaffected)"
+   }
+  ],
+  "bug_fixes": {
+   "line": "bug fixes (Thresh passive, Vayne attacks, Locke and Briar targeting, Locke spell damage, arena VFX)",
+   "modelled": false,
+   "why": "none of these units has a combat record (Briar is only a trait member in the catalog); targeting and VFX fixes cannot reach modelled fights"
+  },
+  "launch_section": "items changed in the launch section of the same page (e.g. the Ionic Spark item, Radiant Crownguard) are not modelled items; the Ionic Spark trait the v2 engine models is a different object"
+ },
+ "hand": {
+  "ordinary": [
+   {
+    "star": 1,
+    "target_mr": 30,
+    "raw": {
+     "19.1-launch": 28.0,
+     "19.1-2026-12-02": 27.0
+    },
+    "post": {
+     "19.1-launch": 21.53846153846154,
+     "19.1-2026-12-02": 20.76923076923077
+    },
+    "delta_per_foxfire_post": 0.76923076923077,
+    "foxfires_first_cast": 6,
+    "delta_first_cast_post": 4.61538461538462,
+    "trace_hits_checked": {
+     "19.1-launch": 6,
+     "19.1-2026-12-02": 6
+    },
+    "trace_matches_hand": true,
+    "board": "blue_taric1_ahri1.json vs red_karthus2.json",
+    "cast_t": 5.0,
+    "hp_after_first_cast": {
+     "19.1-launch": 641.538,
+     "19.1-2026-12-02": 646.154
+    }
+   },
+   {
+    "star": 2,
+    "target_mr": 30,
+    "raw": {
+     "19.1-launch": 42.0,
+     "19.1-2026-12-02": 40.0
+    },
+    "post": {
+     "19.1-launch": 32.30769230769231,
+     "19.1-2026-12-02": 30.76923076923077
+    },
+    "delta_per_foxfire_post": 1.5384615384615365,
+    "foxfires_first_cast": 6,
+    "delta_first_cast_post": 9.23076923076922,
+    "trace_hits_checked": {
+     "19.1-launch": 6,
+     "19.1-2026-12-02": 6
+    },
+    "trace_matches_hand": true,
+    "board": "blue_taric1_ahri2.json vs red_karthus2.json",
+    "cast_t": 5.0,
+    "hp_after_first_cast": {
+     "19.1-launch": 542.308,
+     "19.1-2026-12-02": 551.538
+    }
+   }
+  ],
+  "flow": [
+   {
+    "star": 2,
+    "board": "blue_taric1_ahri2_front.json vs red_taric3.json",
+    "override": null,
+    "cast_t": {
+     "19.1-launch": 25.5,
+     "19.1-2026-12-02": 25.5
+    },
+    "heart_raw": {
+     "19.1-launch": 350.0,
+     "19.1-2026-12-02": 350.0
+    },
+    "split_foxfire_raw": {
+     "19.1-launch": [
+      42.0
+     ],
+     "19.1-2026-12-02": [
+      40.0
+     ]
+    },
+    "split_foxfires": {
+     "19.1-launch": 14,
+     "19.1-2026-12-02": 6
+    }
+   },
+   {
+    "star": 1,
+    "board": "blue_taric1_ahri1_front.json vs red_taric3.json",
+    "override": "foxfire_start=14 (start-state override: 1-star never reaches flow on a published board)",
+    "cast_t": {
+     "19.1-launch": 10.5,
+     "19.1-2026-12-02": 10.5
+    },
+    "heart_raw": {
+     "19.1-launch": 235.0,
+     "19.1-2026-12-02": 235.0
+    },
+    "split_foxfire_raw": {
+     "19.1-launch": [
+      28.0
+     ],
+     "19.1-2026-12-02": [
+      27.0
+     ]
+    },
+    "split_foxfires": {
+     "19.1-launch": 14,
+     "19.1-2026-12-02": 14
+    }
+   }
+  ]
+ },
+ "control": [
+  {
+   "blue": "blue_taric1_syndra2.json",
+   "red": "red_neeko2.json",
+   "crit": false,
+   "trial": 0,
+   "identical": true,
+   "winner": "blue",
+   "duration": 9.2308,
+   "events": 75
+  },
+  {
+   "blue": "blue_taric1_syndra2.json",
+   "red": "red_neeko2.json",
+   "crit": true,
+   "trial": 0,
+   "identical": true,
+   "winner": "blue",
+   "duration": 7.6923,
+   "events": 65
+  },
+  {
+   "blue": "blue_taric1_syndra2.json",
+   "red": "red_neeko2.json",
+   "crit": true,
+   "trial": 7,
+   "identical": true,
+   "winner": "blue",
+   "duration": 8.0,
+   "events": 68
+  },
+  {
+   "blue": "blue_taric1_syndra1.json",
+   "red": "red_neeko2.json",
+   "crit": false,
+   "trial": 0,
+   "identical": true,
+   "winner": "blue",
+   "duration": 11.0,
+   "events": 88
+  },
+  {
+   "blue": "blue_taric1_syndra1.json",
+   "red": "red_neeko2.json",
+   "crit": true,
+   "trial": 0,
+   "identical": true,
+   "winner": "blue",
+   "duration": 11.0,
+   "events": 88
+  },
+  {
+   "blue": "blue_taric1_syndra1.json",
+   "red": "red_neeko2.json",
+   "crit": true,
+   "trial": 7,
+   "identical": true,
+   "winner": "blue",
+   "duration": 11.0,
+   "events": 88
+  },
+  {
+   "blue": "blue_taric1_syndra2.json",
+   "red": "red_karthus2.json",
+   "crit": false,
+   "trial": 0,
+   "identical": true,
+   "winner": "blue",
+   "duration": 10.7692,
+   "events": 87
+  },
+  {
+   "blue": "blue_taric1_syndra2.json",
+   "red": "red_karthus2.json",
+   "crit": true,
+   "trial": 0,
+   "identical": true,
+   "winner": "blue",
+   "duration": 9.3333,
+   "events": 74
+  },
+  {
+   "blue": "blue_taric1_syndra2.json",
+   "red": "red_karthus2.json",
+   "crit": true,
+   "trial": 7,
+   "identical": true,
+   "winner": "blue",
+   "duration": 11.0,
+   "events": 86
+  }
+ ],
+ "replays": [
+  {
+   "id": "karthus3",
+   "blue": "blue_taric1_ahri2.json",
+   "red": "red_karthus3.json",
+   "crit": true,
+   "timing": "original",
+   "why": "the published README trace (crits on, original timing)",
+   "command": {
+    "19.1-launch": "python -m tft_set19 fight boards/blue_taric1_ahri2.json boards/red_karthus3.json --seed 19 --trial 0",
+    "19.1-2026-12-02": "python -m tft_set19 fight boards/blue_taric1_ahri2.json boards/red_karthus3.json --seed 19 --trial 0 --balance 19.1-2026-12-02"
+   },
+   "19.1-launch": {
+    "winner": "red",
+    "duration": 15.5,
+    "end_reason": "elimination",
+    "units": {
+     "blue:Taric1*": {
+      "alive": false,
+      "hp": 0.0
+     },
+     "blue:Ahri2*": {
+      "alive": false,
+      "hp": 0.0
+     },
+     "red:Karthus3*": {
+      "alive": true,
+      "hp": 302.0
+     }
+    },
+    "ahri_casts": [
+     {
+      "t": 5.0,
+      "flow": false,
+      "foxfires_landed": 6,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 1300.462
+     },
+     {
+      "t": 10.5,
+      "flow": false,
+      "foxfires_landed": 8,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 777.385
+     },
+     {
+      "t": 15.5,
+      "flow": false,
+      "foxfires_landed": 10,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 302.0
+     }
+    ],
+    "red_casts": [
+     {
+      "t": 6.5
+     },
+     {
+      "t": 7.0
+     },
+     {
+      "t": 15.5
+     }
+    ]
+   },
+   "19.1-2026-12-02": {
+    "winner": "red",
+    "duration": 15.5,
+    "end_reason": "elimination",
+    "units": {
+     "blue:Taric1*": {
+      "alive": false,
+      "hp": 0.0
+     },
+     "blue:Ahri2*": {
+      "alive": false,
+      "hp": 0.0
+     },
+     "red:Karthus3*": {
+      "alive": true,
+      "hp": 338.92
+     }
+    },
+    "ahri_casts": [
+     {
+      "t": 5.0,
+      "flow": false,
+      "foxfires_landed": 6,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 1309.692
+     },
+     {
+      "t": 10.5,
+      "flow": false,
+      "foxfires_landed": 8,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 798.923
+     },
+     {
+      "t": 15.5,
+      "flow": false,
+      "foxfires_landed": 10,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 338.923
+     }
+    ],
+    "red_casts": [
+     {
+      "t": 6.5
+     },
+     {
+      "t": 7.0
+     },
+     {
+      "t": 15.5
+     }
+    ]
+   },
+   "first_divergent_event": {
+    "index": 36,
+    "launch": {
+     "t": 5.0,
+     "kind": "ability",
+     "actor": "blue:Ahri2*",
+     "detail": "launch 6 fox-fires",
+     "per_hit": 42.0
+    },
+    "december": {
+     "t": 5.0,
+     "kind": "ability",
+     "actor": "blue:Ahri2*",
+     "detail": "launch 6 fox-fires",
+     "per_hit": 40.0
+    }
+   },
+   "events": {
+    "19.1-launch": 136,
+    "19.1-2026-12-02": 136
+   }
+  },
+  {
+   "id": "taric3",
+   "blue": "blue_taric1_ahri2_front.json",
+   "red": "red_taric3.json",
+   "crit": false,
+   "timing": "live",
+   "why": "the roll-or-hold opponent, no crits, live timing (as the advisor decision runs it)",
+   "command": {
+    "19.1-launch": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 0 --no-crit --timing-profile live",
+    "19.1-2026-12-02": "python -m tft_set19 fight boards/blue_taric1_ahri2_front.json boards/red_taric3.json --seed 19 --trial 0 --no-crit --timing-profile live --balance 19.1-2026-12-02"
+   },
+   "19.1-launch": {
+    "winner": "blue",
+    "duration": 31.5,
+    "end_reason": "elimination",
+    "units": {
+     "blue:Taric1*": {
+      "alive": false,
+      "hp": 0.0
+     },
+     "blue:Ahri2*": {
+      "alive": true,
+      "hp": 171.96
+     },
+     "red:Taric3*": {
+      "alive": false,
+      "hp": 0.0
+     }
+    },
+    "ahri_casts": [
+     {
+      "t": 5.0,
+      "flow": false,
+      "foxfires_landed": 6,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 1852.286
+     },
+     {
+      "t": 10.5,
+      "flow": false,
+      "foxfires_landed": 8,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 1584.429
+     },
+     {
+      "t": 15.5,
+      "flow": false,
+      "foxfires_landed": 10,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 1220.143
+     },
+     {
+      "t": 20.5,
+      "flow": false,
+      "foxfires_landed": 12,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 731.571
+     },
+     {
+      "t": 25.5,
+      "flow": true,
+      "foxfires_landed": 14,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 433.0
+     },
+     {
+      "t": 31.5,
+      "flow": true,
+      "foxfires_landed": 2,
+      "per_hit_raw": 42.0,
+      "target_hp_after": 0.0
+     }
+    ],
+    "red_casts": [
+     {
+      "t": 9.7308,
+      "shield": 500.0
+     },
+     {
+      "t": 23.5769,
+      "shield": 500.0
+     }
+    ]
+   },
+   "19.1-2026-12-02": {
+    "winner": "blue",
+    "duration": 25.5,
+    "end_reason": "elimination",
+    "units": {
+     "blue:Taric1*": {
+      "alive": false,
+      "hp": 0.0
+     },
+     "blue:Ahri2*": {
+      "alive": true,
+      "hp": 589.82
+     },
+     "red:Taric3*": {
+      "alive": false,
+      "hp": 0.0
+     }
+    },
+    "ahri_casts": [
+     {
+      "t": 5.0,
+      "flow": false,
+      "foxfires_landed": 6,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 1860.857
+     },
+     {
+      "t": 10.5,
+      "flow": false,
+      "foxfires_landed": 8,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 1332.286
+     },
+     {
+      "t": 15.5,
+      "flow": false,
+      "foxfires_landed": 10,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 1014.429
+     },
+     {
+      "t": 20.5,
+      "flow": false,
+      "foxfires_landed": 12,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 543.0
+     },
+     {
+      "t": 25.5,
+      "flow": true,
+      "foxfires_landed": 6,
+      "per_hit_raw": 40.0,
+      "target_hp_after": 0.0
+     }
+    ],
+    "red_casts": [
+     {
+      "t": 10.5,
+      "shield": 500.0
+     }
+    ]
+   },
+   "first_divergent_event": {
+    "index": 42,
+    "launch": {
+     "t": 5.0,
+     "kind": "ability",
+     "actor": "blue:Ahri2*",
+     "detail": "launch 6 fox-fires",
+     "per_hit": 42.0
+    },
+    "december": {
+     "t": 5.0,
+     "kind": "ability",
+     "actor": "blue:Ahri2*",
+     "detail": "launch 6 fox-fires",
+     "per_hit": 40.0
+    }
+   },
+   "events": {
+    "19.1-launch": 322,
+    "19.1-2026-12-02": 265
+   }
+  }
+ ],
+ "upgrades": [
+  {
+   "matchup": "matchups/ahri_upgrade_vs_neeko2.json",
+   "name": "Ahri 1-star vs 2-star behind Taric, against Neeko 2-star",
+   "seed": 19,
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "wins": {
+      "19.1-launch": 2000,
+      "19.1-2026-12-02": 2000
+     },
+     "losses": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "winner_flips": 0,
+     "trials_with_any_change": 564,
+     "duration_mean": {
+      "19.1-launch": 10.8365253,
+      "19.1-2026-12-02": 10.984558999999999
+     },
+     "opponent_hp_left_mean": {
+      "19.1-launch": 0.0,
+      "19.1-2026-12-02": 0.0
+     },
+     "carry_hp_left_mean": {
+      "19.1-launch": 850.0,
+      "19.1-2026-12-02": 850.0
+     }
+    },
+    "2": {
+     "trials": 2000,
+     "wins": {
+      "19.1-launch": 2000,
+      "19.1-2026-12-02": 2000
+     },
+     "losses": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "winner_flips": 0,
+     "trials_with_any_change": 128,
+     "duration_mean": {
+      "19.1-launch": 10.4418272,
+      "19.1-2026-12-02": 10.475980799999999
+     },
+     "opponent_hp_left_mean": {
+      "19.1-launch": 0.0,
+      "19.1-2026-12-02": 0.0
+     },
+     "carry_hp_left_mean": {
+      "19.1-launch": 1530.0,
+      "19.1-2026-12-02": 1530.0
+     }
+    }
+   },
+   "upgrade": {
+    "19.1-launch": {
+     "upgrade_win_gain": 0.0,
+     "reading": "no change in wins"
+    },
+    "19.1-2026-12-02": {
+     "upgrade_win_gain": 0.0,
+     "reading": "no change in wins"
+    }
+   },
+   "verdict_changed": false,
+   "command": "python -m tft_set19 upgrade matchups/ahri_upgrade_vs_neeko2.json --seed 19 --trials 2000 [--balance 19.1-2026-12-02]"
+  },
+  {
+   "matchup": "matchups/ahri_upgrade_vs_karthus2.json",
+   "name": "Ahri 1-star vs 2-star behind Taric, against Karthus 2-star",
+   "seed": 19,
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "wins": {
+      "19.1-launch": 2000,
+      "19.1-2026-12-02": 2000
+     },
+     "losses": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "winner_flips": 0,
+     "trials_with_any_change": 105,
+     "duration_mean": {
+      "19.1-launch": 15.207712299999999,
+      "19.1-2026-12-02": 15.237684100000001
+     },
+     "opponent_hp_left_mean": {
+      "19.1-launch": 0.0,
+      "19.1-2026-12-02": 0.0
+     },
+     "carry_hp_left_mean": {
+      "19.1-launch": 312.16733500000004,
+      "19.1-2026-12-02": 306.96557
+     }
+    },
+    "2": {
+     "trials": 2000,
+     "wins": {
+      "19.1-launch": 2000,
+      "19.1-2026-12-02": 2000
+     },
+     "losses": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "winner_flips": 0,
+     "trials_with_any_change": 53,
+     "duration_mean": {
+      "19.1-launch": 10.502625,
+      "19.1-2026-12-02": 10.5225
+     },
+     "opponent_hp_left_mean": {
+      "19.1-launch": 0.0,
+      "19.1-2026-12-02": 0.0
+     },
+     "carry_hp_left_mean": {
+      "19.1-launch": 1523.81608,
+      "19.1-2026-12-02": 1522.85493
+     }
+    }
+   },
+   "upgrade": {
+    "19.1-launch": {
+     "upgrade_win_gain": 0.0,
+     "reading": "no change in wins"
+    },
+    "19.1-2026-12-02": {
+     "upgrade_win_gain": 0.0,
+     "reading": "no change in wins"
+    }
+   },
+   "verdict_changed": false,
+   "command": "python -m tft_set19 upgrade matchups/ahri_upgrade_vs_karthus2.json --seed 19 --trials 2000 [--balance 19.1-2026-12-02]"
+  },
+  {
+   "matchup": "matchups/ahri_upgrade_vs_karthus3.json",
+   "name": "Ahri 1-star vs 2-star behind Taric, against Karthus 3-star",
+   "seed": 19,
+   "arms": {
+    "1": {
+     "trials": 2000,
+     "wins": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "losses": {
+      "19.1-launch": 2000,
+      "19.1-2026-12-02": 2000
+     },
+     "winner_flips": 0,
+     "trials_with_any_change": 2000,
+     "duration_mean": {
+      "19.1-launch": 15.01675135,
+      "19.1-2026-12-02": 15.01675135
+     },
+     "opponent_hp_left_mean": {
+      "19.1-launch": 928.389265,
+      "19.1-2026-12-02": 940.245935
+     },
+     "carry_hp_left_mean": {
+      "19.1-launch": 0.0,
+      "19.1-2026-12-02": 0.0
+     }
+    },
+    "2": {
+     "trials": 2000,
+     "wins": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "losses": {
+      "19.1-launch": 2000,
+      "19.1-2026-12-02": 2000
+     },
+     "winner_flips": 0,
+     "trials_with_any_change": 2000,
+     "duration_mean": {
+      "19.1-launch": 15.5,
+      "19.1-2026-12-02": 15.5
+     },
+     "opponent_hp_left_mean": {
+      "19.1-launch": 330.81347999999997,
+      "19.1-2026-12-02": 367.73794
+     },
+     "carry_hp_left_mean": {
+      "19.1-launch": 0.0,
+      "19.1-2026-12-02": 0.0
+     }
+    }
+   },
+   "upgrade": {
+    "19.1-launch": {
+     "upgrade_win_gain": 0.0,
+     "reading": "no change in wins"
+    },
+    "19.1-2026-12-02": {
+     "upgrade_win_gain": 0.0,
+     "reading": "no change in wins"
+    }
+   },
+   "verdict_changed": false,
+   "command": "python -m tft_set19 upgrade matchups/ahri_upgrade_vs_karthus3.json --seed 19 --trials 2000 [--balance 19.1-2026-12-02]"
+  }
+ ],
+ "mechanism": {
+  "board": "boards/blue_taric1_ahri2_front.json (the decision's Ahri 2-star board)",
+  "opponent": "Taric 3-star",
+  "seed": 19,
+  "trials": 20000,
+  "timing": "live",
+  "cells": {
+   "loss->win; red Taric shields one fewer under Dec 2": 186,
+   "unchanged loss": 10319,
+   "unchanged win": 9476,
+   "win->loss; red Taric shields equal under Dec 2": 18,
+   "win->loss; red Taric shields one more under Dec 2": 1
+  }
+ },
+ "advisor": [
+  {
+   "decision": "decisions/ahri_third_copy_vs_taric3.json",
+   "seed": 19,
+   "trials_per_plan": 20000,
+   "timing": "live",
+   "opponent": "Taric 3*",
+   "lobbies": 19,
+   "flipped": 0,
+   "fights": [
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "fights": 20000,
+     "wins": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "win_to_loss": 0,
+     "loss_to_win": 0
+    },
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "fights": 19975,
+     "wins": {
+      "19.1-launch": 9479,
+      "19.1-2026-12-02": 9646
+     },
+     "win_to_loss": 19,
+     "loss_to_win": 186
+    }
+   ],
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0423,
+       0.03951048386218716,
+       0.045089516137812834
+      ],
+      "19.1-2026-12-02": [
+       0.0428,
+       0.039994778361091124,
+       0.04560522163890887
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0423,
+        "19.1-2026-12-02": 0.0428
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 10
+      }
+     }
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0275,
+       0.025233503239098877,
+       0.029766496760901123
+      ],
+      "19.1-2026-12-02": [
+       0.0278,
+       0.025521525580284116,
+       0.03007847441971588
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0275,
+        "19.1-2026-12-02": 0.0278
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 6
+      }
+     }
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0116,
+       0.01011598150395563,
+       0.013084018496044368
+      ],
+      "19.1-2026-12-02": [
+       0.0118,
+       0.010303394354105655,
+       0.013296605645894344
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0116,
+        "19.1-2026-12-02": 0.0118
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 4
+      }
+     }
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.08225,
+       0.07844220025258788,
+       0.08605779974741212
+      ],
+      "19.1-2026-12-02": [
+       0.08365,
+       0.07981286025955801,
+       0.08748713974044199
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.08225,
+        "19.1-2026-12-02": 0.08365
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 2,
+       "trials_loss_to_win": 30
+      }
+     }
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.05655,
+       0.053348749201088855,
+       0.05975125079891115
+      ],
+      "19.1-2026-12-02": [
+       0.0571,
+       0.053884157112407904,
+       0.06031584288759209
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.05655,
+        "19.1-2026-12-02": 0.0571
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 1,
+       "trials_loss_to_win": 12
+      }
+     }
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0234,
+       0.02130487355074662,
+       0.02549512644925338
+      ],
+      "19.1-2026-12-02": [
+       0.0236,
+       0.021496154527663937,
+       0.025703845472336062
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0234,
+        "19.1-2026-12-02": 0.0236
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 2,
+       "trials_loss_to_win": 6
+      }
+     }
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.17675,
+       0.1714632407752872,
+       0.18203675922471277
+      ],
+      "19.1-2026-12-02": [
+       0.1797,
+       0.17437886416920167,
+       0.18502113583079832
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.17675,
+        "19.1-2026-12-02": 0.1797
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 7,
+       "trials_loss_to_win": 66
+      }
+     }
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.1211,
+       0.11657846648171451,
+       0.1256215335182855
+      ],
+      "19.1-2026-12-02": [
+       0.1232,
+       0.11864488259276725,
+       0.12775511740723275
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.1211,
+        "19.1-2026-12-02": 0.1232
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 7,
+       "trials_loss_to_win": 49
+      }
+     }
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0533,
+       0.050186751812751264,
+       0.056413248187248737
+      ],
+      "19.1-2026-12-02": [
+       0.05445,
+       0.05130525712116771,
+       0.05759474287883229
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0533,
+        "19.1-2026-12-02": 0.05445
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 3,
+       "trials_loss_to_win": 26
+      }
+     }
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.2921,
+       0.2857977491505291,
+       0.298402250849471
+      ],
+      "19.1-2026-12-02": [
+       0.29695,
+       0.29061744862389266,
+       0.3032825513761073
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.2921,
+        "19.1-2026-12-02": 0.29695
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 10,
+       "trials_loss_to_win": 107
+      }
+     }
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.2183,
+       0.21257479720461855,
+       0.22402520279538143
+      ],
+      "19.1-2026-12-02": [
+       0.22155,
+       0.21579433922814426,
+       0.22730566077185574
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.2183,
+        "19.1-2026-12-02": 0.22155
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 9,
+       "trials_loss_to_win": 74
+      }
+     }
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.10395,
+       0.09972017577913955,
+       0.10817982422086045
+      ],
+      "19.1-2026-12-02": [
+       0.1058,
+       0.1015371100861846,
+       0.11006288991381541
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.10395,
+        "19.1-2026-12-02": 0.1058
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 2,
+       "trials_loss_to_win": 39
+      }
+     }
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.40305,
+       0.39625182419000926,
+       0.4098481758099908
+      ],
+      "19.1-2026-12-02": [
+       0.41005,
+       0.4032333662312415,
+       0.41686663376875854
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.40305,
+        "19.1-2026-12-02": 0.41005
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 17,
+       "trials_loss_to_win": 157
+      }
+     }
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.33335,
+       0.3268165417191286,
+       0.33988345828087135
+      ],
+      "19.1-2026-12-02": [
+       0.33985,
+       0.3332853904266651,
+       0.34641460957333486
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.33335,
+        "19.1-2026-12-02": 0.33985
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 11,
+       "trials_loss_to_win": 141
+      }
+     }
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.18445,
+       0.1790746273580405,
+       0.1898253726419595
+      ],
+      "19.1-2026-12-02": [
+       0.18745,
+       0.1820410655226953,
+       0.1928589344773047
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.18445,
+        "19.1-2026-12-02": 0.18745
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 7,
+       "trials_loss_to_win": 67
+      }
+     }
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    }
+   ],
+   "command": "python -m tft_set19 advise decisions/ahri_third_copy_vs_taric3.json --trials 20000 --seed 19 --timing-profile live [--balance 19.1-2026-12-02]"
+  },
+  {
+   "decision": "decisions/ahri_third_copy_vs_taric3.json",
+   "seed": 2026,
+   "trials_per_plan": 20000,
+   "timing": "live",
+   "opponent": "Taric 3*",
+   "lobbies": 19,
+   "flipped": 0,
+   "fights": [
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "fights": 20000,
+     "wins": {
+      "19.1-launch": 0,
+      "19.1-2026-12-02": 0
+     },
+     "win_to_loss": 0,
+     "loss_to_win": 0
+    },
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "fights": 19979,
+     "wins": {
+      "19.1-launch": 9457,
+      "19.1-2026-12-02": 9621
+     },
+     "win_to_loss": 28,
+     "loss_to_win": 192
+    }
+   ],
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g10_held3",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g10_held6",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.04175,
+       0.038977882690228345,
+       0.04452211730977166
+      ],
+      "19.1-2026-12-02": [
+       0.0425,
+       0.03970418901350884,
+       0.045295810986491165
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.04175,
+        "19.1-2026-12-02": 0.0425
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 3,
+       "trials_loss_to_win": 18
+      }
+     }
+    },
+    {
+     "lobby": "g12_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0278,
+       0.025521525580284116,
+       0.03007847441971588
+      ],
+      "19.1-2026-12-02": [
+       0.0282,
+       0.02590566435534101,
+       0.03049433564465899
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0278,
+        "19.1-2026-12-02": 0.0282
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 2,
+       "trials_loss_to_win": 10
+      }
+     }
+    },
+    {
+     "lobby": "g12_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.01165,
+       0.010162824244448176,
+       0.013137175755551825
+      ],
+      "19.1-2026-12-02": [
+       0.0117,
+       0.01020967399580234,
+       0.01319032600419766
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.01165,
+        "19.1-2026-12-02": 0.0117
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 1,
+       "trials_loss_to_win": 2
+      }
+     }
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0813,
+       0.07751229557070036,
+       0.08508770442929964
+      ],
+      "19.1-2026-12-02": [
+       0.083,
+       0.07917644215490047,
+       0.08682355784509954
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0813,
+        "19.1-2026-12-02": 0.083
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 4,
+       "trials_loss_to_win": 38
+      }
+     }
+    },
+    {
+     "lobby": "g14_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.05365,
+       0.0505271242361659,
+       0.05677287576383411
+      ],
+      "19.1-2026-12-02": [
+       0.0545,
+       0.05135389677035865,
+       0.05764610322964135
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.05365,
+        "19.1-2026-12-02": 0.0545
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 8,
+       "trials_loss_to_win": 25
+      }
+     }
+    },
+    {
+     "lobby": "g14_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.02405,
+       0.021926680856108247,
+       0.02617331914389175
+      ],
+      "19.1-2026-12-02": [
+       0.02475,
+       0.022596774412959052,
+       0.02690322558704095
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.02405,
+        "19.1-2026-12-02": 0.02475
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 1,
+       "trials_loss_to_win": 15
+      }
+     }
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.17615,
+       0.1708702987649772,
+       0.1814297012350228
+      ],
+      "19.1-2026-12-02": [
+       0.17895,
+       0.17363755306618964,
+       0.18426244693381036
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.17615,
+        "19.1-2026-12-02": 0.17895
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 12,
+       "trials_loss_to_win": 68
+      }
+     }
+    },
+    {
+     "lobby": "g20_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.11925,
+       0.11475841657408777,
+       0.12374158342591222
+      ],
+      "19.1-2026-12-02": [
+       0.1212,
+       0.11667685734788012,
+       0.1257231426521199
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.11925,
+        "19.1-2026-12-02": 0.1212
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 8,
+       "trials_loss_to_win": 47
+      }
+     }
+    },
+    {
+     "lobby": "g20_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.05455,
+       0.05140253716006998,
+       0.05769746283993002
+      ],
+      "19.1-2026-12-02": [
+       0.0558,
+       0.052618784803865115,
+       0.05898121519613489
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.05455,
+        "19.1-2026-12-02": 0.0558
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 1,
+       "trials_loss_to_win": 26
+      }
+     }
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.28665,
+       0.28038283315512963,
+       0.2929171668448704
+      ],
+      "19.1-2026-12-02": [
+       0.2912,
+       0.2849034669021163,
+       0.2974965330978837
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.28665,
+        "19.1-2026-12-02": 0.2912
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 21,
+       "trials_loss_to_win": 112
+      }
+     }
+    },
+    {
+     "lobby": "g30_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.2142,
+       0.20851396280470416,
+       0.21988603719529584
+      ],
+      "19.1-2026-12-02": [
+       0.2179,
+       0.21217858159258926,
+       0.22362141840741076
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.2142,
+        "19.1-2026-12-02": 0.2179
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 12,
+       "trials_loss_to_win": 86
+      }
+     }
+    },
+    {
+     "lobby": "g30_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.10285,
+       0.09864003360143184,
+       0.10705996639856816
+      ],
+      "19.1-2026-12-02": [
+       0.10495,
+       0.10070225125026734,
+       0.10919774874973266
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.10285,
+        "19.1-2026-12-02": 0.10495
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 3,
+       "trials_loss_to_win": 45
+      }
+     }
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.40215,
+       0.39535430147580647,
+       0.40894569852419355
+      ],
+      "19.1-2026-12-02": [
+       0.4088,
+       0.4019865573132183,
+       0.4156134426867817
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.40215,
+        "19.1-2026-12-02": 0.4088
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 26,
+       "trials_loss_to_win": 159
+      }
+     }
+    },
+    {
+     "lobby": "g50_held3",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.32985,
+       0.3233338930177866,
+       0.33636610698221336
+      ],
+      "19.1-2026-12-02": [
+       0.3353,
+       0.3287570505211336,
+       0.3418429494788664
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.32985,
+        "19.1-2026-12-02": 0.3353
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 19,
+       "trials_loss_to_win": 128
+      }
+     }
+    },
+    {
+     "lobby": "g50_held6",
+     "recommendation": {
+      "19.1-launch": "R (wins most)",
+      "19.1-2026-12-02": "R (wins most)"
+     },
+     "top": {
+      "19.1-launch": "R",
+      "19.1-2026-12-02": "R"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.18295,
+       0.17759160808517868,
+       0.18830839191482132
+      ],
+      "19.1-2026-12-02": [
+       0.1865,
+       0.18110163621397682,
+       0.19189836378602318
+      ]
+     },
+     "state": {
+      "19.1-launch": "separated",
+      "19.1-2026-12-02": "separated"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.18295,
+        "19.1-2026-12-02": 0.1865
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 13,
+       "trials_loss_to_win": 84
+      }
+     }
+    },
+    {
+     "lobby": "g50_held8",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 0.0,
+        "19.1-2026-12-02": 0.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    }
+   ],
+   "command": "python -m tft_set19 advise decisions/ahri_third_copy_vs_taric3.json --trials 20000 --seed 2026 --timing-profile live [--balance 19.1-2026-12-02]"
+  },
+  {
+   "decision": "decisions/ahri_third_copy_control_vs_neeko2.json",
+   "seed": 19,
+   "trials_per_plan": 20000,
+   "timing": "live",
+   "opponent": "Neeko 2*",
+   "lobbies": 6,
+   "flipped": 0,
+   "fights": [
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "fights": 20000,
+     "wins": {
+      "19.1-launch": 20000,
+      "19.1-2026-12-02": 20000
+     },
+     "win_to_loss": 0,
+     "loss_to_win": 0
+    },
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "fights": 19425,
+     "wins": {
+      "19.1-launch": 19425,
+      "19.1-2026-12-02": 19425
+     },
+     "win_to_loss": 0,
+     "loss_to_win": 0
+    }
+   ],
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    }
+   ],
+   "command": "python -m tft_set19 advise decisions/ahri_third_copy_control_vs_neeko2.json --trials 20000 --seed 19 --timing-profile live [--balance 19.1-2026-12-02]"
+  },
+  {
+   "decision": "decisions/ahri_third_copy_control_vs_neeko2.json",
+   "seed": 2026,
+   "trials_per_plan": 20000,
+   "timing": "live",
+   "opponent": "Neeko 2*",
+   "lobbies": 6,
+   "flipped": 0,
+   "fights": [
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 1* @r1c3",
+     "fights": 20000,
+     "wins": {
+      "19.1-launch": 20000,
+      "19.1-2026-12-02": 20000
+     },
+     "win_to_loss": 0,
+     "loss_to_win": 0
+    },
+    {
+     "board": "DA_Taric19 1* @r1c4, DA_19_Ahri 2* @r1c3",
+     "fights": 19429,
+     "wins": {
+      "19.1-launch": 19429,
+      "19.1-2026-12-02": 19429
+     },
+     "win_to_loss": 0,
+     "loss_to_win": 0
+    }
+   ],
+   "rows": [
+    {
+     "lobby": "g10_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g12_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g14_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g20_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g30_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    },
+    {
+     "lobby": "g50_held0",
+     "recommendation": {
+      "19.1-launch": "tie H=R on win; most gold H",
+      "19.1-2026-12-02": "tie H=R on win; most gold H"
+     },
+     "top": {
+      "19.1-launch": "H",
+      "19.1-2026-12-02": "H"
+     },
+     "margin": {
+      "19.1-launch": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "19.1-2026-12-02": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "state": {
+      "19.1-launch": "exact tie on win",
+      "19.1-2026-12-02": "exact tie on win"
+     },
+     "flipped": false,
+     "plans": {
+      "H": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      },
+      "R": {
+       "win": {
+        "19.1-launch": 1.0,
+        "19.1-2026-12-02": 1.0
+       },
+       "trials": 20000,
+       "trials_win_to_loss": 0,
+       "trials_loss_to_win": 0
+      }
+     }
+    }
+   ],
+   "command": "python -m tft_set19 advise decisions/ahri_third_copy_control_vs_neeko2.json --trials 20000 --seed 2026 --timing-profile live [--balance 19.1-2026-12-02]"
+  }
+ ],
+ "budget": {
+  "quick": false
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "name": "kda_three",
+ "description": "Level 5, five units with Ahri 2★ and Neeko 1★: K/DA reaches 3 star levels, its first breakpoint, and K/DA's effects are not modelled. The board is legal; a fight returns a structured unsupported record (DA_KDA19 tier3.effect).",
+ "level": 5,
+ "units": [
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 4},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 3},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 2},
+  {"champion": "DA_19_Ahri", "star": 2, "row": 4, "col": 4},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6}
+ ]
+}

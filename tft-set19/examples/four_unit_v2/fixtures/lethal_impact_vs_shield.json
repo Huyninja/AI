@@ -1,0 +1,37 @@
+{
+ "name": "lethal_impact_vs_shield",
+ "description": "Red Karthus 1★ starts with full mana, so Requiem (440 magic, 314.3 after Taric's 40 MR) lands at t=0.9. Blue Taric 1★ starts at 200 HP with full mana locked until t=0.4, so his 275 shield resolves at t=0.9 too. Both events have kind priority 0; the initiative permutation orders them. Karthus starts at 60 HP, so a Taric who survives the Requiem wins.",
+ "blue": {
+  "name": "blue-taric",
+  "units": [
+   {
+    "champion": "DA_Taric19",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ },
+ "red": {
+  "name": "red-karthus",
+  "units": [
+   {
+    "champion": "DA_Karthus19",
+    "star": 1,
+    "row": 1,
+    "col": 4
+   }
+  ]
+ },
+ "setup": {
+  "blue:DA_Taric19": {
+   "hp": 200,
+   "mana": 90,
+   "mana_blocked_until": 0.4
+  },
+  "red:DA_Karthus19": {
+   "mana": 50,
+   "hp": 60
+  }
+ }
+}

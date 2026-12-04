@@ -1,0 +1,164 @@
+{
+  "schema": "tft-set19-combat-units/1",
+  "patch": "19.1",
+  "data_version": "16.23.1",
+  "balance_identity": {
+    "balance": "19.1-2026-12-02",
+    "effective": "2026-12-02",
+    "balance_sha256": "e64a91864c05bc307001b95ed98a335ab712c8e6d1575ecd58570d9c68720117"
+  },
+  "source": {
+    "publisher": "Riot Games",
+    "title": "Teamfight Tactics patch 19.1",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+    "published": "2026-12-01T19:00:00Z",
+    "section": "MID-PATCH UPDATES > DECEMBER 2ND > BALANCE CHANGES",
+    "accessed": "2026-12-04 (HTTP 200, through a web-fetch agent)"
+  },
+  "note": "The original tooltip text and launch source notes are preserved. The dated numeric changes below are used in combat.",
+  "units": {
+    "DA_19_Ahri": {
+      "name": "Ahri",
+      "cost": 4,
+      "traits": {
+        "value": [
+          "K/DA",
+          "Choreographer"
+        ],
+        "status": "agree"
+      },
+      "role": {
+        "value": "Magic Caster",
+        "status": "agree",
+        "wiki": "Magic Caster",
+        "opgg": null,
+        "source": "https://tft.ninja/sets/19/units/ahri",
+        "quote": "Magic Caster"
+      },
+      "stats": {
+        "hp": {
+          "value": 850,
+          "status": "agree",
+          "wiki": 850,
+          "opgg": 850
+        },
+        "ad": {
+          "value": 30,
+          "status": "agree",
+          "wiki": 30,
+          "opgg": null,
+          "source": "https://tft.ninja/sets/19/units/ahri",
+          "quote": "AD (Attack Damage) 30"
+        },
+        "attack_speed": {
+          "value": 0.8,
+          "status": "client_transcription",
+          "source": "https://tft.ninja/sets/19/units/ahri",
+          "quote": "AS (Attack Speed) 0.8",
+          "note": "One-star base stat on the build-labelled card. OP.GG agrees. The historical wiki value remains a sensitivity case.",
+          "wiki": 0.85,
+          "opgg": 0.8,
+          "alternatives": [
+            0.85
+          ]
+        },
+        "armor": {
+          "value": 40,
+          "status": "agree",
+          "wiki": 40,
+          "opgg": 40
+        },
+        "mr": {
+          "value": 40,
+          "status": "agree",
+          "wiki": 40,
+          "opgg": 40
+        },
+        "range": {
+          "value": 4,
+          "status": "agree",
+          "wiki": 4,
+          "opgg": 4
+        },
+        "mana_start": {
+          "value": 0,
+          "status": "agree",
+          "wiki": 0,
+          "opgg": 0
+        },
+        "mana_max": {
+          "value": 30,
+          "status": "agree",
+          "wiki": 30,
+          "opgg": 30
+        }
+      },
+      "ability": {
+        "name": "Burn it Down",
+        "kind": "ahri_burn_it_down",
+        "status": "agree",
+        "text": "Passive: Start combat with 6 fox-fires and gain 2/2/4 after casting, up to 14. Then enter a flow state, moving faster and empowering subsequent casts. Active: Launch all fox-fires at the target, each dealing 28/42/400 (AP) magic damage. If in the flow, instead launch a heart at the target that deals 235/350/2000 (AP) magic damage and split the fox-fires among all enemies within 2 hexes of them.",
+        "params": {
+          "foxfire_start": 6,
+          "foxfire_gain": [
+            2,
+            2,
+            4
+          ],
+          "foxfire_cap": 14,
+          "foxfire_damage": [
+            27,
+            40,
+            400
+          ],
+          "heart_damage": [
+            235,
+            350,
+            2000
+          ],
+          "split_radius_hexes": 2
+        },
+        "source_notes": "Both sources give 6 start, cap 14, 28/42/400 and 235/350/2000. The wiki gives the gain as a flat 2; OP.GG gives 2/2/4. 1-star and 2-star both gain 2.",
+        "interpretation": [
+          "Fox-fires are a counter, not consumed: each cast launches all of them, then the counter rises by the gain, capped at 14.",
+          "The flow state starts once the counter reaches 14, so the first flow cast is the cast after that.",
+          "'Moving faster' has no effect on a board where nobody moves.",
+          "With a single enemy within 2 hexes of the target, all split fox-fires hit the target."
+        ]
+      },
+      "dated_changes": {
+        "ability.params.foxfire_damage": {
+          "was": [
+            28,
+            42,
+            400
+          ],
+          "value": [
+            27,
+            40,
+            400
+          ],
+          "quote": "Ahri Foxfire Damage: 28/42 AP → 27/40",
+          "stars": {
+            "1": {
+              "was": 28,
+              "value": 27,
+              "status": "riot_patch_notes"
+            },
+            "2": {
+              "was": 42,
+              "value": 40,
+              "status": "riot_patch_notes"
+            },
+            "3": {
+              "was": 400,
+              "value": 400,
+              "status": "launch_value_retained",
+              "note": "the note lists 1- and 2-star values only; the 3-star 400 keeps its launch provenance (wiki and OP.GG agree on 28/42/400; combatdata/set19_units.json)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

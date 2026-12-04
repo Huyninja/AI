@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from . import balance as BAL
 from . import holdings as H
 from .combat.board import Board, board_from_dict, load_board
 from .combat.data import apply_unit_assumptions, load_rules, load_units, parse_assumptions
@@ -220,9 +221,16 @@ def _rate(k: int, n: int) -> dict[str, Any]:
 class FightCache:
     """Fight results keyed by (board identity, combat trial). One entry = one independent combat sample."""
 
-    def __init__(self, dec: Decision, units, rules, seed: int):
+    def __init__(self, dec: Decision, units, rules, seed: int, balance: str = BAL.LAUNCH,
+                 fight_variant: str | None = None):
         self.dec, self.units, self.rules, self.seed = dec, units, rules, seed
-        self.profile = rules.timing_profile
+        # the key carries timing and balance: fights under different profiles or balance versions never share entries
+        self.profile = (rules.timing_profile, BAL.identity(balance)["balance_sha256"])
+        self.variant = fight_variant
+        if fight_variant is not None:  # experimental tank-mana variant (tank_mana.py): keyed and run separately
+            from . import tank_mana
+            self.rules = rules.with_overrides(tank_mana.VARIANTS[fight_variant]["rules"])
+            self.profile = (*self.profile, "tank_mana:" + fight_variant)
         self.cache: dict[tuple[str, str, int], tuple[bool, float, str | None]] = {}
         self.boards: dict[str, Board] = {}
         self.hits = 0
@@ -238,7 +246,12 @@ class FightCache:
         if hit is not None:
             self.hits += 1
             return hit
-        r = run_fight(board, self.dec.opponent, self.units, self.rules, seed=self.seed, trial=k)
+        if self.variant is None:
+            r = run_fight(board, self.dec.opponent, self.units, self.rules, seed=self.seed, trial=k)
+        else:
+            from . import tank_mana
+            r = tank_mana.run_fight(board, self.dec.opponent, self.units, self.rules, variant=self.variant,
+                                    seed=self.seed, trial=k)
         res = (r.winner == "blue", r.duration, r.winner)
         self.cache[(self.profile, bk, k)] = res
         return res
@@ -472,14 +485,16 @@ def explain(plans: list[dict[str, Any]], pairs: dict[tuple[str, str], dict[str, 
 
 
 def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] | None = None,
-                 timing_profile: str = "original") -> dict[str, Any]:
+                 timing_profile: str = "original", balance: str = BAL.LAUNCH,
+                 keep_cache: bool = False, fight_variant: str | None = None) -> dict[str, Any]:
     t0 = time.perf_counter()
     units = load_units()
     for f in dec.extra_unit_files:
         units.update(load_units(f))
+    units = BAL.apply(units, balance)
     units = apply_unit_assumptions(units, dec.unit_assumptions or None)
     rules = load_rules().with_overrides(dec.combat_rules or None).with_timing_profile(timing_profile)
-    cache = FightCache(dec, units, rules, seed)
+    cache = FightCache(dec, units, rules, seed, balance, fight_variant)
     out_variants = []
     first_sc = None
     for v in variants or dec.variants:
@@ -514,7 +529,9 @@ def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] |
             "runtime_seconds": round(time.perf_counter() - tv, 3),
         })
     sc = first_sc
+    extra = {"_cache": cache} if keep_cache else {}
     return {
+        **extra,
         "tool": "tft-set19 advise",
         "decision": dec.name,
         "decision_file": str(dec.path),
@@ -546,6 +563,8 @@ def run_decision(dec: Decision, *, trials: int, seed: int, variants: list[str] |
         "combat_cache_reuses": cache.hits,
         "combat_rule_overrides": dict(rules.overrides),
         "timing_profile": rules.timing_profile,
+        **BAL.stamp(balance),
+        **({"tank_mana_variant": fight_variant} if fight_variant is not None else {}),
         "variants": out_variants,
         "runtime_seconds": round(time.perf_counter() - t0, 3),
     }
@@ -565,7 +584,8 @@ def render(res: dict[str, Any]) -> str:
     if res["fixture_note"]:
         L.append(f"Fixture   : {res['fixture_note']}")
     L.append(f"Run       : seed {res['seed']} | timing profile {res.get('timing_profile', 'original')} | "
-             f"{res['trials_per_plan']:,} trials per plan per lobby | runtime "
+             + (f"balance {res['balance']} | " if "balance" in res else "")
+             + f"{res['trials_per_plan']:,} trials per plan per lobby | runtime "
              f"{res['runtime_seconds']:.1f} s (measured)")
     L.append(f"Randomness: {res['randomness']}")
     samples = "; ".join(f"{s['board']}: {s['independent_fights']:,} fights, {s['wins']:,} won"
@@ -621,7 +641,7 @@ def render(res: dict[str, Any]) -> str:
 def cmd_advise(args) -> int:
     dec = load_decision(args.decision)
     res = run_decision(dec, trials=args.trials, seed=args.seed, variants=args.variant,
-                       timing_profile=args.timing_profile)
+                       timing_profile=args.timing_profile, balance=args.balance)
     print(render(res))
     rows = summary_rows(res)
     print()
@@ -633,7 +653,7 @@ def cmd_advise(args) -> int:
     if args.confirm_seed is not None:
         if close:
             res2 = run_decision(dec, trials=args.trials, seed=args.confirm_seed, variants=close,
-                                timing_profile=args.timing_profile)
+                                timing_profile=args.timing_profile, balance=args.balance)
             confirm = summary_rows(res2)
             print()
             print(f"Close lobbies re-run at independent seed {args.confirm_seed} ({args.trials:,} trials per plan):")
@@ -752,6 +772,8 @@ def add_parser(sub) -> None:
     a.add_argument("--json", help="also write the full result as JSON")
     a.add_argument("--timing-profile", default="original", choices=["original", "live"],
                    help="combat timing profile (live: Requiem lands 0.90 s after mana spend)")
+    a.add_argument("--balance", default=BAL.LAUNCH, choices=BAL.versions(),
+                   help="dated balance version (default: the 19.1 launch snapshot); printed and keyed into the fight cache")
     a.add_argument("--markdown", help="also write one summary row per lobby as a Markdown table")
     a.add_argument("--show-trial", type=int, action="append", metavar="K",
                    help="print trial K of every plan and lobby: shop result, refreshes, gold and fight winner")
@@ -765,6 +787,8 @@ def add_parser(sub) -> None:
     t.add_argument("--seed", type=int, default=19)
     t.add_argument("--json", help="also write the comparison as JSON")
     t.add_argument("--markdown", help="also write the results table as Markdown")
+    t.add_argument("--balance", default=BAL.LAUNCH, choices=BAL.versions(),
+                   help="dated balance version both timing profiles run under (default: the 19.1 launch snapshot)")
     t.set_defaults(func=cmd_advise_timing)
 
 
@@ -805,10 +829,11 @@ def recommendation(var: dict[str, Any]) -> dict[str, Any]:
             "margin": m, "margin_ci95": [lo, hi]}
 
 
-def compare_profiles(path: str | Path, *, trials: int, seed: int) -> dict[str, Any]:
+def compare_profiles(path: str | Path, *, trials: int, seed: int, balance: str = BAL.LAUNCH) -> dict[str, Any]:
     dec = load_decision(path)
     t0 = time.perf_counter()
-    runs = {prof: run_decision(dec, trials=trials, seed=seed, timing_profile=prof) for prof in ("original", "live")}
+    runs = {prof: run_decision(dec, trials=trials, seed=seed, timing_profile=prof, balance=balance)
+            for prof in ("original", "live")}
     rows = []
     for vo, vl in zip(runs["original"]["variants"], runs["live"]["variants"]):
         ro, rl = recommendation(vo), recommendation(vl)
@@ -861,9 +886,11 @@ def cmd_advise_timing(args) -> int:
     all_rows = []
     total = 0.0
     for d in args.decisions:
-        res = compare_profiles(d, trials=args.trials, seed=args.seed)
+        res = compare_profiles(d, trials=args.trials, seed=args.seed, balance=args.balance)
         all_rows.extend(res["rows"])
         total += res["runtime_seconds"]
+    if args.balance != BAL.LAUNCH:
+        print(BAL.describe(args.balance))
     print(timing_table(all_rows))
     print()
     changed = sum(r["flipped"] for r in all_rows)
@@ -878,7 +905,8 @@ def cmd_advise_timing(args) -> int:
                          f"fight {s['duration_change'][0]:+.2f} s)")
         print(f"  {r['decision']} / {r['lobby']}: " + "; ".join(parts))
     if args.json:
-        Path(args.json).write_text(json.dumps({"rows": all_rows, "runtime_seconds": total}, indent=1) + "\n",
+        Path(args.json).write_text(json.dumps({"rows": all_rows, "runtime_seconds": total,
+                                               **BAL.stamp(args.balance)}, indent=1) + "\n",
                                    encoding="utf-8")
     if args.markdown:
         Path(args.markdown).write_text(timing_table(all_rows) + "\n", encoding="utf-8")

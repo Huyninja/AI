@@ -1,0 +1,421 @@
+{
+ "schema": "tft-source-extract/v1",
+ "patch": "19.1",
+ "purpose": "Evidence for the eight-distinct full-board checkpoint (research/FULL_BOARD_COMBAT_M2.md): Elise first, then the distinct champion with the strongest usable evidence.",
+ "wiki": {
+  "source": "League of Legends Wiki, Module:TFTUnitData/data",
+  "url": "https://wiki.leagueoflegends.com/en-us/Module:TFTUnitData/data?oldid=4098926",
+  "revision_id": 4098926,
+  "revision_timestamp": "2026-12-02T06:28:21Z",
+  "raw_sha256": "facd8577a97a8e7f976ea6960f85e3b783202ea1e6c8faa7596eb9f7bfb045a3",
+  "note": "The same pinned revision (and raw bytes) as wiki_unitdata_set19_extract.json; that extract kept only the units then fielded. These are the 'set19' records of the units checked for the eight-distinct board, verbatim.",
+  "units": {
+   "Elise": {
+    "set19": {
+     "skin": "Ionic Spark",
+     "tier": 1,
+     "render": "Elise IonicSpark Render.png",
+     "origin": [
+      "Ionic Spark"
+     ],
+     "class": [
+      "Frontman"
+     ],
+     "abilityname": "Cocoon",
+     "abilityicon": "Elise Cocoon.png",
+     "active": "Transform into Spider Form, gaining {{as|{{ap|280|330|400|470}}% {{tiptft|AP|{{as|AP}}}}}} {{as|Health}}. Then, fire webbing at the enemy that dealt the most damage this round, {{tiptft|Stun|Stunning}} the first enemy hit for 1.5 seconds and dealing {{as|{{ap|90|135|200|345}}% {{tiptft|AP|{{as|AP}}}}}} {{as|magic damage}}.<br><br>Subsequent casts {{as|heal}} {{as|{{ap|230|300|350|400}}% {{tiptft|AP|{{as|AP}}}}}}, then fire webbing.",
+     "hp": 700,
+     "mana": 120,
+     "startmana": 60,
+     "ad": 50,
+     "as": 0.6,
+     "range": 1,
+     "arm": 40,
+     "mr": 40,
+     "behavior": "Melee",
+     "role": "Magic Tank",
+     "star4": true
+    }
+   },
+   "Xayah": {
+    "set19": {
+     "skin": "Prestige Brave Phoenix",
+     "tier": 4,
+     "render": "Xayah PrestigeBravePhoenix TFT Render.png",
+     "origin": [
+      "Gu Feng"
+     ],
+     "class": [
+      "Hitmaker"
+     ],
+     "abilityname": "Feathers Flying Like Leaves on the Wind",
+     "abilityicon": "Xayah Featherstorm.png",
+     "active": "Summon 30 feathers that strike the target, each dealing ({{as|{{ap|23|35|150}}% {{tiptft|AD|{{as|AD}}}}}} + {{as|{{ap|3|5|16}}% {{tiptft|AP|{{as|AP}}}}}}) {{as|physical damage}} and {{as|reducing Armor by 1}}.",
+     "hp": 850,
+     "mana": 60,
+     "startmana": 0,
+     "ad": 55,
+     "as": 0.8,
+     "range": 4,
+     "arm": 40,
+     "mr": 40,
+     "behavior": "Ranged",
+     "role": "Attack Caster"
+    }
+   },
+   "Gnar": {
+    "set19": {
+     "skin": "Pentakill Superfan",
+     "tier": 1,
+     "render": "Gnar PentakillSuperfan TFT Render.png",
+     "origin": [
+      "Pentakill"
+     ],
+     "class": [
+      "Trickshot"
+     ],
+     "abilityname": "Hard Rock",
+     "abilityicon": "Gnar Hyper.png",
+     "passive": "Every 3rd attack is replaced with a rock that deals {{as|{{ap|120|180|270|460}}% {{tiptft|AD|{{as|AD}}}}}} {{as|physical damage}} and grants Gnar (9% × {{as|100% {{tiptft|AP|{{as|AP}}}}}}) {{as|Attack Speed}}.",
+     "hp": 500,
+     "mana": 3,
+     "startmana": 0,
+     "ad": 40,
+     "as": 0.7,
+     "range": 4,
+     "arm": 25,
+     "mr": 25,
+     "behavior": "Ranged",
+     "role": "Hybrid Specialist",
+     "star4": true
+    }
+   },
+   "Shyvana": {
+    "set19": {
+     "skin": "Ionic Spark",
+     "tier": 4,
+     "render": "Shyvana IonicSpark Render.png",
+     "origin": [
+      "Ionic Spark"
+     ],
+     "class": [
+      "Frontman"
+     ],
+     "abilityname": "Dragon Force",
+     "abilityicon": "Shyvana Inferno Aegis.png",
+     "passive": "At 70% Health, transform into Dragon Form. While transformed, gain {{as|250 '''max''' Health}}, {{as|150% Attack Speed}}, and every 3rd attacks deals {{as|{{ap|100|150|3000}}% {{tiptft|AP|{{as|AP}}}}}} {{as|'''bonus''' magic damage}} in a 1 hex area.",
+     "active": "Gain ({{as|10% '''max''' {{tiptft|HP|{{as|HP}}}}}} + {{as|{{ap|350|400|1000}}% {{tiptft|AP|{{as|AP}}}}}}) {{tiptft|Shield}} for 4 seconds.",
+     "hp": "0, --TODO: update",
+     "mana": 100,
+     "startmana": 40,
+     "ad": 55,
+     "as": 0.65,
+     "range": 1,
+     "arm": 60,
+     "mr": 60,
+     "behavior": "Melee",
+     "role": "Magic Tank"
+    }
+   },
+   "Zoe": {
+    "set19": {
+     "skin": "Pool Party",
+     "tier": 1,
+     "render": "Zoe PoolParty TFT Render.png",
+     "origin": [
+      "Beach Pop"
+     ],
+     "class": [
+      "Arcanist"
+     ],
+     "abilityname": "Paddle Ball",
+     "abilityicon": "Zoe Paddle Star! 2.png",
+     "active": "Fire a paddle ball backwards and redirect it towards the farthest enemy, dealing {{as|{{ap|470|705|1200|2000}}% {{tiptft|AP|{{as|AP}}}}}} {{as|magic damage}} to the first enemy hit. If they die, the ball ricochets, dealing excess damage to the next enemy hit.",
+     "hp": 500,
+     "mana": 90,
+     "startmana": 15,
+     "ad": 30,
+     "as": 0.7,
+     "range": 4,
+     "arm": 25,
+     "mr": 25,
+     "behavior": "Ranged",
+     "role": "Magic Caster",
+     "star4": true
+    }
+   }
+  }
+ },
+ "opgg": {
+  "source": "OP.GG, TFT Set 19 overview page (embedded champion records)",
+  "url": "https://op.gg/tft/set/19",
+  "retrieved_utc": "2026-12-03T14:02Z",
+  "page_sha256": "8cf45150db91431e217861872a18896b2f1317ce37ab8dc861faaa0278e0086a",
+  "note": "Third-party; a later fetch than opgg_set19_extract.json (page bytes differ). Stats objects omit attack damage, and omit range for melee units. Ability figures print one number per star for an AD-and-AP-scaled term (the wiki prints the AD% and AP% parts separately).",
+  "units": {
+   "Elise": {
+    "key": "Elise",
+    "name": "Elise",
+    "cost": 1,
+    "traits": [
+     "Ionic Spark",
+     "Frontman"
+    ],
+    "ability": {
+     "name": "Cocoon",
+     "description": "Transform into Spider Form, gaining 280/330/400 %i:scaleAP% Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200 %i:scaleAP% magic damage.\n\nSubsequent casts heal 230/300/350 %i:scaleAP%, then fire webbing.",
+     "type": "$undefined"
+    },
+    "mana": 120,
+    "initialMana": 60,
+    "stats": {
+     "hp": 700,
+     "armor": 40,
+     "magicResist": 40,
+     "attackSpeed": 0.6
+    }
+   },
+   "Xayah": {
+    "key": "Xayah",
+    "name": "Xayah",
+    "cost": 4,
+    "traits": [
+     "Gu Feng",
+     "Hitmaker"
+    ],
+    "ability": {
+     "name": "Feathers Flying Like Leaves on the Wind",
+     "description": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 %i:scaleAD% %i:scaleAP% physical damage and reducing Armor by 1.",
+     "type": "$undefined"
+    },
+    "mana": 60,
+    "initialMana": 0,
+    "stats": {
+     "hp": 850,
+     "armor": 40,
+     "magicResist": 40,
+     "attackSpeed": 0.8,
+     "range": 4
+    }
+   },
+   "Gnar": {
+    "key": "Gnar",
+    "name": "Gnar",
+    "cost": 1,
+    "traits": [
+     "Pentakill",
+     "Trickshot"
+    ],
+    "ability": {
+     "name": "Hard Rock",
+     "description": "Passive: Every 3rd attack is replaced with a rock that deals 120/180/270 %i:scaleAD% physical damage and grants Gnar 9% %i:scaleAP% Attack Speed.",
+     "type": "passive"
+    },
+    "mana": 3,
+    "initialMana": 0,
+    "stats": {
+     "hp": 500,
+     "armor": 25,
+     "magicResist": 25,
+     "attackSpeed": 0.7,
+     "range": 4
+    }
+   },
+   "Shyvana": {
+    "key": "Shyvana",
+    "name": "Shyvana",
+    "cost": 4,
+    "traits": [
+     "Ionic Spark",
+     "Frontman"
+    ],
+    "ability": {
+     "name": "Dragon Force",
+     "description": "Passive: At 70/70/95% Health, transform into Dragon Form. While transformed, gain 250/450/3000 max Health, 150/150/250% Attack Speed, and every 3rd attacks deals 100/150/3000 %i:scaleAP% bonus magic damage in a 1 hex area.\n\nActive: Gain — %i:scaleHealth% %i:scaleAP% Shield for 4 seconds.",
+     "type": "$undefined"
+    },
+    "mana": 100,
+    "initialMana": 40,
+    "stats": {
+     "armor": 60,
+     "magicResist": 60,
+     "attackSpeed": 0.65
+    }
+   },
+   "Zoe": {
+    "key": "Zoe",
+    "name": "Zoe",
+    "cost": 1,
+    "traits": [
+     "Beach Pop",
+     "Arcanist"
+    ],
+    "ability": {
+     "name": "Paddle Ball",
+     "description": "Fire a paddle ball backwards and redirect it towards the farthest enemy, dealing 470/705/1200 %i:scaleAP% magic damage to the first enemy hit. If they die, the ball ricochets, dealing excess damage to the next enemy hit.",
+     "type": "$undefined"
+    },
+    "mana": 90,
+    "initialMana": 15,
+    "stats": {
+     "hp": 500,
+     "armor": 25,
+     "magicResist": 25,
+     "attackSpeed": 0.7,
+     "range": 4
+    }
+   }
+  }
+ },
+ "checked_not_used": {
+  "Gnar": "fielded from combatdata/set19_units_board_v3.json: the build card, wiki and OP.GG agree on every stat, traits and the passive's text and values; the profiles that cite evidence refuse at his first rock (passive.rock_crit), see the record's per-field statuses",
+  "Shyvana": "stats.hp missing in every source: the wiki record reads '0, --TODO: update', OP.GG's stats object has no hp, and the 19.1 build card (tft.ninja, build 19.1.0.6056524, read 2026-12-04) shows AD, Attack Speed, Armor and MR but no HP. Her kit also leaves unsourced the Dragon Form transformation (whether the max Health gain also heals), when the every-3rd-attack count starts, and what 'a 1 hex area' covers; Ionic Spark would reach tier 3",
+  "Zoe": "the 19.1 build card (read 2026-12-04) agrees with the wiki and OP.GG on stats, mana 15/90 and the ability text, but 'the first enemy hit' by a ball fired backwards and redirected towards the farthest enemy still has no defined path (the same gap as Elise's webbing); Beach Pop/Arcanist",
+  "Kennen": "build card only (the wiki and OP.GG were not extracted): the card shows no mana; the order in which the flat reduction applies relative to Armor, Magic Resist, shields and Durability is not given, and neither is the first zap's time; the reduction acts on every hit from the start of combat, so the first blocker is reached before any fight can use him"
+ },
+ "build_card": {
+  "source": "tft.ninja Set 19 unit pages, each labelled 'Updated Dec 1, 2026 · Source: Game files (patch 19.1, build 19.1.0.6056524, December 1, 2026)'",
+  "build": "19.1.0.6056524",
+  "accessed": "2026-12-03",
+  "retrieval": "read through a web-fetch agent (direct download was not permitted from this environment); the page bytes were not retained, so no page hash is recorded",
+  "fields_shown": [
+   "cost",
+   "role",
+   "range",
+   "traits",
+   "hp",
+   "ad",
+   "attack_speed",
+   "armor",
+   "mr",
+   "mana_start",
+   "mana_max",
+   "ability name and text with per-star values"
+  ],
+  "fields_not_shown": [
+   "2/3-star HP and AD",
+   "crit chance or crit damage",
+   "ability variable tables",
+   "hidden mechanics (targeting, timing, whether a passive hit can critically strike)"
+  ],
+  "lineage": "tft.ninja states it renders game files for this build; OP.GG's embedded Set 19 record is also a render of game data, and the wiki's unit data module is community-maintained and may be templated from the same data. Agreement between these sites can therefore share one lineage: it is recorded as agreement, not as independent confirmation.",
+  "units": {
+   "DA_Xayah19": {
+    "url": "https://tft.ninja/sets/19/units/xayah",
+    "cost": 4,
+    "role": "Attack Caster",
+    "range": 4,
+    "traits": [
+     "Gu Feng",
+     "Hitmaker"
+    ],
+    "hp": 850,
+    "ad": 55,
+    "attack_speed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana_start": 0,
+    "mana_max": 60,
+    "ability_text": "Summon 30/30/60 feathers that strike the target, each dealing 26/40/166 AD/AP physical damage and reducing Armor by 1."
+   },
+   "DA_Elise19": {
+    "url": "https://tft.ninja/sets/19/units/elise",
+    "cost": 1,
+    "role": "Magic Tank",
+    "range": 1,
+    "traits": [
+     "Ionic Spark",
+     "Frontman"
+    ],
+    "hp": 700,
+    "ad": 50,
+    "attack_speed": 0.6,
+    "armor": 40,
+    "mr": 40,
+    "mana_start": 60,
+    "mana_max": 120,
+    "ability_text": "Transform into Spider Form, gaining 280/330/400 AP Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200 AP magic damage. Subsequent casts heal 230/300/350 AP, then fire webbing."
+   },
+   "DA_Gnar19": {
+    "url": "https://tft.ninja/sets/19/units/gnar",
+    "cost": 1,
+    "role": "Hybrid Specialist",
+    "range": 4,
+    "traits": [
+     "Pentakill",
+     "Trickshot"
+    ],
+    "hp": 500,
+    "ad": 40,
+    "attack_speed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana_start": 0,
+    "mana_max": 3,
+    "ability_text": "Hard Rock. Passive: Every 3rd attack is replaced with a rock that deals 120/180/270 AD physical damage and grants Gnar 9% AP Attack Speed."
+   },
+   "DA_Kennen19": {
+    "url": "https://tft.ninja/sets/19/units/kennen",
+    "cost": 1,
+    "role": "Magic Tank",
+    "range": 1,
+    "traits": [
+     "True Damage",
+     "Bodyguard"
+    ],
+    "hp": 700,
+    "ad": 45,
+    "attack_speed": 0.65,
+    "armor": 45,
+    "mr": 45,
+    "mana_start": null,
+    "mana_max": null,
+    "ability_text": "Reduce all incoming damage by 13/16/21 AP. Every second, zap adjacent enemies, dealing 12/18/30 AP magic damage.",
+    "note": "the card shows no mana values"
+   },
+   "DA_Shyvana19": {
+    "url": "https://tft.ninja/sets/19/units/shyvana",
+    "accessed": "2026-12-04",
+    "cost": 4,
+    "role": "Magic Tank",
+    "range": 1,
+    "traits": [
+     "Ionic Spark",
+     "Frontman"
+    ],
+    "hp": null,
+    "ad": 55,
+    "attack_speed": 0.65,
+    "armor": 60,
+    "mr": 60,
+    "mana": "40/100 (ability cost line)",
+    "ability_text": "Dragon Force. Passive: At 70%/70%/95% Health, transform into Dragon Form; while transformed gain 250/450/3000 max Health, 150%/150%/250% Attack Speed, and every 3rd attacks deals 100/150/3000 AP bonus magic damage in a 1 hex area. Active: Gain 350/400/1000 AP (+10% max Health) Shield for 4 seconds (paraphrased between quoted fragments; the fetch tool capped quotes at 125 characters)",
+    "not_shown": [
+     "hp",
+     "2/3-star HP and AD"
+    ]
+   },
+   "DA_Zoe19": {
+    "url": "https://tft.ninja/sets/19/units/zoe",
+    "accessed": "2026-12-04",
+    "cost": 1,
+    "role": "Magic Caster",
+    "range": 4,
+    "traits": [
+     "Beach Pop",
+     "Arcanist"
+    ],
+    "hp": 500,
+    "ad": 30,
+    "attack_speed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": "15/90 (ability cost line)",
+    "ability_text": "Paddle Ball. Fire a paddle ball backwards and redirect it towards the farthest enemy, dealing 470/705/1200 AP magic damage to the first enemy hit. If they die, the ball ricochets, dealing excess damage to the next enemy hit.",
+    "not_shown": [
+     "2/3-star HP and AD"
+    ]
+   }
+  }
+ }
+}

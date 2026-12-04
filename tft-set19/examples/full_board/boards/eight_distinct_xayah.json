@@ -1,0 +1,15 @@
+{
+ "name": "eight_distinct_xayah",
+ "description": "Level 8, eight distinct champions: eight_distinct with Syndra (her bounce target 'behind' is undefined in every source) replaced by Xayah, the distinct champion with the strongest usable 19.1 evidence. Elise is recorded but refused at ability.spider_form_health; with Annie and Yunara she also makes Ionic Spark 3, an unsupported trait tier.",
+ "level": 8,
+ "units": [
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 3},
+  {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 4},
+  {"champion": "DA_Elise19", "star": 1, "row": 1, "col": 5},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 4},
+  {"champion": "DA_Xayah19", "star": 1, "row": 4, "col": 2},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 3},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 5},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6}
+ ]
+}

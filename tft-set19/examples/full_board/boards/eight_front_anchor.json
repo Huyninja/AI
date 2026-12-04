@@ -1,0 +1,15 @@
+{
+ "name": "eight_front_anchor",
+ "description": "Level 8, eight units, 20 unit-gold: a 2-star Taric and 2-star Annie (both with a Belt) anchor the front row with a 1-star Taric and Annie beside them; Neeko, Karthus, Ahri and Yunara at 1 star behind. Arcanist 2 (Annie, Karthus) and Juggernaut 2 (Taric, Annie) are active; K/DA has 2 star levels, Ionic Spark 2 members.",
+ "level": 8,
+ "units": [
+  {"champion": "DA_Taric19", "star": 2, "row": 1, "col": 3, "slot": "Taric_2", "item": "DA_Component_GiantsBelt"},
+  {"champion": "DA_Annie19", "star": 2, "row": 1, "col": 4, "slot": "Annie_2", "item": "DA_Component_GiantsBelt"},
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 5, "slot": "Taric_1"},
+  {"champion": "DA_Annie19", "star": 1, "row": 2, "col": 3, "slot": "Annie_1"},
+  {"champion": "DA_Neeko19", "star": 1, "row": 3, "col": 4},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 2},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 4},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6}
+ ]
+}
