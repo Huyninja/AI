@@ -1,0 +1,120 @@
+{
+ "schema": "tft-set19-balance/v1",
+ "note": "Dated balance versions of patch 19.1 as overlays on the launch data. A version lists only parameters Riot changed; everything else is the launch record (combatdata/set19_units.json and the board unit files) with its own provenance. Selecting a version never changes timing, movement, targeting or any rule: it is a balance-only switch.",
+ "default": "19.1-launch",
+ "versions": {
+  "19.1-launch": {
+   "effective": "2026-12-01",
+   "label": "19.1 launch snapshot (the data every published replay before this file used)",
+   "base": null,
+   "changes": {}
+  },
+  "19.1-2026-12-02": {
+   "effective": "2026-12-02",
+   "label": "19.1 with the December 2 mid-patch balance changes",
+   "base": "19.1-launch",
+   "source": {
+    "publisher": "Riot Games",
+    "title": "Teamfight Tactics patch 19.1",
+    "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+    "published": "2026-12-01T19:00:00Z",
+    "section": "MID-PATCH UPDATES > DECEMBER 2ND > BALANCE CHANGES",
+    "accessed": "2026-12-04 (HTTP 200, through a web-fetch agent)"
+   },
+   "changes": {
+    "DA_19_Ahri": {
+     "ability.params.foxfire_damage": {
+      "quote": "Ahri Foxfire Damage: 28/42 AP \u2192 27/40",
+      "was": [
+       28,
+       42,
+       400
+      ],
+      "value": [
+       27,
+       40,
+       400
+      ],
+      "stars": {
+       "1": {
+        "was": 28,
+        "value": 27,
+        "status": "riot_patch_notes"
+       },
+       "2": {
+        "was": 42,
+        "value": 40,
+        "status": "riot_patch_notes"
+       },
+       "3": {
+        "was": 400,
+        "value": 400,
+        "status": "launch_value_retained",
+        "note": "the note lists 1- and 2-star values only; the 3-star 400 keeps its launch provenance (wiki and OP.GG agree on 28/42/400; combatdata/set19_units.json)"
+       }
+      },
+      "unit": "AP (the scale is read as ability power, as at launch: the note prints 'AP' on the old value only)",
+      "applies_to": "every fox-fire: the ordinary cast and the split fox-fires of an empowered (flow) cast read the same parameter; the heart (heart_damage 235/350/2000) is a separate parameter and unchanged"
+     }
+    }
+   },
+   "checked_not_modelled": {
+    "note": "every other December 2 line, checked on 2026-12-04 against combatdata/, rulesets/ and the simulator code; none changes a modelled value",
+    "modelled_content": "combat units Ahri, Karthus, Neeko, Syndra, Taric (combatdata/set19_units.json) and the v2 board roster; implemented combat traits Arcanist, Juggernaut, Ionic Spark; items in rulesets/item_profiles_v3.json",
+    "lines": [
+     {
+      "line": "Collab: Reward value lowered on Stage 3/4/5",
+      "modelled": false,
+      "why": "trait DA_Collab19 is listed in the frozen trait catalog combatdata/set19_traits_v2.json (trait names, members and thresholds; no unit stats); no Collab reward system exists in the shop, lobby or combat code"
+     },
+     {
+      "line": "Collab: Lowered the chance of 3-cost rewards on Stage 3/4",
+      "modelled": false,
+      "why": "same: no Collab reward system"
+     },
+     {
+      "line": "Seraphine 3-star Ability Damage: 1240 AP \u2192 1160 AP",
+      "modelled": false,
+      "why": "Seraphine appears only through her unique traits in the frozen trait catalog combatdata/set19_traits_v2.json (trait names, members and thresholds; no unit stats); no Seraphine combat record (combatdata/set19_units*.json) exists"
+     },
+     {
+      "line": "Kayle: Bonus Ability Damage Per Sword: 42/63 AP \u2192 45/68 AP",
+      "modelled": false,
+      "why": "Kayle appears nowhere in combatdata, rulesets or code"
+     },
+     {
+      "line": "Yone % Strikes on Primary Target: 50% \u2192 60%",
+      "modelled": false,
+      "why": "Yone appears only in a trait's evidence text in the frozen trait catalog combatdata/set19_traits_v2.json (trait names, members and thresholds; no unit stats); no Yone combat record"
+     },
+     {
+      "line": "Yone Ability Damage Small Strikes: 40/60 AD/AP \u2192 42/63 AD/AP",
+      "modelled": false,
+      "why": "no Yone combat record"
+     },
+     {
+      "line": "Yone Primary Target Damage: 185/280 AD/AP \u2192 200/300 AD/AP",
+      "modelled": false,
+      "why": "no Yone combat record"
+     },
+     {
+      "line": "Sona KDA Mana Regen Per 3: 30 \u2192 22",
+      "modelled": false,
+      "why": "no Sona combat record; Sona is in the shop pool (rulesets/set19_patch19_1.json, 5-cost), whose odds and costs this line does not touch; the K/DA trait has no implemented combat effect"
+     },
+     {
+      "line": "Sona Total Mana: 220 \u2192 240",
+      "modelled": false,
+      "why": "no Sona combat record (shop pool only, unaffected)"
+     }
+    ],
+    "bug_fixes": {
+     "line": "bug fixes (Thresh passive, Vayne attacks, Locke and Briar targeting, Locke spell damage, arena VFX)",
+     "modelled": false,
+     "why": "none of these units has a combat record (Briar is only a trait member in the catalog); targeting and VFX fixes cannot reach modelled fights"
+    },
+    "launch_section": "items changed in the launch section of the same page (e.g. the Ionic Spark item, Radiant Crownguard) are not modelled items; the Ionic Spark trait the v2 engine models is a different object"
+   }
+  }
+ }
+}

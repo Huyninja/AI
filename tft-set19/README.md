@@ -417,6 +417,34 @@ python -m tft_set19 advise decisions/ahri_third_copy_vs_taric3.json --trials 200
 Rolling wins whenever a refresh is affordable and a copy is left. Holding wins only at the reserve, with an empty bag, or in the control.
 See [research/combat-19.1/roll-vs-hold-taric3.md](research/combat-19.1/roll-vs-hold-taric3.md).
 
+### Dated balance versions (December 2 Ahri change)
+
+`combatdata/set19_balance.json` holds two dated versions of 19.1. `--balance` selects one in `fight`, `upgrade`,
+`advise` and `advise-timing`:
+- `19.1-launch` (default): the launch data every earlier replay used. A launch output is unchanged and carries no
+  `balance` field.
+- `19.1-2026-12-02`: Riot's December 2 mid-patch line "Ahri Foxfire Damage: 28/42 AP → 27/40". Ahri's
+  `foxfire_damage` becomes 27/40/400. The 3-star 400 keeps its launch provenance. Ordinary and split (flow) fox-fires
+  change; the heart does not. Outputs carry `balance`, `effective` and `balance_sha256`, and the advisor's fight cache
+  is keyed by them.
+
+A version only replaces listed values; timing, movement, targeting and rules are untouched. No other December 2 line
+touches modelled content. The v2 four-unit and board profiles still use launch values.
+
+```bash
+python -m tft_set19 fight boards/blue_taric1_ahri2.json boards/red_karthus3.json --seed 19 --balance 19.1-2026-12-02
+python -m tft_set19.balance_compare   # writes examples/balance_2026_12_02 (about 5 minutes)
+```
+
+With identical seeds, boards and budgets, [the comparison](examples/balance_2026_12_02/report.md) finds:
+- **Ahri upgrade comparisons:** no winner changes in any of the 12,000 paired trials. Karthus 3★ keeps 37 more HP
+  on average against Ahri 2★.
+- **Roll or hold vs Taric 3★:** no recommendation changes in 38 lobby runs (seeds 19 and 2026). Rolling gains slightly,
+  because Ahri 2★ wins more often: 9,479 → 9,646 of 19,975 fights at seed 19. Every loss that became a win had one
+  fewer Taric shield, since less damage means less mana for Taric. That direction rests on the carried-forward
+  mana-from-damage rule.
+- **Control vs Neeko 2★:** exact ties on win in all 12 lobby runs under both versions.
+
 ## Headless episode (4-5 to entry to 4-7)
 
 `episode` plays one scripted two-round episode from the Ahri pair vs Taric 3★ fixture. The player chooses one legal action at a time (hold, refresh, buy, buy XP, lock or unlock). The fielded board is derived from the holdings, both rounds are fought with the combat engine, and each round is settled with a traceable, idempotent record. Every settlement value is a labelled assumption.
@@ -524,7 +552,8 @@ tft-set19/
   research/                 SET_19.md, SHOP_EDGE_CASES.md, riot-16.23.1/*.json (bundled snapshots)
   rulesets/                 set19_patch19_1.json  (files, hashes, expectations, rules + evidence)
   scenarios/                midgame_ahri_syndra.json, tibbers_quest.json
-  combatdata/               set19_units.json (unit values + source status), set19_rules.json (combat rules + evidence)
+  combatdata/               set19_units.json (unit values + source status), set19_rules.json (combat rules + evidence),
+                            set19_balance.json (dated 19.1 balance versions)
   boards/, matchups/        editable fight boards and 1-star vs 2-star matchups
   research/combat-19.1/     launch-day extracts of the wiki and OP.GG Set 19 unit records
   examples/                 real runs (text + JSON)
@@ -532,6 +561,7 @@ tft-set19/
                             coverage, experiment, report, cli
   tft_set19/combat/         data, board, sim (event-driven fight engine), compare, cli
   tft_set19/advisor.py      shop plan -> fielded board -> next fight; the advise command
+  tft_set19/balance.py      --balance overlays; balance_compare.py: launch vs December 2, paired
   decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```
