@@ -15,6 +15,10 @@ from .lobby_full_board import COMBAT_MODE, CombatRefused, FullBoardLobby, FullBo
 class ScoutingCombatRefused(LobbyError):
     """The attempted decision reached unsupported combat. The prior coach decision is restored."""
 
+    def __init__(self, stage: str):
+        super().__init__(f"unsupported combat at {stage}")
+        self.stage = stage
+
 
 def decision_actions(view: dict[str, Any] | None) -> list[dict[str, Any]]:
     """Candidate actions for a policy using only its current observation."""
@@ -32,7 +36,7 @@ class ScoutingEnv:
     """One coach controls the ordinary lobby and can inspect opponents during planning."""
 
     def __init__(self, spec: LobbySpec, seed: int = 19, *, overrides: dict[int, str] | None = None,
-                 scouts_per_decision: int | None = None):
+                 scouts_per_decision: int | None = None, stop_on_elimination: bool = False):
         if scouts_per_decision is not None and (type(scouts_per_decision) is not int or scouts_per_decision < 0):
             raise LobbyError("scouts_per_decision must be a nonnegative integer or None")
         if not isinstance(spec, FullBoardSpec):
@@ -47,15 +51,40 @@ class ScoutingEnv:
         self.lobby = lobby_type(spec, seed, overrides=overrides)
         self.coach = spec.coach_seat
         self.scouts_per_decision = scouts_per_decision
+        self.stop_on_elimination = stop_on_elimination
         self._scouts_used = 0
         self._seen: dict[int, dict[str, Any]] = {}
         self._actions_taken = 0
         self._commands: list[dict[str, Any]] = []
-        self.lobby.advance()
+        self._advance()
+
+    def _advance(self) -> None:
+        lb = self.lobby
+        if not self.stop_on_elimination:
+            lb.advance()
+            return
+        while not lb.done and lb.alive[self.coach] and lb.acting_seat() != self.coach:
+            seat = lb.acting_seat()
+            if seat is None:
+                raise LobbyError("no acting seat during planning")
+            lb.step(lb.policies[seat](lb.observation(seat)), seat)
+
+    def outcome(self) -> dict[str, Any] | None:
+        """Final coach placement when known. A surviving coach at the fixture cutoff is censored."""
+        lb = self.lobby
+        if not lb.alive[self.coach]:
+            last = next(row for row in reversed(lb.ledger) if row["kind"] == "eliminated" and row["seat"] == self.coach)
+            return {"kind": "eliminated", "stage": last["stage"], "hp": lb.hp[self.coach],
+                    "placement": lb.placement[self.coach]}
+        if not lb.done:
+            return None
+        winner = lb.placement.get(self.coach) == 1
+        return {"kind": "winner" if winner else "cutoff_alive", "stage": lb.stage, "hp": lb.hp[self.coach],
+                "placement": 1 if winner else None}
 
     def observation(self) -> dict[str, Any] | None:
         lb = self.lobby
-        if lb.done:
+        if lb.done or not lb.alive[self.coach]:
             return None
         view = lb.observation(self.coach)
         view["scouting"] = {
@@ -100,13 +129,12 @@ class ScoutingEnv:
         else:
             try:
                 lb.step(action, self.coach)
-                lb.advance()
+                self._advance()
             except CombatRefused as exc:
                 # A later scripted seat can end planning after the coach has already acted.
                 # Replay the accepted commands only on refusal, without copying the lobby each turn.
                 self.lobby = self.restore(self.save()).lobby
-                stage = exc.record["stage"]
-                raise ScoutingCombatRefused(f"unsupported combat at {stage}") from None
+                raise ScoutingCombatRefused(exc.record["stage"]) from None
             self._actions_taken += 1
             self._scouts_used = 0
         self._commands.append(copy.deepcopy(action))
@@ -120,6 +148,7 @@ class ScoutingEnv:
         return copy.deepcopy({"schema": "tft-set19-scouting/1", "fixture": fixture,
                               "fixture_sha256": spec.sha256, "patch": spec.patch, "seed": self.lobby.seed,
                               "overrides": self.lobby.overrides, "scouts_per_decision": self.scouts_per_decision,
+                              **({"stop_on_elimination": True} if self.stop_on_elimination else {}),
                               "commands": self._commands})
 
     @classmethod
@@ -127,7 +156,8 @@ class ScoutingEnv:
         if saved.get("schema") != "tft-set19-scouting/1":
             raise LobbyError("not a scouting save")
         spec = load_lobby(ROOT / saved["fixture"], saved["patch"], expected_sha256=saved["fixture_sha256"])
-        env = cls(spec, saved["seed"], overrides=saved["overrides"], scouts_per_decision=saved["scouts_per_decision"])
+        env = cls(spec, saved["seed"], overrides=saved["overrides"], scouts_per_decision=saved["scouts_per_decision"],
+                  stop_on_elimination=saved.get("stop_on_elimination", False))
         for command in saved["commands"]:
             env.step(command)
         return env

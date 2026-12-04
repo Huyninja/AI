@@ -51,6 +51,16 @@ Each fielded unit carries its hex in its owner's frame, with row 1 at the front.
 
 `decision_actions(view)` builds the policy's candidates directly from its observation. It includes ordinary lobby actions and affordable inspections of opponents it can still learn about this decision. If an action reaches an unsupported fight, `step()` raises `ScoutingCombatRefused` and restores the previous coach decision. Exclude that rollout from outcome labels.
 
+### Running a policy against seven simulated seats
+
+```bash
+python -m tft_set19.rollouts lobbies/full_board_dev_4-5.json --seed 19 --policy scout-hold --stop-before 4-6 --record decisions.json
+```
+
+Call `run_episode(spec, seed, policy)` from Python. The policy receives its detached player observation and a list of currently legal choices. It returns one integer index. The CLI provides hold-only and scout-then-hold controls. In the example the coach inspects one opponent and holds, reaching 4-6 at 26 HP before making its next choice. With `record=True` the output includes the observation used for every choice, its index, the selected action and whether it was applied. The seed and fixture identifiers are outside the policy inputs.
+
+Only a winner or eliminated coach has a final placement. A living coach at the end of the fixture is labelled `cutoff_alive`. An explicit planning stop is labelled `planning_checkpoint`. An unresolvable fight is labelled `unsupported` and the attempted action is recorded as unaccepted. All three have a null placement. Training can use these distinctions when selecting examples for a placement objective.
+
 ## Quick start
 
 ```bash
