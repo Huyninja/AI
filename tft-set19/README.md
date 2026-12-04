@@ -109,6 +109,13 @@ python -m tft_set19.seat_sweep lobbies/full_board_dev_4-5_through_stage6.json --
 
 The 512-seed experiment produced 4,096 paired comparisons. The Ahri policy placed better in 201, worse in 689 and tied in 3,044. Sixteen comparable pairs had overlapping rank intervals and 146 pairs had an unsupported outcome for an unplaced focal player. Across all requested pairs, the fast-leveling policy finished ahead by 0.035 to 0.237 places on average, allowing every unresolved result its entire feasible rank range. The effect changed direction across the eight starting boards. The interval describes missing final placements on this fixture. [Per-seat results and exact revision](research/TERMINAL_POLICY_COMPARISON.md).
 
+The full-board calendar, arena, rollouts and policy comparisons accept `--player-damage flat_survivors`.
+In this mode a lost PvP fight costs the stage's existing base damage plus one HP per surviving enemy champion.
+At stage 4, for example, two surviving 2★ enemies cost 9 HP. The original development fixtures charge 11 HP
+in that case. The mode is recorded as a historical carry-forward. Riot described this calculation in 16.1.
+Direct Set 19 footage with visible HP and identified survivors is still needed to validate its use on this patch.
+[Riot's player-damage rules](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-1/).
+
 ### Choosing from shared offers at 5-4
 
 ```bash

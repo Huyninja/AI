@@ -23,12 +23,14 @@ SOURCE_RECORD = "research/combat-19.1/xayah_armor_floor_evidence.json"
 
 def add_options(parser):
     parser.add_argument("--balance", choices=lobby_balance.VERSIONS)
+    parser.add_argument("--player-damage", choices=(lobby_balance.FLAT_SURVIVORS,),
+                        help="apply Riot's historical one player damage per surviving enemy to this lobby")
     parser.add_argument("--experimental-kda-three", choices=KDA.MODES)
     parser.add_argument("--experimental-xayah-floor", choices=MODES)
 
 
 def with_modes(patch, args):
-    chosen = {name: getattr(args, name) for name in ("experimental_kda_three", "experimental_xayah_floor", "balance")
+    chosen = {name: getattr(args, name) for name in ("experimental_kda_three", "experimental_xayah_floor", "balance", "player_damage")
               if getattr(args, name) is not None}
     return {**(patch or {}), **chosen} if chosen else patch
 

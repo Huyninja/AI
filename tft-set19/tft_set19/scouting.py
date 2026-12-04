@@ -178,6 +178,8 @@ class ScoutingEnv:
                               "overrides": self.lobby.overrides, "scouts_per_decision": self.scouts_per_decision,
                               **({"stop_on_elimination": True} if self.stop_on_elimination else {}),
                               **({"observe_fights": True} if self._memory.observe_fights else {}),
+                              **({"dated_profile_sha256": self.lobby.dated_profile_sha256}
+                                 if getattr(self.lobby, "dated_profile_sha256", None) is not None else {}),
                               "commands": self._commands})
 
     @classmethod
@@ -188,6 +190,8 @@ class ScoutingEnv:
         env = cls(spec, saved["seed"], overrides=saved["overrides"], scouts_per_decision=saved["scouts_per_decision"],
                   stop_on_elimination=saved.get("stop_on_elimination", False),
                   observe_fights=saved.get("observe_fights", False))
+        if "dated_profile_sha256" in saved and saved["dated_profile_sha256"] != getattr(env.lobby, "dated_profile_sha256", None):
+            raise LobbyError("the dated combat profile differs from the scouting save")
         for command in saved["commands"]:
             env.step(command)
         return env

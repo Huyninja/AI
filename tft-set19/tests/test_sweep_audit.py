@@ -35,7 +35,8 @@ def test_recovered_unplaced_rank_and_changed_prior_rank_are_counted_independentl
                 side.update(stop="finished", hp=0, outcome="eliminated", placement=4)
             if i == 1:
                 side.update(hp=0, outcome="eliminated", placement=rank)
-            group.append({"seed": 91, "seat": i, "baseline": side, "candidate": dict(side), "comparable": side["placement"] is not None})
+            group.append({"seed": 91, "seat": i, "baseline": side, "candidate": dict(side),
+                          "comparable": side["placement"] is not None, "placement_result": "tie"})
         folder = cache / key
         folder.mkdir(parents=True)
         (folder / "91.json").write_text(json.dumps({"key": key, "seed": 91, "rows": group, "sha256": sweep.digest(group)}))
@@ -46,4 +47,21 @@ def test_recovered_unplaced_rank_and_changed_prior_rank_are_counted_independentl
     r = audit.compare(before, bc, after, ac)
     assert r["comparability"] == {"both": 1, "newly_comparable": 1, "newly_excluded": 0, "neither": 6}
     assert r["arms"]["baseline"]["newly_ranked"] == 1
+    assert r["arms"]["baseline"]["changed_known_placement"] == 1
+    assert r["arms"]["baseline"]["previously_ranked_now_unknown"] == 0
+    reverse = audit.compare(after, ac, before, bc)
+    assert reverse["arms"]["candidate"]["previously_ranked_now_unknown"] == 1
+    assert reverse["arms"]["candidate"]["changed_known_placement"] == 1
     assert [(z["seat"], z["arm"]) for z in r["changed_prior_results"]] == [(1, "baseline"), (1, "candidate")]
+
+
+def test_counterbalanced_manifest_verified_case_by_case(tmp_path):
+    from tft_set19.opening_benchmark import benchmark
+    m, _ = benchmark(full.SELECTION_FIXTURE, [0, 1], [91], "hold", "hold", tmp_path, stop_before="4-5")
+    result = audit.compare(m, tmp_path, m, tmp_path)
+    assert result["pairs"] == 16 and result["strict_preference_reversals"] == 0
+    assert result["changed_prior_results"] == [] and result["before"]["cases"] == 2
+    changed = copy.deepcopy(m)
+    changed["gameplay_seeds"].append(92)
+    with pytest.raises(ValueError, match="seeds"):
+        audit.compare(m, tmp_path, changed, tmp_path)

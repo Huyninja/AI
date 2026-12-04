@@ -8,6 +8,7 @@ from tft_set19 import lobby_balance as dated, lobby_full_board as full, seat_swe
 from tft_set19.arena import run_arena
 from tft_set19.rollouts import run_episode
 from tft_set19.seat_comparison import hold
+from tft_set19.scouting import ScoutingEnv
 
 
 AHRI = "DA_19_Ahri"
@@ -84,3 +85,30 @@ def test_balance_identity_reaches_arena_rollouts_save_replay_and_cache():
     assert seat_sweep.digest(seat_sweep.inputs(new, "hold", "hold", None)) != seat_sweep.digest(seat_sweep.inputs(old, "hold", "hold", None))
     with pytest.raises(full.L.LobbyError, match="balance"):
         full.load_full_board_lobby(FIXTURE, {"balance": "unpublished"})
+
+
+def test_dated_saves_detect_changed_profile_and_preserve_previous_launch_format(monkeypatch):
+    spec = full.load_full_board_lobby(FIXTURE, {"balance": dated.DECEMBER})
+    game = full.FullBoardLobby(spec, 970000)
+    original = game.save()
+    assert original[full.SAVE_KEY]["dated_profile_sha256"] == v.profile(dated.DATED_PROFILE)["sha256"]
+    damaged = copy.deepcopy(original)
+    damaged[full.SAVE_KEY]["dated_profile_sha256"] = "stale"
+    with pytest.raises(full.L.LobbyError, match="saved lobby"):
+        full.FullBoardLobby.restore(damaged)
+    legacy = copy.deepcopy(original)
+    del legacy[full.SAVE_KEY]["dated_profile_sha256"]
+    assert full.FullBoardLobby.restore(legacy).dated_profile_sha256 == game.dated_profile_sha256
+    scout = ScoutingEnv(spec, 970000, observe_fights=True)
+    prior = scout.save()
+    assert ScoutingEnv.restore(prior).observation() == scout.observation()
+    prior["dated_profile_sha256"] = "stale"
+    with pytest.raises(full.L.LobbyError, match="scouting save"):
+        ScoutingEnv.restore(prior)
+    launch = full.FullBoardLobby(full.load_full_board_lobby(FIXTURE), 19)
+    assert "dated_profile_sha256" not in launch.save()[full.SAVE_KEY]
+    actual = v.profile
+    monkeypatch.setattr(v, "profile", lambda name: {**actual(name), "sha256": "different"})
+    with pytest.raises(full.L.LobbyError, match="changed during"):
+        game.plan_fights()
+    assert game.save() == original

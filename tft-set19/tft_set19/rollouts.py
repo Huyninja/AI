@@ -64,6 +64,7 @@ def run_episode(spec: LobbySpec, seed: int, policy: Callable[[dict[str, Any], li
               "coach_seat": spec.coach_seat, "scouts_per_decision": scouts_per_decision, "stop_before": stop_before,
               "accepted_decisions": accepted, "outcome": outcome}
     result.update(lobby_balance.stamp(getattr(env.lobby.spec, "combat_profile", None)))
+    result.update(lobby_balance.damage_stamp(env.lobby.spec))
     if observe_fights:
         result["observe_fights"] = True
     if record:

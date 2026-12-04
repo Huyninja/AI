@@ -51,6 +51,7 @@ def inputs(spec: FullBoardSpec, baseline: str, candidate: str, stop_before: str 
     sources = {n: LOADED["tft_set19/" + n + ".py"] for n in modules}
     return {"schema": "tft-set19-seat-sweep/2", "fixture_sha256": spec.sha256, "spec_sha256": digest(state),
             **lobby_balance.stamp(spec.combat_profile),
+            **lobby_balance.damage_stamp(spec),
             "profile_sha256": four_unit_v2.profile(spec.combat_profile)["sha256"], "sources": sources,
             "python": platform.python_version(), "baseline": baseline, "candidate": candidate, "stop_before": stop_before,
             "observe_fights": any(n in scout_strategies.NAMES for n in (baseline, candidate))}

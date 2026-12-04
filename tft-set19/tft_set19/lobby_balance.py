@@ -16,6 +16,15 @@ DATED_PROFILE = "flex-v2-board-dec02"
 BOARD_PROFILES = (BASE_PROFILE, DATED_PROFILE)
 VERSIONS = (LAUNCH, DECEMBER)
 OVERLAY = "combatdata/set19_units_board_dec02.json"
+FLAT_SURVIVORS = "flat_survivors"
+PLAYER_DAMAGE_SOURCE = "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-16-1/"
+
+
+def damage_stamp(spec):
+    if getattr(spec, "player_damage", None) != FLAT_SURVIVORS:
+        return {}
+    return {"player_damage": FLAT_SURVIVORS, "player_damage_status": "historical_carry_forward",
+            "player_damage_source": PLAYER_DAMAGE_SOURCE}
 
 
 def select(profile, version):

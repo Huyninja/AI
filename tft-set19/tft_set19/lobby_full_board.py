@@ -116,6 +116,7 @@ class FullBoardSpec(L.LobbySpec):
     formation_actions: str = "default_hex"
     drafts: dict[str, list[dict[str, Any]]] = dataclasses.field(default_factory=dict)
     xayah_floor: str | None = None
+    player_damage: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -193,13 +194,20 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
         except OP.PositioningConfigError as exc:
             raise L.LobbyError(f"{p.name}: {exc}") from exc
     fields = {f.name: getattr(base, f.name) for f in dataclasses.fields(L.LobbySpec)}
+    damage = doc.get("player_damage")
+    if damage is not None:
+        if damage != BALANCE.FLAT_SURVIVORS:
+            raise L.LobbyError(f"{p.name}: unknown player_damage mode {damage!r}")
+        fields["rules"] = {**base.rules, "unit_damage_by_star": {"1": 1, "2": 1, "3": 1}}
+        fields["rule_status"] = {**base.rule_status, "unit_damage_by_star": "historical_carry_forward"}
     fields["field_mode"] = "fielded"
     drafts = DRAFT.configured(base)
     if drafts:
         # The base calendar enters decision-bearing phases without awarding selection income.
         fields["calendar"] = [dataclasses.replace(r, planning=True) if r.stage in drafts else r for r in base.calendar]
     return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning,
-                         kda_three=song, formation_actions=formation_actions, drafts=drafts, xayah_floor=floor)
+                         kda_three=song, formation_actions=formation_actions, drafts=drafts, xayah_floor=floor,
+                         player_damage=damage)
 
 
 # ---------------------------------------------------------------------------
@@ -220,6 +228,8 @@ class FullBoardLobby(L.Lobby):
         self.formations: dict[int, list[dict[str, Any]]] = copy.deepcopy(spec.formations0)
         self.profile_name = spec.combat_profile
         rec, units, _, _ = V.fight_inputs(spec.combat_profile)
+        self.balance_stamp = BALANCE.stamp(self.profile_name)
+        self.dated_profile_sha256 = rec["sha256"] if self.balance_stamp else None
         self.fieldable = tuple(rec["roster"])
         self.roles = {c: units[c].role_category for c in self.fieldable}
         self._planned: dict[str, Any] | None = None
@@ -527,7 +537,7 @@ class FullBoardLobby(L.Lobby):
         seed = self.fight_seed(k)
         out = {"label": f"seat {blue} vs {red_label}", "blue": blue, "red": red_label if red_label != f"seat {red}"
                else red, "seed": seed, "blue_board": bd, "red_board": rd, "profile": self.profile_name,
-               **BALANCE.stamp(self.profile_name)}
+               **self.balance_stamp}
         bad = [f"{side} {u['slot']}: equipped item not modelled by the full-board resolver"
                for side, d in (("blue", bd), ("red", rd)) for u in d["units"] if u.get("item") == "unmodelled"]
         if bad:
@@ -560,8 +570,11 @@ class FullBoardLobby(L.Lobby):
             res["reason"] = why
         return res
 
+    @V.operation
     def plan_fights(self) -> dict[str, Any]:
         """Every fight of the current PvP round, resolved before anything is applied (pure: no state changes)."""
+        if self.dated_profile_sha256 is not None and V.profile(self.profile_name)["sha256"] != self.dated_profile_sha256:
+            raise L.LobbyError("the dated combat profile changed during this lobby")
         saved_attempt = self._pairing_attempt
         pairs, ghost = self._pairings()
         attempt = self._pairing_attempt
@@ -648,7 +661,8 @@ class FullBoardLobby(L.Lobby):
             r["combat"]["experimental_kda_three"] = self.spec.kda_three
         if self.spec.xayah_floor is not None:
             r["combat"]["experimental_xayah_floor"] = self.spec.xayah_floor
-        r["combat"].update(BALANCE.stamp(self.profile_name))
+        r["combat"].update(self.balance_stamp)
+        r.update(BALANCE.damage_stamp(self.spec))
         if self.spec.formation_actions != "default_hex":
             r["formation_actions"] = self.spec.formation_actions
         if self.spec.drafts:
@@ -661,6 +675,8 @@ class FullBoardLobby(L.Lobby):
     def save(self) -> dict[str, Any]:
         d = super().save()
         d[SAVE_KEY] = {"combat_mode": COMBAT_MODE, "formations": copy.deepcopy(self.formations)}
+        if self.dated_profile_sha256 is not None:
+            d[SAVE_KEY]["dated_profile_sha256"] = self.dated_profile_sha256
         if self.spec.positioning is not None:
             d[SAVE_KEY]["behaviors"] = {str(i): b for i, b in sorted(self.behaviors.items())}
         return d
@@ -674,6 +690,13 @@ class FullBoardLobby(L.Lobby):
                                      expected_sha256=saved["fixture_sha256"])
         saved = json.loads(json.dumps(saved))
         lb = cls(spec, saved["seed"], overrides=saved.get("overrides"), _fresh=False)
+        binding = saved[SAVE_KEY]
+        if "dated_profile_sha256" in binding and binding["dated_profile_sha256"] != lb.dated_profile_sha256:
+            raise L.LobbyError("the dated combat profile differs from the saved lobby")
+        for row in saved["rounds_log"]:
+            for fought in row.get("settlement", {}).get("fights", []):
+                if "balance_sha256" in fought and fought["balance_sha256"] != lb.balance_stamp.get("balance_sha256"):
+                    raise L.LobbyError("the recorded fight balance differs from the saved lobby")
         intkeys = lambda d: {int(k): v for k, v in d.items()}  # noqa: E731
         lb.pool[:] = saved["pool"]
         for s, f in zip(lb.sessions, saved["seats"]):
@@ -1139,7 +1162,7 @@ def calendar_demo(seed: int = DEMO_SEED, coach_actions: list[dict[str, Any]] | N
     if version:
         note += f" This run applies {version['balance']} with combat profile {spec.combat_profile}."
     return {"fixture": L._portable(spec.path), "fixture_sha256": spec.sha256, "seed": seed,
-            **version, "note": note,
+            **version, **BALANCE.damage_stamp(spec), "note": note,
             "calendar": {"rounds": [[r.stage, r.type] for r in spec.calendar], "status": spec.calendar_meta["status"],
                          "stop": f"coach's first {stop} planning turn"},
             "coach_actions": coach_actions, "end": end, "refused": refused, "entry_economy": entry_economy,

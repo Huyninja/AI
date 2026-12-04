@@ -104,6 +104,7 @@ class PolicyArena:
         patch = json.dumps(lb.spec.patch or {}, sort_keys=True, separators=(",", ":")).encode("utf-8")
         return {"schema": "tft-set19-policy-arena/1", "fixture_sha256": lb.spec.sha256,
                 **lobby_balance.stamp(lb.spec.combat_profile),
+                **lobby_balance.damage_stamp(lb.spec),
                 "patch_sha256": hashlib.sha256(patch).hexdigest(), "seed": self._seed,
                 "stop": self._stop, "stage": lb.stage, "stop_before": self._stop_before,
                 "decision_limit": self._limit, "scouts_per_decision": self._memory[0].budget, "seats": seats,

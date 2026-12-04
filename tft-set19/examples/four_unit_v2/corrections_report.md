@@ -396,6 +396,7 @@ Strict by matchup: `{"pair": {"unsupported": 128}, "formation": {"unsupported": 
 - v2 `flex-v2-board-gnar-x-checked`: `24b99d9f911b13851f413aeb9afb74ddc15ad5eaa39fb4e6f9800097bb353e08`
 - v2 `flex-v2-board-gnar-rules`: `727850cf63dae63b4c2fef4bbb14513e03b513a264de0110d814bc5c0b33b965`
 - v2 `flex-v2-board-gnar-floor`: `923f4f0f7c572696147dffbdd0addba2f91e40a0ef7207a4010b3064c440ad4d`
+- v2 `flex-v2-board-dec02`: `86a22f7863a9ba86a712bef0411caf6c8e4aafe63240e25e4b9eb1689bea2daa`
 - boards `taric_front`: `b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387`
 - boards `annie_front`: `0d3502debd31e82d525b3111f1314f62b9aa97e145804df25a5de20828fc91f5`
 
