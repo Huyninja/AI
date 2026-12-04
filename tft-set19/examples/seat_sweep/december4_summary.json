@@ -1,0 +1,2817 @@
+{
+  "scope": "Headless eight-seat Set 19 development fixture; each pair changes only the focal policy within the chosen simulator configuration.",
+  "runs": {
+    "original": {
+      "revision": "31a6c1f6318872ba84a3309c4dfb93b4ae178445",
+      "script": "python -m tft_set19.seat_sweep lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --first-seed 984000 --seeds 512 --workers 4 --cache policy-sweeps --output terminal-sweep-fast8-vs-ahri-512.json",
+      "python": "3.12.10",
+      "case_count": 1,
+      "first_seed": 984000,
+      "seed_count": 512,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+      "manifest_identity": {
+        "input_key": "9f350c6c30c0e563434c14ec0390764a1893c86ee82ece5986f061ea2c470853",
+        "shards_sha256": "d0f0523eee475b43feaf83d70aad9253e4abc10a9ca1baa3523a1d644241d403"
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.236572265625,
+          -0.03515625
+        ],
+        "both_final_placements_known": 3931,
+        "comparable": 3950,
+        "comparable_after_other_players_stopped": 59,
+        "excluded": 146,
+        "mean_placement_gain_bounds": [
+          -0.22556962025316454,
+          -0.22075949367088607
+        ],
+        "mean_remaining_hp_gain": -1.290632911392405,
+        "pairs": 4096,
+        "placement": {
+          "better": 201,
+          "tie": 3044,
+          "unresolved": 16,
+          "worse": 689
+        },
+        "stop_counts": {
+          "baseline": {
+            "cutoff": 3,
+            "finished": 4034,
+            "unsupported": 59
+          },
+          "candidate": {
+            "cutoff": 16,
+            "finished": 3896,
+            "unsupported": 184
+          }
+        },
+        "survival": {
+          "gained": 96,
+          "lost": 306,
+          "same": 3548
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 1,
+          "tie": 134,
+          "unresolved": 1,
+          "worse": 376
+        },
+        "1": {
+          "better": 1,
+          "tie": 511,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "2": {
+          "better": 36,
+          "tie": 274,
+          "unresolved": 0,
+          "worse": 188
+        },
+        "3": {
+          "better": 4,
+          "tie": 429,
+          "unresolved": 0,
+          "worse": 53
+        },
+        "4": {
+          "better": 117,
+          "tie": 346,
+          "unresolved": 15,
+          "worse": 33
+        },
+        "5": {
+          "better": 39,
+          "tie": 348,
+          "unresolved": 0,
+          "worse": 20
+        },
+        "6": {
+          "better": 3,
+          "tie": 490,
+          "unresolved": 0,
+          "worse": 19
+        },
+        "7": {
+          "better": 0,
+          "tie": 512,
+          "unresolved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "draft": {
+      "revision": "513b1691b7b5b3ef2c3ceb1a31520e4a75d72020",
+      "script": "python -m tft_set19.seat_sweep lobbies/full_board_dev_4-5_through_stage6.json --baseline pick-first --candidate pick-belt --experimental-kda-three agreement --selection-draft lobbies/selection_draft_dev.json --first-seed 987100 --seeds 256 --workers 4 --cache draft-sweeps --output selection-256.json",
+      "python": "3.12.10",
+      "case_count": 1,
+      "first_seed": 987100,
+      "seed_count": 256,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+      "manifest_identity": {
+        "input_key": "7acffd73c2fbb711401f03524f85307742e5d6b494e5cbe6e496231be9cb3db5",
+        "shards_sha256": "356acfe05b77c94a0bbafa15462bbd8ac9ec978676d24624d5f148759fb637ad"
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.16357421875,
+          0.18115234375
+        ],
+        "both_final_placements_known": 1900,
+        "comparable": 1900,
+        "comparable_after_other_players_stopped": 418,
+        "excluded": 148,
+        "mean_placement_gain_bounds": [
+          0.0015789473684210526,
+          0.0015789473684210526
+        ],
+        "mean_remaining_hp_gain": 0.0,
+        "pairs": 2048,
+        "placement": {
+          "better": 6,
+          "tie": 1891,
+          "unresolved": 0,
+          "worse": 3
+        },
+        "stop_counts": {
+          "baseline": {
+            "cutoff": 27,
+            "finished": 1519,
+            "unsupported": 502
+          },
+          "candidate": {
+            "cutoff": 26,
+            "finished": 1457,
+            "unsupported": 565
+          }
+        },
+        "survival": {
+          "gained": 0,
+          "lost": 0,
+          "same": 1900
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 1,
+          "tie": 237,
+          "unresolved": 0,
+          "worse": 2
+        },
+        "1": {
+          "better": 0,
+          "tie": 167,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "2": {
+          "better": 0,
+          "tie": 256,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "3": {
+          "better": 0,
+          "tie": 255,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "4": {
+          "better": 5,
+          "tie": 208,
+          "unresolved": 0,
+          "worse": 1
+        },
+        "5": {
+          "better": 0,
+          "tie": 256,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "6": {
+          "better": 0,
+          "tie": 256,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "7": {
+          "better": 0,
+          "tie": 256,
+          "unresolved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "rotations": {
+      "revision": "93fc0dfcd991a116f5c0b2573c4a31911c08af99",
+      "script": "python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --first-seed 988000 --seeds 8 --workers 4 --cache opening-cases --output opening-balanced-64x8.json",
+      "python": "3.12.10",
+      "case_count": 64,
+      "first_seed": 988000,
+      "seed_count": 8,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+      "manifest_identity": {
+        "case_sha256": "3b905369c8d6a13c8e76b19fed58f299c01160ad62f79f7520d3bd24ce461e12",
+        "cases": 64
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.796875,
+          0.5087890625
+        ],
+        "both_final_placements_known": 3393,
+        "comparable": 3394,
+        "comparable_after_other_players_stopped": 124,
+        "excluded": 702,
+        "mean_placement_gain_bounds": [
+          -0.25397760754272247,
+          -0.2536829699469652
+        ],
+        "mean_remaining_hp_gain": -2.5412492634060104,
+        "pairs": 4096,
+        "placement": {
+          "better": 294,
+          "tie": 2388,
+          "unresolved": 1,
+          "worse": 711
+        },
+        "stop_counts": {
+          "baseline": {
+            "finished": 3677,
+            "unsupported": 419
+          },
+          "candidate": {
+            "cutoff": 2,
+            "finished": 3324,
+            "unsupported": 770
+          }
+        },
+        "survival": {
+          "gained": 125,
+          "lost": 379,
+          "same": 2890
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 15,
+          "tie": 288,
+          "unresolved": 1,
+          "worse": 98
+        },
+        "1": {
+          "better": 33,
+          "tie": 296,
+          "unresolved": 0,
+          "worse": 98
+        },
+        "2": {
+          "better": 38,
+          "tie": 246,
+          "unresolved": 0,
+          "worse": 111
+        },
+        "3": {
+          "better": 64,
+          "tie": 289,
+          "unresolved": 0,
+          "worse": 59
+        },
+        "4": {
+          "better": 36,
+          "tie": 305,
+          "unresolved": 0,
+          "worse": 88
+        },
+        "5": {
+          "better": 35,
+          "tie": 316,
+          "unresolved": 0,
+          "worse": 76
+        },
+        "6": {
+          "better": 41,
+          "tie": 318,
+          "unresolved": 0,
+          "worse": 104
+        },
+        "7": {
+          "better": 32,
+          "tie": 330,
+          "unresolved": 0,
+          "worse": 77
+        }
+      },
+      "case_evaluator_sha256": "71d4128e01cf25f9f7bd957f36ad551aae7c8634212d2280ba57b2a315c60283",
+      "by_starting_board": {
+        "0": {
+          "better": 4,
+          "tie": 133,
+          "unresolved": 0,
+          "worse": 322
+        },
+        "1": {
+          "better": 94,
+          "tie": 298,
+          "unresolved": 0,
+          "worse": 61
+        },
+        "2": {
+          "better": 31,
+          "tie": 263,
+          "unresolved": 0,
+          "worse": 120
+        },
+        "3": {
+          "better": 14,
+          "tie": 210,
+          "unresolved": 0,
+          "worse": 41
+        },
+        "4": {
+          "better": 100,
+          "tie": 266,
+          "unresolved": 1,
+          "worse": 92
+        },
+        "5": {
+          "better": 33,
+          "tie": 323,
+          "unresolved": 0,
+          "worse": 36
+        },
+        "6": {
+          "better": 5,
+          "tie": 437,
+          "unresolved": 0,
+          "worse": 37
+        },
+        "7": {
+          "better": 13,
+          "tie": 458,
+          "unresolved": 0,
+          "worse": 2
+        }
+      },
+      "by_starting_economy": {
+        "0": {
+          "better": 20,
+          "tie": 347,
+          "unresolved": 0,
+          "worse": 85
+        },
+        "1": {
+          "better": 50,
+          "tie": 239,
+          "unresolved": 0,
+          "worse": 86
+        },
+        "2": {
+          "better": 12,
+          "tie": 318,
+          "unresolved": 0,
+          "worse": 115
+        },
+        "3": {
+          "better": 17,
+          "tie": 371,
+          "unresolved": 0,
+          "worse": 75
+        },
+        "4": {
+          "better": 42,
+          "tie": 236,
+          "unresolved": 1,
+          "worse": 80
+        },
+        "5": {
+          "better": 52,
+          "tie": 262,
+          "unresolved": 0,
+          "worse": 99
+        },
+        "6": {
+          "better": 46,
+          "tie": 291,
+          "unresolved": 0,
+          "worse": 104
+        },
+        "7": {
+          "better": 55,
+          "tie": 324,
+          "unresolved": 0,
+          "worse": 67
+        }
+      }
+    },
+    "floor_original": {
+      "revision": "4e3da3f0127eeaeaf8bd40553219cf228721098c",
+      "script": "python -m tft_set19.seat_sweep lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --experimental-xayah-floor agreement --first-seed 984000 --seeds 512 --workers 4 --cache floor-sweeps --output armor-512.json",
+      "python": "3.12.10",
+      "case_count": 1,
+      "first_seed": 984000,
+      "seed_count": 512,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+      "manifest_identity": {
+        "input_key": "dfb203f79b06d2d4cd690e34ac389ab7a229c7368c55fbef349621d15bdfa2cb",
+        "shards_sha256": "b797dcb0c57666e6e5669df71a298237331ddedcb06e3e74decbc3024b232b1e"
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.236328125,
+          -0.035888671875
+        ],
+        "both_final_placements_known": 3935,
+        "comparable": 3957,
+        "comparable_after_other_players_stopped": 7,
+        "excluded": 139,
+        "mean_placement_gain_bounds": [
+          -0.22946676775334848,
+          -0.22365428354814254
+        ],
+        "mean_remaining_hp_gain": -1.2928986606014659,
+        "pairs": 4096,
+        "placement": {
+          "better": 201,
+          "tie": 3044,
+          "unresolved": 17,
+          "worse": 695
+        },
+        "stop_counts": {
+          "baseline": {
+            "cutoff": 19,
+            "finished": 4069,
+            "unsupported": 8
+          },
+          "candidate": {
+            "cutoff": 28,
+            "finished": 3924,
+            "unsupported": 144
+          }
+        },
+        "survival": {
+          "gained": 96,
+          "lost": 311,
+          "same": 3550
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 1,
+          "tie": 134,
+          "unresolved": 1,
+          "worse": 376
+        },
+        "1": {
+          "better": 1,
+          "tie": 511,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "2": {
+          "better": 36,
+          "tie": 274,
+          "unresolved": 1,
+          "worse": 194
+        },
+        "3": {
+          "better": 4,
+          "tie": 429,
+          "unresolved": 0,
+          "worse": 53
+        },
+        "4": {
+          "better": 117,
+          "tie": 346,
+          "unresolved": 15,
+          "worse": 33
+        },
+        "5": {
+          "better": 39,
+          "tie": 348,
+          "unresolved": 0,
+          "worse": 20
+        },
+        "6": {
+          "better": 3,
+          "tie": 490,
+          "unresolved": 0,
+          "worse": 19
+        },
+        "7": {
+          "better": 0,
+          "tie": 512,
+          "unresolved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "floor_rotations": {
+      "revision": "4e3da3f0127eeaeaf8bd40553219cf228721098c",
+      "script": "python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --experimental-xayah-floor agreement --first-seed 988000 --seeds 8 --workers 4 --cache floor-openings --output opening-floor-64x8.json",
+      "python": "3.12.10",
+      "case_count": 64,
+      "first_seed": 988000,
+      "seed_count": 8,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+      "manifest_identity": {
+        "case_sha256": "5948d05f04befea9d38b17eef352d32dd796979405b354b560eaa02f633d3ac8",
+        "cases": 64
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.794921875,
+          0.505615234375
+        ],
+        "both_final_placements_known": 3414,
+        "comparable": 3415,
+        "comparable_after_other_players_stopped": 64,
+        "excluded": 681,
+        "mean_placement_gain_bounds": [
+          -0.25358711566617864,
+          -0.25329428989751096
+        ],
+        "mean_remaining_hp_gain": -2.4846266471449487,
+        "pairs": 4096,
+        "placement": {
+          "better": 300,
+          "tie": 2395,
+          "unresolved": 1,
+          "worse": 719
+        },
+        "stop_counts": {
+          "baseline": {
+            "finished": 3740,
+            "unsupported": 356
+          },
+          "candidate": {
+            "cutoff": 2,
+            "finished": 3387,
+            "unsupported": 707
+          }
+        },
+        "survival": {
+          "gained": 130,
+          "lost": 386,
+          "same": 2899
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 15,
+          "tie": 288,
+          "unresolved": 1,
+          "worse": 98
+        },
+        "1": {
+          "better": 34,
+          "tie": 297,
+          "unresolved": 0,
+          "worse": 98
+        },
+        "2": {
+          "better": 41,
+          "tie": 251,
+          "unresolved": 0,
+          "worse": 117
+        },
+        "3": {
+          "better": 66,
+          "tie": 290,
+          "unresolved": 0,
+          "worse": 59
+        },
+        "4": {
+          "better": 36,
+          "tie": 305,
+          "unresolved": 0,
+          "worse": 88
+        },
+        "5": {
+          "better": 35,
+          "tie": 316,
+          "unresolved": 0,
+          "worse": 76
+        },
+        "6": {
+          "better": 41,
+          "tie": 318,
+          "unresolved": 0,
+          "worse": 106
+        },
+        "7": {
+          "better": 32,
+          "tie": 330,
+          "unresolved": 0,
+          "worse": 77
+        }
+      },
+      "case_evaluator_sha256": "ffd2b42ebebdd37a19024bbda5a7f7458742b7a440108f53500c5dbeb3d3a121",
+      "by_starting_board": {
+        "0": {
+          "better": 4,
+          "tie": 134,
+          "unresolved": 0,
+          "worse": 327
+        },
+        "1": {
+          "better": 97,
+          "tie": 302,
+          "unresolved": 0,
+          "worse": 61
+        },
+        "2": {
+          "better": 31,
+          "tie": 263,
+          "unresolved": 0,
+          "worse": 122
+        },
+        "3": {
+          "better": 14,
+          "tie": 210,
+          "unresolved": 0,
+          "worse": 41
+        },
+        "4": {
+          "better": 103,
+          "tie": 268,
+          "unresolved": 1,
+          "worse": 93
+        },
+        "5": {
+          "better": 33,
+          "tie": 323,
+          "unresolved": 0,
+          "worse": 36
+        },
+        "6": {
+          "better": 5,
+          "tie": 437,
+          "unresolved": 0,
+          "worse": 37
+        },
+        "7": {
+          "better": 13,
+          "tie": 458,
+          "unresolved": 0,
+          "worse": 2
+        }
+      },
+      "by_starting_economy": {
+        "0": {
+          "better": 20,
+          "tie": 348,
+          "unresolved": 0,
+          "worse": 88
+        },
+        "1": {
+          "better": 53,
+          "tie": 240,
+          "unresolved": 0,
+          "worse": 88
+        },
+        "2": {
+          "better": 12,
+          "tie": 320,
+          "unresolved": 0,
+          "worse": 117
+        },
+        "3": {
+          "better": 17,
+          "tie": 371,
+          "unresolved": 0,
+          "worse": 76
+        },
+        "4": {
+          "better": 43,
+          "tie": 238,
+          "unresolved": 1,
+          "worse": 80
+        },
+        "5": {
+          "better": 54,
+          "tie": 262,
+          "unresolved": 0,
+          "worse": 99
+        },
+        "6": {
+          "better": 46,
+          "tie": 292,
+          "unresolved": 0,
+          "worse": 104
+        },
+        "7": {
+          "better": 55,
+          "tie": 324,
+          "unresolved": 0,
+          "worse": 67
+        }
+      }
+    },
+    "scouting": {
+      "revision": "c0d30033ead6f314b8b6fd19cf693ec2c4701153",
+      "script": "python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline scout-commit --candidate scout-pivot --experimental-kda-three agreement --experimental-xayah-floor agreement --first-seed 989000 --seeds 4 --workers 4 --cache scout-sweeps --output scout-balanced-64x4.json",
+      "python": "3.12.10",
+      "case_count": 64,
+      "first_seed": 989000,
+      "seed_count": 4,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+      "manifest_identity": {
+        "case_sha256": "653ea2b29483058d47e0bf8c5dcfbe6a6f57cf49092745c1ee3df66c4224b9e5",
+        "cases": 64
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.81005859375,
+          0.92578125
+        ],
+        "both_final_placements_known": 1717,
+        "comparable": 1717,
+        "comparable_after_other_players_stopped": 18,
+        "excluded": 331,
+        "mean_placement_gain_bounds": [
+          0.0634828188701223,
+          0.0634828188701223
+        ],
+        "mean_remaining_hp_gain": 0.6214327315084449,
+        "pairs": 2048,
+        "placement": {
+          "better": 79,
+          "tie": 1623,
+          "unresolved": 0,
+          "worse": 15
+        },
+        "stop_counts": {
+          "baseline": {
+            "finished": 1711,
+            "unsupported": 337
+          },
+          "candidate": {
+            "finished": 1710,
+            "unsupported": 338
+          }
+        },
+        "survival": {
+          "gained": 39,
+          "lost": 9,
+          "same": 1669
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 8,
+          "tie": 206,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "1": {
+          "better": 7,
+          "tie": 193,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "2": {
+          "better": 10,
+          "tie": 198,
+          "unresolved": 0,
+          "worse": 2
+        },
+        "3": {
+          "better": 11,
+          "tie": 190,
+          "unresolved": 0,
+          "worse": 1
+        },
+        "4": {
+          "better": 18,
+          "tie": 194,
+          "unresolved": 0,
+          "worse": 3
+        },
+        "5": {
+          "better": 7,
+          "tie": 200,
+          "unresolved": 0,
+          "worse": 3
+        },
+        "6": {
+          "better": 14,
+          "tie": 221,
+          "unresolved": 0,
+          "worse": 3
+        },
+        "7": {
+          "better": 4,
+          "tie": 221,
+          "unresolved": 0,
+          "worse": 3
+        }
+      },
+      "case_evaluator_sha256": "ffd2b42ebebdd37a19024bbda5a7f7458742b7a440108f53500c5dbeb3d3a121",
+      "by_starting_board": {
+        "0": {
+          "better": 0,
+          "tie": 236,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "1": {
+          "better": 22,
+          "tie": 210,
+          "unresolved": 0,
+          "worse": 7
+        },
+        "2": {
+          "better": 19,
+          "tie": 188,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "3": {
+          "better": 1,
+          "tie": 118,
+          "unresolved": 0,
+          "worse": 1
+        },
+        "4": {
+          "better": 27,
+          "tie": 210,
+          "unresolved": 0,
+          "worse": 5
+        },
+        "5": {
+          "better": 6,
+          "tie": 180,
+          "unresolved": 0,
+          "worse": 2
+        },
+        "6": {
+          "better": 0,
+          "tie": 244,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "7": {
+          "better": 4,
+          "tie": 237,
+          "unresolved": 0,
+          "worse": 0
+        }
+      },
+      "by_starting_economy": {
+        "0": {
+          "better": 6,
+          "tie": 224,
+          "unresolved": 0,
+          "worse": 5
+        },
+        "1": {
+          "better": 10,
+          "tie": 176,
+          "unresolved": 0,
+          "worse": 1
+        },
+        "2": {
+          "better": 20,
+          "tie": 205,
+          "unresolved": 0,
+          "worse": 6
+        },
+        "3": {
+          "better": 4,
+          "tie": 237,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "4": {
+          "better": 7,
+          "tie": 178,
+          "unresolved": 0,
+          "worse": 0
+        },
+        "5": {
+          "better": 9,
+          "tie": 204,
+          "unresolved": 0,
+          "worse": 1
+        },
+        "6": {
+          "better": 19,
+          "tie": 185,
+          "unresolved": 0,
+          "worse": 2
+        },
+        "7": {
+          "better": 4,
+          "tie": 214,
+          "unresolved": 0,
+          "worse": 0
+        }
+      }
+    },
+    "balance_launch": {
+      "revision": "856d4b530e298b563611e46bfd729ba02249da16",
+      "script": "python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --experimental-xayah-floor agreement --balance 19.1-launch --first-seed 990000 --seeds 4 --workers 4 --cache dated-openings --output board-balance-launch.json",
+      "python": "3.12.10",
+      "case_count": 64,
+      "first_seed": 990000,
+      "seed_count": 4,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+      "manifest_identity": {
+        "case_sha256": "44630784e553462eefe7be08f8d8535557b975837ff0fb306813c28cb18350e3",
+        "cases": 64
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.7529296875,
+          0.5390625
+        ],
+        "both_final_placements_known": 1710,
+        "comparable": 1713,
+        "comparable_after_other_players_stopped": 20,
+        "excluded": 335,
+        "mean_placement_gain_bounds": [
+          -0.2130764740221833,
+          -0.21132516053706946
+        ],
+        "mean_remaining_hp_gain": -2.8056042031523645,
+        "pairs": 2048,
+        "placement": {
+          "better": 141,
+          "tie": 1223,
+          "unresolved": 3,
+          "worse": 346
+        },
+        "stop_counts": {
+          "baseline": {
+            "cutoff": 10,
+            "finished": 1882,
+            "unsupported": 156
+          },
+          "candidate": {
+            "cutoff": 7,
+            "finished": 1701,
+            "unsupported": 340
+          }
+        },
+        "survival": {
+          "gained": 55,
+          "lost": 209,
+          "same": 1449
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 2,
+          "tie": 160,
+          "unresolved": 0,
+          "worse": 60
+        },
+        "1": {
+          "better": 18,
+          "tie": 161,
+          "unresolved": 0,
+          "worse": 25
+        },
+        "2": {
+          "better": 25,
+          "tie": 134,
+          "unresolved": 0,
+          "worse": 44
+        },
+        "3": {
+          "better": 26,
+          "tie": 136,
+          "unresolved": 1,
+          "worse": 37
+        },
+        "4": {
+          "better": 17,
+          "tie": 148,
+          "unresolved": 0,
+          "worse": 43
+        },
+        "5": {
+          "better": 23,
+          "tie": 150,
+          "unresolved": 0,
+          "worse": 43
+        },
+        "6": {
+          "better": 17,
+          "tie": 172,
+          "unresolved": 2,
+          "worse": 46
+        },
+        "7": {
+          "better": 13,
+          "tie": 162,
+          "unresolved": 0,
+          "worse": 48
+        }
+      },
+      "case_evaluator_sha256": "ffd2b42ebebdd37a19024bbda5a7f7458742b7a440108f53500c5dbeb3d3a121",
+      "by_starting_board": {
+        "0": {
+          "better": 1,
+          "tie": 60,
+          "unresolved": 2,
+          "worse": 172
+        },
+        "1": {
+          "better": 41,
+          "tie": 156,
+          "unresolved": 0,
+          "worse": 38
+        },
+        "2": {
+          "better": 12,
+          "tie": 148,
+          "unresolved": 0,
+          "worse": 44
+        },
+        "3": {
+          "better": 5,
+          "tie": 123,
+          "unresolved": 0,
+          "worse": 4
+        },
+        "4": {
+          "better": 49,
+          "tie": 132,
+          "unresolved": 1,
+          "worse": 55
+        },
+        "5": {
+          "better": 15,
+          "tie": 166,
+          "unresolved": 0,
+          "worse": 10
+        },
+        "6": {
+          "better": 3,
+          "tie": 216,
+          "unresolved": 0,
+          "worse": 21
+        },
+        "7": {
+          "better": 15,
+          "tie": 222,
+          "unresolved": 0,
+          "worse": 2
+        }
+      },
+      "by_starting_economy": {
+        "0": {
+          "better": 7,
+          "tie": 185,
+          "unresolved": 1,
+          "worse": 42
+        },
+        "1": {
+          "better": 27,
+          "tie": 115,
+          "unresolved": 0,
+          "worse": 46
+        },
+        "2": {
+          "better": 4,
+          "tie": 174,
+          "unresolved": 0,
+          "worse": 50
+        },
+        "3": {
+          "better": 3,
+          "tie": 204,
+          "unresolved": 1,
+          "worse": 31
+        },
+        "4": {
+          "better": 27,
+          "tie": 104,
+          "unresolved": 1,
+          "worse": 46
+        },
+        "5": {
+          "better": 25,
+          "tie": 140,
+          "unresolved": 0,
+          "worse": 44
+        },
+        "6": {
+          "better": 18,
+          "tie": 146,
+          "unresolved": 0,
+          "worse": 53
+        },
+        "7": {
+          "better": 30,
+          "tie": 155,
+          "unresolved": 0,
+          "worse": 34
+        }
+      }
+    },
+    "balance_dec02": {
+      "revision": "856d4b530e298b563611e46bfd729ba02249da16",
+      "script": "python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --experimental-xayah-floor agreement --balance 19.1-2026-12-02 --first-seed 990000 --seeds 4 --workers 4 --cache dated-openings --output board-balance-dated.json",
+      "python": "3.12.10",
+      "case_count": 64,
+      "first_seed": 990000,
+      "seed_count": 4,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "86a22f7863a9ba86a712bef0411caf6c8e4aafe63240e25e4b9eb1689bea2daa",
+      "manifest_identity": {
+        "case_sha256": "54b9416e2b445f171b00686101ab23db75e4d21ff28fc2bad4414adac1a76f5e",
+        "cases": 64
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.7646484375,
+          0.52294921875
+        ],
+        "both_final_placements_known": 1717,
+        "comparable": 1719,
+        "comparable_after_other_players_stopped": 19,
+        "excluded": 329,
+        "mean_placement_gain_bounds": [
+          -0.225130890052356,
+          -0.2239674229203025
+        ],
+        "mean_remaining_hp_gain": -2.8103548574752764,
+        "pairs": 2048,
+        "placement": {
+          "better": 139,
+          "tie": 1231,
+          "unresolved": 2,
+          "worse": 347
+        },
+        "stop_counts": {
+          "baseline": {
+            "cutoff": 7,
+            "finished": 1884,
+            "unsupported": 157
+          },
+          "candidate": {
+            "cutoff": 5,
+            "finished": 1711,
+            "unsupported": 332
+          }
+        },
+        "survival": {
+          "gained": 48,
+          "lost": 213,
+          "same": 1458
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 3,
+          "tie": 160,
+          "unresolved": 0,
+          "worse": 56
+        },
+        "1": {
+          "better": 16,
+          "tie": 161,
+          "unresolved": 0,
+          "worse": 26
+        },
+        "2": {
+          "better": 25,
+          "tie": 135,
+          "unresolved": 0,
+          "worse": 46
+        },
+        "3": {
+          "better": 26,
+          "tie": 138,
+          "unresolved": 1,
+          "worse": 37
+        },
+        "4": {
+          "better": 17,
+          "tie": 145,
+          "unresolved": 0,
+          "worse": 45
+        },
+        "5": {
+          "better": 23,
+          "tie": 155,
+          "unresolved": 0,
+          "worse": 42
+        },
+        "6": {
+          "better": 17,
+          "tie": 174,
+          "unresolved": 1,
+          "worse": 45
+        },
+        "7": {
+          "better": 12,
+          "tie": 163,
+          "unresolved": 0,
+          "worse": 50
+        }
+      },
+      "case_evaluator_sha256": "ffd2b42ebebdd37a19024bbda5a7f7458742b7a440108f53500c5dbeb3d3a121",
+      "by_starting_board": {
+        "0": {
+          "better": 1,
+          "tie": 58,
+          "unresolved": 1,
+          "worse": 176
+        },
+        "1": {
+          "better": 33,
+          "tie": 164,
+          "unresolved": 0,
+          "worse": 37
+        },
+        "2": {
+          "better": 13,
+          "tie": 152,
+          "unresolved": 0,
+          "worse": 43
+        },
+        "3": {
+          "better": 9,
+          "tie": 121,
+          "unresolved": 0,
+          "worse": 5
+        },
+        "4": {
+          "better": 48,
+          "tie": 132,
+          "unresolved": 1,
+          "worse": 55
+        },
+        "5": {
+          "better": 17,
+          "tie": 169,
+          "unresolved": 0,
+          "worse": 8
+        },
+        "6": {
+          "better": 3,
+          "tie": 216,
+          "unresolved": 0,
+          "worse": 21
+        },
+        "7": {
+          "better": 15,
+          "tie": 219,
+          "unresolved": 0,
+          "worse": 2
+        }
+      },
+      "by_starting_economy": {
+        "0": {
+          "better": 6,
+          "tie": 188,
+          "unresolved": 1,
+          "worse": 41
+        },
+        "1": {
+          "better": 27,
+          "tie": 114,
+          "unresolved": 0,
+          "worse": 47
+        },
+        "2": {
+          "better": 5,
+          "tie": 173,
+          "unresolved": 0,
+          "worse": 51
+        },
+        "3": {
+          "better": 3,
+          "tie": 201,
+          "unresolved": 0,
+          "worse": 34
+        },
+        "4": {
+          "better": 27,
+          "tie": 109,
+          "unresolved": 1,
+          "worse": 45
+        },
+        "5": {
+          "better": 25,
+          "tie": 142,
+          "unresolved": 0,
+          "worse": 42
+        },
+        "6": {
+          "better": 16,
+          "tie": 147,
+          "unresolved": 0,
+          "worse": 53
+        },
+        "7": {
+          "better": 30,
+          "tie": 157,
+          "unresolved": 0,
+          "worse": 34
+        }
+      }
+    },
+    "damage_legacy": {
+      "revision": "89087ffeb368d6b86da7f99882330b0fe4ef3b13",
+      "script": "python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --experimental-xayah-floor agreement --balance 19.1-2026-12-02 --first-seed 991000 --seeds 2 --workers 4 --cache damage-openings --output player-damage-current.json",
+      "python": "3.12.10",
+      "case_count": 64,
+      "first_seed": 991000,
+      "seed_count": 2,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "86a22f7863a9ba86a712bef0411caf6c8e4aafe63240e25e4b9eb1689bea2daa",
+      "manifest_identity": {
+        "case_sha256": "c96cf8ca0738eae9de5add63257808b17c35c58c6127917c420a6a33e308ebbc",
+        "cases": 64
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.8330078125,
+          0.4873046875
+        ],
+        "both_final_placements_known": 861,
+        "comparable": 863,
+        "comparable_after_other_players_stopped": 5,
+        "excluded": 161,
+        "mean_placement_gain_bounds": [
+          -0.24449594438006952,
+          -0.2421784472769409
+        ],
+        "mean_remaining_hp_gain": -2.6199304750869064,
+        "pairs": 1024,
+        "placement": {
+          "better": 80,
+          "tie": 607,
+          "unresolved": 2,
+          "worse": 174
+        },
+        "stop_counts": {
+          "baseline": {
+            "cutoff": 1,
+            "finished": 939,
+            "unsupported": 84
+          },
+          "candidate": {
+            "cutoff": 1,
+            "finished": 868,
+            "unsupported": 155
+          }
+        },
+        "survival": {
+          "gained": 24,
+          "lost": 98,
+          "same": 741
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 6,
+          "tie": 68,
+          "unresolved": 0,
+          "worse": 25
+        },
+        "1": {
+          "better": 7,
+          "tie": 81,
+          "unresolved": 1,
+          "worse": 21
+        },
+        "2": {
+          "better": 7,
+          "tie": 66,
+          "unresolved": 0,
+          "worse": 38
+        },
+        "3": {
+          "better": 18,
+          "tie": 65,
+          "unresolved": 0,
+          "worse": 14
+        },
+        "4": {
+          "better": 8,
+          "tie": 75,
+          "unresolved": 0,
+          "worse": 28
+        },
+        "5": {
+          "better": 14,
+          "tie": 80,
+          "unresolved": 0,
+          "worse": 10
+        },
+        "6": {
+          "better": 10,
+          "tie": 87,
+          "unresolved": 0,
+          "worse": 22
+        },
+        "7": {
+          "better": 10,
+          "tie": 85,
+          "unresolved": 1,
+          "worse": 16
+        }
+      },
+      "case_evaluator_sha256": "ffd2b42ebebdd37a19024bbda5a7f7458742b7a440108f53500c5dbeb3d3a121",
+      "by_starting_board": {
+        "0": {
+          "better": 2,
+          "tie": 27,
+          "unresolved": 0,
+          "worse": 86
+        },
+        "1": {
+          "better": 19,
+          "tie": 82,
+          "unresolved": 2,
+          "worse": 13
+        },
+        "2": {
+          "better": 7,
+          "tie": 69,
+          "unresolved": 0,
+          "worse": 27
+        },
+        "3": {
+          "better": 2,
+          "tie": 57,
+          "unresolved": 0,
+          "worse": 8
+        },
+        "4": {
+          "better": 35,
+          "tie": 59,
+          "unresolved": 0,
+          "worse": 24
+        },
+        "5": {
+          "better": 7,
+          "tie": 91,
+          "unresolved": 0,
+          "worse": 8
+        },
+        "6": {
+          "better": 1,
+          "tie": 114,
+          "unresolved": 0,
+          "worse": 5
+        },
+        "7": {
+          "better": 7,
+          "tie": 108,
+          "unresolved": 0,
+          "worse": 3
+        }
+      },
+      "by_starting_economy": {
+        "0": {
+          "better": 3,
+          "tie": 95,
+          "unresolved": 0,
+          "worse": 18
+        },
+        "1": {
+          "better": 12,
+          "tie": 58,
+          "unresolved": 2,
+          "worse": 27
+        },
+        "2": {
+          "better": 5,
+          "tie": 84,
+          "unresolved": 0,
+          "worse": 21
+        },
+        "3": {
+          "better": 4,
+          "tie": 103,
+          "unresolved": 0,
+          "worse": 10
+        },
+        "4": {
+          "better": 20,
+          "tie": 53,
+          "unresolved": 0,
+          "worse": 25
+        },
+        "5": {
+          "better": 11,
+          "tie": 67,
+          "unresolved": 0,
+          "worse": 24
+        },
+        "6": {
+          "better": 12,
+          "tie": 74,
+          "unresolved": 0,
+          "worse": 24
+        },
+        "7": {
+          "better": 13,
+          "tie": 73,
+          "unresolved": 0,
+          "worse": 25
+        }
+      }
+    },
+    "damage_flat": {
+      "revision": "89087ffeb368d6b86da7f99882330b0fe4ef3b13",
+      "script": "python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.json --baseline seat2_fast8 --candidate seat6_ahri_contest --experimental-kda-three agreement --experimental-xayah-floor agreement --balance 19.1-2026-12-02 --player-damage flat_survivors --first-seed 991000 --seeds 2 --workers 4 --cache damage-openings --output player-damage-flat.json",
+      "python": "3.12.10",
+      "case_count": 64,
+      "first_seed": 991000,
+      "seed_count": 2,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "profile_sha256": "86a22f7863a9ba86a712bef0411caf6c8e4aafe63240e25e4b9eb1689bea2daa",
+      "manifest_identity": {
+        "case_sha256": "52af5f74c67276f6961d99ca077f08995b66991fca709a997cf19fe58157481f",
+        "cases": 64
+      },
+      "combined": {
+        "all_pairs_mean_placement_gain_bounds": [
+          -0.927734375,
+          0.5478515625
+        ],
+        "both_final_placements_known": 831,
+        "comparable": 841,
+        "comparable_after_other_players_stopped": 21,
+        "excluded": 183,
+        "mean_placement_gain_bounds": [
+          -0.27110582639714625,
+          -0.25921521997621877
+        ],
+        "mean_remaining_hp_gain": -2.2699167657550534,
+        "pairs": 1024,
+        "placement": {
+          "better": 74,
+          "tie": 583,
+          "unresolved": 9,
+          "worse": 175
+        },
+        "stop_counts": {
+          "baseline": {
+            "cutoff": 12,
+            "finished": 894,
+            "unsupported": 118
+          },
+          "candidate": {
+            "cutoff": 8,
+            "finished": 828,
+            "unsupported": 188
+          }
+        },
+        "survival": {
+          "gained": 29,
+          "lost": 97,
+          "same": 715
+        }
+      },
+      "by_seat": {
+        "0": {
+          "better": 6,
+          "tie": 68,
+          "unresolved": 0,
+          "worse": 21
+        },
+        "1": {
+          "better": 7,
+          "tie": 68,
+          "unresolved": 2,
+          "worse": 31
+        },
+        "2": {
+          "better": 10,
+          "tie": 62,
+          "unresolved": 0,
+          "worse": 37
+        },
+        "3": {
+          "better": 21,
+          "tie": 64,
+          "unresolved": 0,
+          "worse": 14
+        },
+        "4": {
+          "better": 5,
+          "tie": 78,
+          "unresolved": 0,
+          "worse": 21
+        },
+        "5": {
+          "better": 10,
+          "tie": 79,
+          "unresolved": 2,
+          "worse": 12
+        },
+        "6": {
+          "better": 8,
+          "tie": 79,
+          "unresolved": 2,
+          "worse": 25
+        },
+        "7": {
+          "better": 7,
+          "tie": 85,
+          "unresolved": 3,
+          "worse": 14
+        }
+      },
+      "case_evaluator_sha256": "ffd2b42ebebdd37a19024bbda5a7f7458742b7a440108f53500c5dbeb3d3a121",
+      "by_starting_board": {
+        "0": {
+          "better": 2,
+          "tie": 27,
+          "unresolved": 3,
+          "worse": 82
+        },
+        "1": {
+          "better": 20,
+          "tie": 73,
+          "unresolved": 6,
+          "worse": 14
+        },
+        "2": {
+          "better": 5,
+          "tie": 64,
+          "unresolved": 0,
+          "worse": 30
+        },
+        "3": {
+          "better": 3,
+          "tie": 54,
+          "unresolved": 0,
+          "worse": 9
+        },
+        "4": {
+          "better": 34,
+          "tie": 56,
+          "unresolved": 0,
+          "worse": 23
+        },
+        "5": {
+          "better": 6,
+          "tie": 84,
+          "unresolved": 0,
+          "worse": 11
+        },
+        "6": {
+          "better": 0,
+          "tie": 113,
+          "unresolved": 0,
+          "worse": 5
+        },
+        "7": {
+          "better": 4,
+          "tie": 112,
+          "unresolved": 0,
+          "worse": 1
+        }
+      },
+      "by_starting_economy": {
+        "0": {
+          "better": 6,
+          "tie": 83,
+          "unresolved": 0,
+          "worse": 22
+        },
+        "1": {
+          "better": 13,
+          "tie": 53,
+          "unresolved": 8,
+          "worse": 22
+        },
+        "2": {
+          "better": 9,
+          "tie": 82,
+          "unresolved": 0,
+          "worse": 17
+        },
+        "3": {
+          "better": 2,
+          "tie": 101,
+          "unresolved": 1,
+          "worse": 11
+        },
+        "4": {
+          "better": 9,
+          "tie": 58,
+          "unresolved": 0,
+          "worse": 23
+        },
+        "5": {
+          "better": 10,
+          "tie": 65,
+          "unresolved": 0,
+          "worse": 28
+        },
+        "6": {
+          "better": 13,
+          "tie": 67,
+          "unresolved": 0,
+          "worse": 27
+        },
+        "7": {
+          "better": 12,
+          "tie": 74,
+          "unresolved": 0,
+          "worse": 25
+        }
+      }
+    }
+  },
+  "matched_changes": {
+    "original_armor_agreement": {
+      "schema": "tft-set19-sweep-audit/2",
+      "pairs": 4096,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "before": {
+        "input_key": "9f350c6c30c0e563434c14ec0390764a1893c86ee82ece5986f061ea2c470853",
+        "shards_sha256": "d0f0523eee475b43feaf83d70aad9253e4abc10a9ca1baa3523a1d644241d403"
+      },
+      "after": {
+        "input_key": "dfb203f79b06d2d4cd690e34ac389ab7a229c7368c55fbef349621d15bdfa2cb",
+        "shards_sha256": "b797dcb0c57666e6e5669df71a298237331ddedcb06e3e74decbc3024b232b1e"
+      },
+      "comparability": {
+        "both": 3950,
+        "newly_comparable": 7,
+        "newly_excluded": 0,
+        "neither": 139
+      },
+      "policies": {
+        "baseline": "seat2_fast8",
+        "candidate": "seat6_ahri_contest"
+      },
+      "preference_transitions": [
+        {
+          "before": "better",
+          "after": "better",
+          "pairs": 201
+        },
+        {
+          "before": "excluded",
+          "after": "excluded",
+          "pairs": 139
+        },
+        {
+          "before": "excluded",
+          "after": "unresolved",
+          "pairs": 1
+        },
+        {
+          "before": "excluded",
+          "after": "worse",
+          "pairs": 6
+        },
+        {
+          "before": "tie",
+          "after": "tie",
+          "pairs": 3044
+        },
+        {
+          "before": "unresolved",
+          "after": "unresolved",
+          "pairs": 16
+        },
+        {
+          "before": "worse",
+          "after": "worse",
+          "pairs": 689
+        }
+      ],
+      "strict_preference_reversals": 0,
+      "arms": {
+        "baseline": {
+          "old_known_ranks": 4085,
+          "new_known_ranks": 4089,
+          "newly_ranked": 4,
+          "previously_ranked_now_unknown": 0,
+          "changed_known_placement": 0,
+          "unchanged_previously_ranked_players": 4085,
+          "old_completed_episodes": 4037,
+          "unchanged_completed_endpoints": 4037,
+          "stop_transitions": [
+            {
+              "before": "cutoff",
+              "after": "cutoff",
+              "episodes": 3
+            },
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 4034
+            },
+            {
+              "before": "unsupported",
+              "after": "cutoff",
+              "episodes": 16
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 35
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 8
+            }
+          ]
+        },
+        "candidate": {
+          "old_known_ranks": 3941,
+          "new_known_ranks": 3941,
+          "newly_ranked": 0,
+          "previously_ranked_now_unknown": 0,
+          "changed_known_placement": 0,
+          "unchanged_previously_ranked_players": 3941,
+          "old_completed_episodes": 3912,
+          "unchanged_completed_endpoints": 3912,
+          "stop_transitions": [
+            {
+              "before": "cutoff",
+              "after": "cutoff",
+              "episodes": 16
+            },
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 3896
+            },
+            {
+              "before": "unsupported",
+              "after": "cutoff",
+              "episodes": 12
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 28
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 144
+            }
+          ]
+        }
+      },
+      "changed_previously_ranked_or_completed_episodes": 0,
+      "changed_episode_list_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "rotated_armor_agreement": {
+      "schema": "tft-set19-sweep-audit/2",
+      "pairs": 4096,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "before": {
+        "case_sha256": "3b905369c8d6a13c8e76b19fed58f299c01160ad62f79f7520d3bd24ce461e12",
+        "cases": 64
+      },
+      "after": {
+        "case_sha256": "5948d05f04befea9d38b17eef352d32dd796979405b354b560eaa02f633d3ac8",
+        "cases": 64
+      },
+      "comparability": {
+        "both": 3394,
+        "newly_comparable": 21,
+        "newly_excluded": 0,
+        "neither": 681
+      },
+      "policies": {
+        "baseline": "seat2_fast8",
+        "candidate": "seat6_ahri_contest"
+      },
+      "preference_transitions": [
+        {
+          "before": "better",
+          "after": "better",
+          "pairs": 294
+        },
+        {
+          "before": "excluded",
+          "after": "better",
+          "pairs": 6
+        },
+        {
+          "before": "excluded",
+          "after": "excluded",
+          "pairs": 681
+        },
+        {
+          "before": "excluded",
+          "after": "tie",
+          "pairs": 7
+        },
+        {
+          "before": "excluded",
+          "after": "worse",
+          "pairs": 8
+        },
+        {
+          "before": "tie",
+          "after": "tie",
+          "pairs": 2388
+        },
+        {
+          "before": "unresolved",
+          "after": "unresolved",
+          "pairs": 1
+        },
+        {
+          "before": "worse",
+          "after": "worse",
+          "pairs": 711
+        }
+      ],
+      "strict_preference_reversals": 0,
+      "arms": {
+        "baseline": {
+          "old_known_ranks": 3786,
+          "new_known_ranks": 3799,
+          "newly_ranked": 13,
+          "previously_ranked_now_unknown": 0,
+          "changed_known_placement": 0,
+          "unchanged_previously_ranked_players": 3786,
+          "old_completed_episodes": 3677,
+          "unchanged_completed_endpoints": 3677,
+          "stop_transitions": [
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 3677
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 63
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 356
+            }
+          ]
+        },
+        "candidate": {
+          "old_known_ranks": 3444,
+          "new_known_ranks": 3452,
+          "newly_ranked": 8,
+          "previously_ranked_now_unknown": 0,
+          "changed_known_placement": 0,
+          "unchanged_previously_ranked_players": 3444,
+          "old_completed_episodes": 3326,
+          "unchanged_completed_endpoints": 3326,
+          "stop_transitions": [
+            {
+              "before": "cutoff",
+              "after": "cutoff",
+              "episodes": 2
+            },
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 3324
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 63
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 707
+            }
+          ]
+        }
+      },
+      "changed_previously_ranked_or_completed_episodes": 0,
+      "changed_episode_list_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "dated_ahri": {
+      "schema": "tft-set19-sweep-audit/2",
+      "pairs": 2048,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "before": {
+        "case_sha256": "44630784e553462eefe7be08f8d8535557b975837ff0fb306813c28cb18350e3",
+        "cases": 64
+      },
+      "after": {
+        "case_sha256": "54b9416e2b445f171b00686101ab23db75e4d21ff28fc2bad4414adac1a76f5e",
+        "cases": 64
+      },
+      "comparability": {
+        "both": 1694,
+        "newly_comparable": 25,
+        "newly_excluded": 19,
+        "neither": 310
+      },
+      "policies": {
+        "baseline": "seat2_fast8",
+        "candidate": "seat6_ahri_contest"
+      },
+      "preference_transitions": [
+        {
+          "before": "better",
+          "after": "better",
+          "pairs": 126
+        },
+        {
+          "before": "better",
+          "after": "excluded",
+          "pairs": 4
+        },
+        {
+          "before": "better",
+          "after": "tie",
+          "pairs": 11
+        },
+        {
+          "before": "excluded",
+          "after": "better",
+          "pairs": 8
+        },
+        {
+          "before": "excluded",
+          "after": "excluded",
+          "pairs": 310
+        },
+        {
+          "before": "excluded",
+          "after": "tie",
+          "pairs": 12
+        },
+        {
+          "before": "excluded",
+          "after": "worse",
+          "pairs": 5
+        },
+        {
+          "before": "tie",
+          "after": "better",
+          "pairs": 5
+        },
+        {
+          "before": "tie",
+          "after": "excluded",
+          "pairs": 12
+        },
+        {
+          "before": "tie",
+          "after": "tie",
+          "pairs": 1191
+        },
+        {
+          "before": "tie",
+          "after": "worse",
+          "pairs": 15
+        },
+        {
+          "before": "unresolved",
+          "after": "unresolved",
+          "pairs": 2
+        },
+        {
+          "before": "unresolved",
+          "after": "worse",
+          "pairs": 1
+        },
+        {
+          "before": "worse",
+          "after": "excluded",
+          "pairs": 3
+        },
+        {
+          "before": "worse",
+          "after": "tie",
+          "pairs": 17
+        },
+        {
+          "before": "worse",
+          "after": "worse",
+          "pairs": 326
+        }
+      ],
+      "strict_preference_reversals": 0,
+      "arms": {
+        "baseline": {
+          "old_known_ranks": 1911,
+          "new_known_ranks": 1909,
+          "newly_ranked": 7,
+          "previously_ranked_now_unknown": 9,
+          "changed_known_placement": 56,
+          "unchanged_previously_ranked_players": 1693,
+          "old_completed_episodes": 1892,
+          "unchanged_completed_endpoints": 1671,
+          "stop_transitions": [
+            {
+              "before": "cutoff",
+              "after": "cutoff",
+              "episodes": 7
+            },
+            {
+              "before": "cutoff",
+              "after": "finished",
+              "episodes": 3
+            },
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 1873
+            },
+            {
+              "before": "finished",
+              "after": "unsupported",
+              "episodes": 9
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 8
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 148
+            }
+          ]
+        },
+        "candidate": {
+          "old_known_ranks": 1727,
+          "new_known_ranks": 1734,
+          "newly_ranked": 26,
+          "previously_ranked_now_unknown": 19,
+          "changed_known_placement": 55,
+          "unchanged_previously_ranked_players": 1427,
+          "old_completed_episodes": 1708,
+          "unchanged_completed_endpoints": 1408,
+          "stop_transitions": [
+            {
+              "before": "cutoff",
+              "after": "cutoff",
+              "episodes": 4
+            },
+            {
+              "before": "cutoff",
+              "after": "finished",
+              "episodes": 3
+            },
+            {
+              "before": "finished",
+              "after": "cutoff",
+              "episodes": 1
+            },
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 1682
+            },
+            {
+              "before": "finished",
+              "after": "unsupported",
+              "episodes": 18
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 26
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 314
+            }
+          ]
+        }
+      },
+      "changed_previously_ranked_or_completed_episodes": 524,
+      "changed_episode_list_sha256": "8460b80fc7d7281232a2ba925c320c9c29fe384f8a10cd36076c4d6e8d75fef8",
+      "strict_reversal_examples": [],
+      "tie_to_strict_examples": [
+        {
+          "opening_case": 3,
+          "seed": 990001,
+          "seat": 0,
+          "before": {
+            "baseline": [
+              2,
+              2
+            ],
+            "candidate": [
+              2,
+              2
+            ]
+          },
+          "after": {
+            "baseline": [
+              2,
+              2
+            ],
+            "candidate": [
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening_case": 9,
+          "seed": 990003,
+          "seat": 7,
+          "before": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              1,
+              1
+            ]
+          },
+          "after": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening_case": 10,
+          "seed": 990002,
+          "seat": 7,
+          "before": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              1,
+              1
+            ]
+          },
+          "after": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "opening_case": 11,
+          "seed": 990002,
+          "seat": 7,
+          "before": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              1,
+              1
+            ]
+          },
+          "after": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              2,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "damage_rule": {
+      "schema": "tft-set19-sweep-audit/2",
+      "pairs": 1024,
+      "fixture_sha256": "5d7bbe85d4752eacbdf507ff2ae62d124e3d73d53d7865fd0dc45cc110d82ff7",
+      "before": {
+        "case_sha256": "c96cf8ca0738eae9de5add63257808b17c35c58c6127917c420a6a33e308ebbc",
+        "cases": 64
+      },
+      "after": {
+        "case_sha256": "52af5f74c67276f6961d99ca077f08995b66991fca709a997cf19fe58157481f",
+        "cases": 64
+      },
+      "comparability": {
+        "both": 828,
+        "newly_comparable": 13,
+        "newly_excluded": 35,
+        "neither": 148
+      },
+      "policies": {
+        "baseline": "seat2_fast8",
+        "candidate": "seat6_ahri_contest"
+      },
+      "preference_transitions": [
+        {
+          "before": "better",
+          "after": "better",
+          "pairs": 53
+        },
+        {
+          "before": "better",
+          "after": "excluded",
+          "pairs": 7
+        },
+        {
+          "before": "better",
+          "after": "tie",
+          "pairs": 19
+        },
+        {
+          "before": "better",
+          "after": "unresolved",
+          "pairs": 1
+        },
+        {
+          "before": "excluded",
+          "after": "better",
+          "pairs": 2
+        },
+        {
+          "before": "excluded",
+          "after": "excluded",
+          "pairs": 148
+        },
+        {
+          "before": "excluded",
+          "after": "tie",
+          "pairs": 10
+        },
+        {
+          "before": "excluded",
+          "after": "worse",
+          "pairs": 1
+        },
+        {
+          "before": "tie",
+          "after": "better",
+          "pairs": 19
+        },
+        {
+          "before": "tie",
+          "after": "excluded",
+          "pairs": 20
+        },
+        {
+          "before": "tie",
+          "after": "tie",
+          "pairs": 527
+        },
+        {
+          "before": "tie",
+          "after": "unresolved",
+          "pairs": 4
+        },
+        {
+          "before": "tie",
+          "after": "worse",
+          "pairs": 37
+        },
+        {
+          "before": "unresolved",
+          "after": "unresolved",
+          "pairs": 2
+        },
+        {
+          "before": "worse",
+          "after": "excluded",
+          "pairs": 8
+        },
+        {
+          "before": "worse",
+          "after": "tie",
+          "pairs": 27
+        },
+        {
+          "before": "worse",
+          "after": "unresolved",
+          "pairs": 2
+        },
+        {
+          "before": "worse",
+          "after": "worse",
+          "pairs": 137
+        }
+      ],
+      "strict_preference_reversals": 0,
+      "arms": {
+        "baseline": {
+          "old_known_ranks": 942,
+          "new_known_ranks": 918,
+          "newly_ranked": 5,
+          "previously_ranked_now_unknown": 29,
+          "changed_known_placement": 230,
+          "unchanged_previously_ranked_players": 56,
+          "old_completed_episodes": 940,
+          "unchanged_completed_endpoints": 54,
+          "stop_transitions": [
+            {
+              "before": "cutoff",
+              "after": "cutoff",
+              "episodes": 1
+            },
+            {
+              "before": "finished",
+              "after": "cutoff",
+              "episodes": 11
+            },
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 890
+            },
+            {
+              "before": "finished",
+              "after": "unsupported",
+              "episodes": 38
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 4
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 80
+            }
+          ]
+        },
+        "candidate": {
+          "old_known_ranks": 873,
+          "new_known_ranks": 854,
+          "newly_ranked": 13,
+          "previously_ranked_now_unknown": 32,
+          "changed_known_placement": 219,
+          "unchanged_previously_ranked_players": 45,
+          "old_completed_episodes": 869,
+          "unchanged_completed_endpoints": 44,
+          "stop_transitions": [
+            {
+              "before": "cutoff",
+              "after": "cutoff",
+              "episodes": 1
+            },
+            {
+              "before": "finished",
+              "after": "cutoff",
+              "episodes": 7
+            },
+            {
+              "before": "finished",
+              "after": "finished",
+              "episodes": 816
+            },
+            {
+              "before": "finished",
+              "after": "unsupported",
+              "episodes": 45
+            },
+            {
+              "before": "unsupported",
+              "after": "finished",
+              "episodes": 12
+            },
+            {
+              "before": "unsupported",
+              "after": "unsupported",
+              "episodes": 143
+            }
+          ]
+        }
+      },
+      "changed_previously_ranked_or_completed_episodes": 1719,
+      "changed_episode_list_sha256": "1f68dcec23cd3f487c1d596ea75c1b227d7fdcf6d84e76b53c59e02c6a74c84f",
+      "strict_reversal_examples": [],
+      "tie_to_strict_examples": [
+        {
+          "opening_case": 2,
+          "seed": 991000,
+          "seat": 7,
+          "before": {
+            "baseline": [
+              6,
+              6
+            ],
+            "candidate": [
+              6,
+              6
+            ]
+          },
+          "after": {
+            "baseline": [
+              6,
+              6
+            ],
+            "candidate": [
+              5,
+              5
+            ]
+          }
+        },
+        {
+          "opening_case": 3,
+          "seed": 991000,
+          "seat": 0,
+          "before": {
+            "baseline": [
+              2,
+              2
+            ],
+            "candidate": [
+              2,
+              2
+            ]
+          },
+          "after": {
+            "baseline": [
+              2,
+              2
+            ],
+            "candidate": [
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "opening_case": 6,
+          "seed": 991000,
+          "seat": 1,
+          "before": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              1,
+              1
+            ]
+          },
+          "after": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "opening_case": 6,
+          "seed": 991001,
+          "seat": 2,
+          "before": {
+            "baseline": [
+              4,
+              4
+            ],
+            "candidate": [
+              4,
+              4
+            ]
+          },
+          "after": {
+            "baseline": [
+              1,
+              1
+            ],
+            "candidate": [
+              4,
+              4
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "verified_draft_replays": [
+    {
+      "seed": 987147,
+      "seat": 4,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 3
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 2
+      }
+    },
+    {
+      "seed": 987157,
+      "seat": 4,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 3
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 2
+      }
+    },
+    {
+      "seed": 987214,
+      "seat": 4,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 3
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 2
+      }
+    },
+    {
+      "seed": 987219,
+      "seat": 4,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 2
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 3
+      }
+    },
+    {
+      "seed": 987279,
+      "seat": 4,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 3
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 2
+      }
+    },
+    {
+      "seed": 987298,
+      "seat": 0,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 4
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 3
+      }
+    },
+    {
+      "seed": 987312,
+      "seat": 4,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 5
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 4
+      }
+    },
+    {
+      "seed": 987322,
+      "seat": 0,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 3
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 4
+      }
+    },
+    {
+      "seed": 987351,
+      "seat": 0,
+      "original": {
+        "picks": [
+          [
+            "5-4",
+            0
+          ]
+        ],
+        "placement": 3
+      },
+      "belt_preference": {
+        "picks": [
+          [
+            "5-4",
+            1
+          ]
+        ],
+        "placement": 4
+      }
+    }
+  ]
+}

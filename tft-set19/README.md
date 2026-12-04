@@ -137,6 +137,8 @@ python -m tft_set19.opening_benchmark lobbies/full_board_dev_4-5_through_stage6.
 
 The second command plays 8,192 episodes across the 64 layouts using eight shared gameplay seeds, with both scripts playing all eight seats. The output groups the same paired results three ways, by physical seat, starting board and starting economy. The manifest records the compiled state and shard digests for each layout. Rerunning the command reads intact shards from the cache. The design measures a controlled rearrangement of one development fixture.
 
+The December 4 experiments compare placement across openings, scouting choices, the Ahri update and alternate player-damage rules. [Results, limits and reproduction commands](research/EIGHT_SEAT_SIMULATOR_CHECKPOINT.md).
+
 ### Moving and swapping fielded units
 
 Set `formation_actions` to `all_hexes` on a full-board fixture or pass the option below. A bench unit can take any empty hex while below the level cap or exchange with an occupied hex. At the cap, fielding requires an exchange. Two distinct fielded units can swap places directly, including when the bench is full. The item follows its holder. Each change costs zero gold and takes one simulated planning turn. These are training action and turn-order choices.
