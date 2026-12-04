@@ -57,8 +57,9 @@ class XayahV2(Ability):
     """'Summon 30 feathers that strike the target, each dealing (23/35/150% AD + 3/5/16% AP) physical damage and
     reducing Armor by 1' (wiki; OP.GG's single 26/40/166 equals the sum at every star). The feathers land in
     sequence when the cast resolves, as Neeko's streams do; each surviving hit then lowers the target's Armor by 1
-    for the rest of combat. No source says whether Armor can fall below 0, so a reduction that would do so is
-    refused (``ability.armor_floor``); the 3-star feather count conflicts (30 vs 60) and is refused too."""
+    for the rest of combat. No 19.1 source says whether Armor can fall below 0: ``FlexFight2.reduce_armor`` applies
+    the profile's ``xayah.armor_floor`` (the evidence default keeps the cut past zero pending and refuses
+    ``ability.armor_floor`` at the next Armor read). The 3-star feather count conflicts (30 vs 60) and is refused."""
 
     def cast(self, fight: Fight, f: Fighter, target: Fighter | None) -> None:
         p = f.template.ability_params
@@ -77,12 +78,11 @@ class XayahV2(Ability):
             fight.deal_damage(f, target, per, "physical", "feather")
             landed += 1
             if target.alive:
-                if target.armor - cut < -EPS:
-                    fight.unsupported(f.template.id, "ability.armor_floor",
-                                      f"{target.uid} at {target.armor:g} Armor: no source says whether a feather can "
-                                      "take Armor below 0")
-                target.armor -= cut
-        fight.log("ability_state", f, target=target.uid, feathers_landed=landed, armor_after=round(target.armor, 3))
+                fight.reduce_armor(f, target, cut)
+        deficit = (target.state.get("armor_deficit") or {}).get("points")
+        extra = {"armor_deficit_pending": round(deficit, 3)} if deficit else {}
+        fight.log("ability_state", f, target=target.uid, feathers_landed=landed, armor_after=round(target.armor, 3),
+                  **extra)
 
 
 class EliseV2(Ability):

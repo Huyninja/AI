@@ -14,29 +14,30 @@
    "flex-v1-experimental-arcanist-off": "295eba896d2e62f65354a9cfbb2cc526ea58005a6cb10aa9c2f5309c532d7cc7"
   },
   "v2": {
-   "flex-v2-x-none": "cbc4ea1cd21717767396b428752159179ccdbf3825f597e4cb59542164a3ecfb",
-   "flex-v2-x-movement": "55a843dd1abac765f63cb93f3eb8f6367d58346cf952767bc4661005b1eb70ab",
-   "flex-v2-x-annie": "346f0beb1d78d6392743beeaefbb5992c7f89f2b902cbe06f81f80dd1c7962b7",
-   "flex-v2-x-arcanist": "802f3b3599ee1891a4ac8555fff4ee3783332785dbb0cf572435ac22a8c6e657",
-   "flex-v2-x-arcanist-off": "8b91f68615735b250a5e9073bd8e52827a621725a77e8128ade52f0757a2ca00",
-   "flex-v2-x-order": "9fa5abad7d2ff446d2d92beac3238c25a5e5fef757c8636d19e09bd5bb43ae03",
-   "flex-v2-x-identity": "f56892ba038e514749ab01b4694fd77e222717cfac1b1aa3c9e557467fb675a7",
-   "flex-v2-x-cone-sample": "ce93723b7ca03da195b5471ab7dcf92265001d556d43d7a62026aa01b6b4b2d9",
-   "flex-v2-x-cone-sector60_d2_inclusive": "f7dd584bc85a84af40f20b4e322c40583c21bfe386d2d9569eb64054ecb84651",
-   "flex-v2-x-cone-sector60_d2_exclusive": "79e687d4ea203bbce14d9054ce8cf8779eb8d31cafe1d17efd5a8b972d4e815f",
-   "flex-v2-x-cone-sector120_d2_inclusive": "9190c6726c3c0ec9685cc4f2dea70db3e4b212f25edf9bf845f99fe00a73eb92",
-   "flex-v2-x-cone-sector60_d3_inclusive": "ef545aaadef2fa2185af3b50bd75717c8b53b65409503cfb2e6a9c95d49a7d0e",
-   "flex-v2-experimental": "1a41d9913e67d36c55e322e05c02dc209dc1ce415fb6f2c3ab0415db4a5abff6",
-   "flex-v2-experimental-arcanist-off": "aad51d81b3b9f400318c0f921d35a9960ec539dcc7e903589077bd920fc6ff8d",
-   "flex-v2-experimental-step050": "e03395e4769c7e3f0bfdf7d3d5000eb3e5692613b3ef5c3c6419d32b8cd49cca",
-   "flex-v2-experimental-simultaneous": "7978a1f9d873bc72feac60ce5aa4ff0e0f24d8493c0c0aef98015891a7ed8947",
-   "flex-v2-strict": "32100a97848ae1467289285ad3fb60774ddaecfb6ca8d5de365721aca6c1062e",
-   "flex-v2-open": "3dedcc0357e465da0566322ddeca22b88b562590021d21aa6eea510548c27a08",
-   "flex-v2-board": "6f9e352fa186671354575a3a2cb3687375ce15dc2522df7577d5863a5b8182b1",
-   "flex-v2-board-checked": "9af3cd7daaa18739cca9b72e20b88b9e0b22177cee03219f64c20fe9ee061fe2",
-   "flex-v2-board-gnar-x": "ca29dadf047f3dc9bfc880a73586136d2d8e7aa1414740f73727fa70a72ad66d",
-   "flex-v2-board-gnar-x-checked": "eb3060437b5d93b2e7a93e127aed4471eee4cf263b33e13fe9cddde29d3bc130",
-   "flex-v2-board-gnar-rules": "b336fbed542bfc7a769b71814326eb9311b4299abe2aeb5f5c2edfdec3ed602b"
+   "flex-v2-x-none": "0e3b462994158c4eed4dbd759a3f59fce507a6c17472b8aaadc8d3f75c581206",
+   "flex-v2-x-movement": "520bcda38f9947a8af9ce8a8fb64d36876e004b056652a62bb07768ee8fc722a",
+   "flex-v2-x-annie": "8d449b41b3162f83c997eb9df529520f8400ea222d8b3df627d5f20222636f98",
+   "flex-v2-x-arcanist": "341a3cc883c21c7e04fee22ee83127a7eefcb66a453325039c03244ab1eda8c7",
+   "flex-v2-x-arcanist-off": "63c76e199870bdeaa5be287037cc7f9b30f293494ad33e0982a80b56d0fe9b3f",
+   "flex-v2-x-order": "bf7d03b05bd1863f50f98625f04e5d22730d98339ddfea806d14c2d125d1559f",
+   "flex-v2-x-identity": "d009d426d20fd4f5bb91f4adfbc16d7af7e9a4f7c50fd70d8d3c82ab5e2752f2",
+   "flex-v2-x-cone-sample": "7829d8f17cabe0bf14c6999e7fff8a40e89882975650a8d755d9cf442ba97982",
+   "flex-v2-x-cone-sector60_d2_inclusive": "3241f52a84871997067ba84aaee655d8326c2636ee63d01e1e8d9643119f19e8",
+   "flex-v2-x-cone-sector60_d2_exclusive": "b10aeb3a9b3467c4b68d5cf9c94a69b1fc9012e2e3ca1f899b08f8fa12ac7f05",
+   "flex-v2-x-cone-sector120_d2_inclusive": "95fed247f99c7c5d07edd2ba2f12f1aff3c5b77c78764b46a4a49dcd74e49a70",
+   "flex-v2-x-cone-sector60_d3_inclusive": "1a3510575950890a0535a4fbe272403bb6460e35faa9100ed1e9ed863a7b9db2",
+   "flex-v2-experimental": "0af710e5dee02ad3a93b9ff209925330f9d18e0cf78964ff7eb989cd7740de49",
+   "flex-v2-experimental-arcanist-off": "d5cbd352210a9076eb7378952d8d4de5342cfa2305e1dae3605a284136266981",
+   "flex-v2-experimental-step050": "66294c69f0cd30ad60cdff4d0a33e95dbbb38c5c52c2c6de04809a28977ca659",
+   "flex-v2-experimental-simultaneous": "107260d119254cab8a9a856899d346e87b842a8a23bc2371ba92208238478c9c",
+   "flex-v2-strict": "c4309cc6c12afe06cd73ea40b02680aae7051143c0847e09f2750b9700ce3835",
+   "flex-v2-open": "69306b4ea0795956135a848bec5a13fd44068d010dada62e14fad2c3d4ab17ba",
+   "flex-v2-board": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+   "flex-v2-board-checked": "d8dea13982915c4d560a809f723188f714cc22938751c7c6db7d9366bb8bb6d2",
+   "flex-v2-board-gnar-x": "c276364daf11fcdaf308efcdf231430b24499ef6f1393c5afe05868f43bb06c3",
+   "flex-v2-board-gnar-x-checked": "24b99d9f911b13851f413aeb9afb74ddc15ad5eaa39fb4e6f9800097bb353e08",
+   "flex-v2-board-gnar-rules": "727850cf63dae63b4c2fef4bbb14513e03b513a264de0110d814bc5c0b33b965",
+   "flex-v2-board-gnar-floor": "923f4f0f7c572696147dffbdd0addba2f91e40a0ef7207a4010b3064c440ad4d"
   },
   "boards": {
    "taric_front": "b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387",
@@ -11769,7 +11770,7 @@
  },
  "allowance": {
   "flex-v2-experimental": {
-   "profile_sha256": "1a41d9913e67d36c55e322e05c02dc209dc1ce415fb6f2c3ab0415db4a5abff6",
+   "profile_sha256": "0af710e5dee02ad3a93b9ff209925330f9d18e0cf78964ff7eb989cd7740de49",
    "fixture": {
     "status": "fixture: the published PR #9 comparison, not a Set 19 rule and never a lobby action mask",
     "units": 4,
@@ -11831,7 +11832,7 @@
    }
   },
   "flex-v2-open": {
-   "profile_sha256": "3dedcc0357e465da0566322ddeca22b88b562590021d21aa6eea510548c27a08",
+   "profile_sha256": "69306b4ea0795956135a848bec5a13fd44068d010dada62e14fad2c3d4ab17ba",
    "fixture": null,
    "cases": {
     "taric_front (14 gold)": {

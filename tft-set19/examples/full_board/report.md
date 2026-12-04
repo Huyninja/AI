@@ -2,8 +2,8 @@
 
 Development replays on fresh seeds 950000-950063, not training or certification results. Regenerate with `python -m tft_set19.full_board publish`.
 
-Profile `flex-v2-board` (`6f9e352fa186671354575a3a2cb3687375ce15dc2522df7577d5863a5b8182b1`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
-Assumption-checked companion `flex-v2-board-checked` (`9af3cd7daaa18739cca9b72e20b88b9e0b22177cee03219f64c20fe9ee061fe2`).
+Profile `flex-v2-board` (`03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
+Assumption-checked companion `flex-v2-board-checked` (`d8dea13982915c4d560a809f723188f714cc22938751c7c6db7d9366bb8bb6d2`).
 
 ## Boards
 
@@ -30,14 +30,14 @@ Primary records: 512 fights; 474 resolved by elimination (blue 250, red 224, dra
 
 ## Deterministic replay
 
-Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `ceb73d0963590d97f4fbb5efb7572f4d1e5860ca8d7de8cb1cdfe8073572b398`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
+Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `eaf8b5a7a84ecf897f2dd121464de29ffa4741dc1c5ef698c7571e49164f1acb`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
 
 Exercised: 1054 events, 9 deaths; damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "heart", "orb", "requiem", "requiem recast x0.49", "requiem recast x0.7"]`; event kinds `["ability", "ability_state", "action_unlock", "attack", "burn", "cast_resolve", "cast_start", "combat_end", "combat_start", "damage", "death", "impact", "mana", "move", "move_start", "shield", "target", "trait", "wound"]`.
 
 ## Refusals
 
 - Over the level cap (six_front_wall declared at level 5): rejected before anything runs: 6 units fielded at level 5; at most 5
-- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "6f9e352fa186671354575a3a2cb3687375ce15dc2522df7577d5863a5b8182b1"}`
+- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7"}`
 
 ## Assumptions these fights rely on
 
@@ -109,7 +109,7 @@ Primary records: 512 fights (2 profiles x 4 pairings x 64 seeds): 477 resolved b
 | `flex-v2-board-checked` | eight_front_anchor mirror | 64 | 29 | 27 | 0 | 0 | 8 | 0 | 35.33 | `{"rules.step_seconds.value_only": 5, "rules.order_mode.value_only": 3}` |
 | `flex-v2-board-checked` | eight_back_carry mirror | 64 | 21 | 16 | 0 | 0 | 27 | 0 | 24.08 | `{"rules.step_seconds.value_only": 21, "rules.order_mode.value_only": 1, "each_alone": 4, "joint_only": 1}` |
 
-Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `9eefd4a1217a816dd1f76fecd7b5de7e3849f5e996126901bf27f5f65107b933`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
+Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `8ea005c596ffb9f26421b75398279af41ec266ac7a28e99378eea749640dce4d`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
 
 ### Eight distinct champions: refused (1 refusal, 0 completed)
 
@@ -200,7 +200,7 @@ Assumption-dependent labels under `flex-v2-board-checked`, by cause. *Winner cha
 | eight_front_anchor (blue) vs seven_distinct_xayah | 64 | 7 | 0 | 7 | 0 | 183 | 13 × refused ability.armor_floor | 950005, 950018, 950026, 950029, 950034, 950042, 950062 |
 | eight_back_carry (blue) vs seven_distinct_xayah | 64 | 9 | 0 | 9 | 0 | 183 | 18 × refused ability.armor_floor | 950007, 950015, 950020, 950021, 950024, 950034, 950035, 950044, 950051 |
 
-Replay: seed 950000, seven_distinct_xayah (blue) vs eight_front_anchor: red at 20.9 s, digest `076c96a4442c2cfb4d18ae5aa83e56c544900d93e30e815c8b8b72f5c60fd436`. Xayah's first cast (t = 9.25) targets red:Taric_1: 3 feathers land at 16.01 raw each (23% x AD + 3 x AP/100), Armor 40 -> 38 (one point per feather that leaves the target alive). First hits: raw 16.01, post 8.604, HP after 15.44; raw 16.01, post 8.656, HP after 6.784; raw 16.01, post 8.709, HP after 0.0.
+Replay: seed 950000, seven_distinct_xayah (blue) vs eight_front_anchor: red at 20.9 s, digest `dbf824f7700986bd67ea1b5ae08a2955a368e692a09ad113871281ba685fbd96`. Xayah's first cast (t = 9.25) targets red:Taric_1: 3 feathers land at 16.01 raw each (23% x AD + 3 x AP/100), Armor 40 -> 38 (one point per feather that leaves the target alive). First hits: raw 16.01, post 8.604, HP after 15.44; raw 16.01, post 8.656, HP after 6.784; raw 16.01, post 8.709, HP after 0.0.
 
 First casts by case (only events attributable to Xayah, her target and that cast; a cast cut off by a refusal is shown up to the refusal):
 
@@ -210,7 +210,7 @@ First casts by case (only events attributable to Xayah, her target and that cast
 | complete | eight_front_anchor (blue) vs seven_distinct_xayah (950000) | blue:Annie_2 | 16.01 | 30 | 45 -> 15 | False | complete | - |
 | interrupted | eight_back_carry (blue) vs seven_distinct_xayah (950016) | blue:Yunara_2 | 16.01 | 26 | 25 -> n/a | False | interrupted | `ability.armor_floor` at 9.25 s |
 
-`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a fight in which a feather would take a unit below 0 ends `unsupported` at that event.
+`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0. A feather whose cut would pass 0 leaves Armor at 0 with the rest pending, and the fight ends `unsupported` at the next hit that reads that unit's Armor (the first event the rule decides). `tft_set19.xayah_floor` replays the opt-in alternatives (cap at 0; League's negative-Armor formula) as experiments only.
 
 ### Gnar as the eighth champion
 
@@ -263,7 +263,7 @@ Assumption-dependent labels by cause under the checked profiles (winner change /
 | `flex-v2-board-gnar-x-checked` | eight_front_anchor (blue) vs eight_distinct_gnar | 64 | 18 | 0 | 7 | 0 | 7 | 0 | 690 | 52 × refused ability.armor_floor |
 | `flex-v2-board-gnar-x-checked` | eight_back_carry (blue) vs eight_distinct_gnar | 64 | 5 | 0 | 12 | 0 | 12 | 0 | 885 | 94 × refused ability.armor_floor |
 
-**Replay** (experimental `flex-v2-board-gnar-x`; eight distinct champions vs eight_front_anchor): seed 950000, red at 18.3333 s, 2 rocks, digest `b41af2cdf0f23f0a442f3c384a42ed51ce108ad1c05839aa32e125952453664c`. Command:
+**Replay** (experimental `flex-v2-board-gnar-x`; eight distinct champions vs eight_front_anchor): seed 950000, red at 18.3333 s, 2 rocks, digest `650d8aa892b35aa2406f1c82429e1f8f03d2f176d9b895cee7f0364cd3aed042`. Command:
 
     python -m tft_set19.full_board fight examples/full_board/boards/eight_distinct_gnar.json examples/full_board/boards/eight_front_anchor.json --seed 950000 --profile flex-v2-board-gnar-x --gnar
 

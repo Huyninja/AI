@@ -928,8 +928,10 @@ def render_distinct(d: dict[str, Any]) -> list[str]:
         L.append(f"| {x['case']} | {x['blue']} (blue) vs {x['red']} ({x['seed']}) | {cc['target']} | {cc['per_hit']} | "
                  f"{cc['feathers_landed']} | {cc['armor_before']} -> {cc['armor_after'] if cc['armor_after'] is not None else 'n/a'} | "
                  f"{cc['target_died']} | {cc['status']} | {ref} |")
-    L += ["", "`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a "
-          "fight in which a feather would take a unit below 0 ends `unsupported` at that event."]
+    L += ["", "`ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0. A "
+          "feather whose cut would pass 0 leaves Armor at 0 with the rest pending, and the fight ends `unsupported` "
+          "at the next hit that reads that unit's Armor (the first event the rule decides). `tft_set19.xayah_floor` "
+          "replays the opt-in alternatives (cap at 0; League's negative-Armor formula) as experiments only."]
     return L
 
 

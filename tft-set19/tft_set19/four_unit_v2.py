@@ -104,6 +104,7 @@ ENGINE_FIELDS: dict[str, tuple[str, Any]] = {
     "gnar.rock_crit": ("gnar_rock_crit", ("refuse", "never", "attack_roll")),
     "gnar.rock_attack_speed": ("gnar_rock_attack_speed", ("refuse", "stack_now", "stack_after_next",
                                                            "single_now", "single_after_next")),
+    "xayah.armor_floor": ("xayah_armor_floor", ("refuse", "cap_zero", "below_zero_league")),
 }
 # Values the engine implements in code and cannot vary: a profile may only restate them.
 FIXED_FIELDS: dict[str, Any] = {

@@ -110,6 +110,7 @@ class V2Rules(FlexRules):
     identity: str = "input_order"               # "input_order" (v1) | "board_state"
     gnar_rock_crit: str = "refuse"              # "refuse" | "never" | "attack_roll"
     gnar_rock_attack_speed: str = "refuse"      # "refuse" | "<stack|single>_<now|after_next>"
+    xayah_armor_floor: str = "refuse"           # "refuse" | "cap_zero" | "below_zero_league"
 
 
 def canonical_key(p) -> tuple:
@@ -389,6 +390,41 @@ class FlexFight2(FlexFight):
                              "endpoint is defined")
         return durability_at(rng, missing, self.flex.durability_curve, max_at)
 
+    # ---- Armor reduction below zero (Xayah's feathers) ---------------------
+    def reduce_armor(self, src: Fighter, dst: Fighter, cut: float) -> None:
+        """Lower ``dst``'s Armor by ``cut`` for the rest of combat. Above zero every rule agrees. A cut past zero
+        depends on ``xayah_armor_floor``: ``cap_zero`` stops at 0; ``below_zero_league`` goes negative (and
+        ``_armor_multiplier`` then uses League's negative-Armor formula); ``refuse`` sets Armor to 0 and keeps the
+        rest as a pending deficit, refused only when that unit's Armor is next read or written, because until then
+        every rule gives the same fight."""
+        rule = self.flex.xayah_armor_floor
+        after = dst.armor - cut
+        if after >= -EPS:  # the pre-floor engine's own test and arithmetic, unchanged
+            dst.armor -= cut
+            return
+        if rule in ("cap_zero", "below_zero_league"):
+            dst.armor = 0.0 if rule == "cap_zero" else after
+            self.log("armor_floor_cut", src, target=dst.uid, rule=rule, armor_after=round(dst.armor, 3))
+            return
+        if rule != "refuse":
+            raise ValueError(rule)
+        d = dst.state.setdefault("armor_deficit", {"points": 0.0, "entity": src.template.id, "since": self.t})
+        d["points"] += -after
+        dst.armor = 0.0
+        self.log("armor_floor_pending", src, target=dst.uid, deficit=round(d["points"], 3))
+
+    def _armor_multiplier(self, dst: Fighter, what: str) -> float:
+        d = dst.state.get("armor_deficit")
+        if d:
+            self.unsupported(d["entity"], "ability.armor_floor",
+                             f"{dst.uid}: {d['points']:g} Armor reduction below 0 pending since {d['since']:g} s and "
+                             f"this {what} hit reads Armor; no 19.1 source says whether Armor can fall below 0")
+        if dst.armor >= -EPS:
+            return 100.0 / (100.0 + dst.armor)
+        if self.flex.xayah_armor_floor != "below_zero_league":
+            raise ValueError(f"{dst.uid} at {dst.armor:g} Armor under {self.flex.xayah_armor_floor}")
+        return 2.0 - 100.0 / (100.0 - dst.armor)  # League: 2 - 100/(100 - Armor) below zero (not a TFT source)
+
     def deal_damage(self, src: Fighter, dst: Fighter, raw: float, kind: str, what: str) -> float:
         """``sim.Fight.deal_damage`` plus Durability, attribution of periodic damage and the simultaneous-damage
         alternative. With neither Durability nor the alternative it is event-for-event identical to v1."""
@@ -398,7 +434,7 @@ class FlexFight2(FlexFight):
         self._ctx = (src, dst)
         try:
             if kind == "physical":
-                mult = 100.0 / (100.0 + dst.armor)
+                mult = self._armor_multiplier(dst, what)
             elif kind == "magic":
                 mult = 100.0 / (100.0 + dst.mr)
             elif kind == "true":

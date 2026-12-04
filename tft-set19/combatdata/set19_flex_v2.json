@@ -321,6 +321,14 @@
     "rock_crit": "missing: no source says whether the rock can critically strike",
     "rock_attack_speed": "missing: no source says whether the rock's Attack Speed stacks or is granted once, or whether the very next attack uses it"
    }
+  },
+  "xayah": {
+   "armor_floor": "refuse",
+   "status": {
+    "armor_floor": "missing: no 19.1 source says whether a feather can take Armor below 0. The TFT wiki gives only Damage multiplier = 100/(100+Armor); League of Legends uses 2 - 100/(100 - Armor) below zero; a 2023 TFT guide (patch ~13.16, not fetched) says Armor can only be reduced to 0. The evidence default keeps the cut past zero pending and refuses at the next Armor read (see research/combat-19.1/xayah_armor_floor_evidence.json)",
+    "armor_reduction_order": "assumption, not varied: each feather deals its damage, then lowers Armor by 1 if the target lives",
+    "armor_reduction_duration": "assumption, not varied: rest of combat"
+   }
   }
  },
  "profiles": {
@@ -732,6 +740,70 @@
     },
     "gnar.rock_crit": "never",
     "gnar.rock_attack_speed": "stack_now"
+   }
+  },
+  "flex-v2-board-gnar-floor": {
+   "purpose": "experimental, not evidence: flex-v2-board-gnar-rules plus Xayah's unsourced Armor floor. The engine baseline caps a feather's Armor reduction at 0 (cap_zero); the floor alternatives are cap_zero and below_zero_league (Armor goes negative and physical damage is multiplied by 2 - 100/(100 - Armor), League of Legends' formula, which no TFT source states). Crossed with Gnar's 2 x 4 rock settings: 2 x 4 x 2 = 16 settings. Used only by tft_set19.xayah_floor to ask which refused fights the floor rule decides and whether any coaching choice changes; its results are not coach labels, training data or an evidence-backed milestone",
+   "set": {
+    "rules.step_seconds.value": 0.3333333333333333,
+    "annie.debuffs": true,
+    "traits.mode": "catalog",
+    "comparison_fixture": null,
+    "board_legality": {
+     "level": "required",
+     "levels": [
+      1,
+      10
+     ],
+     "max_units": "level",
+     "status": "game rule: the number of fielded champions is capped by player level (levels 1-10). Augments, items or effects that add a board slot are not modelled, so a board over its level is rejected. Three of a kind combine at once (game rule, as implemented in tft_set19/holdings.py).",
+     "combine": "three_of_a_kind"
+    },
+    "assumption_check": {
+     "gnar.rock_crit": [
+      "never",
+      "attack_roll"
+     ],
+     "gnar.rock_attack_speed": [
+      "stack_now",
+      "stack_after_next",
+      "single_now",
+      "single_after_next"
+     ],
+     "xayah.armor_floor": [
+      "cap_zero",
+      "below_zero_league"
+     ]
+    },
+    "rules.unit_identity.value": "board_state",
+    "unit_files": [
+     "combatdata/set19_units.json",
+     "combatdata/set19_units_experimental_v2.json",
+     "combatdata/set19_units_board_v3.json"
+    ],
+    "roster": [
+     "DA_Taric19",
+     "DA_19_Ahri",
+     "DA_Karthus19",
+     "DA_Neeko19",
+     "DA_Annie19",
+     "DA_Yunara19",
+     "DA_Xayah19",
+     "DA_Gnar19"
+    ],
+    "excluded": {
+     "DA_Syndra19": "her volleyball bounces 'to an enemy behind them'; no source defines 'behind', so any fight with two or more enemies is unresolved",
+     "DA_Elise19": "Cocoon is recorded (wiki revision 4098926 and OP.GG agree on stats, traits and values) but its first step is undefined: 'gaining 280/330/400% AP Health' does not say maximum or current Health; then the webbing target ('the enemy that dealt the most damage this round') has no tie or zero-damage rule, 'the first enemy hit' has no path, and stun is not modelled",
+     "DA_Kennen19": "build card only: no mana values, and no source says where the flat damage reduction applies relative to Armor, Magic Resist, Durability and shields; the reduction acts on every hit from the start of combat"
+    },
+    "excluded_fields": {
+     "DA_Syndra19": "ability.bounce_target",
+     "DA_Elise19": "ability.spider_form_health",
+     "DA_Kennen19": "passive.damage_reduction_order"
+    },
+    "gnar.rock_crit": "never",
+    "gnar.rock_attack_speed": "stack_now",
+    "xayah.armor_floor": "cap_zero"
    }
   }
  }

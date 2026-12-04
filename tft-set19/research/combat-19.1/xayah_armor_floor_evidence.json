@@ -1,0 +1,79 @@
+{
+ "schema": "tft-set19-xayah-armor-floor-evidence/v1",
+ "patch": "19.1 (build 19.1.0.6056524, the build card's build)",
+ "accessed": "2026-12-04",
+ "question": "When Xayah's feather lowers Armor by 1 and the target is at 0 Armor (or would pass 0), does Armor stop at 0, go negative, or something else; and if negative, what damage formula applies? Refusal: DA_Xayah19 ability.armor_floor",
+ "kinds_of_rule": {
+  "global_tft_armor_floor": "a statement that in TFT no unit's Armor can go below 0 (would settle the rule for every reducer, Xayah included)",
+  "generic_armor_formula": "the multiplier 100/(100 + Armor); defined for Armor >= 0 and silent on negative values; it neither permits nor forbids them",
+  "xayah_specific_wording": "Xayah's own text for this set ('reducing Armor by 1'), which could state a minimum or a cap on stacks"
+ },
+ "standard": "A source settles the rule only if it states it for TFT at this build (or a build it shows unchanged since). A League of Legends rule is a different game. An older TFT guide is context, not evidence for 19.1.",
+ "sources": [
+  {
+   "source": "League of Legends Wiki, TFT:Champion (Armor section)",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Champion",
+   "revision": "oldid 4098333 (29 Nov 2026) and the current page",
+   "accessed": "2026-12-04, through a web-fetch agent",
+   "quote": "Armor reduces the damage taken from physical damage. Armor works using this formula: Damage multiplier = 100/(100+Armor)",
+   "kind": "generic_armor_formula",
+   "establishes": "the formula above 0 (already used: set19_rules.json resist_multiplier); nothing about a floor or negative Armor"
+  },
+  {
+   "source": "League of Legends Wiki, TFT:Armor and TFT:Shred",
+   "url": [
+    "https://wiki.leagueoflegends.com/en-us/TFT:Armor",
+    "https://wiki.leagueoflegends.com/en-us/TFT:Shred"
+   ],
+   "accessed": "2026-12-04: HTTP 404 (no such pages)",
+   "kind": null,
+   "establishes": "nothing"
+  },
+  {
+   "source": "League of Legends Wiki, TFT:Xayah (Set 19 section)",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Xayah",
+   "accessed": "2026-12-04, through a web-fetch agent",
+   "quote": "Summon 30 feathers that strike the target, each dealing (23/35/150% AD + 3/5/16% AP) physical damage and reducing Armor by 1",
+   "kind": "xayah_specific_wording",
+   "establishes": "the cut of 1 per feather; no minimum, cap, duration or order. Earlier sets' Xayah (Set 18, Set 9.5) worded their reductions differently and are not used"
+  },
+  {
+   "source": "Tacter TFT guide (Armor and Shred)",
+   "url": "https://www.tacter.com/",
+   "build_matched": false,
+   "accessed": "2026-12-04: host not reachable (DNS failure under the session's network policy); a web-search snippet only",
+   "snippet": "the current system only allows Armor to get reduced to 0 (dated Oct 2023, after a Samira-related change; about patch 13.16)",
+   "kind": "global_tft_armor_floor",
+   "establishes": "context only: a claimed global TFT floor at 0, three years and several sets before 19.1, not fetched and not patch-matched. It motivates the cap_zero alternative; it does not settle 19.1"
+  },
+  {
+   "source": "League of Legends Wiki, Armor (League of Legends, not TFT)",
+   "url": "https://wiki.leagueoflegends.com/en-us/Armor",
+   "revision": "oldid 4073057 (last edited 2 Oct 2026)",
+   "accessed": "2026-12-04, through a web-fetch agent",
+   "quote": "post mitigation damage = physical damage x {100/(100+R) if Armor >= 0; 2 - 100/(100-R) otherwise}; negative values almost never occur; negative armor cannot reduce effective health to less than 50% of actual health",
+   "kind": "generic_armor_formula",
+   "establishes": "League's rule for negative Armor, a different game. It supplies the explicitly stated formula of the below_zero_league alternative; it does not settle TFT 19.1"
+  },
+  {
+   "source": "CommunityDragon, OP.GG, MetaTFT, LoLCHESS, Blitz, TFTable, Mobalytics",
+   "url": null,
+   "accessed": "2026-12-04 (see gnar_rock_evidence.json): no build-matched 19.1 data; several hosts unreachable or HTTP 403",
+   "kind": null,
+   "establishes": "nothing"
+  }
+ ],
+ "conclusion": {
+  "armor_floor": "missing: no qualified 19.1 source states a global TFT floor, a negative-Armor formula, or a Xayah-specific minimum",
+  "armor_reduction_order": "assumption, not varied: each feather deals its damage, then lowers Armor by 1 if the target lives (no source gives the order)",
+  "armor_reduction_duration": "assumption, not varied: rest of combat (no source gives a duration)",
+  "consequence": "evidence profiles keep refusing, now at the first ambiguous event: a cut past 0 leaves Armor at 0 with the rest pending, and the fight is refused when that unit's Armor is next read (only physical damage reads Armor in the v2 engine; only Xayah writes it during combat). Fights where the pending cut is never read finish under every rule. The alternatives run only as explicit experimental settings in flex-v2-board-gnar-floor (tft_set19/xayah_floor.py)"
+ },
+ "experimental_settings": {
+  "xayah.armor_floor": {
+   "refuse": "evidence default: cut past 0 kept pending, refused at the next Armor read of that unit",
+   "cap_zero": "Armor stops at 0; damage multiplier 100/(100 + Armor) throughout",
+   "below_zero_league": "Armor goes negative; damage multiplier 100/(100 + Armor) at Armor >= 0 and 2 - 100/(100 - Armor) below 0 (League's stated formula, e.g. x 1.0099 at -1, x 1.0909 at -10)"
+  }
+ }
+}

@@ -7,10 +7,10 @@
   "note": "experimental sensitivity analysis under stated assumptions for two unsourced mechanics; no result here may be used as an evidence-backed coach label, as training data, or to close a milestone"
  },
  "profile": "flex-v2-board-gnar-rules",
- "profile_sha256": "b336fbed542bfc7a769b71814326eb9311b4299abe2aeb5f5c2edfdec3ed602b",
+ "profile_sha256": "727850cf63dae63b4c2fef4bbb14513e03b513a264de0110d814bc5c0b33b965",
  "evidence_profiles": {
-  "flex-v2-board": "6f9e352fa186671354575a3a2cb3687375ce15dc2522df7577d5863a5b8182b1",
-  "flex-v2-board-checked": "9af3cd7daaa18739cca9b72e20b88b9e0b22177cee03219f64c20fe9ee061fe2"
+  "flex-v2-board": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+  "flex-v2-board-checked": "d8dea13982915c4d560a809f723188f714cc22938751c7c6db7d9366bb8bb6d2"
  },
  "evidence_file": "research/combat-19.1/gnar_rock_evidence.json",
  "settings": [
@@ -704,6 +704,7 @@
          "reverses": [
           950008
          ],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [],
          "incomplete": [
           950003,
@@ -782,6 +783,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [
            950028
           ],
@@ -868,6 +870,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [
            950047
           ],
@@ -10866,6 +10869,7 @@
          "reverses": [
           950051
          ],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [],
          "incomplete": [
           950003,
@@ -10949,6 +10953,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950005,
@@ -11022,6 +11027,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950003,
@@ -21032,6 +21038,7 @@
           950029,
           950063
          ],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [],
          "incomplete": [
           950001,
@@ -21128,6 +21135,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950003,
@@ -21182,6 +21190,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [
            950001,
            950003,
@@ -31200,6 +31209,7 @@
           950000,
           950054
          ],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [],
          "incomplete": [
           950002,
@@ -31294,6 +31304,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950005,
@@ -31347,6 +31358,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [
            950002,
            950013,
@@ -41495,6 +41507,7 @@
           950010,
           950032
          ],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [
           950025
          ],
@@ -41575,6 +41588,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950003,
@@ -41647,6 +41661,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950003,
@@ -51655,6 +51670,7 @@
           950055
          ],
          "reverses": [],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [],
          "incomplete": [
           950005,
@@ -51732,6 +51748,7 @@
            950061
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [
            950036
           ],
@@ -51805,6 +51822,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950005,
@@ -61837,6 +61855,7 @@
          "reverses": [
           950033
          ],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [
           950001,
           950007,
@@ -61923,6 +61942,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [
            950022,
            950032,
@@ -62007,6 +62027,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [
            950011
           ],
@@ -72013,6 +72034,7 @@
           950039,
           950044
          ],
+         "reverses_and_incomplete": [],
          "tied_in_some_setting": [
           950006,
           950010,
@@ -72099,6 +72121,7 @@
            950063
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950001,
@@ -72174,6 +72197,7 @@
            950062
           ],
           "winner_change": [],
+          "winner_change_and_incomplete": [],
           "incomplete": [],
           "unresolved_everywhere": [
            950001,
@@ -81770,6 +81794,7 @@
   "arm_seeds": {
    "stable": 701,
    "winner_change": 0,
+   "winner_change_and_incomplete": 0,
    "incomplete": 22,
    "unresolved_everywhere": 301
   },
@@ -81788,6 +81813,7 @@
    "robust_variant": 112,
    "robust_base": 137,
    "reverses": 13,
+   "reverses_and_incomplete": 0,
    "tied_in_some_setting": 13,
    "incomplete": 237
   }
@@ -81800,5 +81826,282 @@
   "reverses": true,
   "arms_with_winner_change": 0,
   "command": "python -m tft_set19.gnar_rules seed --choice gnar_position --opponent eight_back_carry --seat red --seed 950000"
+ },
+ "reading_guide": {
+  "aggregate_recommendation_reversals": {
+   "count": 0,
+   "of": 8,
+   "unit": "cell (choice x opponent x seat)",
+   "definition": "two settings each give a significant preference (sign test, alpha 0.05), for different arms"
+  },
+  "stable_observed_lean": {
+   "count": 7,
+   "of": 8,
+   "unit": "cell",
+   "definition": "the observed direction (win-rate discordance, else margin sign count; significant or not) is the same under every setting that has one"
+  },
+  "per_seed_margin_reversals": {
+   "count": 13,
+   "of": 512,
+   "unit": "paired seed in one cell",
+   "definition": "on one seed of one cell the variant-minus-base margin is positive under one setting and negative under another (among settings where both arms settle); a single seed, never a recommendation",
+   "seeds": [
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "seed": 950008,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_front_anchor",
+     "seat": "red",
+     "seed": 950051,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_back_carry",
+     "seat": "blue",
+     "seed": 950005,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_back_carry",
+     "seat": "blue",
+     "seed": 950029,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_back_carry",
+     "seat": "blue",
+     "seed": 950063,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_back_carry",
+     "seat": "red",
+     "seed": 950000,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_back_carry",
+     "seat": "red",
+     "seed": 950054,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_belt",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "seed": 950010,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_belt",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "seed": 950032,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_belt",
+     "opponent": "eight_back_carry",
+     "seat": "blue",
+     "seed": 950033,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_belt",
+     "opponent": "eight_back_carry",
+     "seat": "red",
+     "seed": 950003,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_belt",
+     "opponent": "eight_back_carry",
+     "seat": "red",
+     "seed": 950039,
+     "class": "reverses"
+    },
+    {
+     "choice": "gnar_belt",
+     "opponent": "eight_back_carry",
+     "seat": "red",
+     "seed": 950044,
+     "class": "reverses"
+    }
+   ]
+  },
+  "margin_direction": "margin = the trial board's surviving HP minus the opponent's (shields excluded) at the end. On a loss the trial board has 0 left, so the margin is minus the HP the opponent kept: -3197 is a smaller loss than -3227 (the opponent kept 30 HP less). 'Variant higher' means the variant won by more or lost by less",
+  "mean_vs_sign_count": {
+   "definition": "mean_difference is the mean of the paired variant-minus-base margins; the sign count is how many pairs the variant is higher or lower. The sign test uses the count only",
+   "cell_settings_where_they_disagree": 5,
+   "cases": [
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "setting": "baseline",
+     "mean_difference": -6.446571428571484,
+     "variant_higher": 18,
+     "base_higher": 17,
+     "pairs": 35
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "setting": "gnar_rock_crit=attack_roll",
+     "mean_difference": -3.000277777777822,
+     "variant_higher": 19,
+     "base_higher": 17,
+     "pairs": 36
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "setting": "gnar_rock_crit=attack_roll + gnar_rock_attack_speed=stack_after_next",
+     "mean_difference": -25.169714285714328,
+     "variant_higher": 18,
+     "base_higher": 17,
+     "pairs": 35
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "setting": "gnar_rock_crit=attack_roll + gnar_rock_attack_speed=single_now",
+     "mean_difference": -19.916857142857147,
+     "variant_higher": 18,
+     "base_higher": 17,
+     "pairs": 35
+    },
+    {
+     "choice": "gnar_position",
+     "opponent": "eight_front_anchor",
+     "seat": "blue",
+     "setting": "gnar_rock_crit=attack_roll + gnar_rock_attack_speed=single_after_next",
+     "mean_difference": -38.00685714285711,
+     "variant_higher": 18,
+     "base_higher": 17,
+     "pairs": 35
+    }
+   ]
+  }
+ },
+ "worked_seed": {
+  "choice": "gnar_position",
+  "opponent": "eight_back_carry",
+  "seat": "red",
+  "seed": 950000,
+  "command": "python -m tft_set19.gnar_rules seed --choice gnar_position --opponent eight_back_carry --seat red --seed 950000",
+  "base_board": "gnar front (r1c5)",
+  "variant_board": "gnar back (r4c4)",
+  "settings": [
+   {
+    "setting": "baseline",
+    "base": {
+     "result": "loss",
+     "margin": -3226.62
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3197.27
+    },
+    "better": "variant"
+   },
+   {
+    "setting": "gnar_rock_attack_speed=stack_after_next",
+    "base": {
+     "result": "loss",
+     "margin": -3249.69
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3197.27
+    },
+    "better": "variant"
+   },
+   {
+    "setting": "gnar_rock_attack_speed=single_now",
+    "base": {
+     "result": "loss",
+     "margin": -3226.62
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3254.61
+    },
+    "better": "base"
+   },
+   {
+    "setting": "gnar_rock_attack_speed=single_after_next",
+    "base": {
+     "result": "loss",
+     "margin": -3249.69
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3254.61
+    },
+    "better": "base"
+   },
+   {
+    "setting": "gnar_rock_crit=attack_roll",
+    "base": {
+     "result": "loss",
+     "margin": -3226.62
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3324.63
+    },
+    "better": "base"
+   },
+   {
+    "setting": "gnar_rock_crit=attack_roll + gnar_rock_attack_speed=stack_after_next",
+    "base": {
+     "result": "loss",
+     "margin": -3249.69
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3324.63
+    },
+    "better": "base"
+   },
+   {
+    "setting": "gnar_rock_crit=attack_roll + gnar_rock_attack_speed=single_now",
+    "base": {
+     "result": "loss",
+     "margin": -3226.62
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3324.63
+    },
+    "better": "base"
+   },
+   {
+    "setting": "gnar_rock_crit=attack_roll + gnar_rock_attack_speed=single_after_next",
+    "base": {
+     "result": "loss",
+     "margin": -3249.69
+    },
+    "variant": {
+     "result": "loss",
+     "margin": -3324.63
+    },
+    "better": "base"
+   }
+  ]
  }
 }

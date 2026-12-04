@@ -2153,11 +2153,13 @@ def test_xayah_lands_thirty_feathers_and_strips_one_armor_after_each(seat):
 
 @pytest.mark.parametrize("seat", ["blue", "red"])
 def test_xayah_refuses_a_feather_that_would_take_armor_below_zero(seat):
-    """Catches: Armor clamped at 0 or allowed to go negative, either of which no source states."""
+    """Catches: Armor clamped at 0 or allowed to go negative, either of which no source states. The 21st feather's
+    cut is the first past zero; it stays pending and the 22nd feather's Armor read refuses (tests/test_xayah_floor.py
+    covers the opt-in alternatives)."""
     r = C.run(C.build(_xayah_fixture(armor=20, xayah_seat=seat), BOARD))
     assert r["outcome"] == "unsupported"
     assert (r["unsupported"]["entity"], r["unsupported"]["field"]) == ("DA_Xayah19", "ability.armor_floor")
-    assert len(ev(r["trace"], "damage", source="feather")) == 21  # 20 reductions to 0, then the 21st hit lands
+    assert len(ev(r["trace"], "damage", source="feather")) == 21  # 20 cuts to 0; the 21st lands at 0, the 22nd is refused
 
 
 def test_three_star_xayah_is_refused_on_the_conflicting_feather_count():

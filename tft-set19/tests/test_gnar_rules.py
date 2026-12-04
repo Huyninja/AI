@@ -173,7 +173,7 @@ def test_experimental_results_cannot_reach_coach_labels_or_training_data():
                 mods |= {node.module or ""} | {a.name for a in node.names}
             elif isinstance(node, ast.Import):
                 mods |= {a.name for a in node.names}
-        assert not mods & {"gnar_rules", "full_board", "full_board_trials", "four_unit_v2"}, f.name
+        assert not mods & {"gnar_rules", "xayah_floor", "full_board", "full_board_trials", "four_unit_v2"}, f.name
     res = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))
     assert G.PROFILE not in json.dumps(res)
 
@@ -210,3 +210,94 @@ def test_recommendation_classes_agree_partial_reverse(b_setting, expect):
     assert s["preferred"] == ("base" if expect == "agrees" else None)
     assert s["arm_results"]["base"]["stable"] == [r["seed"] for r in rows]
     assert "verification" not in s          # added per cell by run_choice from the engine records
+
+
+def _rows(per_seed):
+    """Rows from explicit (result, margin) per arm and setting: ``per_seed`` is a list of
+    {setting: ((base result, base margin), (variant result, variant margin))}."""
+    rows = []
+    for i, st in enumerate(per_seed):
+        arms = {w: {s: {"result": v[j][0], "margin": v[j][1]} for s, v in st.items()} for j, w in enumerate(T.ARMS)}
+        first = next(iter(st))
+        rows.append({"opponent": "o", "profile": G.PROFILE, "seat": "blue", "seed": 950000 + i,
+                     "base": arms["base"][first]["result"], "variant": arms["variant"][first]["result"],
+                     "base_margin": arms["base"][first]["margin"], "variant_margin": arms["variant"][first]["margin"],
+                     **{w + "_margin_basis": "missing" if arms[w][first]["margin"] is None else "measured"
+                        for w in T.ARMS},
+                     "base_settings": arms["base"], "variant_settings": arms["variant"], "settings_verified": True})
+    return rows
+
+
+def test_a_winner_change_next_to_a_refusal_stays_visible_as_both():
+    """Seed 0: the base arm wins under A, loses under B and is refused under C: a winner change *and* incomplete
+    (before, ``winner_change`` hid the refusal). Seed 1: a winner change with every setting resolved. Seed 2: one
+    result where resolved, refused elsewhere (incomplete). Seed 3: refused everywhere. Pairs: seed 0's margins
+    reverse between A and B while C is unsettled (``reverses_and_incomplete``; the trial helper files it under
+    ``incomplete`` only); seed 1 reverses with all settled."""
+    W, L, R = "win", "loss", "refused"
+    rows = _rows([
+        {"A": ((W, 300.0), (L, -50.0)), "B": ((L, -100.0), (W, 80.0)), "C": ((R, None), (L, -60.0))},
+        {"A": ((W, 300.0), (L, -50.0)), "B": ((L, -100.0), (W, 80.0)), "C": ((L, -10.0), (L, -60.0))},
+        {"A": ((L, -30.0), (L, -50.0)), "B": ((R, None), (L, -40.0)), "C": ((L, -20.0), (L, -60.0))},
+        {"A": ((R, None), (L, -50.0)), "B": ((R, None), (L, -40.0)), "C": ((R, None), (L, -60.0))},
+    ])
+    ids = ["A", "B", "C"]
+    arm = G._arm_changes(rows, "base", ids)
+    assert arm == {"stable": [], "winner_change": [950001], "winner_change_and_incomplete": [950000],
+                   "incomplete": [950002], "unresolved_everywhere": [950003]}
+    assert G._arm_changes(rows, "variant", ids)["winner_change"] == [950000, 950001]
+    pairs = G._pair_classes(rows, ids)
+    assert pairs["reverses_and_incomplete"] == [950000] and pairs["reverses"] == [950001]
+    assert pairs["incomplete"] == [950002, 950003]
+    assert T.compare_margin(rows)["seeds"]["incomplete"] == [950000, 950002, 950003]  # the helper's coarser view
+    s = G.summarize(rows, ids)
+    assert s["seeds"] == pairs and s["arm_results"]["base"] == arm
+
+
+def _doc(rows, ids):
+    s = G.summarize(rows, ids)
+    s["verification"] = {}
+    d = {"settings": [{"id": i, "label": i} for i in ids],
+         "choices": {"c": {"opponents": {"o": {"seats": {"blue": {"summary": s, "rows": rows}}}}}}}
+    d["totals"] = G.totals(d)
+    return d
+
+
+def test_reading_guide_keeps_the_three_levels_and_flags_mean_against_sign():
+    """Setting A: the variant is higher on 7 pairs by 1 HP and lower on 3 by 100 HP: the sign count leans variant,
+    the mean difference is (7 x 1 - 3 x 100) / 10 = -29.3 (base). Setting B: base higher on all 10. One seed reverses
+    (variant higher under A, lower under B) on 7 seeds; the recommendation is partial (B significant only)."""
+    a = [(-101.0, -100.0)] * 7 + [(-100.0, -200.0)] * 3
+    b = [(-100.0, -150.0)] * 10
+    rows = _rows([{"A": (("loss", x[0]), ("loss", x[1])), "B": (("loss", y[0]), ("loss", y[1]))}
+                  for x, y in zip(a, b)])
+    d = _doc(rows, ["A", "B"])
+    g = G.reading_guide(d)
+    assert g["aggregate_recommendation_reversals"]["count"] == 0 and d["totals"]["recommendation"]["partial"] == 1
+    assert g["per_seed_margin_reversals"]["count"] == 7 and g["per_seed_margin_reversals"]["of"] == 10
+    assert {x["seed"] for x in g["per_seed_margin_reversals"]["seeds"]} == {950000 + i for i in range(7)}
+    assert g["stable_observed_lean"]["count"] == 0          # A leans variant (7 vs 3), B base
+    case = g["mean_vs_sign_count"]["cases"]
+    assert [(c["setting"], c["variant_higher"], c["base_higher"]) for c in case] == [("A", 7, 3)]
+    assert case[0]["mean_difference"] == pytest.approx(-29.3)
+    assert "minus the HP the opponent kept" in g["margin_direction"]
+
+
+def test_published_reading_guide_and_worked_seed_reproduce():
+    """The published guide's counts are the totals' own, and the worked seed's two margins per setting replay."""
+    pub = json.loads((FB.OUT / "gnar_rules.json").read_text(encoding="utf-8"))
+    t, g = pub["totals"], pub["reading_guide"]
+    assert g["aggregate_recommendation_reversals"]["count"] == t["recommendation"]["reverses"]
+    assert g["stable_observed_lean"]["count"] == t["lean_agrees"]
+    assert g["per_seed_margin_reversals"]["count"] == t["pair_seeds"]["reverses"] + \
+        t["pair_seeds"]["reverses_and_incomplete"]
+    assert sum(t["arm_seeds"].values()) == 2 * t["pairs"]["paired"] // t["settings"]
+    w = pub["worked_seed"]
+    rep = G.replay_seed(w["choice"], w["opponent"], w["seat"], w["seed"])
+    for r in w["settings"]:
+        for arm in T.ARMS:
+            x = rep["arms"][arm]["settings"][r["setting"]]
+            assert (x["result"], x["margin"]) == (r[arm]["result"], r[arm]["margin"])
+        assert rep["comparison"][r["setting"]] == r["better"]
+    md = (FB.OUT / "gnar_rules.md").read_text(encoding="utf-8")
+    assert "## How to read this" in md and "**Worked seed**" in md and w["command"] in md

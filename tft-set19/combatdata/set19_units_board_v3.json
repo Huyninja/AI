@@ -378,7 +378,13 @@
      "armor_floor": {
       "status": "missing",
       "refusal": "ability.armor_floor",
-      "missing": "whether Armor can fall below 0; a reduction that would take a unit's Armor below 0 is refused"
+      "missing": "whether Armor can fall below 0. A cut that would pass 0 leaves Armor at 0 with the rest pending; the fight is refused at that unit's next Armor read (the first event whose outcome depends on the rule)",
+      "alternatives": {
+       "cap_zero": "Armor stops at 0 (what a 2023 TFT guide, patch ~13.16, says of Armor reduction; not patch-matched)",
+       "below_zero_league": "Armor goes negative and physical damage is multiplied by 2 - 100/(100 - Armor) (League of Legends' stated formula; no TFT source states it)"
+      },
+      "profile_setting": "xayah.armor_floor (evidence profiles: refuse; flex-v2-board-gnar-floor: cap_zero, checking below_zero_league)",
+      "evidence_search": "research/combat-19.1/xayah_armor_floor_evidence.json"
      },
      "feather_timing": {
       "status": "engine_convention",

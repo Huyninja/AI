@@ -2,8 +2,8 @@
  "schema": "tft-full-board-trials/v4",
  "layout": "rows hold gameplay records (results, margins, per-setting replays); win_rate, margin, verdict and scope are analysis of those rows",
  "profiles": {
-  "flex-v2-board": "6f9e352fa186671354575a3a2cb3687375ce15dc2522df7577d5863a5b8182b1",
-  "flex-v2-board-checked": "9af3cd7daaa18739cca9b72e20b88b9e0b22177cee03219f64c20fe9ee061fe2"
+  "flex-v2-board": "03be061d26ecae16d646f0f03b13c7716bd3a8dcd4b71527ba62106dba2dc7b7",
+  "flex-v2-board-checked": "d8dea13982915c4d560a809f723188f714cc22938751c7c6db7d9366bb8bb6d2"
  },
  "settings": {
   "flex-v2-board": [],

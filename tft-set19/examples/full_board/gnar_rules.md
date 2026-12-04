@@ -2,9 +2,38 @@
 
 **Not evidence.** experimental sensitivity analysis under stated assumptions for two unsourced mechanics; no result here may be used as an evidence-backed coach label, as training data, or to close a milestone. Regenerate with `python -m tft_set19.gnar_rules`.
 
-Rules profile `flex-v2-board-gnar-rules` (`b336fbed542b…`): 8 settings of the two unsourced mechanics, baseline = the rock never crits, its Attack Speed stacks and applies to the next attack. Sources checked are in `research/combat-19.1/gnar_rock_evidence.json`; none states either mechanic.
+Rules profile `flex-v2-board-gnar-rules` (`727850cf63da…`): 8 settings of the two unsourced mechanics, baseline = the rock never crits, its Attack Speed stacks and applies to the next attack. Sources checked are in `research/combat-19.1/gnar_rock_evidence.json`; none states either mechanic.
 
 Seeds 950000-950063 (64), both seats, against `eight_front_anchor` and `eight_back_carry`. Arms are paired by opponent, seat and seed; each setting is tested on the pairs both arms settle under it (sign test, alpha 0.05; a draw (mutual elimination) counts as not a win).
+
+## How to read this
+
+Three different levels, each counted once in its own unit:
+
+1. **Recommendation (per cell).** A cell is one choice x opponent x seat (8 cells). It *reverses* when two settings each give a significant preference (sign test, alpha 0.05), for different arms. Reversals: **0 of 8**.
+2. **Observed lean (per cell).** The observed direction (win-rate discordance, else margin sign count; significant or not) is the same under every setting that has one. Stable in **7 of 8** cells. A lean is not a recommendation: most leans are not significant.
+3. **Per-seed margin reversal (one paired seed).** On one seed of one cell the variant-minus-base margin is positive under one setting and negative under another (among settings where both arms settle); a single seed, never a recommendation. **13** of 512 paired seeds (identities in `reading_guide.per_seed_margin_reversals`). A seed reversing does not move a recommendation unless enough seeds move together.
+
+**HP-margin direction.** Margin = the trial board's surviving HP minus the opponent's (shields excluded) at the end. On a loss the trial board has 0 left, so the margin is minus the HP the opponent kept: -3197 is a smaller loss than -3227 (the opponent kept 30 HP less). 'Variant higher' means the variant won by more or lost by less.
+
+**Mean difference vs sign count.** mean_difference is the mean of the paired variant-minus-base margins; the sign count is how many pairs the variant is higher or lower. The sign test uses the count only. They point different ways in 5 cell-settings; e.g. gnar_position vs eight_front_anchor, blue, baseline: mean -6.4 HP but the variant is higher on 18 and lower on 17 of 35 pairs.
+
+**Worked seed** (gnar_position vs eight_back_carry, red, seed 950000; base = gnar front (r1c5), variant = gnar back (r4c4)):
+
+| Setting | Base result, margin | Variant result, margin | Better on this seed |
+|---|---|---|---|
+| baseline | loss, -3226.62 | loss, -3197.27 | variant |
+| attack_speed=stack_after_next | loss, -3249.69 | loss, -3197.27 | variant |
+| attack_speed=single_now | loss, -3226.62 | loss, -3254.61 | base |
+| attack_speed=single_after_next | loss, -3249.69 | loss, -3254.61 | base |
+| crit=attack_roll | loss, -3226.62 | loss, -3324.63 | base |
+| crit=attack_roll + attack_speed=stack_after_next | loss, -3249.69 | loss, -3324.63 | base |
+| crit=attack_roll + attack_speed=single_now | loss, -3226.62 | loss, -3324.63 | base |
+| crit=attack_roll + attack_speed=single_after_next | loss, -3249.69 | loss, -3324.63 | base |
+
+```sh
+python -m tft_set19.gnar_rules seed --choice gnar_position --opponent eight_back_carry --seat red --seed 950000
+```
 
 ## Summary
 
@@ -13,10 +42,10 @@ Seeds 950000-950063 (64), both seats, against `eight_front_anchor` and `eight_ba
 - Observed lean (significant or not) is the same under every setting in 7 of 8 cells.
 - Significant preferences: 22 of 64 cell-settings.
 - Pairs: 4096 paired; 2268 win-rate eligible; 2268 settled margins (104 tied); 0 both-draw; 0 with a timeout; 1828 with a refusal.
-- Arm-seeds across settings: 701 one result under all settings, 0 winner changes, 22 incomplete (resolved under some settings only), 301 unresolved under every setting.
+- Arm-seeds across settings: 701 one result under all settings, 0 winner changes with every setting resolved, 0 winner changes with another setting unresolved, 22 incomplete (one result where resolved, unresolved elsewhere), 301 unresolved under every setting.
 - Refused arm-fights (of 8192), by entity and field: {'DA_Xayah19 ability.armor_floor': 2500}. Gnar threw a rock in 5692 resolved arm-fights; a rock crit in 1516 arm-fights (only possible under attack_roll).
 - Settled pairs where both arms lose (a preference there can only be a smaller loss): 2226 of 2268.
-- Pair-seeds by margin direction across settings: {'robust_variant': 112, 'robust_base': 137, 'reverses': 13, 'tied_in_some_setting': 13, 'incomplete': 237}.
+- Pair-seeds by margin direction across settings: {'robust_variant': 112, 'robust_base': 137, 'reverses': 13, 'reverses_and_incomplete': 0, 'tied_in_some_setting': 13, 'incomplete': 237}.
 - Cross-check of the per-setting replays against the engine's own assumption check (arm-seeds): {'baseline_refused_alternatives_replayed_here_only': 309, 'verified': 715}. A baseline the engine refuses plays no alternatives, so for those arm-seeds the alternatives are this module's replays only.
 
 Most informative seed: gnar_position vs eight_back_carry, red, seed 950000 (comparison reverses: True; arms with a winner change: 0).

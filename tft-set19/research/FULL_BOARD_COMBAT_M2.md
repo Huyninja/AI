@@ -114,7 +114,7 @@ The refusal follows her ability's cast order, so the first undefined step is nam
 
 **Xayah: the distinct champion with the strongest usable evidence.**
 - **Agreeing values:** wiki and OP.GG agree on HP 850, attack speed 0.8, armor and MR 40, range 4, mana 0/60, Gu Feng + Hitmaker (both inactive alone) and the ability text. OP.GG prints one 26/40/166 per feather; that equals the wiki's AD% + AP% at every star (23+3, 35+5, 150+16). The wiki alone gives the split and AD 55.
-- **Refused:** a 3-star cast, because the feather count conflicts (30 vs 60, `ability.feathers`). Also any feather that would take a unit's Armor below 0 (`ability.armor_floor`): no source says whether Armor can go negative.
+- **Refused:** a 3-star cast, because the feather count conflicts (30 vs 60, `ability.feathers`). Also a feather cut past 0 Armor (`ability.armor_floor`): no source says whether Armor can go negative. The cut past 0 is kept pending and the fight is refused at the next hit that reads that unit's Armor (see the Armor-floor section below).
 - **Conventions:** feathers land in sequence when the cast resolves, as Neeko's streams and Ahri's fox-fires do. Each hit that leaves the target alive removes 1 Armor for the rest of combat; the text gives no duration.
 - **Hand check:** 1-star, 55 AD, 100 AP → 0.23 × 55 + 3 = 15.65 raw per feather. Against 40 Armor the k-th feather deals 15.65 × 100 / (140 − k), from 11.179 to 14.099, and Armor ends at 10. It is tested from both seats.
 - **On a full board:** `seven_distinct_xayah` (level 7) runs through the real loader, roster check and fight path from both seats. With the unit list reversed it gives the same outcome, duration and survivors. Against the two eight-unit boards (64 seeds each, both seats) it is refused at `ability.armor_floor` in 1, 5, 3 and 3 fights under `flex-v2-board`. Every other fight completes. It is not an eight-distinct result.
@@ -268,12 +268,54 @@ Seeds 950000–950063, both seats, vs `eight_front_anchor` and `eight_back_carry
 - 7 of 8 cells agree under every setting; the eighth (Belts vs front anchor, blue) is significant under 6 of 8 settings.
 - The sign of the mean margin difference never changes within a cell.
 - 2,226 of the 2,268 settled pairs are losses for both arms, so every preference is a smaller loss.
+- Three levels, counted apart (`gnar_rules.md`, "How to read this"): 0 of 8 cells reverse a recommendation; the observed lean is stable in 7 of 8 cells; 13 of 512 paired seeds reverse which arm did better between settings. On a loss the margin is minus the HP the opponent kept, so a higher margin is a smaller loss. The mean difference and the sign count point different ways in 5 cell-settings; the sign test uses the count.
 - 13 pair-seeds reverse which arm did better between settings. The most informative is reproduced by `python -m tft_set19.gnar_rules seed --choice gnar_position --opponent eight_back_carry --seat red --seed 950000`.
 - All 2,500 refused arm-fights (of 8,192) are Xayah's `ability.armor_floor`; none are Gnar's.
 - 715 arm-seeds are verified against the engine's own assumption check. 309 have an engine baseline refused at Xayah, so their alternatives are replays only.
 
 These are development replays under stated assumptions. They are not coach labels, training data or an evidence-backed result.
 
+## Xayah's Armor floor (experimental, not evidence)
+
+**Rule.** Riot's 19.1 text for Xayah says each feather is "reducing Armor by 1". No reachable 19.1 source states a TFT-wide Armor floor, a negative-Armor formula or a Xayah-specific minimum (`research/combat-19.1/xayah_armor_floor_evidence.json`):
+- the TFT wiki gives only the generic multiplier 100/(100 + Armor);
+- a 2023 TFT guide (about patch 13.16, host unreachable, search snippet only) says Armor can only be reduced to 0;
+- League of Legends' Armor page gives 2 − 100/(100 − Armor) below 0, but that is another game.
+
+The evidence profiles therefore still refuse `ability.armor_floor`, now at the first event the rule decides. A cut past 0 leaves Armor at 0 with the rest pending, and the fight stops at the next hit that reads that unit's Armor. In the v2 engine only physical damage reads Armor, and only Xayah writes it during combat. Order (damage, then the cut if the target lives) and duration (rest of combat) stay stated assumptions and are not varied.
+
+**Traced refusal** (`gnar_position` vs `eight_front_anchor`, blue, seed 950003, Gnar front, baseline rocks):
+- Red's 2-star Annie starts at 45 Armor (her base value; no trait adds Armor) with Juggernaut Durability.
+- Xayah's first cast (9.25 s, 16.01 raw per feather) lands 30 feathers and takes her to 15.
+- The second cast (18.0 s) takes her to 0 at feather 15. Feather 16 hits at 0 Armor for 12.101 and she survives at 135.451 HP, so its cut is the first past 0 (1 point pending).
+- Feather 17 reads her Armor, and the fight is refused there.
+- Capped at 0, she dies at feather 28 of that cast. Under League's formula she dies at feather 27 (−11 Armor, ×1.0990). Both fights end in the same loss, −4059.74.
+
+**Alternatives played** (`flex-v2-board-gnar-floor`, opt in): `cap_zero` and `below_zero_league`, each × Gnar's 8 rock settings (16 settings), plus `refuse` × 8 replayed for comparison. These are the same boards, seeds and seats as `gnar_rules`; `python -m tft_set19.xayah_floor`.
+
+| Choice | Opponent | Seat | Floor refusals | Settled by both alternatives | HP-only differences (cap vs League) | Winner changes (cap vs League) | Per-seed action reversals | Preferences: refuse / cap / League |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| position | front anchor | blue | 290 | 290 | 206 | 0 | 0 | none / none / none |
+| position | front anchor | red | 280 | 280 | 221 | 0 | 2 (seed 950034) | none / none / none |
+| position | back carry | blue | 250 | 250 | 118 | 0 | 0 | none / none or back / none or back |
+| position | back carry | red | 198 | 198 | 102 | 0 | 0 | back / back / back |
+| Belts | front anchor | blue | 544 | 544 | 405 | 0 | 0 | none or Taric+Annie / Taric+Annie / Taric+Annie |
+| Belts | front anchor | red | 524 | 524 | 396 | 0 | 0 | none / Taric+Annie / Taric+Annie |
+| Belts | back carry | blue | 214 | 214 | 92 | 0 | 0 | Taric+Annie / same / same |
+| Belts | back carry | red | 200 | 200 | 76 | 8 (seed 950005) | 0 | none / Taric+Annie / Taric+Annie |
+
+**Result.**
+- **Refusals recovered:** the old rule refused all 2,500 of 8,192 arm-fights. Deferring the refusal to the next Armor read finishes none of them, because the pending point is always read. Both alternatives settle all 2,500, leaving no blocker.
+- **Denominators:** settled pairs per floor rule rise from 2,268 under `refuse` to 4,096 under each alternative. All 512 paired seeds settle under all 16 alternative settings.
+- **Direction:** no setting in any cell prefers the opposite arm.
+- **Significance:** three Belt cells become significant for Taric + Annie once the refused fights settle; the direction is unchanged. In position vs back carry (blue), back is significant at the floor baseline but not under the Gnar settings `single_now` and `attack_roll`. These are 2 of 40 one-field changes and 4 of 80 interactions, all driven by Gnar's rules; the floor-only change moves nothing.
+- **Win-rate change:** one, cap vs League. Belts vs back carry (red), seed 950005: the Taric + Annie arm loses by 906.68 when capped and wins by 594.60 under the League rule, under all 8 Gnar settings (8 arm-fights). Base wins go from 8 to 9 of 64, the win-rate p-value from 0.070 to 0.039, and the arm preferred stays the same. `python -m tft_set19.xayah_floor replay --choice gnar_belt --opponent eight_back_carry --seat red --seed 950005 --arm base --gnar baseline` traces it. Yunara crosses 0 at feather 26; at −5 Armor she dies at 14.29 s instead of 14.5 s, and Xayah's next cast goes to Karthus instead.
+- **HP only:** 1,616 arm-fights end with the same winner and different HP; 6,568 are identical.
+- **Gnar winner changes, now visible:** two arm-seeds (950022 and 950050, back carry) change winner across Gnar's settings once the floor is settled. Under `refuse` both were hidden by a refusal.
+- **Cross-check:** all 1,024 arm-seeds match the floor profile's own assumption check.
+
+None of this is a coach label or training data. It shows which rule matters, not what the game does.
+
 ## Next checkpoint
 
-Open: a legal level-8 board of eight distinct fieldable champions. Elise's four ability gaps are listed above. Closing the first one (maximum or current Health) still leaves the webbing target, its path and stun. A build-labelled 19.1 card or a second source that defines them would let `eight_distinct_xayah` advance to its trait blocker, Ionic Spark 3. Every new value carries an evidence status, and no ability is invented. The closest board, `eight_distinct_gnar`, is legal and fights until Gnar's first rock; its first blocker is `DA_Gnar19 passive.rock_crit`, then `passive.rock_attack_speed`, and Xayah's `ability.armor_floor` still refuses part of its fights after that. Shyvana (no HP on any source, including her 19.1 card), Zoe (ball path) and Kennen (damage-reduction order) are blocked earlier.
+Open: a legal level-8 board of eight distinct fieldable champions. Elise's four ability gaps are listed above. Closing the first one (maximum or current Health) still leaves the webbing target, its path and stun. A build-labelled 19.1 card or a second source that defines them would let `eight_distinct_xayah` advance to its trait blocker, Ionic Spark 3. Every new value carries an evidence status, and no ability is invented. The closest board, `eight_distinct_gnar`, is legal and fights until Gnar's first rock; its first blocker is `DA_Gnar19 passive.rock_crit`, then `passive.rock_attack_speed`, and Xayah's `ability.armor_floor` still refuses part of its fights after that (2,500 of 8,192 development arm-fights; any qualified 19.1 statement of the floor would settle all of them, and the cap and League rules disagree on one winner). Shyvana (no HP on any source, including her 19.1 card), Zoe (ball path) and Kennen (damage-reduction order) are blocked earlier.

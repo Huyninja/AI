@@ -122,22 +122,48 @@ def _lean(win: dict[str, Any], mar: dict[str, Any]) -> str | None:
     return None
 
 
+ARM_CLASSES = ("stable", "winner_change", "winner_change_and_incomplete", "incomplete", "unresolved_everywhere")
+PAIR_CLASSES = ("robust_variant", "robust_base", "reverses", "reverses_and_incomplete", "tied_in_some_setting",
+                "incomplete")
+
+
 def _arm_changes(rows: list[dict[str, Any]], arm: str, ids: list[str]) -> dict[str, list[int]]:
-    """Per seed, whether this arm's result is one result under every setting (``stable``), two or more resolved
-    results (``winner_change``), resolved under some settings only (``incomplete``: refused or timed out under the
-    others), or resolved under none (``unresolved_everywhere``)."""
-    out: dict[str, list[int]] = {"stable": [], "winner_change": [], "incomplete": [], "unresolved_everywhere": []}
+    """Per seed, whether this arm's result is one result under every setting (``stable``), two or more results
+    with every setting resolved (``winner_change``), two or more results among the resolved settings while another
+    setting is refused or times out (``winner_change_and_incomplete``: both facts kept visible), resolved under some
+    settings only with one result there (``incomplete``), or resolved under none (``unresolved_everywhere``)."""
+    out: dict[str, list[int]] = {k: [] for k in ARM_CLASSES}
     for r in rows:
         res = [r[arm + "_settings"][s]["result"] for s in ids]
         resolved = {x for x in res if x in T.RESOLVED}
-        if len(resolved) > 1:
-            out["winner_change"].append(r["seed"])
-        elif all(x in T.RESOLVED for x in res):
-            out["stable"].append(r["seed"])
-        elif resolved:
-            out["incomplete"].append(r["seed"])
+        complete = all(x in T.RESOLVED for x in res)
+        key = ("unresolved_everywhere" if not resolved else
+               ("winner_change" if complete else "winner_change_and_incomplete") if len(resolved) > 1 else
+               "stable" if complete else "incomplete")
+        out[key].append(r["seed"])
+    return out
+
+
+def _pair_classes(rows: list[dict[str, Any]], ids: list[str]) -> dict[str, list[int]]:
+    """Per seed, the sign of the paired margin (variant minus base) under each setting where both arms settle.
+    Unlike ``full_board_trials.compare_margin``'s ``seeds`` (which files any seed with an unsettled setting as
+    ``incomplete`` first), a reversal among the settled settings stays visible: ``reverses_and_incomplete``."""
+    out: dict[str, list[int]] = {k: [] for k in PAIR_CLASSES}
+    for r in rows:
+        signs, unsettled = set(), False
+        for s in ids:
+            b, v = r["base_settings"][s], r["variant_settings"][s]
+            if b["result"] in T.RESOLVED and v["result"] in T.RESOLVED and None not in (b["margin"], v["margin"]):
+                signs.add((v["margin"] > b["margin"]) - (v["margin"] < b["margin"]))
+            else:
+                unsettled = True
+        if {1, -1} <= signs:
+            key = "reverses_and_incomplete" if unsettled else "reverses"
+        elif unsettled:
+            key = "incomplete"
         else:
-            out["unresolved_everywhere"].append(r["seed"])
+            key = "tied_in_some_setting" if 0 in signs else "robust_variant" if signs == {1} else "robust_base"
+        out[key].append(r["seed"])
     return out
 
 
@@ -174,7 +200,7 @@ def summarize(rows: list[dict[str, Any]], ids: list[str]) -> dict[str, Any]:
     return {"by_setting": per, "recommendation": status,
             "preferred": next(iter(prefs)) if status == "agrees" else None,
             "lean_agrees": len(leans) <= 1, "lean": next(iter(leans)) if len(leans) == 1 else None,
-            "seeds": mar["seeds"],
+            "seeds": _pair_classes(rows, ids),
             "arm_results": {a: _arm_changes(rows, a, ids) for a in T.ARMS},
             "common_resolved": {k: win[k] for k in ("eligible_pairs", "base_wins", "variant_wins",
                                                      "favours_base", "favours_variant", "sign_test_p")}}
@@ -252,9 +278,11 @@ def most_informative(d: dict[str, Any]) -> dict[str, Any] | None:
     for ck, c in d["choices"].items():
         for ok, o in c["opponents"].items():
             for seat, cell in o["seats"].items():
-                rev = set(cell["summary"]["seeds"]["reverses"])
+                rev = set(cell["summary"]["seeds"]["reverses"]) | set(
+                    cell["summary"]["seeds"]["reverses_and_incomplete"])
                 for r in cell["rows"]:
-                    changes = sum(r["seed"] in cell["summary"]["arm_results"][a]["winner_change"] for a in T.ARMS)
+                    changes = sum(r["seed"] in cell["summary"]["arm_results"][a][k] for a in T.ARMS
+                                  for k in ("winner_change", "winner_change_and_incomplete"))
                     if r["seed"] not in rev and not changes:
                         continue
                     distinct = len({(r["base_settings"][s]["result"], r["variant_settings"][s]["result"])
@@ -289,8 +317,7 @@ def totals(d: dict[str, Any]) -> dict[str, Any]:
                   "refused_pairs": sum(p["refused_pairs"] for p in pairs)}
     t["significant_cell_settings"] = sum(p["prefers"] is not None for p in pairs)
     arm_seeds = [(s["arm_results"][a]) for *_x, s in cells for a in T.ARMS]
-    t["arm_seeds"] = {k: sum(len(x[k]) for x in arm_seeds)
-                      for k in ("stable", "winner_change", "incomplete", "unresolved_everywhere")}
+    t["arm_seeds"] = {k: sum(len(x[k]) for x in arm_seeds) for k in ARM_CLASSES}
     ref: dict[str, int] = {}
     for p in pairs:
         for k, v in p["refusals"].items():
@@ -305,9 +332,74 @@ def totals(d: dict[str, Any]) -> dict[str, Any]:
         for k, v in s["verification"].items():
             ver[k] = ver.get(k, 0) + v
     t["verification"] = dict(sorted(ver.items()))
-    t["pair_seeds"] = {k: sum(len(s["seeds"][k]) for *_x, s in cells) for k in
-                       ("robust_variant", "robust_base", "reverses", "tied_in_some_setting", "incomplete")}
+    t["pair_seeds"] = {k: sum(len(s["seeds"][k]) for *_x, s in cells) for k in PAIR_CLASSES}
     return t
+
+
+MARGIN_RULE = ("margin = the trial board's surviving HP minus the opponent's (shields excluded) at the end. On a "
+               "loss the trial board has 0 left, so the margin is minus the HP the opponent kept: -3197 is a smaller "
+               "loss than -3227 (the opponent kept 30 HP less). 'Variant higher' means the variant won by more or "
+               "lost by less")
+
+
+def _sign(x: float | int | None) -> int:
+    return 0 if not x else (x > 0) - (x < 0)
+
+
+def reading_guide(d: dict[str, Any]) -> dict[str, Any]:
+    """The three levels a coach reads, each with its own unit and count, kept apart: a cell's recommendation, a
+    cell's observed lean, and one paired seed's per-setting margin direction. Also where the mean of the paired
+    differences and the sign count point different ways (a few large differences against many small ones)."""
+    t = d["totals"]
+    seeds = [{"choice": ck, "opponent": ok, "seat": seat, "seed": sd, "class": k}
+             for ck, c in d["choices"].items() for ok, o in c["opponents"].items()
+             for seat, cell in o["seats"].items() for k in ("reverses", "reverses_and_incomplete")
+             for sd in cell["summary"]["seeds"][k]]
+    split = []
+    for ck, c in d["choices"].items():
+        for ok, o in c["opponents"].items():
+            for seat, cell in o["seats"].items():
+                for sid, p in cell["summary"]["by_setting"].items():
+                    m = p["margin"]
+                    count = _sign(m["variant_higher"] - m["base_higher"])
+                    if m["pairs"] and _sign(m["mean_difference"]) and count and _sign(m["mean_difference"]) != count:
+                        split.append({"choice": ck, "opponent": ok, "seat": seat, "setting": sid,
+                                      "mean_difference": m["mean_difference"], "variant_higher": m["variant_higher"],
+                                      "base_higher": m["base_higher"], "pairs": m["pairs"]})
+    return {
+        "aggregate_recommendation_reversals": {
+            "count": t["recommendation"]["reverses"], "of": t["cells"], "unit": "cell (choice x opponent x seat)",
+            "definition": "two settings each give a significant preference (sign test, alpha 0.05), for different "
+                          "arms"},
+        "stable_observed_lean": {
+            "count": t["lean_agrees"], "of": t["cells"], "unit": "cell",
+            "definition": "the observed direction (win-rate discordance, else margin sign count; significant or "
+                          "not) is the same under every setting that has one"},
+        "per_seed_margin_reversals": {
+            "count": len(seeds), "of": t["pairs"]["paired"] // t["settings"], "unit": "paired seed in one cell",
+            "definition": "on one seed of one cell the variant-minus-base margin is positive under one setting and "
+                          "negative under another (among settings where both arms settle); a single seed, never a "
+                          "recommendation", "seeds": seeds},
+        "margin_direction": MARGIN_RULE,
+        "mean_vs_sign_count": {
+            "definition": "mean_difference is the mean of the paired variant-minus-base margins; the sign count is "
+                          "how many pairs the variant is higher or lower. The sign test uses the count only",
+            "cell_settings_where_they_disagree": len(split), "cases": split},
+    }
+
+
+def worked_seed(d: dict[str, Any]) -> dict[str, Any] | None:
+    """The most informative seed replayed: each arm's result and actual margin under every setting."""
+    mi = d["most_informative"]
+    if not mi:
+        return None
+    r = replay_seed(mi["choice"], mi["opponent"], mi["seat"], mi["seed"])
+    rows = [{"setting": s, "base": {k: r["arms"]["base"]["settings"][s][k] for k in ("result", "margin")},
+             "variant": {k: r["arms"]["variant"]["settings"][s][k] for k in ("result", "margin")},
+             "better": r["comparison"][s]} for s in r["comparison"]]
+    return {**{k: mi[k] for k in ("choice", "opponent", "seat", "seed", "command")},
+            "base_board": r["arms"]["base"]["board"], "variant_board": r["arms"]["variant"]["board"],
+            "settings": rows}
 
 
 @V.operation
@@ -322,6 +414,8 @@ def collect(seeds: Iterable[int] = FB.SEEDS) -> dict[str, Any]:
         "choices": {k: run_choice(c, chosen) for k, c in choices().items()}}
     d["totals"] = totals(d)
     d["most_informative"] = most_informative(d)
+    d["reading_guide"] = reading_guide(d)
+    d["worked_seed"] = worked_seed(d)
     return d
 
 
@@ -376,6 +470,41 @@ def _f(x: float | None, nd: int = 4) -> str:
     return "n/a" if x is None else f"{x:.{nd}g}"
 
 
+def render_reading(d: dict[str, Any], lab: dict[str, str]) -> list[str]:
+    g = d["reading_guide"]
+    a, le, ps = g["aggregate_recommendation_reversals"], g["stable_observed_lean"], g["per_seed_margin_reversals"]
+    L = ["## How to read this", "",
+         "Three different levels, each counted once in its own unit:", "",
+         f"1. **Recommendation (per cell).** A cell is one choice x opponent x seat ({a['of']} cells). It *reverses* "
+         f"when {a['definition']}. Reversals: **{a['count']} of {a['of']}**.",
+         f"2. **Observed lean (per cell).** {le['definition'][0].upper() + le['definition'][1:]}. Stable in "
+         f"**{le['count']} of {le['of']}** cells. A lean is not a recommendation: most leans are not significant.",
+         f"3. **Per-seed margin reversal (one paired seed).** {ps['definition'][0].upper() + ps['definition'][1:]}. "
+         f"**{ps['count']}** of {ps['of']} paired seeds (identities in `reading_guide.per_seed_margin_reversals`). "
+         "A seed reversing does not move a recommendation unless enough seeds move together.", "",
+         f"**HP-margin direction.** {g['margin_direction'][0].upper() + g['margin_direction'][1:]}.", "",
+         f"**Mean difference vs sign count.** {g['mean_vs_sign_count']['definition']}. They point different ways "
+         f"in {g['mean_vs_sign_count']['cell_settings_where_they_disagree']} cell-settings"]
+    cases = g["mean_vs_sign_count"]["cases"]
+    if cases:
+        c = cases[0]
+        L[-1] += (f"; e.g. {c['choice']} vs {c['opponent']}, {c['seat']}, {lab.get(c['setting'], c['setting'])}: "
+                  f"mean {c['mean_difference']:+.1f} HP but the variant is higher on {c['variant_higher']} and lower "
+                  f"on {c['base_higher']} of {c['pairs']} pairs")
+    L[-1] += "."
+    w = d.get("worked_seed")
+    if w:
+        L += ["", f"**Worked seed** ({w['choice']} vs {w['opponent']}, {w['seat']}, seed {w['seed']}; base = "
+              f"{w['base_board']}, variant = {w['variant_board']}):", "",
+              "| Setting | Base result, margin | Variant result, margin | Better on this seed |",
+              "|---|---|---|---|"]
+        for r in w["settings"]:
+            L.append(f"| {lab.get(r['setting'], r['setting'])} | {r['base']['result']}, {_f(r['base']['margin'], 6)} | "
+                     f"{r['variant']['result']}, {_f(r['variant']['margin'], 6)} | {r['better'] or 'n/a'} |")
+        L += ["", "```sh", w["command"], "```"]
+    return L + [""]
+
+
 def render(d: dict[str, Any]) -> str:
     lab = {s["id"]: s["label"].replace("gnar_rock_", "") for s in d["settings"]}
     t = d["totals"]
@@ -387,6 +516,7 @@ def render(d: dict[str, Any]) -> str:
          f"Seeds {d['seeds'][0]}-{d['seeds'][-1]} ({len(d['seeds'])}), both seats, against `eight_front_anchor` and "
          "`eight_back_carry`. Arms are paired by opponent, seat and seed; each setting is tested on the pairs both "
          f"arms settle under it (sign test, alpha {d['significance']}; {d['draw_rule']}).", "",
+         *render_reading(d, lab),
          "## Summary", "",
          f"- Cells (choice x opponent x seat): {t['cells']}; cell-settings: {t['cell_settings']}.",
          f"- Recommendation across the {t['settings']} settings: {t['recommendation']['agrees']} agree, "
@@ -400,9 +530,10 @@ def render(d: dict[str, Any]) -> str:
          f"{t['pairs']['both_draw']} both-draw; {t['pairs']['timeout_pairs']} with a timeout; "
          f"{t['pairs']['refused_pairs']} with a refusal.",
          f"- Arm-seeds across settings: {t['arm_seeds']['stable']} one result under all settings, "
-         f"{t['arm_seeds']['winner_change']} winner changes, {t['arm_seeds']['incomplete']} incomplete "
-         f"(resolved under some settings only), {t['arm_seeds']['unresolved_everywhere']} unresolved under every "
-         "setting.",
+         f"{t['arm_seeds']['winner_change']} winner changes with every setting resolved, "
+         f"{t['arm_seeds']['winner_change_and_incomplete']} winner changes with another setting unresolved, "
+         f"{t['arm_seeds']['incomplete']} incomplete (one result where resolved, unresolved elsewhere), "
+         f"{t['arm_seeds']['unresolved_everywhere']} unresolved under every setting.",
          f"- Refused arm-fights (of {t['arm_fights']}), by entity and field: {t['refused_arm_fights']}. Gnar threw a "
          f"rock in {t['resolved_arm_fights_with_rock']} resolved arm-fights; a rock crit in "
          f"{t['arm_fights_with_rock_crit']} arm-fights (only possible under attack_roll).",
