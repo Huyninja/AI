@@ -563,6 +563,16 @@ loose (one equipped Belt per seat), and seat 2's looted Belt is loose because se
 rotation. Seat 6's Belt, which started on a bench Ahri, is on the board with that Ahri. A fight with an unsupported
 unit (a fielded Gnar at 4-6) is refused by name and leaves the state from just before settlement.
 
+**Opponent positioning behaviours (opt-in, training assumptions).** A full-board fixture or patch with
+`"opponent_positioning"` wraps each scripted seat's economic policy in a named positioning behaviour
+(`tft_set19/opponent_positioning.py`). The behaviours are `stay`, `carry_corner` (move the carry to a back-row corner)
+and `front_spread` (open a gap in an adjacent front line). A behaviour acts only where the seat would hold, with at most
+one legal `move` per planning phase: no gold, one planning turn, as for the coach. Behaviours are fixed per seat or
+drawn at episode creation from `weights` on a per-seat stream seeded by `behavior_seed`, kept apart from shop, combat
+and pairing draws. A behaviour reads only the seat's player view and its own prior actions. The assignment is in saves
+and results but never in an observation. The behaviours and weights are invented for training variety, with no claim
+about real player frequencies. Fixtures without the key, and every old policy, play exactly as before.
+
 ### Round calendar: 4-5 to entry to 6-1
 
 Lobby fixtures with a `"calendar"` follow `calendars/set19_4-5_to_6-1.json` (PvP, PvE and selection rounds; status: assumption). They stop early when one seat remains. In `"field_mode": "fielded"`, only units placed on the board fight, and seats move units with `field` and `bench` actions. PvE and selection outcomes are scenario inputs labelled with their provenance.
@@ -656,6 +666,7 @@ tft-set19/
   tft_set19/tank_mana.py    experimental tank damage-mana variants (examples/tank_mana)
   tft_set19/lobby_full_board.py  opt-in full-board PvP combat for the lobby (examples/lobby_full_board,
                                  examples/lobby_full_board_calendar)
+  tft_set19/opponent_positioning.py  opt-in positioning behaviours for scripted full-board opponents
   decisions/                editable decision files (scenario, patch, opponent, plans with hit/miss boards)
   tests/                    pytest suite + tiny synthetic ruleset fixture
 ```

@@ -46,6 +46,7 @@ from typing import Any, Callable
 from . import four_unit_v2 as V
 from . import full_board as FB
 from . import lobby as L
+from . import opponent_positioning as OP
 from .four_unit import BELT, BoardError
 from .scenario import deep_merge
 
@@ -100,6 +101,7 @@ class CombatRefused(L.LobbyError):
 class FullBoardSpec(L.LobbySpec):
     formations0: dict[int, list[dict[str, Any]]] = dataclasses.field(default_factory=dict)
     combat_profile: str = FB.PROFILE
+    positioning: dict[str, Any] | None = None  # opt-in opponent positioning behaviours (opponent_positioning.py)
 
 
 # ---------------------------------------------------------------------------
@@ -156,9 +158,16 @@ def load_full_board_lobby(path: str | Path = FIXTURE, patch: dict[str, Any] | No
             rows.append({"champion": h["champion"], "star": int(h["star"]), "items": int(h.get("items", 0) or 0),
                          "row": r, "col": c})
         formations[i] = rows
+    positioning = None
+    if doc.get("opponent_positioning") is not None:
+        scripted = [s["seat"] for s in doc["seats"] if s.get("policy") is not None]
+        try:
+            positioning = OP.validate(doc["opponent_positioning"], scripted)
+        except OP.PositioningConfigError as exc:
+            raise L.LobbyError(f"{p.name}: {exc}") from exc
     fields = {f.name: getattr(base, f.name) for f in dataclasses.fields(L.LobbySpec)}
     fields["field_mode"] = "fielded"
-    return FullBoardSpec(**fields, formations0=formations, combat_profile=profile)
+    return FullBoardSpec(**fields, formations0=formations, combat_profile=profile, positioning=positioning)
 
 
 # ---------------------------------------------------------------------------
@@ -183,11 +192,20 @@ class FullBoardLobby(L.Lobby):
         self._planned: dict[str, Any] | None = None
         self._defer_equip = False
         super().__init__(spec, seed, **kw)
+        self.behaviors: dict[int, str] = {}
+        if spec.positioning is not None:
+            self.behaviors = OP.assign(spec.positioning, sorted(self.policies), L._seed_int)
+            for i, b in self.behaviors.items():
+                self.policies[i] = OP.PositioningPolicy(self.policies[i], b, self._own_history(i), self.roles)
         for i in range(8):
             self._reconcile(i)
             errs = self.formation_errors(i)
             if errs:
                 raise L.LobbyError(f"seat {i}: " + "; ".join(errs))
+
+    def _own_history(self, seat: int) -> Callable[[], list[dict[str, Any]]]:
+        """The seat's own prior actions (its command history), as copies: what a positioning behaviour may read."""
+        return lambda: [copy.deepcopy(a) for a in self.actions if a["seat"] == seat]
 
     # ---- formation <-> holdings ---------------------------------------------
     def _board_units(self, seat: int) -> list[dict[str, Any]]:
@@ -513,11 +531,16 @@ class FullBoardLobby(L.Lobby):
         r["combat"] = {"mode": COMBAT_MODE, "profile": self.profile_name,
                        "profile_sha256": V.profile(self.profile_name)["sha256"], "fieldable": list(self.fieldable)}
         r["formations"] = copy.deepcopy(self.formations)
+        if self.spec.positioning is not None:
+            r["positioning"] = {**copy.deepcopy(self.spec.positioning),
+                                "behaviors": {str(i): b for i, b in sorted(self.behaviors.items())}}
         return r
 
     def save(self) -> dict[str, Any]:
         d = super().save()
         d[SAVE_KEY] = {"combat_mode": COMBAT_MODE, "formations": copy.deepcopy(self.formations)}
+        if self.spec.positioning is not None:
+            d[SAVE_KEY]["behaviors"] = {str(i): b for i, b in sorted(self.behaviors.items())}
         return d
 
     @classmethod
@@ -546,6 +569,8 @@ class FullBoardLobby(L.Lobby):
                 isinstance(v, list) for v in fm.values()):
             raise L.LobbyError("full-board save: formations must list every seat 0-7")
         lb.formations = intkeys(fm)
+        if saved[SAVE_KEY].get("behaviors", {}) != {str(i): b for i, b in sorted(lb.behaviors.items())}:
+            raise L.LobbyError("full-board save: the recorded opponent behaviours differ from the fixture's assignment")
         errs = lb.conservation_errors() + [f"seat {i}: {e}" for i in range(8) for e in lb.formation_errors(i)]
         if errs:
             raise L.LobbyError("restored lobby breaks copy accounting: " + "; ".join(errs))
