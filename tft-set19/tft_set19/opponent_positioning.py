@@ -31,6 +31,7 @@ The assignment is kept in saves and results (diagnostics), never in an observati
 
 from __future__ import annotations
 
+import math
 import random
 from typing import Any, Callable, Mapping
 
@@ -59,6 +60,16 @@ def validate(cfg: Any, scripted: list[int]) -> dict[str, Any]:
             type(v) not in (int, float) or v < 0 for v in w.values()) or sum(w.values()) <= 0:
         raise PositioningConfigError(f"weights must map behaviours {sorted(BEHAVIORS)} to non-negative numbers with a "
                                      f"positive sum, got {w!r}")
+    for k, v in w.items():  # NaN passes "v < 0"; infinities and huge integers have no float the sampler can use
+        try:
+            fv = float(v)
+        except OverflowError:
+            raise PositioningConfigError(f"weight {k} (an integer of {len(str(abs(v)))} digits) is not representable "
+                                         "as a finite float") from None
+        if not math.isfinite(fv):
+            raise PositioningConfigError(f"weight {k}={v!r} must be finite")
+    if max(float(v) for v in w.values()) <= 0:
+        raise PositioningConfigError(f"weights need a positive sum, got {w!r}")
     seats = cfg.get("seats", {})
     if not isinstance(seats, dict) or any(k not in {str(i) for i in scripted} or v not in BEHAVIORS
                                           for k, v in seats.items()):
@@ -73,7 +84,16 @@ def validate(cfg: Any, scripted: list[int]) -> dict[str, Any]:
 def assign(cfg: dict[str, Any], scripted: list[int], seed_int: Callable[[str], int]) -> dict[int, str]:
     """Each scripted seat's behaviour: fixed, else one draw from the weights on the seat's own stream."""
     names = list(cfg["weights"])
-    total = float(sum(cfg["weights"].values()))
+    weights = {n: float(v) for n, v in cfg["weights"].items()}
+    total = math.fsum(weights.values()) if math.isfinite(sum(weights.values())) else math.inf
+    if not math.isfinite(total):
+        # The finite weights' sum overflows: sample on weights scaled by the largest one (the same proportions).
+        top = max(weights.values())
+        weights = {n: v / top for n, v in weights.items()}
+        total = math.fsum(weights.values())
+    else:
+        total = float(sum(cfg["weights"].values()))  # unchanged arithmetic: existing assignments stay identical
+    positive = [n for n in names if weights[n] > 0]
     out = {}
     for i in scripted:
         fixed = cfg["seats"].get(str(i))
@@ -82,10 +102,10 @@ def assign(cfg: dict[str, Any], scripted: list[int], seed_int: Callable[[str], i
             continue
         r = random.Random(seed_int(f"tft-set19-opponent-positioning|{cfg['behavior_seed']}|seat {i}")).random() * total
         acc = 0.0
-        pick = names[-1]
+        pick = positive[-1]  # only if rounding puts r at the total: never a zero-weight behaviour
         for n in names:
-            acc += cfg["weights"][n]
-            if r < acc and cfg["weights"][n] > 0:
+            acc += weights[n]
+            if r < acc and weights[n] > 0:
                 pick = n
                 break
         out[i] = pick

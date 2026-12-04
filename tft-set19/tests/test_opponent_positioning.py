@@ -69,6 +69,65 @@ def test_the_behaviour_seed_alone_cannot_change_shops_or_holdings():
     assert sa == base
 
 
+# ---- weights: finite, proportional, never a zero-weight draw ---------------------------------------------------------
+
+@pytest.mark.parametrize("weights", [{"stay": float("nan")}, {"stay": 1, "front_spread": float("nan")},
+                                     {"stay": float("inf")}, {"carry_corner": 1, "stay": float("-inf")},
+                                     {"stay": 10 ** 400}, {"stay": 0.0, "carry_corner": 0}])
+def test_non_finite_or_unrepresentable_weights_are_refused(weights):
+    with pytest.raises(OP.PositioningConfigError):
+        OP.validate({"weights": weights}, [1, 2])
+    with pytest.raises(L.LobbyError):
+        varied({"weights": weights})
+
+
+def test_a_zero_weight_behaviour_is_never_drawn_even_when_the_total_overflows():
+    seats = list(range(1, 8))
+    cfg = {"weights": {"carry_corner": 1e308, "front_spread": 1e308, "stay": 0}}
+    assert sum(cfg["weights"].values()) == float("inf")  # the case that used to give every seat "stay"
+    seen = {}
+    for bs in range(300):
+        got = OP.assign(OP.validate({**cfg, "behavior_seed": bs}, seats), seats, L._seed_int)
+        for b in got.values():
+            seen[b] = seen.get(b, 0) + 1
+    assert set(seen) == {"carry_corner", "front_spread"}
+    assert abs(seen["carry_corner"] - seen["front_spread"]) < 0.1 * 2100  # equal weights: about half each
+    # the same proportions at a small scale give the same split, seat by seat
+    small = {"weights": {"carry_corner": 1, "front_spread": 1, "stay": 0}}
+    for bs in range(50):
+        a = OP.assign(OP.validate({**cfg, "behavior_seed": bs}, seats), seats, L._seed_int)
+        b = OP.assign(OP.validate({**small, "behavior_seed": bs}, seats), seats, L._seed_int)
+        assert a == b and "stay" not in a.values()
+    lb = F.FullBoardLobby(varied({**cfg, "behavior_seed": 0}), 19)
+    assert "stay" not in lb.behaviors.values()
+
+
+def test_the_rounding_fallback_takes_a_positive_weight(monkeypatch):
+    class Top:  # a draw at the very top of the range, where rounding can put r at the total
+        def __init__(self, seed):
+            pass
+
+        def random(self):
+            return 1.0
+
+    monkeypatch.setattr(OP.random, "Random", Top)
+    for w in ({"carry_corner": 1, "stay": 0}, {"carry_corner": 2, "front_spread": 1, "stay": 0},
+              {"carry_corner": 1e308, "front_spread": 1e308, "stay": 0}):
+        got = OP.assign(OP.validate({"weights": w}, [1, 2]), [1, 2], L._seed_int)
+        assert set(got.values()) <= {n for n, v in w.items() if v > 0}
+
+
+def test_existing_assignments_are_unchanged():
+    seats = list(range(1, 8))
+    mix = {"weights": {"stay": 1, "carry_corner": 1, "front_spread": 1}}
+    got0 = OP.assign(OP.validate({**mix, "behavior_seed": 0}, seats), seats, L._seed_int)
+    assert got0 == {1: "carry_corner", 2: "stay", 3: "carry_corner", 4: "stay", 5: "stay", 6: "carry_corner",
+                    7: "front_spread"}
+    got = OP.assign(OP.validate({**mix, "behavior_seed": 970000}, seats), seats, L._seed_int)
+    assert got == {1: "front_spread", 2: "carry_corner", 3: "stay", 4: "front_spread", 5: "front_spread", 6: "stay",
+                   7: "carry_corner"}
+
+
 # ---- what a behaviour reads ------------------------------------------------------------------------------------------
 
 class Recording(dict):
