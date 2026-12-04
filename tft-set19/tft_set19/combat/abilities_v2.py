@@ -96,6 +96,80 @@ class EliseV2(Ability):
                           "Cocoon: 'gaining 280/330/400% AP Health' does not say maximum or current Health")
 
 
-V2_ABILITIES = {"annie_v2": AnnieV2(), "yunara_v2": YunaraV2(), "xayah_v2": XayahV2(), "elise_v2": EliseV2()}
+class GnarV2(Ability):
+    """Hard Rock, a passive: 'Every 3rd attack is replaced with a rock that deals 120/180/270% AD physical damage and
+    grants Gnar (9% x AP) Attack Speed' (the build card, wiki and OP.GG agree on the text and values).
+
+    Implemented through the basic attack: Gnar counts his own attacks from the start of combat (3rd, 6th, 9th...,
+    whatever the target; a retarget does not reset the count), and the counted attack becomes the rock: it takes
+    the attack's slot, target and timer, deals ``rock_ad`` x AD physical damage instead of the attack's damage, and
+    is counted as an attack. Every attack, the rock included, consumes one crit draw, so later attacks keep the
+    draws they would have had.
+
+    Hidden mechanics no source gives, each a profile setting that refuses by default:
+
+    * ``passive.rock_crit`` (``gnar_rock_crit``): whether the rock can critically strike: ``never``, or
+      ``attack_roll`` (the draw the attack would have used);
+    * ``passive.rock_attack_speed`` (``gnar_rock_attack_speed``): how the Attack Speed is applied: each rock adds
+      ``rock_as_ap`` x AP/100 of his base Attack Speed for the rest of combat, either to the interval that starts
+      with the rock (``stack_now``) or from the attack after next (``stack_after_next``, the next attack's timer
+      having been set at the old speed).
+
+    Gnar never casts. His 0/3 mana bar is read as the display of this counter: a Specialist gains no mana per
+    attack under the 19.1 rules, so any mana he does gain (an effect no source ties to the counter) is refused as
+    ``passive.mana_counter``."""
+
+    needs_target = True
+
+    def cast(self, fight: Fight, f: Fighter, target: Fighter | None) -> None:
+        fight.unsupported(f.template.id, "passive.mana_counter",
+                          "Gnar's 0/3 mana bar filled: no source says what mana from other sources does to his counter")
+
+    def replace_attack(self, fight: Fight, f: Fighter) -> None:
+        from .sim import NotModeled
+        tgt = fight.acquire_target(f)
+        if tgt is None:
+            return
+        d = fight.distance(f, tgt)
+        if d > f.range:
+            raise NotModeled(f"{f.label} target {tgt.label} is {d} hexes away (range {f.range}); movement is not modelled")
+        if f.mana > EPS:
+            fight.unsupported(f.template.id, "passive.mana_counter",
+                              f"Gnar holds {f.mana:g} mana: no source says whether mana from other sources advances "
+                              "or skips his attack counter")
+        p = f.template.ability_params
+        n = f.state.get("attack_count", 0) + 1
+        f.state["attack_count"] = n
+        rock = n % p["every"] == 0
+        crit = f.crit.next_crit()
+        if rock:
+            fx = fight.flex
+            if fx.gnar_rock_crit == "refuse":
+                fight.unsupported(f.template.id, "passive.rock_crit",
+                                  f"attack {n} is a rock: no source says whether it can critically strike")
+            if fx.gnar_rock_attack_speed == "refuse":
+                fight.unsupported(f.template.id, "passive.rock_attack_speed",
+                                  "no source says whether the rock's Attack Speed stacks or when it applies")
+            crit = crit if fx.gnar_rock_crit == "attack_roll" else False
+            raw = p["rock_ad"][f.star - 1] * f.ad * (fight.rules.crit_damage if crit else 1.0)
+        else:
+            raw = f.ad * (fight.rules.crit_damage if crit else 1.0)
+        f.stats["attacks"] += 1
+        f.stats["crits"] += crit
+        fight.log("attack", f, target=tgt.label, crit=crit, attack_count=n, **({"rock": True} if rock else {}))
+        fight.gain_mana(f, fight.rules.mana_per_attack.get(f.role or "", 0.0), "attack")
+        fight.deal_damage(f, tgt, raw, "physical", "rock" if rock else "attack")
+        before = f.attack_speed
+        if rock:
+            f.state["rocks"] = f.state.get("rocks", 0) + 1
+            f.attack_speed += p["rock_as_ap"] * f.ap / 100.0 * f.template.stats["attack_speed"]
+            fight.log("ability_state", f, detail="rock grants Attack Speed", rocks=f.state["rocks"],
+                      attack_speed=round(f.attack_speed, 6))
+        now = rock and fight.flex.gnar_rock_attack_speed == "stack_now"
+        f.next_attack = fight.t + 1.0 / (f.attack_speed if (now or not rock) else before)
+
+
+V2_ABILITIES = {"annie_v2": AnnieV2(), "yunara_v2": YunaraV2(), "xayah_v2": XayahV2(), "elise_v2": EliseV2(),
+                "gnar_v2": GnarV2()}
 for _kind, _ability in V2_ABILITIES.items():
     sim.ABILITIES.setdefault(_kind, _ability)

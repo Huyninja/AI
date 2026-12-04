@@ -1,7 +1,7 @@
 {
  "schema": "tft-combat-units/v1",
  "patch": "19.1",
- "note": "Board overlay for the flex-v2-board profiles only (the eight-distinct checkpoint). Elise is recorded but refused at her first undefined ability field; Xayah is fieldable; Gnar is fieldable and refused at his first rock unless a profile states the hidden rock mechanics as assumptions.",
+ "note": "Board overlay for the flex-v2-board profiles only (the eight-distinct checkpoint). Elise is recorded but refused at her first undefined ability field; Xayah is fieldable; Gnar is fielded and refused at his first rock unless a profile states the hidden rock mechanics as assumptions (flex-v2-board-gnar-x); Kennen is recorded from the build card alone and refused before combat.",
  "sources": {
   "extract": "research/combat-19.1/eight_distinct_extract.json (wiki revision 4098926; OP.GG page fetched 2026-12-03)",
   "ddragon": "research/riot-16.23.1/tft-champion.json (DA_Elise19: cost 1; DA_Xayah19: cost 4)",
@@ -406,6 +406,292 @@
       16
      ],
      "armor_per_feather": 1
+    }
+   }
+  },
+  "DA_Gnar19": {
+   "name": "Gnar",
+   "cost": 1,
+   "cost_sources": {
+    "ddragon": 1,
+    "opgg": 1,
+    "wiki_tier": 1,
+    "build_card": 1
+   },
+   "traits": {
+    "value": [
+     "Pentakill",
+     "Trickshot"
+    ],
+    "status": "agree",
+    "wiki": {
+     "origin": [
+      "Pentakill"
+     ],
+     "class": [
+      "Trickshot"
+     ]
+    },
+    "opgg": [
+     "Pentakill",
+     "Trickshot"
+    ],
+    "build_card": [
+     "Pentakill",
+     "Trickshot"
+    ]
+   },
+   "role": {
+    "value": "Hybrid Specialist",
+    "status": "agree",
+    "wiki": "Hybrid Specialist",
+    "opgg": null,
+    "build_card": "Hybrid Specialist",
+    "note": "role category Specialist: no mana per attack, no mana from damage taken, no caster regeneration under the 19.1 rules"
+   },
+   "stats": {
+    "hp": {
+     "value": 500,
+     "status": "agree",
+     "wiki": 500,
+     "opgg": 500,
+     "build_card": 500
+    },
+    "ad": {
+     "value": 40,
+     "status": "agree",
+     "wiki": 40,
+     "opgg": null,
+     "build_card": 40,
+     "note": "wiki and build card agree; OP.GG has no attack damage"
+    },
+    "attack_speed": {
+     "value": 0.7,
+     "status": "agree",
+     "wiki": 0.7,
+     "opgg": 0.7,
+     "build_card": 0.7
+    },
+    "armor": {
+     "value": 25,
+     "status": "agree",
+     "wiki": 25,
+     "opgg": 25,
+     "build_card": 25
+    },
+    "mr": {
+     "value": 25,
+     "status": "agree",
+     "wiki": 25,
+     "opgg": 25,
+     "build_card": 25
+    },
+    "range": {
+     "value": 4,
+     "status": "agree",
+     "wiki": 4,
+     "opgg": 4,
+     "build_card": 4
+    },
+    "mana_start": {
+     "value": 0,
+     "status": "agree",
+     "wiki": 0,
+     "opgg": 0,
+     "build_card": 0
+    },
+    "mana_max": {
+     "value": 3,
+     "status": "agree",
+     "wiki": 3,
+     "opgg": 3,
+     "build_card": 3,
+     "note": "a passive with a 3-point bar: read as the attack counter's display (ability.fields.mana_counter)"
+    }
+   },
+   "ability": {
+    "name": "Hard Rock",
+    "kind": "gnar_v2",
+    "status": "experimental",
+    "text": {
+     "wiki": "Every 3rd attack is replaced with a rock that deals (120/180/270/460% AD) physical damage and grants Gnar (9% × 100% AP) Attack Speed.",
+     "opgg": "Passive: Every 3rd attack is replaced with a rock that deals 120/180/270 %i:scaleAD% physical damage and grants Gnar 9% %i:scaleAP% Attack Speed.",
+     "build_card": "Passive: Every 3rd attack is replaced with a rock that deals 120/180/270 AD physical damage and grants Gnar 9% AP Attack Speed."
+    },
+    "fields": {
+     "attack_count": {
+      "status": "text",
+      "value": "every 3rd attack: attacks 3, 6, 9... counted from the start of combat",
+      "note": "'Every 3rd attack' in all three sources; that the count runs over the whole combat and is not reset by a retarget is the plain reading, not a sourced rule"
+     },
+     "rock_replaces_attack": {
+      "status": "text",
+      "value": "the counted attack is the rock: same slot, target and timer; the rock's damage replaces the attack's",
+      "note": "'is replaced with a rock' (all three sources)"
+     },
+     "rock_damage": {
+      "status": "agree",
+      "value": [
+       1.2,
+       1.8,
+       2.7
+      ],
+      "sources": {
+       "wiki": "120/180/270% AD",
+       "opgg": "120/180/270 AD",
+       "build_card": "120/180/270 AD"
+      }
+     },
+     "rock_attack_speed": {
+      "status": "agree",
+      "value": 0.09,
+      "text": "grants Gnar 9% x AP Attack Speed (all three sources; AP 100 gives 9% of base Attack Speed)"
+     },
+     "rock_attack_speed_stacking": {
+      "status": "missing",
+      "refusal": "passive.rock_attack_speed",
+      "missing": "whether each rock's Attack Speed stacks, for how long, and whether it applies to the interval that starts with the rock or from the next attack",
+      "alternatives": [
+       "stack_now",
+       "stack_after_next"
+      ]
+     },
+     "rock_crit": {
+      "status": "missing",
+      "refusal": "passive.rock_crit",
+      "missing": "whether the rock can critically strike (every unit has a 25% crit chance under the rules)",
+      "alternatives": [
+       "never",
+       "attack_roll"
+      ]
+     },
+     "mana_counter": {
+      "status": "assumption",
+      "value": "the 0/3 mana bar displays the attack counter; Gnar never casts. A Specialist gains no mana under the rules, and any mana he does gain is refused (passive.mana_counter)",
+      "refusal": "passive.mana_counter"
+     },
+     "rock_mana_and_on_hit": {
+      "status": "assumption",
+      "value": "the rock counts as an attack: it gains the attack's mana (none for a Specialist) and consumes the attack's crit draw",
+      "note": "no source says whether the rock counts as an attack for other effects; no effect on these boards reads it"
+     }
+    },
+    "params": {
+     "every": 3,
+     "rock_ad": [
+      1.2,
+      1.8,
+      2.7
+     ],
+     "rock_as_ap": 0.09
+    }
+   }
+  },
+  "DA_Kennen19": {
+   "name": "Kennen",
+   "cost": 1,
+   "cost_sources": {
+    "build_card": 1
+   },
+   "traits": {
+    "value": [
+     "True Damage",
+     "Bodyguard"
+    ],
+    "status": "single_source",
+    "build_card": [
+     "True Damage",
+     "Bodyguard"
+    ]
+   },
+   "role": {
+    "value": "Magic Tank",
+    "status": "single_source",
+    "build_card": "Magic Tank"
+   },
+   "stats": {
+    "hp": {
+     "value": 700,
+     "status": "single_source",
+     "build_card": 700
+    },
+    "ad": {
+     "value": 45,
+     "status": "single_source",
+     "build_card": 45
+    },
+    "attack_speed": {
+     "value": 0.65,
+     "status": "single_source",
+     "build_card": 0.65
+    },
+    "armor": {
+     "value": 45,
+     "status": "single_source",
+     "build_card": 45
+    },
+    "mr": {
+     "value": 45,
+     "status": "single_source",
+     "build_card": 45
+    },
+    "range": {
+     "value": 1,
+     "status": "single_source",
+     "build_card": 1
+    },
+    "mana_start": {
+     "value": null,
+     "status": "missing",
+     "build_card": null,
+     "missing": "the card shows no mana"
+    },
+    "mana_max": {
+     "value": null,
+     "status": "missing",
+     "build_card": null,
+     "missing": "the card shows no mana"
+    }
+   },
+   "ability": {
+    "name": "Kennen passive",
+    "kind": "kennen_v2",
+    "status": "refused",
+    "text": {
+     "build_card": "Reduce all incoming damage by 13/16/21 AP. Every second, zap adjacent enemies, dealing 12/18/30 AP magic damage."
+    },
+    "fields": {
+     "damage_reduction": {
+      "status": "missing",
+      "refusal": "passive.damage_reduction_order",
+      "value_text": "13/16/21 AP",
+      "missing": "where the flat reduction applies relative to Armor/Magic Resist, Durability and shields, and whether it applies to true damage or can reduce a hit below 0"
+     },
+     "zap_timing": {
+      "status": "missing",
+      "missing": "the first zap's time (0 s or 1 s) and whether zaps continue during movement"
+     },
+     "zap_damage": {
+      "status": "single_source",
+      "value": [
+       12,
+       18,
+       30
+      ]
+     }
+    },
+    "refused_field": "passive.damage_reduction_order",
+    "params": {
+     "reduction": [
+      13,
+      16,
+      21
+     ],
+     "zap": [
+      12,
+      18,
+      30
+     ]
     }
    }
   }

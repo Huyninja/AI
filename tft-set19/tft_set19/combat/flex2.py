@@ -108,6 +108,8 @@ class V2Rules(FlexRules):
     durability_true_damage: str = "exempt"      # "exempt" | "reduced"
     strict: bool = False
     identity: str = "input_order"               # "input_order" (v1) | "board_state"
+    gnar_rock_crit: str = "refuse"              # "refuse" | "never" | "attack_roll"
+    gnar_rock_attack_speed: str = "refuse"      # "refuse" | "stack_now" | "stack_after_next"
 
 
 def canonical_key(p) -> tuple:
@@ -536,7 +538,11 @@ class FlexFight2(FlexFight):
 
     # ---- attacks ---------------------------------------------------------
     def attack(self, f: Fighter) -> None:
-        super().attack(f)
+        own = getattr(sim.ABILITIES[f.template.ability_kind], "replace_attack", None)
+        if own is not None:   # a passive that changes the basic attack itself (Gnar's rock)
+            own(self, f)
+        else:
+            super().attack(f)
         hook = getattr(sim.ABILITIES[f.template.ability_kind], "on_attack", None)
         if hook is not None:
             hook(self, f, f.target)

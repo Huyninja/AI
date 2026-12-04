@@ -41,7 +41,15 @@ DISTINCT = "eight_distinct"
 # Elise keeps her slot: she now has a record, but her ability is refused, and no other champion has complete evidence
 # (research/combat-19.1/eight_distinct_extract.json lists the ones checked). Xayah's own fights use a seven-distinct
 # board, which is not counted as an eight-distinct result.
-DISTINCT_PROBES = (DISTINCT, "eight_distinct_xayah")
+# Gnar (review of 9f3c1e0) takes Elise's slot: his record is complete on the build card, wiki and OP.GG, and his
+# Pentakill/Trickshot add no tier. The profiles that cite evidence still refuse at his first rock; the gnar-x profiles
+# state the rock's hidden mechanics as assumptions (experimental, not evidence). Kennen is the alternative assessed.
+GNAR_BOARD = "eight_distinct_gnar"
+KENNEN_BOARD = "eight_distinct_kennen"
+GNAR_X = "flex-v2-board-gnar-x"
+GNAR_X_CHECKED = "flex-v2-board-gnar-x-checked"
+GNAR_PROFILES = ("flex-v2-board", "flex-v2-board-checked", GNAR_X, GNAR_X_CHECKED)
+DISTINCT_PROBES = (DISTINCT, "eight_distinct_xayah", GNAR_BOARD, KENNEN_BOARD)
 XAYAH_BOARD = "seven_distinct_xayah"
 BOARD_OVERLAY = "combatdata/set19_units_board_v3.json"
 BUDGET = {"level": 8, "unit_gold_ceiling": 20, "stars": {"1": 6, "2": 2, "3": 0}, "belts": 2,
@@ -488,6 +496,7 @@ def collect_eight() -> dict[str, Any]:
             "distinct_traits": V.recorded_traits(load(DISTINCT), PROFILE),
             "next_missing_evidence": nxt,
             "distinct": collect_distinct(),
+            "gnar": collect_gnar(),
             "record_requirements": RECORD_REQUIREMENTS,
             "mechanics_sources": mechanics_sources(EIGHT, ran=ran)}
 
@@ -596,6 +605,79 @@ def _cast_case(label: str, blue: str, red: str, seed: int) -> dict[str, Any]:
     c = xayah_cast(o)
     return {"case": label, "blue": blue, "red": red, "seed": seed, "outcome": o["outcome"], "digest": digest(o),
             "cast": {k: v for k, v in c.items() if k != "hits"}, "hits": len(c["hits"])}
+
+
+def gnar_trace(traced: dict[str, Any], rocks: int = 2) -> list[dict[str, Any]]:
+    """Gnar's attacks in a traced fight, up to and including the attack after his ``rocks``-th rock: time, count,
+    target, crit flag, raw and post-mitigation damage, and the Attack Speed each rock leaves. Only Gnar logs an
+    ``attack_count``; his damage event follows his attack event."""
+    t = traced["trace"]
+    out: list[dict[str, Any]] = []
+    seen = 0
+    for i, e in enumerate(t):
+        if e["kind"] == "attack" and "attack_count" in e:
+            dmg = next((x for x in t[i + 1:] if x["kind"] == "damage" and x.get("unit") == e["unit"]
+                        and x["t"] == e["t"]), None)
+            out.append({"t": e["t"], "unit": e["unit"], "attack": e["attack_count"], "rock": bool(e.get("rock")),
+                        "target": e["target"], "crit": e["crit"], "raw": dmg and dmg["raw"], "post": dmg and dmg["post"],
+                        "source": dmg and dmg["source"]})
+            if seen == rocks:
+                break
+            seen += bool(e.get("rock"))
+        elif e["kind"] == "ability_state" and e.get("detail") == "rock grants Attack Speed" and out:
+            out[-1]["attack_speed_after"] = e["attack_speed"]
+        elif e["kind"] == "unsupported" and out:
+            out.append({"t": e["t"], "refusal": {k: e[k] for k in ("entity", "field", "reason")}})
+            break
+    return out
+
+
+def collect_gnar() -> dict[str, Any]:
+    """The eight-distinct Gnar board from both seats against both eight-unit boards on every seed, under the two
+    evidence profiles and the two experimental gnar-x profiles; the gate the evidence profiles reach; a replay with
+    two rocks."""
+    g = GNAR_BOARD
+    pairs = {**{f"gnar_blue_vs_{o}": (g, o) for o in EIGHT}, **{f"{o}_blue_vs_gnar": (o, g) for o in EIGHT}}
+    results = {p: {k: matchup(a, c, p, effects=True) for k, (a, c) in pairs.items()} for p in GNAR_PROFILES}
+    first = fight(load(g), load(EIGHT[0]), seed=SEEDS[0], trace=True)
+    gate = {"seed": SEEDS[0], "outcome": first["outcome"], "unsupported": first["unsupported"],
+            "duration": first["duration"], "gnar_attacks": gnar_trace(first)}
+    rp = next(sd for sd in SEEDS if _gnar_replay_ok(sd))
+    rec = fight(load(g), load(EIGHT[0]), seed=rp, profile_name=GNAR_X, trace=True)
+    b = load(g)
+    return {"board": V.comp(b, PROFILE), "distinct": len({u["champion"] for u in b["units"]}),
+            "traits": V.recorded_traits(b, PROFILE), "pairs": {k: list(v) for k, v in pairs.items()},
+            "profiles": {p: {"sha256": V.profile(p)["sha256"], "evidence": p in (PROFILE, CHECKED)}
+                         for p in GNAR_PROFILES},
+            "results": results,
+            "aggregates": {p: {k: aggregate(rows) for k, rows in r.items()} for p, r in results.items()},
+            "refusals": {p: {k: _count_fields(rows) for k, rows in r.items()} for p, r in results.items()},
+            "assumption": {p: {k: assumption_summary(rows) for k, rows in r.items()} for p, r in results.items()
+                           if V.profile(p).get("assumption_check")},
+            "rockless_resolved": {p: {k: [r["seed"] for r in rows if r["outcome"] in FINISHED
+                                          and not (r.get("effects") or {}).get("damage:rock")]
+                                      for k, rows in r.items()} for p, r in results.items()},
+            "evidence_gate": gate,
+            "replay": {"seed": rp, "blue": g, "red": EIGHT[0], "profile": GNAR_X, "outcome": rec["outcome"],
+                       "duration": rec["duration"], "digest": digest(rec), "distinct": 8,
+                       "command": f"python -m tft_set19.full_board fight examples/full_board/boards/{g}.json "
+                                  f"examples/full_board/boards/{EIGHT[0]}.json --seed {rp} --profile {GNAR_X} --gnar",
+                       "gnar_attacks": gnar_trace(rec), "rocks": sum(e["kind"] == "damage" and e["source"] == "rock"
+                                                                     for e in rec["trace"])},
+            "mechanics_sources": mechanics_sources((g,), GNAR_X)}
+
+
+def _gnar_replay_ok(seed: int) -> bool:
+    rec = fight(load(GNAR_BOARD), load(EIGHT[0]), seed=seed, profile_name=GNAR_X, trace=True)
+    return rec["outcome"] in FINISHED and sum(e["kind"] == "damage" and e["source"] == "rock" for e in rec["trace"]) >= 2
+
+
+def _count_fields(rows: list[dict[str, Any]]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for r in rows:
+        if r["unsupported"]:
+            out[r["unsupported"]] = out.get(r["unsupported"], 0) + 1
+    return dict(sorted(out.items()))
 
 
 def collect_distinct() -> dict[str, Any]:
@@ -763,6 +845,7 @@ def render_eight(e: dict[str, Any]) -> list[str]:
     for r in e["record_requirements"]:
         L.append(f"| {r['field']} | {r['source']} |")
     L += render_distinct(e["distinct"])
+    L += render_gnar(e["gnar"])
     ran = e["effects_ran"]
     L += ["", "### Where each mechanic of the eight-unit fight comes from", "",
           f"Pointers resolve in the snapshot's copy of each file. *Ran* counts the `{ran['profile']}` primary fights "
@@ -796,8 +879,10 @@ def render_distinct(d: dict[str, Any]) -> list[str]:
     L += ["", "`eight_distinct` keeps Syndra and Elise. `eight_distinct_xayah` replaces Syndra (no source defines the "
           "'behind' her bounce needs) with Xayah. Elise keeps her slot because no other champion has complete 19.1 "
           "evidence. Both boards stop at Elise's first undefined ability field. After it, the replacement board's only "
-          "remaining blocker is the trait tier Ionic Spark 3 (Annie, Yunara and Elise). The eight-distinct checkpoint "
-          "stays open: no legal level-8 board of eight distinct champion IDs resolves under the bundled evidence.", "",
+          "remaining blocker is the trait tier Ionic Spark 3 (Annie, Yunara and Elise). `eight_distinct_gnar` puts "
+          "Gnar in Elise's slot: it passes the roster and stops in combat at his first rock (see below). "
+          "`eight_distinct_kennen` stops at the roster. The eight-distinct checkpoint stays open under the evidence "
+          "profiles: no legal level-8 board of eight distinct champion IDs resolves under the bundled evidence.", "",
           "Champion records added for this checkpoint (`" + BOARD_OVERLAY + "`):", "",
           "| Champion | Traits | Role | Stats (value, status) | Ability | Ability fields |", "|---|---|---|---|---|---|"]
     for u, r in d["records"].items():
@@ -848,6 +933,66 @@ def render_distinct(d: dict[str, Any]) -> list[str]:
     return L
 
 
+def render_gnar(g: dict[str, Any]) -> list[str]:
+    gate, rp = g["evidence_gate"], g["replay"]
+    u = gate["unsupported"]
+    L = ["", "### Gnar as the eighth champion", "",
+         f"`{GNAR_BOARD}`: level 8, {g['distinct']} distinct champion IDs (the seven-distinct Xayah roster with Gnar in "
+         "Elise's slot, r1c5). Active traits: " + ", ".join(f"{t['name']} {t['tier']}" for t in g["traits"]["active"])
+         + ". Gnar's record (`" + BOARD_OVERLAY + "`) agrees across the build card, wiki and OP.GG on every stat, "
+         "trait and the passive's values; per field:", "",
+         "| Field | Status | Value or what is missing |", "|---|---|---|"]
+    fields = V._snapshot()["docs"][BOARD_OVERLAY]["units"]["DA_Gnar19"]["ability"]["fields"]
+    for k, f in fields.items():
+        val = f.get("value", f.get("missing"))
+        L.append(f"| {k} | {f['status']} | {json.dumps(V._thaw(val), ensure_ascii=False) if not isinstance(val, str) else val} |")
+    L += ["", f"**Evidence gate.** Under `{PROFILE}` (seed {gate['seed']}, vs {EIGHT[0]}) the fight reaches combat and "
+          f"stops at Gnar's first rock: `{u['entity']} {u['field']}` at {gate['duration']} s, after his attacks "
+          + ", ".join(f"{a['attack']} at {a['t']} s" for a in gate["gnar_attacks"] if "attack" in a)
+          + ". The first missing mechanic is whether the rock can critically strike; how its Attack Speed stacks and "
+          "when it applies is the next. No evidence profile resolves a fight in which Gnar throws a rock.", "",
+          "Every seed, both seats, both eight-unit opponents. *gnar-x* profiles are experimental (the rock never crits; "
+          "its Attack Speed stacks and applies at once); their results do not close the evidence milestone.", "",
+          "| Profile | Matchup | Fights | Blue | Red | Draw | Timeout | Assumption-dependent | Refused | Refusal fields | "
+          "Resolved without a rock |", "|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|"]
+    for p, res in g["aggregates"].items():
+        for k, a in res.items():
+            x, y = g["pairs"][k]
+            ref = ", ".join(f"{n} × `{f}`" for f, n in g["refusals"][p][k].items()) or "-"
+            rl = g["rockless_resolved"][p][k]
+            L.append(f"| `{p}`{' (experimental)' if not g['profiles'][p]['evidence'] else ''} | {x} (blue) vs {y} | "
+                     f"{a['fights']} | {a['blue']} | {a['red']} | {a['draw']} | {a['timeout']} | "
+                     f"{a['assumption_dependent']} | {a['refused']} | {ref} | {len(rl)} |")
+    L += ["", "Assumption-dependent labels by cause under the checked profiles (winner change / incomplete / mixed; "
+          "alternatives that cannot finish; primary fights and variant replays apart):", "",
+          "| Profile | Matchup | Primary | Refused | Timeouts | Assumption-dependent | Winner change | Incomplete | Mixed | "
+          "Variant replays | Unfinished alternatives |", "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for p, res in g["assumption"].items():
+        for k, a in res.items():
+            x, y = g["pairs"][k]
+            un = ", ".join(f"{n} × {f}" for f, n in a["unfinished_variants_in_assumption_dependent"].items()) or "-"
+            L.append(f"| `{p}` | {x} (blue) vs {y} | {a['primary_fights']} | {a['primary_refused']} | "
+                     f"{a['primary_timeouts']} | {a['assumption_dependent']} | {a['winner_change']} | {a['incomplete']} | "
+                     f"{a['mixed']} | {a['variant_replays']} | {un} |")
+    L += ["", f"**Replay** (experimental `{rp['profile']}`; eight distinct champions vs {rp['red']}): seed {rp['seed']}, "
+          f"{rp['outcome']} at {rp['duration']} s, {rp['rocks']} rocks, digest `{rp['digest']}`. Command:", "",
+          f"    {rp['command']}", "",
+          "Gnar's attacks to the attack after his second rock (1-star: 40 AD, 0.7 attacks/s; a rock deals 1.2 x 40 = 48 "
+          "raw and adds 0.09 x AP/100 x 0.7 Attack Speed, 0.07056 here because Arcanist 2 gives him 112 AP; the next "
+          "interval is 1 / the new Attack Speed):", "",
+          "| t (s) | Attack | Rock | Target | Crit | Raw | Post-mitigation | Attack Speed after |",
+          "|---:|---:|---|---|---|---:|---:|---:|"]
+    for a in rp["gnar_attacks"]:
+        if "attack" not in a:
+            continue
+        L.append(f"| {a['t']} | {a['attack']} | {'rock' if a['rock'] else '-'} | {a['target']} | {a['crit']} | "
+                 f"{a['raw']} | {a['post']} | {a.get('attack_speed_after', '-')} |")
+    L += ["", f"`{KENNEN_BOARD}` (Kennen in Elise's slot) is the alternative assessed: refused before combat "
+          "(`DA_Kennen19 passive.damage_reduction_order`; his card shows no mana either), an earlier gate than Gnar's "
+          "first rock. No other champion checked has a record the evidence profiles can field."]
+    return L
+
+
 @V.operation
 def write(out: Path = OUT) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
@@ -869,6 +1014,8 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--seed", type=int, default=SEEDS[0])
     f.add_argument("--profile", default=PROFILE)
     f.add_argument("--trace", action="store_true")
+    f.add_argument("--gnar", action="store_true",
+                   help="print the outcome, distinct champions per side and Gnar's attacks up to his second rock")
     f.add_argument("--quest", action="append", metavar="SIDE:TRAIT_ID",
                    help="a completed Prismatic Quest for that side (repeatable), e.g. blue:DA_IonicSpark19")
     sub.add_parser("publish", help="write examples/full_board/")
@@ -877,6 +1024,14 @@ def main(argv: list[str] | None = None) -> int:
         load_ = lambda p: json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
         rec = fight(load_(args.blue), load_(args.red), seed=args.seed, profile_name=args.profile, trace=True,
                     prismatic_quests=parse_quests(args.quest))
+        if args.gnar:
+            sides = {s: sorted({u["champion"] for u in load_(p)["units"]}) for s, p in (("blue", args.blue),
+                                                                                       ("red", args.red))}
+            print(json.dumps({"outcome": rec["outcome"], "duration": rec["duration"], "digest": digest(rec),
+                              "unsupported": rec["unsupported"], "distinct_champions": {s: len(c) for s, c in
+                                                                                       sides.items()},
+                              "champions": sides, "gnar_attacks": gnar_trace(rec)}, indent=1, ensure_ascii=False))
+            return 0
         out = rec if args.trace else {k: v for k, v in rec.items() if k != "trace"}
         print(json.dumps({**out, "digest": digest(rec)}, indent=1, ensure_ascii=False))
     else:

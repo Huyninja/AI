@@ -2514,3 +2514,169 @@ def test_record_requirements_match_what_the_loader_reads():
     for key in ("name", "cost", "traits.value", "role.value", "ability.kind", "ability.name", "ability.params"):
         assert key in read
     assert not any("crit" in k for k in read)
+
+
+# --- Review of 9f3c1e0, section 3: Gnar as the eighth champion -----------------------------------------------------
+
+GX = "flex-v2-board-gnar-x"
+
+
+def _gnar_fixture(seat="blue", dummies=(("near", 1, 4, 100000),), gnar_setup=None):
+    """Gnar (1-star, r1c4 on his side) against still dummies: Karthus records given huge HP and no mana."""
+    other = "red" if seat == "blue" else "blue"
+    fx = {seat: {"name": "g", "level": 1, "units": [{"champion": "DA_Gnar19", "star": 1, "row": 1, "col": 4}]},
+          other: {"name": "d", "level": len(dummies), "units": [
+              {"champion": "DA_Karthus19", "star": 1, "row": r, "col": c, "slot": s} for s, r, c, _hp in dummies]},
+          "setup": {f"{other}:{s}": {"max_hp": hp, "hp": hp, "ad": 0.0, "mana_max": 1e9, "armor": 0.0}
+                    for s, _r, _c, hp in dummies}}
+    if gnar_setup:
+        fx["setup"][f"{seat}:DA_Gnar19"] = gnar_setup
+    return fx
+
+
+def _gnar_attacks(trace, seat):
+    return [e for e in trace if e["kind"] == "attack" and e.get("unit") == f"{seat}:DA_Gnar19"]
+
+
+@pytest.mark.parametrize("seat", ["blue", "red"])
+def test_gnar_hand_trace_two_rocks_and_the_attacks_between(seat):
+    """Hand check under the experimental gnar-x profile (rock never crits; its Attack Speed stacks and applies to
+    the interval that starts with it). 40 AD, 0.7 attacks/s, first attack one interval in:
+    attacks 1-2 at 1/0.7 and 2/0.7; attack 3 is a rock at 3/0.7 = 4.2857 s dealing 1.2 x 40 = 48 raw (no crit);
+    Attack Speed becomes 0.7 + 0.09 x 0.7 = 0.763, so attacks 4, 5, 6 follow every 1/0.763 s; the rock at attack 6
+    makes it 0.826. Ordinary attacks deal 40, or 56 on a crit (1.4x). Same from either seat."""
+    t = C.run(C.build(_gnar_fixture(seat), GX))["trace"]
+    atk = _gnar_attacks(t, seat)[:7]
+    exp_t, now, speed = [], 0.0, 0.7
+    for n in range(1, 8):
+        now += 1 / speed
+        exp_t.append(round(now, 4))
+        if n % 3 == 0:
+            speed += 0.09 * 0.7
+    assert [round(a["t"], 4) for a in atk] == pytest.approx(exp_t, abs=2e-4)
+    assert [a["attack_count"] for a in atk] == list(range(1, 8))
+    assert [bool(a.get("rock")) for a in atk] == [False, False, True, False, False, True, False]
+    dmg = [e for e in t if e["kind"] == "damage" and e.get("unit") == f"{seat}:DA_Gnar19"][:7]
+    for a, d in zip(atk, dmg):
+        if a.get("rock"):
+            assert (d["source"], d["raw"], a["crit"]) == ("rock", 48.0, False)
+        else:
+            assert d["source"] == "attack" and d["raw"] == (56.0 if a["crit"] else 40.0)
+    states = [e for e in t if e["kind"] == "ability_state" and e.get("unit") == f"{seat}:DA_Gnar19"]
+    assert [s["attack_speed"] for s in states[:2]] == [pytest.approx(0.763), pytest.approx(0.826)]
+    assert not ev(t, "cast_resolve", unit=f"{seat}:DA_Gnar19")      # a passive: Gnar never casts
+
+
+@pytest.mark.parametrize("seat", ["blue", "red"])
+def test_evidence_profiles_refuse_at_gnars_first_rock(seat):
+    """Under the profiles that cite evidence Gnar fights normally until his third attack, then the fight stops
+    with the first missing mechanic: whether the rock can critically strike."""
+    for p in (BOARD, FB.CHECKED):
+        r = C.run(C.build(_gnar_fixture(seat), p))
+        assert r["outcome"] == "unsupported"
+        assert (r["unsupported"]["entity"], r["unsupported"]["field"]) == ("DA_Gnar19", "passive.rock_crit")
+        assert [a["attack_count"] for a in _gnar_attacks(r["trace"], seat)] == [1, 2]
+        assert r["duration"] == pytest.approx(3 / 0.7, abs=1e-3)
+
+
+def test_unsupported_rock_settings_give_their_own_named_refusals(monkeypatch):
+    """rock_crit stated but the Attack Speed rule not: the refusal names passive.rock_attack_speed. Mana from any
+    other source (here 1 mana at the start) is refused as passive.mana_counter at his first attack."""
+    real = V._lf
+
+    def lf(path):
+        raw = real(path)
+        if path.name != "set19_flex_v2.json":
+            return raw
+        doc = json.loads(raw)
+        doc["profiles"][GX]["set"]["gnar.rock_attack_speed"] = "refuse"
+        return json.dumps(doc).encode()
+    try:
+        monkeypatch.setattr(V, "_lf", lf)
+        V.reload()
+        r = C.run(C.build(_gnar_fixture(), GX))
+        assert r["unsupported"]["field"] == "passive.rock_attack_speed"
+    finally:
+        monkeypatch.undo()
+        V.reload()
+    r = C.run(C.build(_gnar_fixture(gnar_setup={"mana": 1}), GX))
+    assert (r["unsupported"]["field"], r["duration"]) == ("passive.mana_counter", pytest.approx(1 / 0.7, abs=1e-3))
+
+
+def test_gnar_counter_survives_a_retarget():
+    """The first target dies to attacks 1-2 (80 HP, 0 Armor, two 40 hits or a crit); the rock (attack 3) goes to
+    the next enemy: the count is per Gnar, not per target."""
+    fx = _gnar_fixture(dummies=(("weak", 1, 4, 80), ("far", 1, 6, 100000)))
+    t = C.run(C.build(fx, GX))["trace"]
+    atk = _gnar_attacks(t, "blue")
+    first_dead = next(e["t"] for e in t if e["kind"] == "death" and e.get("unit") == "red:weak")
+    after = [a for a in atk if a["t"] > first_dead]
+    assert after and after[0]["target"].startswith("red:Karthus") and all("weak" not in a["target"] for a in after)
+    rocks = [a["attack_count"] for a in atk if a.get("rock")]
+    assert rocks[:2] == [3, 6]
+
+
+def test_rock_attack_speed_timing_alternative_changes_only_the_next_interval():
+    """stack_after_next: the interval that starts with the rock keeps the old speed (1/0.7), later ones use the new
+    one. Every attack consumes one crit draw in both modes, so the crit flags of ordinary attacks are identical."""
+    base = C.build(_gnar_fixture(), GX)
+    alt = C.build(_gnar_fixture(), GX)
+    alt.flex = dataclasses.replace(alt.flex, gnar_rock_attack_speed="stack_after_next")
+    a, b = _gnar_attacks(C.run(base)["trace"], "blue")[:5], _gnar_attacks(C.run(alt)["trace"], "blue")[:5]
+    assert b[3]["t"] - b[2]["t"] == pytest.approx(1 / 0.7, abs=2e-4)
+    assert a[3]["t"] - a[2]["t"] == pytest.approx(1 / 0.763, abs=2e-4)
+    assert b[4]["t"] - b[3]["t"] == pytest.approx(1 / 0.763, abs=2e-4)
+    assert [x["crit"] for x in a] == [x["crit"] for x in b]
+    crit = C.build(_gnar_fixture(), GX)
+    crit.flex = dataclasses.replace(crit.flex, gnar_rock_crit="attack_roll")
+    c = C.run(crit)["trace"]
+    for x, y in zip(_gnar_attacks(c, "blue")[:12], _gnar_attacks(C.run(C.build(_gnar_fixture(), GX))["trace"], "blue")[:12]):
+        assert x["t"] == y["t"] and (x["crit"] == y["crit"] or y.get("rock"))   # the same draws, rock may now crit
+
+
+def test_gnar_board_is_legal_eight_distinct_and_order_independent():
+    """eight_distinct_gnar: level 8, eight different champion IDs, Arcanist 2 and Juggernaut 2 the only active
+    traits; a fight is identical with the unit list reversed, from either seat."""
+    G = FB.load(FB.GNAR_BOARD)
+    assert len({u["champion"] for u in G["units"]}) == len(G["units"]) == G["level"] == 8 and V.check_legal(G, GX)
+    tr = V.recorded_traits(G, BOARD)
+    assert [(t["name"], t["tier"]) for t in tr["active"]] == [("Arcanist", 2), ("Juggernaut", 2)]
+    R = dict(G, units=list(reversed(G["units"])))
+    O = FB.load(FB.EIGHT[0])
+    for a, b in (((G, O), (R, O)), ((O, G), (O, R))):
+        x, y = FB.fight(*a, seed=950001, profile_name=GX), FB.fight(*b, seed=950001, profile_name=GX)
+        assert (x["outcome"], x["duration"], x["survivors"]) == (y["outcome"], y["duration"], y["survivors"])
+
+
+def test_published_gnar_replay_shows_eight_champions_and_two_rocks():
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]["gnar"]
+    rp = pub["replay"]
+    rec = FB.fight(FB.load(rp["blue"]), FB.load(rp["red"]), seed=rp["seed"], profile_name=rp["profile"], trace=True)
+    assert FB.digest(rec) == rp["digest"] and rec["outcome"] in ("blue", "red", "draw")
+    assert len({u["champion"] for u in FB.load(rp["blue"])["units"]}) == 8 and rp["rocks"] >= 2
+    rocks = [a for a in rp["gnar_attacks"] if a.get("rock")]
+    assert [a["attack"] for a in rocks] == [3, 6] and all(a["raw"] == 48.0 for a in rocks)
+    gate = pub["evidence_gate"]
+    assert (gate["unsupported"]["entity"], gate["unsupported"]["field"]) == ("DA_Gnar19", "passive.rock_crit")
+    for p in (BOARD, FB.CHECKED):        # no evidence-profile fight resolves with a rock thrown
+        for k, rows in pub["results"][p].items():
+            for r in rows:
+                assert r["outcome"] in ("unsupported", "assumption_dependent") or not (r["effects"] or {}).get("damage:rock")
+    md = (FB.OUT / "report.md").read_text(encoding="utf-8")
+    assert "### Gnar as the eighth champion" in md and rp["command"] in md
+
+
+def test_gnar_replay_command_prints_the_rocks(capsys):
+    pub = json.loads((FB.OUT / "results.json").read_text(encoding="utf-8"))["eight"]["gnar"]["replay"]
+    args = pub["command"].split()[3:]
+    assert FB.main(args) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["distinct_champions"]["blue"] == 8 and out["digest"] == pub["digest"]
+    assert [a["attack"] for a in out["gnar_attacks"] if a.get("rock")] == [3, 6]
+
+
+def test_kennen_alternative_is_refused_before_combat():
+    K = FB.load(FB.KENNEN_BOARD)
+    for r in (FB.fight(K, FB.load(FB.EIGHT[0]), seed=950000), FB.fight(FB.load(FB.EIGHT[1]), K, seed=950000)):
+        assert r["outcome"] == "unsupported" and r["unsupported"]["stage"] == "roster"
+        assert (r["unsupported"]["entity"], r["unsupported"]["field"]) == ("DA_Kennen19", "passive.damage_reduction_order")

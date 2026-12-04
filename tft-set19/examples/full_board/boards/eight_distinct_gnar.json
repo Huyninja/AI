@@ -1,0 +1,15 @@
+{
+ "name": "eight_distinct_gnar",
+ "description": "Level 8, eight distinct champions: the seven-distinct Xayah roster (seven_distinct_xayah) with Gnar in Elise's slot (r1c5). Pentakill 1 and Trickshot 1 add no tier; Arcanist 2 and Juggernaut 2 are the active traits. Evidence profiles refuse at Gnar's first rock (passive.rock_crit); flex-v2-board-gnar-x states the rock's hidden mechanics as assumptions.",
+ "level": 8,
+ "units": [
+  {"champion": "DA_Taric19", "star": 1, "row": 1, "col": 3},
+  {"champion": "DA_Annie19", "star": 1, "row": 1, "col": 4},
+  {"champion": "DA_Gnar19", "star": 1, "row": 1, "col": 5},
+  {"champion": "DA_Neeko19", "star": 1, "row": 2, "col": 4},
+  {"champion": "DA_Xayah19", "star": 1, "row": 4, "col": 2},
+  {"champion": "DA_Karthus19", "star": 1, "row": 4, "col": 3},
+  {"champion": "DA_19_Ahri", "star": 1, "row": 4, "col": 5},
+  {"champion": "DA_Yunara19", "star": 1, "row": 4, "col": 6}
+ ]
+}

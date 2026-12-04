@@ -2,8 +2,8 @@
 
 Development replays on fresh seeds 950000-950063, not training or certification results. Regenerate with `python -m tft_set19.full_board publish`.
 
-Profile `flex-v2-board` (`5dea21438f3c687acddc458dba7a71ea22491ced878d2182e25fe6e581160d30`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
-Assumption-checked companion `flex-v2-board-checked` (`66b9c387bbeab22400ec35480a73c93063f1dae1509368cffddc6558198e62a3`).
+Profile `flex-v2-board` (`27901c8e2f90d5136a2d8d53e36f0345d7d98138670a0211c534ff430952216f`): the flex-v2-experimental values, with fielded units capped by the declared player level instead of the four-unit comparison fixture.
+Assumption-checked companion `flex-v2-board-checked` (`29b421412280a318ce26fa5124389cd03c789bf775032bdc10684e81f93605c8`).
 
 ## Boards
 
@@ -30,14 +30,14 @@ Primary records: 512 fights; 474 resolved by elimination (blue 250, red 224, dra
 
 ## Deterministic replay
 
-Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `ea260d3cf5e6b0405c95af455228de2f21462271e3c916207a8fd2a08d176e98`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
+Seed 950000, six_front_wall (blue) vs seven_corner_stack: blue at 25.5 s; digest `5d893e7574ffdee356512bee76b7a58f8371ce9899c7e2d672e729e84a6d90ea`; repeat in the same process identical: True. Every row in `results.json` carries the digest of its traced record; the test suite replays it in a fresh process.
 
 Exercised: 1054 events, 9 deaths; damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "heart", "orb", "requiem", "requiem recast x0.49", "requiem recast x0.7"]`; event kinds `["ability", "ability_state", "action_unlock", "attack", "burn", "cast_resolve", "cast_start", "combat_end", "combat_start", "damage", "death", "impact", "mana", "move", "move_start", "shield", "target", "trait", "wound"]`.
 
 ## Refusals
 
 - Over the level cap (six_front_wall declared at level 5): rejected before anything runs: 6 units fielded at level 5; at most 5
-- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "5dea21438f3c687acddc458dba7a71ea22491ced878d2182e25fe6e581160d30"}`
+- Legal board with an unmodelled trait (kda_three): `{"outcome": "unsupported", "end_reason": "unsupported", "unsupported": {"entity": "DA_KDA19", "field": "tier3.effect", "errors": [{"entity": "DA_KDA19", "field": "tier3.effect", "reason": "K/DA active at 3 (tier 3); effect not implemented", "team": "blue"}], "stage": "construction"}, "blue": {"name": "kda_three", "sha256": "92cc31153ec18cc854f5316d369ca58431122105f5c237b77ed820be81afc4c8"}, "red": {"name": "six_front_wall", "sha256": "a6719f2e3391f7583fbf82aa7bb596b3a83b8a5169357d7ad009c2f848d0028a"}, "seed": 950000, "trial": 0, "profile_sha256": "27901c8e2f90d5136a2d8d53e36f0345d7d98138670a0211c534ff430952216f"}`
 
 ## Assumptions these fights rely on
 
@@ -109,7 +109,7 @@ Primary records: 512 fights (2 profiles x 4 pairings x 64 seeds): 477 resolved b
 | `flex-v2-board-checked` | eight_front_anchor mirror | 64 | 29 | 27 | 0 | 0 | 8 | 0 | 35.33 | `{"rules.step_seconds.value_only": 5, "rules.order_mode.value_only": 3}` |
 | `flex-v2-board-checked` | eight_back_carry mirror | 64 | 21 | 16 | 0 | 0 | 27 | 0 | 24.08 | `{"rules.step_seconds.value_only": 21, "rules.order_mode.value_only": 1, "each_alone": 4, "joint_only": 1}` |
 
-Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `757d6b9f777704c9cf42db301df15229e743ffd9e843dd0f9c3c177c29870f2a`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
+Replay: seed 950000, eight_front_anchor (blue) vs eight_back_carry: blue at 22.6667 s, digest `b599410ab62edc045039d11079edf62c837460f3f76f46f84f35795927f12d41`; 1055 events, 9 deaths, damage sources `["attack", "burn", "cone of fire", "confetti stream", "fox-fire", "orb", "requiem", "requiem recast x0.7"]`.
 
 ### Eight distinct champions: refused (1 refusal, 0 completed)
 
@@ -154,8 +154,20 @@ Seed 950000, `flex-v2-board`. Each probe is fought from both seats against both 
 | eight_distinct_xayah | 8 | eight_back_carry | blue | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
 | eight_distinct_xayah | 8 | eight_back_carry | red | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
 | eight_distinct_xayah | 8 | eight_back_carry | blue units reversed | unsupported | roster | `DA_Elise19 ability.spider_form_health` | `DA_Elise19 ability.spider_form_health`, `DA_IonicSpark19 tier3.gift_recipient_selection` |
+| eight_distinct_gnar | 8 | eight_front_anchor | blue | unsupported | combat | `DA_Gnar19 passive.rock_crit` | `DA_Gnar19 passive.rock_crit` |
+| eight_distinct_gnar | 8 | eight_front_anchor | red | unsupported | combat | `DA_Gnar19 passive.rock_crit` | `DA_Gnar19 passive.rock_crit` |
+| eight_distinct_gnar | 8 | eight_front_anchor | blue units reversed | unsupported | combat | `DA_Gnar19 passive.rock_crit` | `DA_Gnar19 passive.rock_crit` |
+| eight_distinct_gnar | 8 | eight_back_carry | blue | unsupported | combat | `DA_Gnar19 passive.rock_crit` | `DA_Gnar19 passive.rock_crit` |
+| eight_distinct_gnar | 8 | eight_back_carry | red | unsupported | combat | `DA_Gnar19 passive.rock_crit` | `DA_Gnar19 passive.rock_crit` |
+| eight_distinct_gnar | 8 | eight_back_carry | blue units reversed | unsupported | combat | `DA_Gnar19 passive.rock_crit` | `DA_Gnar19 passive.rock_crit` |
+| eight_distinct_kennen | 8 | eight_front_anchor | blue | unsupported | roster | `DA_Kennen19 passive.damage_reduction_order` | `DA_Kennen19 passive.damage_reduction_order` |
+| eight_distinct_kennen | 8 | eight_front_anchor | red | unsupported | roster | `DA_Kennen19 passive.damage_reduction_order` | `DA_Kennen19 passive.damage_reduction_order` |
+| eight_distinct_kennen | 8 | eight_front_anchor | blue units reversed | unsupported | roster | `DA_Kennen19 passive.damage_reduction_order` | `DA_Kennen19 passive.damage_reduction_order` |
+| eight_distinct_kennen | 8 | eight_back_carry | blue | unsupported | roster | `DA_Kennen19 passive.damage_reduction_order` | `DA_Kennen19 passive.damage_reduction_order` |
+| eight_distinct_kennen | 8 | eight_back_carry | red | unsupported | roster | `DA_Kennen19 passive.damage_reduction_order` | `DA_Kennen19 passive.damage_reduction_order` |
+| eight_distinct_kennen | 8 | eight_back_carry | blue units reversed | unsupported | roster | `DA_Kennen19 passive.damage_reduction_order` | `DA_Kennen19 passive.damage_reduction_order` |
 
-`eight_distinct` keeps Syndra and Elise. `eight_distinct_xayah` replaces Syndra (no source defines the 'behind' her bounce needs) with Xayah. Elise keeps her slot because no other champion has complete 19.1 evidence. Both boards stop at Elise's first undefined ability field. After it, the replacement board's only remaining blocker is the trait tier Ionic Spark 3 (Annie, Yunara and Elise). The eight-distinct checkpoint stays open: no legal level-8 board of eight distinct champion IDs resolves under the bundled evidence.
+`eight_distinct` keeps Syndra and Elise. `eight_distinct_xayah` replaces Syndra (no source defines the 'behind' her bounce needs) with Xayah. Elise keeps her slot because no other champion has complete 19.1 evidence. Both boards stop at Elise's first undefined ability field. After it, the replacement board's only remaining blocker is the trait tier Ionic Spark 3 (Annie, Yunara and Elise). `eight_distinct_gnar` puts Gnar in Elise's slot: it passes the roster and stops in combat at his first rock (see below). `eight_distinct_kennen` stops at the roster. The eight-distinct checkpoint stays open under the evidence profiles: no legal level-8 board of eight distinct champion IDs resolves under the bundled evidence.
 
 Champion records added for this checkpoint (`combatdata/set19_units_board_v3.json`):
 
@@ -163,6 +175,8 @@ Champion records added for this checkpoint (`combatdata/set19_units_board_v3.jso
 |---|---|---|---|---|---|
 | DA_Elise19 | Ionic Spark, Frontman | Magic Tank | hp 700 (agree), ad 50 (agree), attack_speed 0.6 (agree), armor 40 (agree), mr 40 (agree), range 1 (agree), mana_start 60 (agree), mana_max 120 (agree) | Cocoon (refused) | spider_form_health: missing, webbing_target: missing, webbing_path: missing, stun: agree, web_damage: agree, subsequent_heal: agree |
 | DA_Xayah19 | Gu Feng, Hitmaker | Attack Caster | hp 850 (agree), ad 55 (agree), attack_speed 0.8 (agree), armor 40 (agree), mr 40 (agree), range 4 (agree), mana_start 0 (agree), mana_max 60 (agree) | Feathers Flying Like Leaves on the Wind (experimental) | feathers: per_star, feather_damage: single_source, armor_reduction: agree, armor_reduction_order: assumption, armor_reduction_duration: assumption, armor_floor: missing, feather_timing: engine_convention, dead_target: text |
+| DA_Gnar19 | Pentakill, Trickshot | Hybrid Specialist | hp 500 (agree), ad 40 (agree), attack_speed 0.7 (agree), armor 25 (agree), mr 25 (agree), range 4 (agree), mana_start 0 (agree), mana_max 3 (agree) | Hard Rock (experimental) | attack_count: text, rock_replaces_attack: text, rock_damage: agree, rock_attack_speed: agree, rock_attack_speed_stacking: missing, rock_crit: missing, mana_counter: assumption, rock_mana_and_on_hit: assumption |
+| DA_Kennen19 | True Damage, Bodyguard | Magic Tank | hp 700 (single_source), ad 45 (single_source), attack_speed 0.65 (single_source), armor 45 (single_source), mr 45 (single_source), range 1 (single_source), mana_start None (missing), mana_max None (missing) | Kennen passive (refused) | damage_reduction: missing, zap_timing: missing, zap_damage: single_source |
 
 Xayah through the real loader, roster check and fight path, on `seven_distinct_xayah` (level 7, seven distinct IDs, so it is not an eight-distinct result):
 
@@ -186,7 +200,7 @@ Assumption-dependent labels under `flex-v2-board-checked`, by cause. *Winner cha
 | eight_front_anchor (blue) vs seven_distinct_xayah | 64 | 7 | 0 | 7 | 0 | 183 | 13 × refused ability.armor_floor | 950005, 950018, 950026, 950029, 950034, 950042, 950062 |
 | eight_back_carry (blue) vs seven_distinct_xayah | 64 | 9 | 0 | 9 | 0 | 183 | 18 × refused ability.armor_floor | 950007, 950015, 950020, 950021, 950024, 950034, 950035, 950044, 950051 |
 
-Replay: seed 950000, seven_distinct_xayah (blue) vs eight_front_anchor: red at 20.9 s, digest `6454a48fbf5c41a1a9aea5350c3292a90381cc394957a1bec2a1f98fb2758626`. Xayah's first cast (t = 9.25) targets red:Taric_1: 3 feathers land at 16.01 raw each (23% x AD + 3 x AP/100), Armor 40 -> 38 (one point per feather that leaves the target alive). First hits: raw 16.01, post 8.604, HP after 15.44; raw 16.01, post 8.656, HP after 6.784; raw 16.01, post 8.709, HP after 0.0.
+Replay: seed 950000, seven_distinct_xayah (blue) vs eight_front_anchor: red at 20.9 s, digest `62e18723b72070a55d0efc4f58cdfff6616ee5610b6de4f138aa89a3ed0d0f2f`. Xayah's first cast (t = 9.25) targets red:Taric_1: 3 feathers land at 16.01 raw each (23% x AD + 3 x AP/100), Armor 40 -> 38 (one point per feather that leaves the target alive). First hits: raw 16.01, post 8.604, HP after 15.44; raw 16.01, post 8.656, HP after 6.784; raw 16.01, post 8.709, HP after 0.0.
 
 First casts by case (only events attributable to Xayah, her target and that cast; a cast cut off by a refusal is shown up to the refusal):
 
@@ -197,6 +211,74 @@ First casts by case (only events attributable to Xayah, her target and that cast
 | interrupted | eight_back_carry (blue) vs seven_distinct_xayah (950016) | blue:Yunara_2 | 16.01 | 26 | 25 -> n/a | False | interrupted | `ability.armor_floor` at 9.25 s |
 
 `ability.armor_floor` is a refusal, not a choice: no source says whether Armor can fall below 0, so a fight in which a feather would take a unit below 0 ends `unsupported` at that event.
+
+### Gnar as the eighth champion
+
+`eight_distinct_gnar`: level 8, 8 distinct champion IDs (the seven-distinct Xayah roster with Gnar in Elise's slot, r1c5). Active traits: Arcanist 2, Juggernaut 2. Gnar's record (`combatdata/set19_units_board_v3.json`) agrees across the build card, wiki and OP.GG on every stat, trait and the passive's values; per field:
+
+| Field | Status | Value or what is missing |
+|---|---|---|
+| attack_count | text | every 3rd attack: attacks 3, 6, 9... counted from the start of combat |
+| rock_replaces_attack | text | the counted attack is the rock: same slot, target and timer; the rock's damage replaces the attack's |
+| rock_damage | agree | [1.2, 1.8, 2.7] |
+| rock_attack_speed | agree | 0.09 |
+| rock_attack_speed_stacking | missing | whether each rock's Attack Speed stacks, for how long, and whether it applies to the interval that starts with the rock or from the next attack |
+| rock_crit | missing | whether the rock can critically strike (every unit has a 25% crit chance under the rules) |
+| mana_counter | assumption | the 0/3 mana bar displays the attack counter; Gnar never casts. A Specialist gains no mana under the rules, and any mana he does gain is refused (passive.mana_counter) |
+| rock_mana_and_on_hit | assumption | the rock counts as an attack: it gains the attack's mana (none for a Specialist) and consumes the attack's crit draw |
+
+**Evidence gate.** Under `flex-v2-board` (seed 950000, vs eight_front_anchor) the fight reaches combat and stops at Gnar's first rock: `DA_Gnar19 passive.rock_crit` at 4.2857 s, after his attacks 1 at 1.4286 s, 2 at 2.8571 s. The first missing mechanic is whether the rock can critically strike; how its Attack Speed stacks and when it applies is the next. No evidence profile resolves a fight in which Gnar throws a rock.
+
+Every seed, both seats, both eight-unit opponents. *gnar-x* profiles are experimental (the rock never crits; its Attack Speed stacks and applies at once); their results do not close the evidence milestone.
+
+| Profile | Matchup | Fights | Blue | Red | Draw | Timeout | Assumption-dependent | Refused | Refusal fields | Resolved without a rock |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| `flex-v2-board` | eight_distinct_gnar (blue) vs eight_front_anchor | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board` | eight_distinct_gnar (blue) vs eight_back_carry | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board` | eight_front_anchor (blue) vs eight_distinct_gnar | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board` | eight_back_carry (blue) vs eight_distinct_gnar | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board-checked` | eight_distinct_gnar (blue) vs eight_front_anchor | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board-checked` | eight_distinct_gnar (blue) vs eight_back_carry | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board-checked` | eight_front_anchor (blue) vs eight_distinct_gnar | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board-checked` | eight_back_carry (blue) vs eight_distinct_gnar | 64 | 0 | 0 | 0 | 0 | 0 | 64 | 64 × `passive.rock_crit` | 0 |
+| `flex-v2-board-gnar-x` (experimental) | eight_distinct_gnar (blue) vs eight_front_anchor | 64 | 0 | 39 | 0 | 0 | 0 | 25 | 25 × `ability.armor_floor` | 0 |
+| `flex-v2-board-gnar-x` (experimental) | eight_distinct_gnar (blue) vs eight_back_carry | 64 | 0 | 56 | 0 | 0 | 0 | 8 | 8 × `ability.armor_floor` | 0 |
+| `flex-v2-board-gnar-x` (experimental) | eight_front_anchor (blue) vs eight_distinct_gnar | 64 | 46 | 0 | 0 | 0 | 0 | 18 | 18 × `ability.armor_floor` | 0 |
+| `flex-v2-board-gnar-x` (experimental) | eight_back_carry (blue) vs eight_distinct_gnar | 64 | 59 | 0 | 0 | 0 | 0 | 5 | 5 × `ability.armor_floor` | 0 |
+| `flex-v2-board-gnar-x-checked` (experimental) | eight_distinct_gnar (blue) vs eight_front_anchor | 64 | 0 | 35 | 0 | 0 | 4 | 25 | 25 × `ability.armor_floor` | 0 |
+| `flex-v2-board-gnar-x-checked` (experimental) | eight_distinct_gnar (blue) vs eight_back_carry | 64 | 0 | 44 | 0 | 0 | 12 | 8 | 8 × `ability.armor_floor` | 0 |
+| `flex-v2-board-gnar-x-checked` (experimental) | eight_front_anchor (blue) vs eight_distinct_gnar | 64 | 39 | 0 | 0 | 0 | 7 | 18 | 18 × `ability.armor_floor` | 0 |
+| `flex-v2-board-gnar-x-checked` (experimental) | eight_back_carry (blue) vs eight_distinct_gnar | 64 | 47 | 0 | 0 | 0 | 12 | 5 | 5 × `ability.armor_floor` | 0 |
+
+Assumption-dependent labels by cause under the checked profiles (winner change / incomplete / mixed; alternatives that cannot finish; primary fights and variant replays apart):
+
+| Profile | Matchup | Primary | Refused | Timeouts | Assumption-dependent | Winner change | Incomplete | Mixed | Variant replays | Unfinished alternatives |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `flex-v2-board-checked` | eight_distinct_gnar (blue) vs eight_front_anchor | 64 | 64 | 0 | 0 | 0 | 0 | 0 | 0 | - |
+| `flex-v2-board-checked` | eight_distinct_gnar (blue) vs eight_back_carry | 64 | 64 | 0 | 0 | 0 | 0 | 0 | 0 | - |
+| `flex-v2-board-checked` | eight_front_anchor (blue) vs eight_distinct_gnar | 64 | 64 | 0 | 0 | 0 | 0 | 0 | 0 | - |
+| `flex-v2-board-checked` | eight_back_carry (blue) vs eight_distinct_gnar | 64 | 64 | 0 | 0 | 0 | 0 | 0 | 0 | - |
+| `flex-v2-board-gnar-x-checked` | eight_distinct_gnar (blue) vs eight_front_anchor | 64 | 25 | 0 | 4 | 0 | 4 | 0 | 585 | 32 × refused ability.armor_floor |
+| `flex-v2-board-gnar-x-checked` | eight_distinct_gnar (blue) vs eight_back_carry | 64 | 8 | 0 | 12 | 0 | 12 | 0 | 840 | 80 × refused ability.armor_floor |
+| `flex-v2-board-gnar-x-checked` | eight_front_anchor (blue) vs eight_distinct_gnar | 64 | 18 | 0 | 7 | 0 | 7 | 0 | 690 | 52 × refused ability.armor_floor |
+| `flex-v2-board-gnar-x-checked` | eight_back_carry (blue) vs eight_distinct_gnar | 64 | 5 | 0 | 12 | 0 | 12 | 0 | 885 | 94 × refused ability.armor_floor |
+
+**Replay** (experimental `flex-v2-board-gnar-x`; eight distinct champions vs eight_front_anchor): seed 950000, red at 18.3333 s, 2 rocks, digest `38efca79bbf205099d9312230c30318e10111c49fff45eb9dfdf926effc659cf`. Command:
+
+    python -m tft_set19.full_board fight examples/full_board/boards/eight_distinct_gnar.json examples/full_board/boards/eight_front_anchor.json --seed 950000 --profile flex-v2-board-gnar-x --gnar
+
+Gnar's attacks to the attack after his second rock (1-star: 40 AD, 0.7 attacks/s; a rock deals 1.2 x 40 = 48 raw and adds 0.09 x AP/100 x 0.7 Attack Speed, 0.07056 here because Arcanist 2 gives him 112 AP; the next interval is 1 / the new Attack Speed):
+
+| t (s) | Attack | Rock | Target | Crit | Raw | Post-mitigation | Attack Speed after |
+|---:|---:|---|---|---|---:|---:|---:|
+| 1.4286 | 1 | - | red:Taric2* | False | 40.0 | 23.394 | - |
+| 2.8571 | 2 | - | red:Taric2* | True | 56.0 | 32.554 | - |
+| 4.2857 | 3 | rock | red:Taric2* | False | 48.0 | 27.72 | 0.77056 |
+| 5.5835 | 4 | - | red:Taric2* | False | 40.0 | 22.912 | - |
+| 6.8812 | 5 | - | red:Taric2* | False | 40.0 | 22.75 | - |
+| 8.179 | 6 | rock | red:Taric2* | False | 48.0 | 26.673 | 0.84112 |
+
+`eight_distinct_kennen` (Kennen in Elise's slot) is the alternative assessed: refused before combat (`DA_Kennen19 passive.damage_reduction_order`; his card shows no mana either), an earlier gate than Gnar's first rock. No other champion checked has a record the evidence profiles can field.
 
 ### Where each mechanic of the eight-unit fight comes from
 

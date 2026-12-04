@@ -269,7 +269,7 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 
 ## 5. Board allowance
 
-`flex-v2-experimental` (`0ad3ebbb342b92a1…`, comparison fixture on):
+`flex-v2-experimental` (`e288afbb04b6974c…`, comparison fixture on):
 
 - taric_front (14 gold): accepted, 14 gold
 - annie_front (17 gold, at the ceiling): accepted, 17 gold
@@ -278,7 +278,7 @@ Pair at seed 940000: sequential blue, simultaneous blue; first divergence `null`
 - second Belt: rejected: 2 Belts; at most 1
 - fifth unit: rejected: 5 units; the comparison fixture fields exactly 4 (level 4)
 
-`flex-v2-open` (`44d65e5212621c01…`, comparison fixture none):
+`flex-v2-open` (`863d748be8896b92…`, comparison fixture none):
 
 - taric_front (14 gold): accepted, 14 gold
 - annie_front (17 gold, at the ceiling): accepted, 17 gold
@@ -372,26 +372,28 @@ Strict by matchup: `{"pair": {"unsupported": 128}, "formation": {"unsupported": 
 - v1 `flex-v1`: `09fabf3ec9eb0ebf7b63ecaa2fd66d96cc9bec8e9d4441ef278e303d0ef7eb8d`
 - v1 `flex-v1-experimental`: `d7f2b4702d663d73492d5fa13f2d61b70e6d3731d3d94fe1bff56f740f440649`
 - v1 `flex-v1-experimental-arcanist-off`: `295eba896d2e62f65354a9cfbb2cc526ea58005a6cb10aa9c2f5309c532d7cc7`
-- v2 `flex-v2-x-none`: `3875dc83eec99be730b8d7b17aefa2a8ae7f8d0a1c3dceafce76ffc4ed8090d4`
-- v2 `flex-v2-x-movement`: `6bf5c8ad0e62b332d027589a1942793db3a8198fec6aa466fd2e3ef8cbe99d51`
-- v2 `flex-v2-x-annie`: `d33c83c11ed93591a652c1f003835ac326a4660eb0b11eea569a61528996b2d8`
-- v2 `flex-v2-x-arcanist`: `f2483cd2a908abbc048812ba0df8ade641da49d0f7e7e50001e98f8978e939c2`
-- v2 `flex-v2-x-arcanist-off`: `2d9031472e8a351cdc670d0ba57f0333676a9c11d43b6d4461b744f168619037`
-- v2 `flex-v2-x-order`: `e0ec3ccad53998f0585f8771bde100134937028a5e104aa296ba1e25335561c0`
-- v2 `flex-v2-x-identity`: `5423b8b7c1aba46221b8ef5fe76bc3fe6c5f0ed520ed367feed5631ba5f44429`
-- v2 `flex-v2-x-cone-sample`: `d1f973edd9bf9cef3fa538dcf7eb7d39182012407d800784431a18824d26d534`
-- v2 `flex-v2-x-cone-sector60_d2_inclusive`: `6cb065b43dd898e399bd2f9263b43875f5e7302d907af01df4e7ab416cf0e648`
-- v2 `flex-v2-x-cone-sector60_d2_exclusive`: `59aa1de9290220f807dd50f90cb750866e732e25cd8885349f39be36cb8f3dfb`
-- v2 `flex-v2-x-cone-sector120_d2_inclusive`: `1044763d7904fc119946f128f5fd67848d21fe8bc822eabf3b6c8039043de20e`
-- v2 `flex-v2-x-cone-sector60_d3_inclusive`: `7308696ddd6a38e60125b096bfc062dcc31da6211e0d830055ea8c554430ec0b`
-- v2 `flex-v2-experimental`: `0ad3ebbb342b92a1679acb2394b67394a98c7018505ef4f3da298515600114d0`
-- v2 `flex-v2-experimental-arcanist-off`: `6585f7fe51236e1ad8d31036b4d1e28ffd8615f15f61ecbd66a0935b5214585f`
-- v2 `flex-v2-experimental-step050`: `127c6a3dea3588892c83a97308df3c1402981b927569af695d180ecda86182d7`
-- v2 `flex-v2-experimental-simultaneous`: `e88ec4d58cdfe04cc5e04fffa6a9ca999945bd9808ea6cbfdd11c152abf81df9`
-- v2 `flex-v2-strict`: `449b9a58f823b4d60a74482b86123827e60471dc46036c32fbe4e6c20691365a`
-- v2 `flex-v2-open`: `44d65e5212621c01526bf201f08e34c29bfafebca8a0574a08c84b71b761e40e`
-- v2 `flex-v2-board`: `5dea21438f3c687acddc458dba7a71ea22491ced878d2182e25fe6e581160d30`
-- v2 `flex-v2-board-checked`: `66b9c387bbeab22400ec35480a73c93063f1dae1509368cffddc6558198e62a3`
+- v2 `flex-v2-x-none`: `be7a97ec9e09ba0dca552f124bc63bea815de746255f1acc10faa6e40c48df19`
+- v2 `flex-v2-x-movement`: `5d4bf559e4b517986b2fe774e5b8e672cd5ded62dd19c4f540607d32b76506d9`
+- v2 `flex-v2-x-annie`: `bf1e9ee108f342bde5d17708482d27fa5c011475511da8d2ca970d14d7948244`
+- v2 `flex-v2-x-arcanist`: `d69f907995fd97354a26f2a3b404d28f7ad99d142747cbb0e781359acba4522f`
+- v2 `flex-v2-x-arcanist-off`: `a6bc1ad9efb597b05ae3d8560d495f3379930778954a3eaf0bff92b7ab9caa00`
+- v2 `flex-v2-x-order`: `87dbfef425d2b22b65a977bba7068f915c13887ae3b1db0019e53eaa537326d1`
+- v2 `flex-v2-x-identity`: `fd2eabf60808ed0652edd28a5eb785524e326e203fad42b0ffdb39fef45d2cf7`
+- v2 `flex-v2-x-cone-sample`: `dde4b91f8660aabf5b842f4745c08c1fbe3165833621dcc3359545f3f82ccc70`
+- v2 `flex-v2-x-cone-sector60_d2_inclusive`: `42908498b839d6ebd60515330dcc3068b8f41b6d2d203f1fed3d911ee39acc74`
+- v2 `flex-v2-x-cone-sector60_d2_exclusive`: `d5d1a6d0f9504f1c52c29652e897f0ad026dbac010a735f29f471486b772be43`
+- v2 `flex-v2-x-cone-sector120_d2_inclusive`: `de1e03b51a8e75b7e527e734b22fbe02e48a0ab8facfffc62e5c8904090ed212`
+- v2 `flex-v2-x-cone-sector60_d3_inclusive`: `88525b3c7abdbb3799117b3870f546f47bdc9e0da37bd3be90b1f58193fdc072`
+- v2 `flex-v2-experimental`: `e288afbb04b6974cd391068713ee8ad19d6e77db5a7d7699920c57d88dc0daa8`
+- v2 `flex-v2-experimental-arcanist-off`: `165d9b639c48a9e0eb7ef0602383e6ff8a10fc209e87d8d03bd3a82386f83f36`
+- v2 `flex-v2-experimental-step050`: `3359824c1ce9c972d630204b242ce4e13070dbde624a734ebea0021d705307c9`
+- v2 `flex-v2-experimental-simultaneous`: `a622c29af03ad14c68f3aa81423c358f4a030f6677d53f68f738cce1611c9734`
+- v2 `flex-v2-strict`: `323377d0fa28bd4e769d18a43fd2beda9c65ef726848e6ffc00dd3816b1e7f95`
+- v2 `flex-v2-open`: `863d748be8896b92eb24f1d01e24be8a4016fbda704cc87324ca27861fdd8571`
+- v2 `flex-v2-board`: `27901c8e2f90d5136a2d8d53e36f0345d7d98138670a0211c534ff430952216f`
+- v2 `flex-v2-board-checked`: `29b421412280a318ce26fa5124389cd03c789bf775032bdc10684e81f93605c8`
+- v2 `flex-v2-board-gnar-x`: `6da0e2a7f1ec3690dbadf16745465a84d7a8b5004d65b1577a7be4ded27900c8`
+- v2 `flex-v2-board-gnar-x-checked`: `2f1ba229fb9ab9aed12082fc6221a0942724f5b8fdd8f7b942b1d1bc72329000`
 - boards `taric_front`: `b4aa343fd682ec5b40a9bd5fea95d8fd4a66ef89efcb60cac4435baaf3eb5387`
 - boards `annie_front`: `0d3502debd31e82d525b3111f1314f62b9aa97e145804df25a5de20828fc91f5`
 

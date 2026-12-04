@@ -101,6 +101,8 @@ ENGINE_FIELDS: dict[str, tuple[str, Any]] = {
     "traits.mode": ("trait_mode", ("legacy", "catalog")),
     "traits.unknown_breakpoint_max_units": ("unknown_breakpoint_max_units", int),
     "strict": ("strict", bool),
+    "gnar.rock_crit": ("gnar_rock_crit", ("refuse", "never", "attack_roll")),
+    "gnar.rock_attack_speed": ("gnar_rock_attack_speed", ("refuse", "stack_now", "stack_after_next")),
 }
 # Values the engine implements in code and cannot vary: a profile may only restate them.
 FIXED_FIELDS: dict[str, Any] = {
